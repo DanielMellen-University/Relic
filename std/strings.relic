@@ -826,3 +826,20 @@ fun replace_last(s, old, new)
     if i < 0
         return s
     return slice(s, 0, i) + new + slice(s, i + len(old), len(s))
+
+# The text after the first open and before the next close after it, or none
+# when either is missing. between("f(x, y)", "(", ")") is "x, y".
+fun between(s, open_part, close_part)
+    _text("between", "text", s)
+    _text("between", "opening part", open_part)
+    _text("between", "closing part", close_part)
+    if open_part == "" or close_part == ""
+        fail("strings.between(): the opening and closing parts must not be empty")
+    let i = host_find(s, open_part)
+    if i < 0
+        return none
+    let rest = slice(s, i + len(open_part), len(s))
+    let j = host_find(rest, close_part)
+    if j < 0
+        return none
+    return slice(rest, 0, j)
