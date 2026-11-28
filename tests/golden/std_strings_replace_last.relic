@@ -1,0 +1,16 @@
+# std/strings.replace_last: changes only the last match, as for joining a list with "and" or swapping a file extension.
+use std/strings
+
+print(strings.replace_last("a.b.c", ".", "/"))
+print(strings.replace_last("abc", "x", "y"))
+print(strings.replace_last("one, two, three", ", ", " and "))
+print(strings.replace_last("aaa", "a", ""))
+print(strings.replace_last("éé", "é", "e"))
+try
+    strings.replace_last("abc", "", "x")
+catch e
+    print(e.message)
+try
+    strings.replace_last("abc", "a", 1)
+catch e
+    print(e.message)

@@ -813,3 +813,16 @@ fun find_all(s, sub)
         append(out, base + i)
         base = base + i + len(sub)
         rest = slice(s, base, len(s))
+
+# s with only its last old changed to new. replace_last("a.b.c", ".", "/")
+# is "a.b/c". Text without old comes back as is.
+fun replace_last(s, old, new)
+    _text("replace_last", "text", s)
+    _text("replace_last", "old part", old)
+    _text("replace_last", "new part", new)
+    if old == ""
+        fail("strings.replace_last(): old part must not be empty")
+    let i = find_last(s, old)
+    if i < 0
+        return s
+    return slice(s, 0, i) + new + slice(s, i + len(old), len(s))

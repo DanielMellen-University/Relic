@@ -214,7 +214,7 @@ Program: [is_blank.relic](../../examples/ref/strings/is_blank.relic).
 
 Program: [ensure_prefix.relic](../../examples/ref/strings/ensure_prefix.relic).
 
-### words, split, partition, rpartition, lines, join, replace, repeat, wrap, chunk
+### words, split, partition, rpartition, lines, join, replace, repeat, wrap, chunk, replace_last
 
 `words` splits on runs of space and never returns an empty piece.
 
@@ -271,6 +271,14 @@ Program: [wrap.relic](../../examples/ref/strings/wrap.relic).
 `chunk("", 2)` → `[]`
 
 Program: [chunk.relic](../../examples/ref/strings/chunk.relic).
+
+`replace_last(s, old, new)` changes only the last `old`.
+
+`replace_last("a.b.c", ".", "/")` → `"a.b/c"`
+
+`replace_last("abc", "x", "y")` → `"abc"`
+
+Program: [replace_last.relic](../../examples/ref/strings/replace_last.relic).
 
 ### pad_left, pad_right, center, truncate, indent, dedent, zfill, expand_tabs
 
