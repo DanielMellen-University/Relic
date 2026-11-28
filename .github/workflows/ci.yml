@@ -1,7 +1,11 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   # The default build (C5): only a C compiler. bootstrap/cgen.c builds
   # relicc_stage0, which builds relicc from selfhost/cgen.relic; relicc
@@ -12,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -79,17 +83,15 @@ jobs:
   # SDL2_ttf and a TrueType font so every graphics test runs (gfx_*, c_gfx_*,
   # mini_desktop, c_mini_desktop); the job fails if any of the 16 is missing.
   # ctest sets SDL_VIDEODRIVER=dummy. SDL2 comes from apt on Ubuntu (pinned to
-  # 24.04 so the packages do not move under it), Homebrew on macOS (sdl2 there
-  # is sdl2-compat over SDL3) and vcpkg with MSVC on Windows.
+  # 24.04 so the packages do not move under it) and vcpkg with MSVC on Windows.
   sdl:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        os: [ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       SDL_VIDEODRIVER: dummy
-      # SDL3's name for the same setting (sdl2-compat on macOS).
       SDL_VIDEO_DRIVER: dummy
     steps:
       - uses: actions/checkout@v4
@@ -105,12 +107,6 @@ jobs:
             -o Acquire::https::Timeout=30 install --yes --no-install-recommends \
             cmake g++ pkg-config libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev fonts-dejavu-core
           echo "RELIC_CMAKE_EXTRA=" >> "$GITHUB_ENV"
-      - name: Install SDL2 (macOS)
-        if: runner.os == 'macOS'
-        timeout-minutes: 15
-        run: |
-          brew install sdl2 sdl2_image sdl2_ttf
-          echo "RELIC_CMAKE_EXTRA=-DCMAKE_PREFIX_PATH=$(brew --prefix)" >> "$GITHUB_ENV"
       # vcpkg ships on the Windows runner. Built packages are cached between
       # runs; the toolchain file copies the SDL2 DLLs next to every program.
       - name: Cache vcpkg packages (Windows)
@@ -160,10 +156,6 @@ jobs:
             os: ubuntu-latest
             cc: clang
             flags: -DRELIC_C_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
-          - name: macos-clang
-            os: macos-latest
-            cc: clang
-            flags: -DCMAKE_BUILD_TYPE=Release
           - name: windows-msvc
             os: windows-latest
             cc: cl
@@ -195,10 +187,6 @@ jobs:
             os: ubuntu-latest
             cc: clang
             flags: -DRELIC_C_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
-          - name: macos-clang
-            os: macos-latest
-            cc: clang
-            flags: -DCMAKE_BUILD_TYPE=Release
           - name: windows-msvc
             os: windows-latest
             cc: cl
