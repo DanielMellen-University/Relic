@@ -380,7 +380,7 @@ Program: [mask.relic](../../examples/ref/strings/mask.relic).
 
 Program: [common_prefix.relic](../../examples/ref/strings/common_prefix.relic).
 
-### edit_distance
+### edit_distance, hamming
 
 `edit_distance(a, b)` is the Levenshtein distance: how many single-character inserts, deletes and changes turn `a` into `b`. It counts characters, not bytes.
 
@@ -389,3 +389,9 @@ Program: [common_prefix.relic](../../examples/ref/strings/common_prefix.relic).
 `edit_distance("", "abc")` → `3`
 
 Program: [edit_distance.relic](../../examples/ref/strings/edit_distance.relic).
+
+`hamming(a, b)` counts the places where two texts of the same length differ. Different lengths are an error.
+
+`hamming("karolin", "kathrin")` → `3`
+
+Program: [hamming.relic](../../examples/ref/strings/hamming.relic).

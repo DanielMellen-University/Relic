@@ -927,3 +927,16 @@ fun edit_distance(a, b)
             append(cur, best)
         prev = cur
     return prev[len(b)]
+
+# How many places two texts of the same length differ at.
+# hamming("karolin", "kathrin") is 3.
+fun hamming(a, b)
+    _text("hamming", "first text", a)
+    _text("hamming", "second text", b)
+    if len(a) != len(b)
+        fail("strings.hamming(): texts must be the same length, got " + str(len(a)) + " and " + str(len(b)))
+    let n = 0
+    for i in 0..len(a)
+        if a[i] != b[i]
+            n = n + 1
+    return n
