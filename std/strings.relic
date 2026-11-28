@@ -866,3 +866,12 @@ fun rot13(s)
         else
             append(out, c)
     return join(out, "")
+
+# The first character of each word of s (as words splits it), in upper
+# case. initials("portable network graphics") is "PNG".
+fun initials(s)
+    _text("initials", "argument", s)
+    let out = ""
+    for w in words(s)
+        out = out + upper(w[0])
+    return out

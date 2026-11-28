@@ -56,7 +56,7 @@ Both take two strings, or two lists.
 
 `ends_with([1, 2, 3], [2, 3])` → `true`
 
-### upper, lower, capitalize, swapcase, title, slug, camel_case, snake_case, kebab_case, rot13
+### upper, lower, capitalize, swapcase, title, slug, camel_case, snake_case, kebab_case, rot13, initials
 
 ASCII letters only. Other characters stay as they are. `capitalize` changes the first character and leaves the rest.
 
@@ -117,6 +117,12 @@ Program: [kebab_case.relic](../../examples/ref/strings/kebab_case.relic).
 `rot13("Hello, World!")` → `"Uryyb, Jbeyq!"`
 
 Program: [rot13.relic](../../examples/ref/strings/rot13.relic).
+
+`initials` gives the first character of each word, as `words` splits them, in upper case (ASCII letters only, like `upper`).
+
+`initials("portable network graphics")` → `"PNG"`
+
+Program: [initials.relic](../../examples/ref/strings/initials.relic).
 
 ### trim, trim_start, trim_end, trim_chars, squeeze
 
