@@ -1,0 +1,3 @@
+# strings.char_counts: counts every character in one pass and keeps them in first-seen order.
+use std/strings
+print(strings.char_counts("mississippi"))

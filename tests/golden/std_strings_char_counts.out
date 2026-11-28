@@ -1,0 +1,5 @@
+{h: 1, e: 1, l: 2, o: 1}
+{}
+{a: 2, A: 1}
+{"é": 2, " ": 1}
+strings.char_counts(): argument must be a string, got none

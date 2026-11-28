@@ -940,3 +940,15 @@ fun hamming(a, b)
         if a[i] != b[i]
             n = n + 1
     return n
+
+# A map from each character of s to how many times it appears, in the
+# order each first appears. char_counts("hello") is {h: 1, e: 1, l: 2, o: 1}.
+fun char_counts(s)
+    _text("char_counts", "argument", s)
+    let out = {}
+    for c in s
+        if c in out
+            out[c] = out[c] + 1
+        else
+            out[c] = 1
+    return out

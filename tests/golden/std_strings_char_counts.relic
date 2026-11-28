@@ -1,0 +1,11 @@
+# std/strings.char_counts: counts every character in one pass and keeps them in first-seen order.
+use std/strings
+
+print(strings.char_counts("hello"))
+print(strings.char_counts(""))
+print(strings.char_counts("aAa"))
+print(strings.char_counts("é é"))
+try
+    strings.char_counts(none)
+catch e
+    print(e.message)
