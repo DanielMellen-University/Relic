@@ -988,3 +988,11 @@ fun insert_at(s, i, part)
         fail("strings.insert_at(): index must be a whole number from 0 to " + str(len(s)) + ", got " + got)
     _text("insert_at", "part", part)
     return slice(s, 0, i) + part + slice(s, i, len(s))
+
+# Whether s is a whole number as int() reads one: an optional "+" or "-",
+# then one or more digits 0 to 9, with no spaces.
+fun is_int(s)
+    _text("is_int", "argument", s)
+    if s != "" and (s[0] == "+" or s[0] == "-")
+        s = slice(s, 1, len(s))
+    return is_digits(s)

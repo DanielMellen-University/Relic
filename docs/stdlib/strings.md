@@ -218,6 +218,14 @@ Program: [is_blank.relic](../../examples/ref/strings/is_blank.relic).
 
 Program: [is_ascii.relic](../../examples/ref/strings/is_ascii.relic).
 
+`is_int` allows one `+` or `-` in front of the digits, the way `int` reads a whole number. No spaces and no point.
+
+`is_int("-7")` → `true`
+
+`is_int("4.2")` → `false`
+
+Program: [is_int.relic](../../examples/ref/strings/is_int.relic).
+
 ### reverse, remove_prefix, remove_suffix, ensure_prefix, ensure_suffix, reverse_words
 
 `reverse` flips code points, so a character past ASCII stays one character.
