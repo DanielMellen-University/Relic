@@ -1007,3 +1007,29 @@ fun is_hex(s)
         if not ((c >= "0" and c <= "9") or (c >= "a" and c <= "f") or (c >= "A" and c <= "F"))
             return false
     return true
+
+# s written as a Relic string literal: in double quotes, with backslash,
+# quote, newline, tab and carriage return escaped and braces doubled, so
+# the result pasted into a program gives s back.
+fun quote(s)
+    _text("quote", "argument", s)
+    let out = ["\""]
+    for c in s
+        if c == "\\"
+            append(out, "\\\\")
+        else if c == "\""
+            append(out, "\\\"")
+        else if c == "\n"
+            append(out, "\\n")
+        else if c == "\t"
+            append(out, "\\t")
+        else if c == chr(13)
+            append(out, "\\u{{d}}")
+        else if c == "{{"
+            append(out, "{{{{")
+        else if c == "}}"
+            append(out, "}}}}")
+        else
+            append(out, c)
+    append(out, "\"")
+    return join(out, "")

@@ -429,3 +429,11 @@ Program: [edit_distance.relic](../../examples/ref/strings/edit_distance.relic).
 `hamming("karolin", "kathrin")` → `3`
 
 Program: [hamming.relic](../../examples/ref/strings/hamming.relic).
+
+### quote
+
+`quote` writes `s` as a Relic string literal: double quotes around it, backslash, quote, newline, tab and carriage return escaped, and braces doubled, so pasting the result into a program gives `s` back.
+
+For the text `say "hi"`, `quote` gives `"say \"hi\""`.
+
+Program: [quote.relic](../../examples/ref/strings/quote.relic).
