@@ -1056,3 +1056,21 @@ fun splitn(s, sep, n)
         rest = slice(rest, i + len(sep), len(rest))
     append(out, rest)
     return out
+
+# A whole number with its English ordinal ending: 1st, 2nd, 3rd, 4th, and
+# 11th, 12th, 13th, 21st. ordinal(112) is "112th".
+fun ordinal(n)
+    if type(n) != "int"
+        fail("strings.ordinal(): number must be an int, got " + type(n))
+    let a = n
+    if a < 0
+        a = -a
+    let tail = "th"
+    if a % 100 < 11 or a % 100 > 13
+        if a % 10 == 1
+            tail = "st"
+        else if a % 10 == 2
+            tail = "nd"
+        else if a % 10 == 3
+            tail = "rd"
+    return str(n) + tail

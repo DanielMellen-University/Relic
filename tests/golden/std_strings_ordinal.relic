@@ -1,0 +1,15 @@
+# std/strings.ordinal: writes 1st, 2nd, 3rd and so on, with 11th, 12th and 13th handled.
+use std/strings
+
+let out = []
+for n in [0, 1, 2, 3, 4, 10, 11, 12, 13, 14, 21, 22, 23, 101, 111, 112, 1003, -1, -12]
+    append(out, strings.ordinal(n))
+print(out)
+try
+    strings.ordinal(1.0)
+catch e
+    print(e.message)
+try
+    strings.ordinal("1")
+catch e
+    print(e.message)

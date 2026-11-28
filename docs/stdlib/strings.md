@@ -445,3 +445,15 @@ Program: [hamming.relic](../../examples/ref/strings/hamming.relic).
 For the text `say "hi"`, `quote` gives `"say \"hi\""`.
 
 Program: [quote.relic](../../examples/ref/strings/quote.relic).
+
+### ordinal
+
+`ordinal(n)` writes a whole number with its English ending: `st`, `nd`, `rd` or `th`. 11, 12 and 13 take `th`.
+
+`ordinal(1)` → `"1st"`
+
+`ordinal(12)` → `"12th"`
+
+`ordinal(22)` → `"22nd"`
+
+Program: [ordinal.relic](../../examples/ref/strings/ordinal.relic).

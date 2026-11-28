@@ -1,0 +1,3 @@
+# strings.ordinal: writes 1st, 2nd, 3rd and so on, with 11th, 12th and 13th handled.
+use std/strings
+print("the " + strings.ordinal(21) + " of the month")
