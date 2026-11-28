@@ -795,3 +795,21 @@ fun chunk(s, n)
         append(out, slice(s, i, i + n))
         i = i + n
     return out
+
+# Where each sub in s starts, left to right, as a list. Matches do not
+# overlap: find_all("aaaa", "aa") is [0, 2].
+fun find_all(s, sub)
+    _text("find_all", "text", s)
+    _text("find_all", "part", sub)
+    if sub == ""
+        fail("strings.find_all(): part must not be empty")
+    let out = []
+    let base = 0
+    let rest = s
+    while true
+        let i = host_find(rest, sub)
+        if i < 0
+            return out
+        append(out, base + i)
+        base = base + i + len(sub)
+        rest = slice(s, base, len(s))

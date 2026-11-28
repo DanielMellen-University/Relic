@@ -6,7 +6,7 @@ Search, split, case and padding. `use std/strings`, then `strings.find(...)`.
 
 A string argument that is not a string fails with the function's name, as in `strings.upper(): argument must be a string, got int`.
 
-### find, contains, count, find_last
+### find, contains, count, find_last, find_all
 
 `find(s, sub)` is the index of the first match, or `-1`. An empty `sub` is at `0`. Two lists find a run of items.
 
@@ -34,7 +34,13 @@ A string argument that is not a string fails with the function's name, as in `st
 
 `find_last("hello", "z")` → `-1`
 
-Programs: [find.relic](../../examples/ref/strings/find.relic), [contains.relic](../../examples/ref/strings/contains.relic), [count.relic](../../examples/ref/strings/count.relic), [find_last.relic](../../examples/ref/strings/find_last.relic).
+`find_all(s, sub)` gives where each `sub` starts, left to right. Matches do not overlap, as with `count` and `replace`.
+
+`find_all("a.b.c", ".")` → `[1, 3]`
+
+`find_all("aaaa", "aa")` → `[0, 2]`
+
+Programs: [find.relic](../../examples/ref/strings/find.relic), [contains.relic](../../examples/ref/strings/contains.relic), [count.relic](../../examples/ref/strings/count.relic), [find_last.relic](../../examples/ref/strings/find_last.relic), [find_all.relic](../../examples/ref/strings/find_all.relic).
 
 ### starts_with, ends_with
 

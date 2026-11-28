@@ -1,0 +1,7 @@
+[1, 3]
+[0, 2]
+[]
+[1, 3]
+[]
+strings.find_all(): part must not be empty
+strings.find_all(): part must be a string, got int
