@@ -46,7 +46,7 @@ A string argument that is not a string fails with the function's name, as in `st
 
 Programs: [find.relic](../../examples/ref/strings/find.relic), [contains.relic](../../examples/ref/strings/contains.relic), [count.relic](../../examples/ref/strings/count.relic), [find_last.relic](../../examples/ref/strings/find_last.relic), [find_all.relic](../../examples/ref/strings/find_all.relic), [char_counts.relic](../../examples/ref/strings/char_counts.relic).
 
-### starts_with, ends_with
+### starts_with, ends_with, starts_with_any, ends_with_any
 
 Both take two strings, or two lists.
 
@@ -59,6 +59,14 @@ Both take two strings, or two lists.
 `ends_with("hello", "lo")` → `true`
 
 `ends_with([1, 2, 3], [2, 3])` → `true`
+
+`starts_with_any(s, parts)` and `ends_with_any(s, parts)` check a list of texts at once.
+
+`starts_with_any("https://x", ["http://", "https://"])` → `true`
+
+`ends_with_any("photo.png", [".jpg", ".gif"])` → `false`
+
+Program: [starts_with_any.relic](../../examples/ref/strings/starts_with_any.relic).
 
 ### upper, lower, capitalize, swapcase, title, slug, camel_case, snake_case, kebab_case, rot13, initials
 

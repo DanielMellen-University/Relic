@@ -1,0 +1,4 @@
+# strings.starts_with_any: checks a list of prefixes or suffixes in one call, as for file types or comment markers.
+use std/strings
+print(strings.ends_with_any("song.flac", [".mp3", ".flac", ".ogg"]))
+print(strings.starts_with_any("# note", ["//", "#"]))

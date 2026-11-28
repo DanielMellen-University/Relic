@@ -952,3 +952,27 @@ fun char_counts(s)
         else
             out[c] = 1
     return out
+
+# Whether s starts with any of the texts in a list; and the same for ends.
+# ends_with_any("photo.JPG", [".jpg", ".JPG"]) is true.
+fun _texts(name, items)
+    if type(items) != "list"
+        fail("strings." + name + "(): parts must be a list, got " + type(items))
+    for x in items
+        _text(name, "each part", x)
+
+fun starts_with_any(s, pres)
+    _text("starts_with_any", "text", s)
+    _texts("starts_with_any", pres)
+    for p in pres
+        if starts_with(s, p)
+            return true
+    return false
+
+fun ends_with_any(s, sufs)
+    _text("ends_with_any", "text", s)
+    _texts("ends_with_any", sufs)
+    for p in sufs
+        if ends_with(s, p)
+            return true
+    return false
