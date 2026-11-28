@@ -50,7 +50,7 @@ Both take two strings, or two lists.
 
 `ends_with([1, 2, 3], [2, 3])` → `true`
 
-### upper, lower, capitalize, swapcase, title, slug
+### upper, lower, capitalize, swapcase, title, slug, camel_case
 
 ASCII letters only. Other characters stay as they are. `capitalize` changes the first character and leaves the rest.
 
@@ -81,6 +81,14 @@ Program: [title.relic](../../examples/ref/strings/title.relic).
 `slug("  Relic 1.0  ")` → `"relic-1-0"`
 
 Program: [slug.relic](../../examples/ref/strings/slug.relic).
+
+`camel_case` joins the words of an identifier as camelCase. Words are runs of ASCII letters and digits; a capital after a lower-case letter or digit starts a new word, and so does the last capital of a run that a lower-case letter follows.
+
+`camel_case("user id-number")` → `"userIdNumber"`
+
+`camel_case("parseHTTPRequest_v2")` → `"parseHttpRequestV2"`
+
+Program: [camel_case.relic](../../examples/ref/strings/camel_case.relic).
 
 ### trim, trim_start, trim_end, trim_chars, squeeze
 

@@ -1,0 +1,13 @@
+# std/strings.camel_case: turns words, snake_case or kebab-case into camelCase, splitting at capitals the way a camelCase name already reads.
+use std/strings
+
+print(strings.camel_case("user id-number"))
+print(strings.camel_case("parseHTTPRequest_v2"))
+print(strings.camel_case("XMLHttpRequest"))
+print(strings.camel_case("Already_camelCase"))
+print(strings.camel_case("  --  ") == "")
+print(strings.camel_case("café au lait"))
+try
+    strings.camel_case(3)
+catch e
+    print(e.message)

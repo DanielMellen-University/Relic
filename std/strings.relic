@@ -725,3 +725,45 @@ fun ensure_suffix(s, suf)
     if ends_with(s, suf)
         return s
     return s + suf
+
+# The words of an identifier: runs of ASCII letters and digits, all in lower
+# case. A new word also starts at an upper-case letter after a lower-case
+# letter or a digit, and at the last capital of a run followed by a
+# lower-case letter, so "parseHTTPRequest_v2" gives
+# ["parse", "http", "request", "v2"].
+fun _case_words(s)
+    let out = []
+    let cur = ""
+    let n = len(s)
+    for i in 0..n
+        let c = s[i]
+        let up = c >= "A" and c <= "Z"
+        let low = (c >= "a" and c <= "z") or (c >= "0" and c <= "9")
+        if not up and not low
+            if cur != ""
+                append(out, lower(cur))
+            cur = ""
+            next
+        if up and cur != ""
+            let p = s[i - 1]
+            let after_low = (p >= "a" and p <= "z") or (p >= "0" and p <= "9")
+            let ends_run = p >= "A" and p <= "Z" and i + 1 < n and s[i + 1] >= "a" and s[i + 1] <= "z"
+            if after_low or ends_run
+                append(out, lower(cur))
+                cur = ""
+        cur = cur + c
+    if cur != ""
+        append(out, lower(cur))
+    return out
+
+# s as camelCase: the first word in lower case, each later word capitalized,
+# with nothing between. camel_case("user id-number") is "userIdNumber".
+fun camel_case(s)
+    _text("camel_case", "argument", s)
+    let out = ""
+    for w in _case_words(s)
+        if out == ""
+            out = w
+        else
+            out = out + capitalize(w)
+    return out

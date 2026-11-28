@@ -1,0 +1,4 @@
+# strings.camel_case: turns words, snake_case or kebab-case into camelCase, splitting at capitals the way a camelCase name already reads.
+use std/strings
+print(strings.camel_case("max retry count"))
+print(strings.camel_case("HTTP_status-code"))
