@@ -1,0 +1,4 @@
+# strings.edit_distance: counts the inserts, deletes and changes between two texts, for close-match suggestions; it keeps two rows, not the whole table.
+use std/strings
+print(strings.edit_distance("relic", "relict"))
+print(strings.edit_distance("sunday", "saturday"))

@@ -379,3 +379,13 @@ Program: [mask.relic](../../examples/ref/strings/mask.relic).
 `common_suffix([])` → `""`
 
 Program: [common_prefix.relic](../../examples/ref/strings/common_prefix.relic).
+
+### edit_distance
+
+`edit_distance(a, b)` is the Levenshtein distance: how many single-character inserts, deletes and changes turn `a` into `b`. It counts characters, not bytes.
+
+`edit_distance("kitten", "sitting")` → `3`
+
+`edit_distance("", "abc")` → `3`
+
+Program: [edit_distance.relic](../../examples/ref/strings/edit_distance.relic).
