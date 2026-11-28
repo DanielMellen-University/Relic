@@ -188,7 +188,7 @@ cmake --build build-csdl
 cd tests/sdl && SDL_VIDEODRIVER=dummy ../../build-csdl/c_gfx_events
 ```
 
-`c_gfx_events` is built with `relic_add_program(c_gfx_events tests/sdl/gfx_events.relic GRAPHICS)`. The compiled SDL tests are listed in [TESTING.md](TESTING.md#graphics-tests); the CI job `sdl` runs them on Ubuntu, macOS and Windows.
+`c_gfx_events` is built with `relic_add_program(c_gfx_events tests/sdl/gfx_events.relic GRAPHICS)`. The compiled SDL tests are listed in [TESTING.md](TESTING.md#graphics-tests); the CI job `sdl` runs them on Ubuntu and Windows.
 
 ## Calls for generated code
 
@@ -213,7 +213,7 @@ Added in C2 and C3 for `selfhost/cgen.relic`:
 | `cgen_*` | golden programs compiled by `selfhost/cgen.relic`, see [CGEN.md](CGEN.md#tests) |
 | `c_demo` | `tests/demo.c`: `tests/golden/c_demo.relic` compiled by hand the way C2 will: recursion (`fib`), a closure counter, `try` / `catch` with positions, the recursion limit, a loop over a UTF-8 string. Its output must equal `tests/golden/c_demo.out`, which the C++ host also checks as a golden test |
 
-The expected strings in `test_runtime.c` were taken from the C++ host. CI builds the runtime on its own with warnings as errors on gcc and clang (Linux, both with ASan, UBSan and LSan), clang on macOS and MSVC on Windows. The `cgen` job does the same for the whole build and runs the `c_*` and `cgen_*` tests.
+The expected strings in `test_runtime.c` were taken from the C++ host. CI builds the runtime on its own with warnings as errors on gcc and clang (Linux, both with ASan, UBSan and LSan) and MSVC on Windows. The `cgen` job does the same for the whole build and runs the `c_*` and `cgen_*` tests.
 
 ## Not in the runtime yet
 

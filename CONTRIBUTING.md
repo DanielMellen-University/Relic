@@ -33,7 +33,7 @@ For graphics work, also build with `-DRELIC_SDL=ON` into `build-sdl` and run its
 
 - Commit straight to `main` with normal commits. No force-push.
 - One logical change per commit, with a message that says what changed.
-- Run the tests before pushing, and check that CI is green on all three OSes after.
+- Run the tests before pushing, and check that CI is green on Linux and Windows after.
 - The version lives in `project(relic VERSION ...)` in `CMakeLists.txt`. When it changes, also change it in:
   - the README status line;
   - [CLI.md](docs/CLI.md): the `relic --version` row and the REPL banner;
