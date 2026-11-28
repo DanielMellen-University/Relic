@@ -773,3 +773,9 @@ fun camel_case(s)
 fun snake_case(s)
     _text("snake_case", "argument", s)
     return join(_case_words(s), "_")
+
+# s as kebab-case: its words in lower case joined by "-", splitting
+# camelCase too. kebab_case("Max Width") is "max-width".
+fun kebab_case(s)
+    _text("kebab_case", "argument", s)
+    return join(_case_words(s), "-")

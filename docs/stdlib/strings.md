@@ -50,7 +50,7 @@ Both take two strings, or two lists.
 
 `ends_with([1, 2, 3], [2, 3])` → `true`
 
-### upper, lower, capitalize, swapcase, title, slug, camel_case, snake_case
+### upper, lower, capitalize, swapcase, title, slug, camel_case, snake_case, kebab_case
 
 ASCII letters only. Other characters stay as they are. `capitalize` changes the first character and leaves the rest.
 
@@ -97,6 +97,14 @@ Program: [camel_case.relic](../../examples/ref/strings/camel_case.relic).
 `snake_case("getURL")` → `"get_url"`
 
 Program: [snake_case.relic](../../examples/ref/strings/snake_case.relic).
+
+`kebab_case` is the same as `snake_case` with `-` between the words.
+
+`kebab_case("Max Width")` → `"max-width"`
+
+`kebab_case("backgroundColor")` → `"background-color"`
+
+Program: [kebab_case.relic](../../examples/ref/strings/kebab_case.relic).
 
 ### trim, trim_start, trim_end, trim_chars, squeeze
 

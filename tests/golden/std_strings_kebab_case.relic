@@ -1,0 +1,12 @@
+# std/strings.kebab_case: turns camelCase or spaced words into kebab-case for CSS names and URLs, with the same word split as camel_case.
+use std/strings
+
+print(strings.kebab_case("Max Width"))
+print(strings.kebab_case("backgroundColor"))
+print(strings.kebab_case("iPhone 15 Pro"))
+print(strings.kebab_case("snake_case_name"))
+print(strings.kebab_case("__") == "")
+try
+    strings.kebab_case(none)
+catch e
+    print(e.message)

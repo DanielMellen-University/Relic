@@ -1,0 +1,4 @@
+# strings.kebab_case: turns camelCase or spaced words into kebab-case for CSS names and URLs, with the same word split as camel_case.
+use std/strings
+print(strings.kebab_case("My Blog Post"))
+print(strings.kebab_case("fontSize"))
