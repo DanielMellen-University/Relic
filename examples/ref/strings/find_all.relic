@@ -1,0 +1,3 @@
+# strings.find_all: gives the index of every match, not just the first, without overlaps, so it agrees with count.
+use std/strings
+print(strings.find_all("the cat sat on the mat", "at"))

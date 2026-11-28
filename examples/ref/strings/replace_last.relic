@@ -1,0 +1,3 @@
+# strings.replace_last: changes only the last match, as for joining a list with "and" or swapping a file extension.
+use std/strings
+print(strings.replace_last("red, green, blue", ", ", " and "))

@@ -1,0 +1,3 @@
+# strings.insert_at: puts text in at a character index, with the allowed range in the error when the index is outside it.
+use std/strings
+print(strings.insert_at("20261128", 4, "-"))

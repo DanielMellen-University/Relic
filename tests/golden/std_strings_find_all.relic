@@ -1,0 +1,16 @@
+# std/strings.find_all: gives the index of every match, not just the first, without overlaps, so it agrees with count.
+use std/strings
+
+print(strings.find_all("a.b.c", "."))
+print(strings.find_all("aaaa", "aa"))
+print(strings.find_all("xyz", "q"))
+print(strings.find_all("héhé", "é"))
+print(strings.find_all("", "a"))
+try
+    strings.find_all("abc", "")
+catch e
+    print(e.message)
+try
+    strings.find_all("abc", 1)
+catch e
+    print(e.message)

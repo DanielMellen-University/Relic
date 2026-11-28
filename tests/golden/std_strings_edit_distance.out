@@ -1,0 +1,6 @@
+3
+3
+0
+2
+1
+strings.edit_distance(): second text must be a string, got int

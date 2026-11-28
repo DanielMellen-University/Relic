@@ -1,0 +1,11 @@
+# std/strings.initials: gives the first letter of each word in upper case, for acronyms and name initials.
+use std/strings
+
+print(strings.initials("portable network graphics"))
+print(strings.initials("  ada   lovelace "))
+print(strings.initials("") == "")
+print(strings.initials("élan vital"))
+try
+    strings.initials(["a"])
+catch e
+    print(e.message)

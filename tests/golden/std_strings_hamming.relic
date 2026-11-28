@@ -1,0 +1,15 @@
+# std/strings.hamming: counts the places two equal-length texts differ, and says both lengths when they are not equal.
+use std/strings
+
+print(strings.hamming("karolin", "kathrin"))
+print(strings.hamming("", ""))
+print(strings.hamming("10110", "10011"))
+print(strings.hamming("é", "e"))
+try
+    strings.hamming("ab", "abc")
+catch e
+    print(e.message)
+try
+    strings.hamming(1, "a")
+catch e
+    print(e.message)

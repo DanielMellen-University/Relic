@@ -1,0 +1,3 @@
+# strings.quote: writes text as a Relic string literal with escapes and doubled braces, for programs that generate Relic source.
+use std/strings
+print(strings.quote("line one\nline \"two\""))

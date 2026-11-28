@@ -1,0 +1,3 @@
+# strings.between: pulls out the text between two markers, such as the inside of brackets or tags, or none when they are not there.
+use std/strings
+print(strings.between("<title>Relic</title>", "<title>", "</title>"))

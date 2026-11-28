@@ -1,0 +1,14 @@
+# std/strings.is_int: checks text for an optional sign and digits before handing it to int, so bad input can be reported instead of failing.
+use std/strings
+
+print(strings.is_int("42"))
+print(strings.is_int("-7"))
+print(strings.is_int("+0"))
+print(strings.is_int("-"))
+print(strings.is_int("4.2"))
+print(strings.is_int(" 1"))
+print(strings.is_int(""))
+try
+    strings.is_int(5)
+catch e
+    print(e.message)

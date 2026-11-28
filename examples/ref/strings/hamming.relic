@@ -1,0 +1,3 @@
+# strings.hamming: counts the places two equal-length texts differ, and says both lengths when they are not equal.
+use std/strings
+print(strings.hamming("GAGCCTACTAACGGGAT", "CATCGTAATGACGGCCT"))

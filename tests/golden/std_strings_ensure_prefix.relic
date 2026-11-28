@@ -1,0 +1,18 @@
+# std/strings.ensure_prefix: adds a prefix or suffix only when the text does not already have it, the opposite of remove_prefix and remove_suffix.
+use std/strings
+
+print(strings.ensure_prefix("usr/bin", "/"))
+print(strings.ensure_prefix("/usr/bin", "/"))
+print(strings.ensure_prefix("", "#"))
+print(strings.ensure_prefix("x", "") == "x")
+print(strings.ensure_suffix("notes", ".txt"))
+print(strings.ensure_suffix("notes.txt", ".txt"))
+print(strings.ensure_suffix("é", "é"))
+try
+    strings.ensure_prefix(1, "/")
+catch e
+    print(e.message)
+try
+    strings.ensure_suffix("a", none)
+catch e
+    print(e.message)

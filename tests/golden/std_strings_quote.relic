@@ -1,0 +1,14 @@
+# std/strings.quote: writes text as a Relic string literal with escapes and doubled braces, for programs that generate Relic source.
+use std/strings
+
+print(strings.quote("plain"))
+print(strings.quote("say \"hi\""))
+print(strings.quote("a\nb\tc"))
+print(strings.quote("{{x}} \\"))
+print(strings.quote(""))
+print(strings.quote("é"))
+print(strings.quote(chr(13)))
+try
+    strings.quote(1)
+catch e
+    print(e.message)

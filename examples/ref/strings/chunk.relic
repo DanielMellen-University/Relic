@@ -1,0 +1,4 @@
+# strings.chunk: cuts text into fixed-size pieces, as for grouping card digits or reading fixed-width records.
+use std/strings
+print(strings.chunk("4111222233334444", 4))
+print(strings.chunk("ACGTTGCA", 3))

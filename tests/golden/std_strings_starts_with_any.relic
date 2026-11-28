@@ -1,0 +1,17 @@
+# std/strings.starts_with_any: checks a list of prefixes or suffixes in one call, as for file types or comment markers.
+use std/strings
+
+print(strings.starts_with_any("https://x", ["http://", "https://"]))
+print(strings.starts_with_any("ftp://x", ["http://", "https://"]))
+print(strings.starts_with_any("x", []))
+print(strings.ends_with_any("photo.JPG", [".jpg", ".JPG"]))
+print(strings.ends_with_any("photo.png", [".jpg", ".gif"]))
+print(strings.ends_with_any("a", [""]))
+try
+    strings.starts_with_any("a", "a")
+catch e
+    print(e.message)
+try
+    strings.ends_with_any("a", ["a", 1])
+catch e
+    print(e.message)

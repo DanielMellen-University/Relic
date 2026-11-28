@@ -1,0 +1,12 @@
+# std/strings.is_hex: checks for hex digits only, as for colours and hashes.
+use std/strings
+
+print(strings.is_hex("ff00AA"))
+print(strings.is_hex("0x1"))
+print(strings.is_hex(""))
+print(strings.is_hex("g"))
+print(strings.is_hex("0123456789abcdefABCDEF"))
+try
+    strings.is_hex(255)
+catch e
+    print(e.message)

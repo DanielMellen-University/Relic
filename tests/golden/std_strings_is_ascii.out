@@ -1,0 +1,6 @@
+true
+false
+true
+true
+false
+strings.is_ascii(): argument must be a string, got int

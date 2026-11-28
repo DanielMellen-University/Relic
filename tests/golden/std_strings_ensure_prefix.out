@@ -1,0 +1,9 @@
+/usr/bin
+/usr/bin
+#
+true
+notes.txt
+notes.txt
+é
+strings.ensure_prefix(): text must be a string, got int
+strings.ensure_suffix(): suffix must be a string, got none

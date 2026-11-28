@@ -1,0 +1,4 @@
+# strings.is_ascii: tells whether text is all ASCII, which upper, lower and the other ASCII-only helpers change fully.
+use std/strings
+print(strings.is_ascii("plain text"))
+print(strings.is_ascii("naïve"))

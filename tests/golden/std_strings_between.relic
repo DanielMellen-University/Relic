@@ -1,0 +1,17 @@
+# std/strings.between: pulls out the text between two markers, such as the inside of brackets or tags, or none when they are not there.
+use std/strings
+
+print(strings.between("f(x, y)", "(", ")"))
+print(strings.between("no brackets", "(", ")"))
+print(strings.between("(open", "(", ")"))
+print(strings.between("<<a>> <<b>>", "<<", ">>"))
+print(strings.between("[]", "[", "]") == "")
+print(strings.between("a)b(c)", "(", ")"))
+try
+    strings.between("abc", "", ")")
+catch e
+    print(e.message)
+try
+    strings.between("abc", "(", 5)
+catch e
+    print(e.message)

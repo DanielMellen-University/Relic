@@ -1,0 +1,12 @@
+# std/strings.is_ascii: tells whether text is all ASCII, which upper, lower and the other ASCII-only helpers change fully.
+use std/strings
+
+print(strings.is_ascii("hello"))
+print(strings.is_ascii("café"))
+print(strings.is_ascii(""))
+print(strings.is_ascii(chr(127)))
+print(strings.is_ascii(chr(128)))
+try
+    strings.is_ascii(1)
+catch e
+    print(e.message)

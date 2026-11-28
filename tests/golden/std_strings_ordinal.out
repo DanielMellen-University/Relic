@@ -1,0 +1,3 @@
+["0th", "1st", "2nd", "3rd", "4th", "10th", "11th", "12th", "13th", "14th", "21st", "22nd", "23rd", "101st", "111th", "112th", "1003rd", "-1st", "-12th"]
+strings.ordinal(): number must be an int, got float
+strings.ordinal(): number must be an int, got string

@@ -1,0 +1,8 @@
+true
+false
+false
+true
+false
+true
+strings.starts_with_any(): parts must be a list, got string
+strings.ends_with_any(): each part must be a string, got int

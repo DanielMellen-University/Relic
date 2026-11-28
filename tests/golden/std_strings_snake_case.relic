@@ -1,0 +1,13 @@
+# std/strings.snake_case: turns camelCase or spaced words into snake_case, using the same word split as camel_case.
+use std/strings
+
+print(strings.snake_case("userIdNumber"))
+print(strings.snake_case("getURL"))
+print(strings.snake_case("Max Width"))
+print(strings.snake_case("version2Beta"))
+print(strings.snake_case("already_snake"))
+print(strings.snake_case("") == "")
+try
+    strings.snake_case([])
+catch e
+    print(e.message)

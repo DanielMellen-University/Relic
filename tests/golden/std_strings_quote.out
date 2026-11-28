@@ -1,0 +1,8 @@
+"plain"
+"say \"hi\""
+"a\nb\tc"
+"{{x}} \\"
+""
+"é"
+"\u{d}"
+strings.quote(): argument must be a string, got int

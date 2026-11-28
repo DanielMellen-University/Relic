@@ -1,0 +1,6 @@
+3
+0
+2
+1
+strings.hamming(): texts must be the same length, got 2 and 3
+strings.hamming(): first text must be a string, got int

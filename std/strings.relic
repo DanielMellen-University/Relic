@@ -709,3 +709,368 @@ fun wrap(s, width)
     if line != ""
         append(lines_out, line)
     return lines_out
+
+# s with pre in front, unless it already starts with pre; and the same for
+# suf at the end. ensure_suffix("notes", ".txt") is "notes.txt".
+fun ensure_prefix(s, pre)
+    _text("ensure_prefix", "text", s)
+    _text("ensure_prefix", "prefix", pre)
+    if starts_with(s, pre)
+        return s
+    return pre + s
+
+fun ensure_suffix(s, suf)
+    _text("ensure_suffix", "text", s)
+    _text("ensure_suffix", "suffix", suf)
+    if ends_with(s, suf)
+        return s
+    return s + suf
+
+# The words of an identifier: runs of ASCII letters and digits, all in lower
+# case. A new word also starts at an upper-case letter after a lower-case
+# letter or a digit, and at the last capital of a run followed by a
+# lower-case letter, so "parseHTTPRequest_v2" gives
+# ["parse", "http", "request", "v2"].
+fun _case_words(s)
+    let out = []
+    let cur = ""
+    let n = len(s)
+    for i in 0..n
+        let c = s[i]
+        let up = c >= "A" and c <= "Z"
+        let low = (c >= "a" and c <= "z") or (c >= "0" and c <= "9")
+        if not up and not low
+            if cur != ""
+                append(out, lower(cur))
+            cur = ""
+            next
+        if up and cur != ""
+            let p = s[i - 1]
+            let after_low = (p >= "a" and p <= "z") or (p >= "0" and p <= "9")
+            let ends_run = p >= "A" and p <= "Z" and i + 1 < n and s[i + 1] >= "a" and s[i + 1] <= "z"
+            if after_low or ends_run
+                append(out, lower(cur))
+                cur = ""
+        cur = cur + c
+    if cur != ""
+        append(out, lower(cur))
+    return out
+
+# s as camelCase: the first word in lower case, each later word capitalized,
+# with nothing between. camel_case("user id-number") is "userIdNumber".
+fun camel_case(s)
+    _text("camel_case", "argument", s)
+    let out = ""
+    for w in _case_words(s)
+        if out == ""
+            out = w
+        else
+            out = out + capitalize(w)
+    return out
+
+# s as snake_case: its words in lower case joined by "_", splitting
+# camelCase too. snake_case("userIdNumber") is "user_id_number".
+fun snake_case(s)
+    _text("snake_case", "argument", s)
+    return join(_case_words(s), "_")
+
+# s as kebab-case: its words in lower case joined by "-", splitting
+# camelCase too. kebab_case("Max Width") is "max-width".
+fun kebab_case(s)
+    _text("kebab_case", "argument", s)
+    return join(_case_words(s), "-")
+
+# s cut into pieces of n characters, as a list; the last piece may be
+# shorter. chunk("abcdefg", 3) is ["abc", "def", "g"].
+fun chunk(s, n)
+    _text("chunk", "text", s)
+    if type(n) != "int" or n < 1
+        let got = type(n)
+        if got == "float" or got == "int"
+            got = str(n)
+        fail("strings.chunk(): size must be a whole number, 1 or more, got " + got)
+    let out = []
+    let i = 0
+    while i < len(s)
+        append(out, slice(s, i, i + n))
+        i = i + n
+    return out
+
+# Where each sub in s starts, left to right, as a list. Matches do not
+# overlap: find_all("aaaa", "aa") is [0, 2].
+fun find_all(s, sub)
+    _text("find_all", "text", s)
+    _text("find_all", "part", sub)
+    if sub == ""
+        fail("strings.find_all(): part must not be empty")
+    let out = []
+    let base = 0
+    let rest = s
+    while true
+        let i = host_find(rest, sub)
+        if i < 0
+            return out
+        append(out, base + i)
+        base = base + i + len(sub)
+        rest = slice(s, base, len(s))
+
+# s with only its last old changed to new. replace_last("a.b.c", ".", "/")
+# is "a.b/c". Text without old comes back as is.
+fun replace_last(s, old, new)
+    _text("replace_last", "text", s)
+    _text("replace_last", "old part", old)
+    _text("replace_last", "new part", new)
+    if old == ""
+        fail("strings.replace_last(): old part must not be empty")
+    let i = find_last(s, old)
+    if i < 0
+        return s
+    return slice(s, 0, i) + new + slice(s, i + len(old), len(s))
+
+# The text after the first open and before the next close after it, or none
+# when either is missing. between("f(x, y)", "(", ")") is "x, y".
+fun between(s, open_part, close_part)
+    _text("between", "text", s)
+    _text("between", "opening part", open_part)
+    _text("between", "closing part", close_part)
+    if open_part == "" or close_part == ""
+        fail("strings.between(): the opening and closing parts must not be empty")
+    let i = host_find(s, open_part)
+    if i < 0
+        return none
+    let rest = slice(s, i + len(open_part), len(s))
+    let j = host_find(rest, close_part)
+    if j < 0
+        return none
+    return slice(rest, 0, j)
+
+# Whether every character of s is ASCII (code point below 128). Empty text
+# is ASCII.
+fun is_ascii(s)
+    _text("is_ascii", "argument", s)
+    for c in s
+        if ord(c) > 127
+            return false
+    return true
+
+# s with each ASCII letter moved 13 places along the alphabet, keeping its
+# case. Other characters stay. rot13 twice gives s back.
+fun rot13(s)
+    _text("rot13", "argument", s)
+    let out = []
+    for c in s
+        if c >= "a" and c <= "z"
+            append(out, chr((ord(c) - 97 + 13) % 26 + 97))
+        else if c >= "A" and c <= "Z"
+            append(out, chr((ord(c) - 65 + 13) % 26 + 65))
+        else
+            append(out, c)
+    return join(out, "")
+
+# The first character of each word of s (as words splits it), in upper
+# case. initials("portable network graphics") is "PNG".
+fun initials(s)
+    _text("initials", "argument", s)
+    let out = ""
+    for w in words(s)
+        out = out + upper(w[0])
+    return out
+
+# The words of s (as words splits it) in the other order, joined by single
+# spaces. reverse_words("one two  three") is "three two one".
+fun reverse_words(s)
+    _text("reverse_words", "argument", s)
+    let ws = words(s)
+    let out = []
+    let i = len(ws) - 1
+    while i >= 0
+        append(out, ws[i])
+        i = i - 1
+    return join(out, " ")
+
+# s with every character but the last keep replaced by c, for showing part
+# of a card or phone number. mask("4111222233334444", 4, "*") is
+# "************4444".
+fun mask(s, keep, c)
+    _text("mask", "text", s)
+    if type(keep) != "int" or keep < 0
+        let got = type(keep)
+        if got == "float" or got == "int"
+            got = str(keep)
+        fail("strings.mask(): count to keep must be a whole number, 0 or more, got " + got)
+    _text("mask", "character", c)
+    if len(c) != 1
+        fail("strings.mask(): character must be one character, got " + str(len(c)))
+    if keep >= len(s)
+        return s
+    return repeat(c, len(s) - keep) + slice(s, len(s) - keep, len(s))
+
+# The Levenshtein distance between a and b: how many single-character
+# inserts, deletes and changes turn one into the other.
+# edit_distance("kitten", "sitting") is 3.
+fun edit_distance(a, b)
+    _text("edit_distance", "first text", a)
+    _text("edit_distance", "second text", b)
+    let prev = []
+    for j in 0..(len(b) + 1)
+        append(prev, j)
+    for i in 1..(len(a) + 1)
+        let cur = [i]
+        for j in 1..(len(b) + 1)
+            let best = prev[j - 1]
+            if a[i - 1] != b[j - 1]
+                best = best + 1
+            if prev[j] + 1 < best
+                best = prev[j] + 1
+            if cur[j - 1] + 1 < best
+                best = cur[j - 1] + 1
+            append(cur, best)
+        prev = cur
+    return prev[len(b)]
+
+# How many places two texts of the same length differ at.
+# hamming("karolin", "kathrin") is 3.
+fun hamming(a, b)
+    _text("hamming", "first text", a)
+    _text("hamming", "second text", b)
+    if len(a) != len(b)
+        fail("strings.hamming(): texts must be the same length, got " + str(len(a)) + " and " + str(len(b)))
+    let n = 0
+    for i in 0..len(a)
+        if a[i] != b[i]
+            n = n + 1
+    return n
+
+# A map from each character of s to how many times it appears, in the
+# order each first appears. char_counts("hello") is {h: 1, e: 1, l: 2, o: 1}.
+fun char_counts(s)
+    _text("char_counts", "argument", s)
+    let out = {}
+    for c in s
+        if c in out
+            out[c] = out[c] + 1
+        else
+            out[c] = 1
+    return out
+
+# Whether s starts with any of the texts in a list; and the same for ends.
+# ends_with_any("photo.JPG", [".jpg", ".JPG"]) is true.
+fun _texts(name, items)
+    if type(items) != "list"
+        fail("strings." + name + "(): parts must be a list, got " + type(items))
+    for x in items
+        _text(name, "each part", x)
+
+fun starts_with_any(s, pres)
+    _text("starts_with_any", "text", s)
+    _texts("starts_with_any", pres)
+    for p in pres
+        if starts_with(s, p)
+            return true
+    return false
+
+fun ends_with_any(s, sufs)
+    _text("ends_with_any", "text", s)
+    _texts("ends_with_any", sufs)
+    for p in sufs
+        if ends_with(s, p)
+            return true
+    return false
+
+# s with part put in before character i; i can be 0 to len(s).
+# insert_at("helo", 3, "l") is "hello".
+fun insert_at(s, i, part)
+    _text("insert_at", "text", s)
+    if type(i) != "int" or i < 0 or i > len(s)
+        let got = type(i)
+        if got == "float" or got == "int"
+            got = str(i)
+        fail("strings.insert_at(): index must be a whole number from 0 to " + str(len(s)) + ", got " + got)
+    _text("insert_at", "part", part)
+    return slice(s, 0, i) + part + slice(s, i, len(s))
+
+# Whether s is a whole number as int() reads one: an optional "+" or "-",
+# then one or more digits 0 to 9, with no spaces.
+fun is_int(s)
+    _text("is_int", "argument", s)
+    if s != "" and (s[0] == "+" or s[0] == "-")
+        s = slice(s, 1, len(s))
+    return is_digits(s)
+
+# Whether s has at least one character and all are hex digits: 0 to 9, and
+# a to f in either case. No "0x" in front.
+fun is_hex(s)
+    _text("is_hex", "argument", s)
+    if s == ""
+        return false
+    for c in s
+        if not ((c >= "0" and c <= "9") or (c >= "a" and c <= "f") or (c >= "A" and c <= "F"))
+            return false
+    return true
+
+# s written as a Relic string literal: in double quotes, with backslash,
+# quote, newline, tab and carriage return escaped and braces doubled, so
+# the result pasted into a program gives s back.
+fun quote(s)
+    _text("quote", "argument", s)
+    let out = ["\""]
+    for c in s
+        if c == "\\"
+            append(out, "\\\\")
+        else if c == "\""
+            append(out, "\\\"")
+        else if c == "\n"
+            append(out, "\\n")
+        else if c == "\t"
+            append(out, "\\t")
+        else if c == chr(13)
+            append(out, "\\u{{d}}")
+        else if c == "{{"
+            append(out, "{{{{")
+        else if c == "}}"
+            append(out, "}}}}")
+        else
+            append(out, c)
+    append(out, "\"")
+    return join(out, "")
+
+# s split at the first n copies of sep, so at most n + 1 pieces; the last
+# piece keeps any later seps. splitn("k=v=w", "=", 1) is ["k", "v=w"].
+fun splitn(s, sep, n)
+    _text("splitn", "text", s)
+    _text("splitn", "separator", sep)
+    if sep == ""
+        fail("strings.splitn(): separator must not be empty")
+    if type(n) != "int" or n < 0
+        let got = type(n)
+        if got == "float" or got == "int"
+            got = str(n)
+        fail("strings.splitn(): count must be a whole number, 0 or more, got " + got)
+    let out = []
+    let rest = s
+    while len(out) < n
+        let i = host_find(rest, sep)
+        if i < 0
+            break
+        append(out, slice(rest, 0, i))
+        rest = slice(rest, i + len(sep), len(rest))
+    append(out, rest)
+    return out
+
+# A whole number with its English ordinal ending: 1st, 2nd, 3rd, 4th, and
+# 11th, 12th, 13th, 21st. ordinal(112) is "112th".
+fun ordinal(n)
+    if type(n) != "int"
+        fail("strings.ordinal(): number must be an int, got " + type(n))
+    let a = n
+    if a < 0
+        a = -a
+    let tail = "th"
+    if a % 100 < 11 or a % 100 > 13
+        if a % 10 == 1
+            tail = "st"
+        else if a % 10 == 2
+            tail = "nd"
+        else if a % 10 == 3
+            tail = "rd"
+    return str(n) + tail

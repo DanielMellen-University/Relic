@@ -1,0 +1,4 @@
+# strings.is_int: checks text for an optional sign and digits before handing it to int, so bad input can be reported instead of failing.
+use std/strings
+print(strings.is_int("-15"))
+print(strings.is_int("1e3"))

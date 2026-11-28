@@ -1,0 +1,20 @@
+# std/strings.splitn: splits at only the first n separators and leaves the rest in the last piece, as for key=value lines whose value can hold the separator.
+use std/strings
+
+print(strings.splitn("k=v=w", "=", 1))
+print(strings.splitn("a,b,c", ",", 0))
+print(strings.splitn("a,b,c", ",", 5))
+print(strings.splitn("", ",", 2))
+print(strings.splitn("a::b::c", "::", 1))
+try
+    strings.splitn("a", "", 1)
+catch e
+    print(e.message)
+try
+    strings.splitn("a", ",", -1)
+catch e
+    print(e.message)
+try
+    strings.splitn("a", ",", 1.0)
+catch e
+    print(e.message)

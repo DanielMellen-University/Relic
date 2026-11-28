@@ -1,0 +1,12 @@
+# std/strings.edit_distance: counts the inserts, deletes and changes between two texts, for close-match suggestions; it keeps two rows, not the whole table.
+use std/strings
+
+print(strings.edit_distance("kitten", "sitting"))
+print(strings.edit_distance("", "abc"))
+print(strings.edit_distance("same", "same"))
+print(strings.edit_distance("flaw", "lawn"))
+print(strings.edit_distance("café", "cafe"))
+try
+    strings.edit_distance("a", 1)
+catch e
+    print(e.message)

@@ -1,0 +1,11 @@
+# std/strings.reverse_words: reverses the order of the words rather than the characters, with single spaces between them.
+use std/strings
+
+print(strings.reverse_words("one two  three"))
+print(strings.reverse_words("  single  "))
+print(strings.reverse_words("") == "")
+print(strings.reverse_words("a\tb\nc"))
+try
+    strings.reverse_words(1)
+catch e
+    print(e.message)

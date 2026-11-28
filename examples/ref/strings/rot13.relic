@@ -1,0 +1,3 @@
+# strings.rot13: moves each ASCII letter 13 places, the old trick for hiding spoilers; applying it twice gives the text back.
+use std/strings
+print(strings.rot13("Why did the chicken cross the road?"))
