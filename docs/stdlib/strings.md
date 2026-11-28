@@ -326,7 +326,7 @@ Program: [replace_last.relic](../../examples/ref/strings/replace_last.relic).
 
 Program: [between.relic](../../examples/ref/strings/between.relic).
 
-### pad_left, pad_right, center, truncate, indent, dedent, zfill, expand_tabs, mask
+### pad_left, pad_right, center, truncate, indent, dedent, zfill, expand_tabs, mask, insert_at
 
 `pad_left` and `pad_right` add copies of `fill` until the text is at least `width` long. `center` puts the spare copy on the right. `truncate` cuts to `width` and ends a cut string with `tail`.
 
@@ -377,6 +377,12 @@ Program: [expand_tabs.relic](../../examples/ref/strings/expand_tabs.relic).
 `mask("ab", 5, "#")` → `"ab"`
 
 Program: [mask.relic](../../examples/ref/strings/mask.relic).
+
+`insert_at(s, i, part)` puts `part` in before character `i`. `i` runs from `0` to `len(s)`.
+
+`insert_at("helo", 3, "l")` → `"hello"`
+
+Program: [insert_at.relic](../../examples/ref/strings/insert_at.relic).
 
 ### common_prefix, common_suffix
 

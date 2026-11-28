@@ -1,0 +1,19 @@
+# std/strings.insert_at: puts text in at a character index, with the allowed range in the error when the index is outside it.
+use std/strings
+
+print(strings.insert_at("helo", 3, "l"))
+print(strings.insert_at("bc", 0, "a"))
+print(strings.insert_at("ab", 2, "c"))
+print(strings.insert_at("éa", 1, "-"))
+try
+    strings.insert_at("ab", 3, "x")
+catch e
+    print(e.message)
+try
+    strings.insert_at("ab", -1, "x")
+catch e
+    print(e.message)
+try
+    strings.insert_at("ab", 1, 2)
+catch e
+    print(e.message)

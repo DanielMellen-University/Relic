@@ -976,3 +976,15 @@ fun ends_with_any(s, sufs)
         if ends_with(s, p)
             return true
     return false
+
+# s with part put in before character i; i can be 0 to len(s).
+# insert_at("helo", 3, "l") is "hello".
+fun insert_at(s, i, part)
+    _text("insert_at", "text", s)
+    if type(i) != "int" or i < 0 or i > len(s)
+        let got = type(i)
+        if got == "float" or got == "int"
+            got = str(i)
+        fail("strings.insert_at(): index must be a whole number from 0 to " + str(len(s)) + ", got " + got)
+    _text("insert_at", "part", part)
+    return slice(s, 0, i) + part + slice(s, i, len(s))
