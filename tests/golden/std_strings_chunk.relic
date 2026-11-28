@@ -1,0 +1,20 @@
+# std/strings.chunk: cuts text into fixed-size pieces, as for grouping card digits or reading fixed-width records.
+use std/strings
+
+print(strings.chunk("abcdefg", 3))
+print(strings.chunk("abcdef", 2))
+print(strings.chunk("ab", 5))
+print(strings.chunk("", 2))
+print(strings.chunk("héllo", 2))
+try
+    strings.chunk("abc", 0)
+catch e
+    print(e.message)
+try
+    strings.chunk("abc", 1.5)
+catch e
+    print(e.message)
+try
+    strings.chunk(12, 1)
+catch e
+    print(e.message)

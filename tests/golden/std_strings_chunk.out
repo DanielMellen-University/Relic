@@ -1,0 +1,8 @@
+["abc", "def", "g"]
+["ab", "cd", "ef"]
+["ab"]
+[]
+["hé", "ll", "o"]
+strings.chunk(): size must be a whole number, 1 or more, got 0
+strings.chunk(): size must be a whole number, 1 or more, got 1.5
+strings.chunk(): text must be a string, got int

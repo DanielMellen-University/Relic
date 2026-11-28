@@ -779,3 +779,19 @@ fun snake_case(s)
 fun kebab_case(s)
     _text("kebab_case", "argument", s)
     return join(_case_words(s), "-")
+
+# s cut into pieces of n characters, as a list; the last piece may be
+# shorter. chunk("abcdefg", 3) is ["abc", "def", "g"].
+fun chunk(s, n)
+    _text("chunk", "text", s)
+    if type(n) != "int" or n < 1
+        let got = type(n)
+        if got == "float" or got == "int"
+            got = str(n)
+        fail("strings.chunk(): size must be a whole number, 1 or more, got " + got)
+    let out = []
+    let i = 0
+    while i < len(s)
+        append(out, slice(s, i, i + n))
+        i = i + n
+    return out
