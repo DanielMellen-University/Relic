@@ -1,0 +1,11 @@
+# std/strings.rot13: moves each ASCII letter 13 places, the old trick for hiding spoilers; applying it twice gives the text back.
+use std/strings
+
+print(strings.rot13("Hello, World!"))
+print(strings.rot13(strings.rot13("Round trip")))
+print(strings.rot13("abcxyzABCXYZ"))
+print(strings.rot13("123 é") == "123 é")
+try
+    strings.rot13(13)
+catch e
+    print(e.message)

@@ -852,3 +852,17 @@ fun is_ascii(s)
         if ord(c) > 127
             return false
     return true
+
+# s with each ASCII letter moved 13 places along the alphabet, keeping its
+# case. Other characters stay. rot13 twice gives s back.
+fun rot13(s)
+    _text("rot13", "argument", s)
+    let out = []
+    for c in s
+        if c >= "a" and c <= "z"
+            append(out, chr((ord(c) - 97 + 13) % 26 + 97))
+        else if c >= "A" and c <= "Z"
+            append(out, chr((ord(c) - 65 + 13) % 26 + 65))
+        else
+            append(out, c)
+    return join(out, "")
