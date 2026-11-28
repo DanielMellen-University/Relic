@@ -206,7 +206,7 @@ Program: [is_blank.relic](../../examples/ref/strings/is_blank.relic).
 
 Program: [is_ascii.relic](../../examples/ref/strings/is_ascii.relic).
 
-### reverse, remove_prefix, remove_suffix, ensure_prefix, ensure_suffix
+### reverse, remove_prefix, remove_suffix, ensure_prefix, ensure_suffix, reverse_words
 
 `reverse` flips code points, so a character past ASCII stays one character.
 
@@ -233,6 +233,12 @@ Program: [is_ascii.relic](../../examples/ref/strings/is_ascii.relic).
 `ensure_suffix("notes.txt", ".txt")` → `"notes.txt"`
 
 Program: [ensure_prefix.relic](../../examples/ref/strings/ensure_prefix.relic).
+
+`reverse_words` puts the words of `s`, as `words` splits them, in the other order with single spaces between.
+
+`reverse_words("one two  three")` → `"three two one"`
+
+Program: [reverse_words.relic](../../examples/ref/strings/reverse_words.relic).
 
 ### words, split, partition, rpartition, lines, join, replace, repeat, wrap, chunk, replace_last, between
 

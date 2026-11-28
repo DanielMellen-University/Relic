@@ -1,0 +1,3 @@
+# strings.reverse_words: reverses the order of the words rather than the characters, with single spaces between them.
+use std/strings
+print(strings.reverse_words("the quick brown fox"))

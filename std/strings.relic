@@ -875,3 +875,15 @@ fun initials(s)
     for w in words(s)
         out = out + upper(w[0])
     return out
+
+# The words of s (as words splits it) in the other order, joined by single
+# spaces. reverse_words("one two  three") is "three two one".
+fun reverse_words(s)
+    _text("reverse_words", "argument", s)
+    let ws = words(s)
+    let out = []
+    let i = len(ws) - 1
+    while i >= 0
+        append(out, ws[i])
+        i = i - 1
+    return join(out, " ")
