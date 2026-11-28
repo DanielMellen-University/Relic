@@ -78,7 +78,7 @@ stdout, stderr, and exit checks, including this sample.
 
 On Windows the executable is `build-tablecheck\Release\tablecheck.exe` in a
 multi-config generator. The checks themselves are part of the default CI
-build on Linux, macOS, and Windows.
+build on Linux and Windows.
 
 The executable contains the Relic modules and the runtime. To copy just the
 binary into a fresh run folder and check its stdout and exit status:

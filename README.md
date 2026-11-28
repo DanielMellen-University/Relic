@@ -26,7 +26,7 @@ for name in ["Ada", "Linus", "Grace"]
 
 ## Build
 
-Needs a C99 compiler (gcc, clang or MSVC) and CMake 3.16 or newer. No C++ compiler and nothing else.
+Needs a C99 compiler (gcc, clang or MSVC) and CMake 3.16 or newer. No C++ compiler and nothing else. Supported on Linux and Windows.
 
 ```
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

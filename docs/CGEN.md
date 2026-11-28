@@ -138,7 +138,7 @@ Every golden program in `tests/golden/` except REPL tests (`repl_*`) and those w
 
 Today: 503 cases, all pass. Cases for the compiled side only can go in `tests/cgen/`, with expected output from `relic --tree` (`cgen_only_name`); there are 188: `json_deep`, nested JSON at the recursion limit, which the Relic-written interpreter would need seconds for, `long_string`, a string constant of about 75 KB, longer than MSVC takes in one C literal, 7 `std_lists_*` cases for the newer list helpers, 63 `std_extra_*` cases for the later std helpers, and 116 `learn_*` wrappers, one per program in `examples/learn/` plus `examples/word_count.relic`, which must print the same bytes as that program's `.out`. The generated C compiles with no warnings, so CI builds it with warnings as errors. The one exception is MSVC's C4702 (unreachable code), turned off at the top of each generated file: the code after a jump to `fail:` or a `catch` label is still compiled, and that is expected. `relic_cgen_test(name file)` in the top-level `CMakeLists.txt` adds a case for any other program with a golden `.out`, and `relic_cgen_exe(name file)` just builds one.
 
-The `build`, `no-cxx` and `cgen` CI jobs build and run these with relicc, and the `host` jobs with the host. The `cgen` job does it strict (warnings as errors) on gcc and clang on Linux (with ASan, UBSan and LSan, UBSan errors fatal), clang on macOS and MSVC on Windows. `-DRELIC_CGEN_TESTS=OFF` leaves them out of a build.
+The `build`, `no-cxx` and `cgen` CI jobs build and run these with relicc, and the `host` jobs with the host. The `cgen` job does it strict (warnings as errors) on gcc and clang on Linux (with ASan, UBSan and LSan, UBSan errors fatal) and MSVC on Windows. `-DRELIC_CGEN_TESTS=OFF` leaves them out of a build.
 
 ## Compiling itself
 
@@ -169,7 +169,7 @@ C5, Daniel's choice (Oct 21 2026): the C for cgen is committed, so a fresh check
 | `bootstrap_matches_host` | host | cgen on the host writes exactly the committed C |
 | `cgen_stage1_matches_host` | host | `relicc` writes exactly the C the host wrote, for every compiled golden (177) |
 
-CI runs the C-only build on Linux (gcc), macOS (clang) and Windows (MSVC) in the `build` job, strict with sanitizers in the `cgen` job, and on Alpine Linux with no C++ compiler installed in the `no-cxx` job, which first checks that `c++`, `g++` and `clang++` are all missing. The `host` job builds the host on all three and runs everything, cross-checks included.
+CI runs the C-only build on Linux (gcc) and Windows (MSVC) in the `build` job, strict with sanitizers in the `cgen` job, and on Alpine Linux with no C++ compiler installed in the `no-cxx` job, which first checks that `c++`, `g++` and `clang++` are all missing. The `host` job builds the host on Linux and Windows and runs everything, cross-checks included.
 
 ## Speed
 
