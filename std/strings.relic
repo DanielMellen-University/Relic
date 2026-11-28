@@ -1033,3 +1033,26 @@ fun quote(s)
             append(out, c)
     append(out, "\"")
     return join(out, "")
+
+# s split at the first n copies of sep, so at most n + 1 pieces; the last
+# piece keeps any later seps. splitn("k=v=w", "=", 1) is ["k", "v=w"].
+fun splitn(s, sep, n)
+    _text("splitn", "text", s)
+    _text("splitn", "separator", sep)
+    if sep == ""
+        fail("strings.splitn(): separator must not be empty")
+    if type(n) != "int" or n < 0
+        let got = type(n)
+        if got == "float" or got == "int"
+            got = str(n)
+        fail("strings.splitn(): count must be a whole number, 0 or more, got " + got)
+    let out = []
+    let rest = s
+    while len(out) < n
+        let i = host_find(rest, sep)
+        if i < 0
+            break
+        append(out, slice(rest, 0, i))
+        rest = slice(rest, i + len(sep), len(rest))
+    append(out, rest)
+    return out

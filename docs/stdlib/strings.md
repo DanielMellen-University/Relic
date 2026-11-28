@@ -268,7 +268,7 @@ Program: [ensure_prefix.relic](../../examples/ref/strings/ensure_prefix.relic).
 
 Program: [reverse_words.relic](../../examples/ref/strings/reverse_words.relic).
 
-### words, split, partition, rpartition, lines, join, replace, repeat, wrap, chunk, replace_last, between
+### words, split, partition, rpartition, lines, join, replace, repeat, wrap, chunk, replace_last, between, splitn
 
 `words` splits on runs of space and never returns an empty piece.
 
@@ -341,6 +341,14 @@ Program: [replace_last.relic](../../examples/ref/strings/replace_last.relic).
 `between("no brackets", "(", ")")` → `none`
 
 Program: [between.relic](../../examples/ref/strings/between.relic).
+
+`splitn(s, sep, n)` splits at only the first `n` copies of `sep`, so there are at most `n + 1` pieces and the last keeps any later `sep`.
+
+`splitn("k=v=w", "=", 1)` → `["k", "v=w"]`
+
+`splitn("a,b,c", ",", 0)` → `["a,b,c"]`
+
+Program: [splitn.relic](../../examples/ref/strings/splitn.relic).
 
 ### pad_left, pad_right, center, truncate, indent, dedent, zfill, expand_tabs, mask, insert_at
 

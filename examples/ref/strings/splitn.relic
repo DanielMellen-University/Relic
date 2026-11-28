@@ -1,0 +1,3 @@
+# strings.splitn: splits at only the first n separators and leaves the rest in the last piece, as for key=value lines whose value can hold the separator.
+use std/strings
+print(strings.splitn("GET /a b c HTTP/1.1", " ", 1))
