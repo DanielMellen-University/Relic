@@ -314,7 +314,7 @@ Program: [replace_last.relic](../../examples/ref/strings/replace_last.relic).
 
 Program: [between.relic](../../examples/ref/strings/between.relic).
 
-### pad_left, pad_right, center, truncate, indent, dedent, zfill, expand_tabs
+### pad_left, pad_right, center, truncate, indent, dedent, zfill, expand_tabs, mask
 
 `pad_left` and `pad_right` add copies of `fill` until the text is at least `width` long. `center` puts the spare copy on the right. `truncate` cuts to `width` and ends a cut string with `tail`.
 
@@ -357,6 +357,14 @@ Program: [zfill.relic](../../examples/ref/strings/zfill.relic).
 `expand_tabs("abcd\te", 4)` → `"abcd    e"`
 
 Program: [expand_tabs.relic](../../examples/ref/strings/expand_tabs.relic).
+
+`mask(s, keep, c)` replaces every character but the last `keep` with the one character `c`.
+
+`mask("4111222233334444", 4, "*")` → `"************4444"`
+
+`mask("ab", 5, "#")` → `"ab"`
+
+Program: [mask.relic](../../examples/ref/strings/mask.relic).
 
 ### common_prefix, common_suffix
 

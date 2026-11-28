@@ -1,0 +1,20 @@
+# std/strings.mask: hides all but the last few characters, as for showing the end of a card or phone number.
+use std/strings
+
+print(strings.mask("4111222233334444", 4, "*"))
+print(strings.mask("ab", 5, "#"))
+print(strings.mask("secret", 0, "x"))
+print(strings.mask("", 2, "*") == "")
+print(strings.mask("héllo", 1, "·"))
+try
+    strings.mask("abc", -1, "*")
+catch e
+    print(e.message)
+try
+    strings.mask("abc", 1, "**")
+catch e
+    print(e.message)
+try
+    strings.mask(1234, 2, "*")
+catch e
+    print(e.message)

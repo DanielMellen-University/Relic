@@ -1,0 +1,8 @@
+************4444
+ab
+xxxxxx
+true
+····o
+strings.mask(): count to keep must be a whole number, 0 or more, got -1
+strings.mask(): character must be one character, got 2
+strings.mask(): text must be a string, got int

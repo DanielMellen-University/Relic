@@ -887,3 +887,20 @@ fun reverse_words(s)
         append(out, ws[i])
         i = i - 1
     return join(out, " ")
+
+# s with every character but the last keep replaced by c, for showing part
+# of a card or phone number. mask("4111222233334444", 4, "*") is
+# "************4444".
+fun mask(s, keep, c)
+    _text("mask", "text", s)
+    if type(keep) != "int" or keep < 0
+        let got = type(keep)
+        if got == "float" or got == "int"
+            got = str(keep)
+        fail("strings.mask(): count to keep must be a whole number, 0 or more, got " + got)
+    _text("mask", "character", c)
+    if len(c) != 1
+        fail("strings.mask(): character must be one character, got " + str(len(c)))
+    if keep >= len(s)
+        return s
+    return repeat(c, len(s) - keep) + slice(s, len(s) - keep, len(s))

@@ -1,0 +1,3 @@
+# strings.mask: hides all but the last few characters, as for showing the end of a card or phone number.
+use std/strings
+print(strings.mask("555-867-5309", 4, "*"))
