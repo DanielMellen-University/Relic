@@ -1,0 +1,6 @@
+true
+false
+false
+false
+true
+strings.is_hex(): argument must be a string, got int

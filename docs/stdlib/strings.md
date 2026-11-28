@@ -226,6 +226,14 @@ Program: [is_ascii.relic](../../examples/ref/strings/is_ascii.relic).
 
 Program: [is_int.relic](../../examples/ref/strings/is_int.relic).
 
+`is_hex` needs at least one character, each `0` to `9` or `a` to `f` in either case. No `0x` in front.
+
+`is_hex("ff00AA")` → `true`
+
+`is_hex("0x1")` → `false`
+
+Program: [is_hex.relic](../../examples/ref/strings/is_hex.relic).
+
 ### reverse, remove_prefix, remove_suffix, ensure_prefix, ensure_suffix, reverse_words
 
 `reverse` flips code points, so a character past ASCII stays one character.

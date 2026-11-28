@@ -996,3 +996,14 @@ fun is_int(s)
     if s != "" and (s[0] == "+" or s[0] == "-")
         s = slice(s, 1, len(s))
     return is_digits(s)
+
+# Whether s has at least one character and all are hex digits: 0 to 9, and
+# a to f in either case. No "0x" in front.
+fun is_hex(s)
+    _text("is_hex", "argument", s)
+    if s == ""
+        return false
+    for c in s
+        if not ((c >= "0" and c <= "9") or (c >= "a" and c <= "f") or (c >= "A" and c <= "F"))
+            return false
+    return true
