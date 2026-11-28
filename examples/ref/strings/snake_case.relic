@@ -1,0 +1,4 @@
+# strings.snake_case: turns camelCase or spaced words into snake_case, using the same word split as camel_case.
+use std/strings
+print(strings.snake_case("backgroundColor"))
+print(strings.snake_case("Page Title"))

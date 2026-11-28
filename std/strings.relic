@@ -767,3 +767,9 @@ fun camel_case(s)
         else
             out = out + capitalize(w)
     return out
+
+# s as snake_case: its words in lower case joined by "_", splitting
+# camelCase too. snake_case("userIdNumber") is "user_id_number".
+fun snake_case(s)
+    _text("snake_case", "argument", s)
+    return join(_case_words(s), "_")

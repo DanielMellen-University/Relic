@@ -50,7 +50,7 @@ Both take two strings, or two lists.
 
 `ends_with([1, 2, 3], [2, 3])` → `true`
 
-### upper, lower, capitalize, swapcase, title, slug, camel_case
+### upper, lower, capitalize, swapcase, title, slug, camel_case, snake_case
 
 ASCII letters only. Other characters stay as they are. `capitalize` changes the first character and leaves the rest.
 
@@ -89,6 +89,14 @@ Program: [slug.relic](../../examples/ref/strings/slug.relic).
 `camel_case("parseHTTPRequest_v2")` → `"parseHttpRequestV2"`
 
 Program: [camel_case.relic](../../examples/ref/strings/camel_case.relic).
+
+`snake_case` finds the words the way `camel_case` does and joins them in lower case with `_`.
+
+`snake_case("userIdNumber")` → `"user_id_number"`
+
+`snake_case("getURL")` → `"get_url"`
+
+Program: [snake_case.relic](../../examples/ref/strings/snake_case.relic).
 
 ### trim, trim_start, trim_end, trim_chars, squeeze
 
