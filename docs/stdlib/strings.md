@@ -186,6 +186,14 @@ Program: [squeeze.relic](../../examples/ref/strings/squeeze.relic).
 
 Program: [is_blank.relic](../../examples/ref/strings/is_blank.relic).
 
+`is_ascii` gives `true` when every character has a code point below 128. Empty text counts.
+
+`is_ascii("hello")` → `true`
+
+`is_ascii("café")` → `false`
+
+Program: [is_ascii.relic](../../examples/ref/strings/is_ascii.relic).
+
 ### reverse, remove_prefix, remove_suffix, ensure_prefix, ensure_suffix
 
 `reverse` flips code points, so a character past ASCII stays one character.

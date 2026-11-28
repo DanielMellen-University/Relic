@@ -843,3 +843,12 @@ fun between(s, open_part, close_part)
     if j < 0
         return none
     return slice(rest, 0, j)
+
+# Whether every character of s is ASCII (code point below 128). Empty text
+# is ASCII.
+fun is_ascii(s)
+    _text("is_ascii", "argument", s)
+    for c in s
+        if ord(c) > 127
+            return false
+    return true
