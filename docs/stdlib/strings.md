@@ -156,7 +156,7 @@ Program: [squeeze.relic](../../examples/ref/strings/squeeze.relic).
 
 Program: [is_blank.relic](../../examples/ref/strings/is_blank.relic).
 
-### reverse, remove_prefix, remove_suffix
+### reverse, remove_prefix, remove_suffix, ensure_prefix, ensure_suffix
 
 `reverse` flips code points, so a character past ASCII stays one character.
 
@@ -173,6 +173,16 @@ Program: [is_blank.relic](../../examples/ref/strings/is_blank.relic).
 `remove_suffix("file.txt", ".txt")` → `"file"`
 
 `remove_suffix("file.txt", ".md")` → `"file.txt"`
+
+`ensure_prefix(s, pre)` puts `pre` in front unless `s` already starts with it. `ensure_suffix` does the same at the end.
+
+`ensure_prefix("usr/bin", "/")` → `"/usr/bin"`
+
+`ensure_suffix("notes", ".txt")` → `"notes.txt"`
+
+`ensure_suffix("notes.txt", ".txt")` → `"notes.txt"`
+
+Program: [ensure_prefix.relic](../../examples/ref/strings/ensure_prefix.relic).
 
 ### words, split, partition, rpartition, lines, join, replace, repeat, wrap
 

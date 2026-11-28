@@ -36,13 +36,13 @@ static const char *const NM1[] = {"keywords", "singles", "indent_width", "is_dig
 static const char *const NM2[] = {"node", "add", "new_parser", "max_nesting", "nest_in", "nest_out", "max_depth", "grow", "peek", "peek_at", "at", "advance", "match", "fail", "fail_span", "describe", "text_cols", "expect_extra", "word_extra", "type_extra", "fail_expected", "expect", "end_of_line", "program", "statement", "block", "try_stmt", "use_stmt", "let_stmt", "fun_stmt", "known_types", "type_hint", "if_stmt", "while_stmt", "for_stmt", "expr_stmt", "expression", "binary", "binary_text", "is_not_in", "or_expr", "and_expr", "not_expr", "compare_ops", "compare", "range", "add_ops", "mul_ops", "additive", "multiplicative", "unary", "items", "postfix", "literals", "words", "primary", "map_literal", "interp", "parse"};
 static const char *const NM3[] = {"files", "strings", "_byte_len", "_window", "snippet", "snippet_in", "_end_of", "_hint_of", "show"};
 static const char *const NM4[] = {"strings", "read", "write", "append_text", "exists", "lines", "list", "is_dir", "make_dir", "remove", "rename", "size", "remove_tree"};
-static const char *const NM5[] = {"_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
+static const char *const NM5[] = {"_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
 static int rlc_use_1(rl_ctx *cx, rl_value *out);
 static int rlc_use_2(rl_ctx *cx, rl_value *out);
 static int rlc_use_5(rl_ctx *cx, rl_value *out);
 static int rlc_use_4(rl_ctx *cx, rl_value *out);
 static int rlc_use_3(rl_ctx *cx, rl_value *out);
-static rl_value K[1036];
+static rl_value K[1038];
 static rl_value B[29];
 static int fn1_is_digit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int fn2_is_alpha(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
@@ -187,118 +187,120 @@ static int fn138_expand_tabs(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
 static int fn139_squeeze(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int fn140_slug(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int fn141_wrap(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn142_ensure_prefix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn143_ensure_suffix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int rlc_mod_5(rl_ctx *cx, rl_scope *top);
-static int fn142_read(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn143_write(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn144_append_text(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn145_exists(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn146_lines(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn147_list(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn148_is_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn149_make_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn150_remove(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn151_rename(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn152_size(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn153_remove_tree(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn144_read(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn145_write(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn146_append_text(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn147_exists(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn148_lines(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn149_list(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn150_is_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn151_make_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn152_remove(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn153_rename(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn154_size(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn155_remove_tree(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int rlc_mod_4(rl_ctx *cx, rl_scope *top);
-static int fn154__byte_len(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn155__window(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn156_snippet(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn157_snippet_in(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn158__end_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn159__hint_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn160_show(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn156__byte_len(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn157__window(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn158_snippet(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn159_snippet_in(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn160__end_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn161__hint_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn162_show(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int rlc_mod_3(rl_ctx *cx, rl_scope *top);
-static int fn161_oct3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn162_char_bytes(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn163_c_string(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn164_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn165_unsupported(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn166_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn167_bslot(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn168_label(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn169_has_fun(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn170_new_fc(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn171_emit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn172_temp(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn173_T(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn174_free_to(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn175_new_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn176_hint_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn177_mixed_hints(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn178_declare(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn179_env_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn181_close_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn182_slot_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn183_last_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn184_same_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn186_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn187_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn188_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn189_check3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn190_fail_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn191__nonzero_digit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn192_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn193_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn194_operand(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn197_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn199_src_plain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn200_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn201_src_atom_kind(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn203_src_atom(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn204_src_join(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn205_call_inside(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn206_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn209_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn210_run_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn211_hint_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn214_cond(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn215_if_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn216_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn217_release_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn221_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn223_safe_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn224_param_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn225_param_default(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn226_hide_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn227_show_saved(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn228_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn232_last_slash(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn233_folder_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn234_use_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn235_is_absolute(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn236_path_key(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn237_shown_file(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn238_in_std(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn239_file_stem(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn240_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn241_compile_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn247_max1(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn248_safe_comment(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn249_stub_skip(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
-static int fn250_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn163_oct3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn164_char_bytes(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn165_c_string(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn166_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn167_unsupported(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn168_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn169_bslot(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn170_label(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn171_has_fun(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn172_new_fc(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn173_emit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn174_temp(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn175_T(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn176_free_to(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn177_new_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn178_hint_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn179_mixed_hints(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn180_declare(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn181_env_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn182_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn183_close_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn184_slot_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn185_last_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn186_same_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn187_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn188_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn189_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn190_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn191_check3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn192_fail_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn193__nonzero_digit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn194_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn195_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn196_operand(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn197_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn198_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn199_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn200_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn201_src_plain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn202_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn203_src_atom_kind(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn204_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn205_src_atom(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn206_src_join(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn207_call_inside(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn208_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn209_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn210_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn211_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn212_run_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn213_hint_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn214_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn215_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn216_cond(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn217_if_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn218_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn219_release_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn220_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn221_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn222_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn223_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn224_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn225_safe_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn226_param_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn227_param_default(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn228_hide_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn229_show_saved(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn230_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn231_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn232_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn233_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn234_last_slash(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn235_folder_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn236_use_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn237_is_absolute(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn238_path_key(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn239_shown_file(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn240_in_std(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn241_file_stem(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn242_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn243_compile_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn244_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn245_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn246_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn247_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn248_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn249_max1(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn250_safe_comment(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn251_stub_skip(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
+static int fn252_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);
 static int rlc_mod_0(rl_ctx *cx, rl_scope *top);
 
 static int rlc_use_1(rl_ctx *cx, rl_value *out) {
@@ -328,8 +330,8 @@ static int rlc_use_2(rl_ctx *cx, rl_value *out) {
 static int rlc_use_5(rl_ctx *cx, rl_value *out) {
     *out = rl_none();
     if (MOD[5].k == RL_NONE) {
-        MS[5] = rl_scope_new(NULL, 64);
-        MOD[5] = rl_module_scoped("strings", MS[5], 64, NM5);
+        MS[5] = rl_scope_new(NULL, 66);
+        MOD[5] = rl_module_scoped("strings", MS[5], 66, NM5);
         if (rlc_mod_5(cx, MS[5])) return RL_ERR;
         rl_module_mark_ready(MOD[5]);
     }
@@ -11385,9 +11387,9 @@ static int fn82_find(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, r
     goto done;
     }
     if (RLC_IS(E->slots[6])) T[1] = rl_retain(E->slots[6]);
-    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_text_or_list", 66, nm_, sl_); RLC_ERR(5, 18, 5, 18, 5, 18, 5, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_text_or_list", 68, nm_, sl_); RLC_ERR(5, 18, 5, 18, 5, 18, 5, fail); }
     T[2] = rl_retain(K[473]);
     T[3] = rl_retain(K[85]);
     T[4] = rl_retain(L[0]);
@@ -11398,9 +11400,9 @@ static int fn82_find(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, r
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     if (RLC_IS(E->slots[6])) T[1] = rl_retain(E->slots[6]);
-    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_text_or_list", 66, nm_, sl_); RLC_ERR(5, 19, 5, 19, 5, 19, 5, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_text_or_list", 68, nm_, sl_); RLC_ERR(5, 19, 5, 19, 5, 19, 5, fail); }
     T[2] = rl_retain(K[473]);
     T[3] = rl_retain(K[474]);
     T[4] = rl_retain(L[1]);
@@ -11457,9 +11459,9 @@ static int fn82_find(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, r
     RLC_DROP(T[0]);
     if (c_) {
     if (RLC_IS(E->slots[2])) T[1] = rl_retain(E->slots[2]);
-    else { static const char *const nm_[] = {"s", "sub", "n", "ls", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_find_long", 68, nm_, sl_); RLC_ERR(5, 27, 16, 27, 16, 27, 16, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "n", "ls", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_find_long", 70, nm_, sl_); RLC_ERR(5, 27, 16, 27, 16, 27, 16, fail); }
     T[2] = rl_retain(L[0]);
     T[3] = rl_retain(L[1]);
     T[4] = rl_retain(L[2]);
@@ -11589,17 +11591,17 @@ static int fn83__find_long(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     brk_104: ;
     RLC_DROP(V[1]);
     if (RLC_IS(E->slots[4])) T[1] = rl_retain(E->slots[4]);
-    else { static const char *const nm_[] = {"s", "sub", "n", "ls", "cs", "ss", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_match", 70, nm_, sl_); RLC_ERR(5, 48, 12, 48, 12, 48, 12, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "n", "ls", "cs", "ss", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_match", 72, nm_, sl_); RLC_ERR(5, 48, 12, 48, 12, 48, 12, fail); }
     T[2] = rl_retain(L[4]);
     T[3] = rl_retain(L[3]);
     T[4] = rl_retain(L[5]);
     T[5] = rl_retain(L[2]);
     if (RLC_IS(E->slots[3])) T[7] = rl_retain(E->slots[3]);
-    else { static const char *const nm_[] = {"s", "sub", "n", "ls", "cs", "ss", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_borders", 70, nm_, sl_); RLC_ERR(5, 48, 34, 48, 34, 48, 34, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "n", "ls", "cs", "ss", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_borders", 72, nm_, sl_); RLC_ERR(5, 48, 34, 48, 34, 48, 34, fail); }
     T[8] = rl_retain(L[5]);
     if (rl_call(cx, T[7], 1, &T[8], &T[6])) RLC_ERR(5, 48, 42, 48, 42, 48, 42, fail);
     RLC_DROP(T[8]);
@@ -13748,9 +13750,9 @@ static int fn109_join(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     goto done;
     }
     if (RLC_IS(E->slots[32])) T[1] = rl_retain(E->slots[32]);
-    else { static const char *const nm_[] = {"items", "sep", "t", "parts", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_join", 68, nm_, sl_); RLC_ERR(5, 319, 12, 319, 12, 319, 12, fail); }
+    else { static const char *const nm_[] = {"items", "sep", "t", "parts", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_join", 70, nm_, sl_); RLC_ERR(5, 319, 12, 319, 12, 319, 12, fail); }
     T[2] = rl_retain(L[3]);
     T[3] = rl_retain(L[1]);
     T[4] = rl_int(0LL);
@@ -14036,17 +14038,17 @@ static int fn113_find_last(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     if (RLC_IS(E->slots[37])) T[2] = rl_retain(E->slots[37]);
-    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_reversed", 66, nm_, sl_); RLC_ERR(5, 350, 23, 350, 23, 350, 23, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_reversed", 68, nm_, sl_); RLC_ERR(5, 350, 23, 350, 23, 350, 23, fail); }
     T[3] = rl_retain(L[0]);
     if (rl_call(cx, T[2], 1, &T[3], &T[1])) RLC_ERR(5, 350, 32, 350, 32, 350, 32, fail);
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
     if (RLC_IS(E->slots[37])) T[3] = rl_retain(E->slots[37]);
-    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_reversed", 66, nm_, sl_); RLC_ERR(5, 350, 37, 350, 37, 350, 37, fail); }
+    else { static const char *const nm_[] = {"s", "sub", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_reversed", 68, nm_, sl_); RLC_ERR(5, 350, 37, 350, 37, 350, 37, fail); }
     T[4] = rl_retain(L[1]);
     if (rl_call(cx, T[3], 1, &T[4], &T[2])) RLC_ERR(5, 350, 46, 350, 46, 350, 46, fail);
     RLC_DROP(T[4]);
@@ -14108,9 +14110,9 @@ static int fn114_reverse(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     if (RLC_IS(E->slots[37])) T[1] = rl_retain(E->slots[37]);
-    else { static const char *const nm_[] = {"s", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap"};
-        const rl_value *const sl_[] = {NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63]};
-        rl_fail_undefined(cx, "_reversed", 65, nm_, sl_); RLC_ERR(5, 359, 12, 359, 12, 359, 12, fail); }
+    else { static const char *const nm_[] = {"s", "_text", "find", "_find_long", "_borders", "_match", "contains", "_text_or_list", "_same_kind", "starts_with", "ends_with", "_case_table", "_to_upper", "_to_lower", "_swap_table", "_swap_case", "_case", "upper", "lower", "swapcase", "is_space", "is_digits", "is_alpha", "is_alnum", "remove_prefix", "remove_suffix", "words", "trim", "trim_start", "trim_end", "trim_chars", "split", "join", "_join", "replace", "count", "find_last", "reverse", "_reversed", "lines", "repeat", "_pad", "_fills", "pad_left", "pad_right", "center", "capitalize", "truncate", "_cased", "is_upper", "is_lower", "partition", "rpartition", "indent", "dedent", "title", "zfill", "is_blank", "_common", "common_prefix", "common_suffix", "expand_tabs", "squeeze", "slug", "wrap", "ensure_prefix", "ensure_suffix"};
+        const rl_value *const sl_[] = {NULL, &E->slots[0], &E->slots[1], &E->slots[2], &E->slots[3], &E->slots[4], &E->slots[5], &E->slots[6], &E->slots[7], &E->slots[8], &E->slots[9], &E->slots[10], &E->slots[11], &E->slots[12], &E->slots[13], &E->slots[14], &E->slots[15], &E->slots[16], &E->slots[17], &E->slots[18], &E->slots[19], &E->slots[20], &E->slots[21], &E->slots[22], &E->slots[23], &E->slots[24], &E->slots[25], &E->slots[26], &E->slots[27], &E->slots[28], &E->slots[29], &E->slots[30], &E->slots[31], &E->slots[32], &E->slots[33], &E->slots[34], &E->slots[35], &E->slots[36], &E->slots[37], &E->slots[38], &E->slots[39], &E->slots[40], &E->slots[41], &E->slots[42], &E->slots[43], &E->slots[44], &E->slots[45], &E->slots[46], &E->slots[47], &E->slots[48], &E->slots[49], &E->slots[50], &E->slots[51], &E->slots[52], &E->slots[53], &E->slots[54], &E->slots[55], &E->slots[56], &E->slots[57], &E->slots[58], &E->slots[59], &E->slots[60], &E->slots[61], &E->slots[62], &E->slots[63], &E->slots[64], &E->slots[65]};
+        rl_fail_undefined(cx, "_reversed", 67, nm_, sl_); RLC_ERR(5, 359, 12, 359, 12, 359, 12, fail); }
     T[2] = rl_retain(L[0]);
     if (rl_call(cx, T[1], 1, &T[2], &T[0])) RLC_ERR(5, 359, 21, 359, 21, 359, 21, fail);
     RLC_DROP(T[2]);
@@ -16978,6 +16980,118 @@ done:
     return r;
 }
 
+static int fn142_ensure_prefix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+    rl_value T[4];
+    rl_value L[2];
+    rl_scope *E = self->env;
+    rl_value R = rl_none();
+    int r = RL_OK, c_ = 0, i_;
+    (void)argc; (void)argv; (void)E;
+    (void)c_; (void)cx;
+    for (i_ = 0; i_ < 4; ++i_) T[i_] = rl_none();
+    for (i_ = 0; i_ < 2; ++i_) L[i_] = rl_unset();
+    RLC_SET(L[0], rl_unset());
+    RLC_SET(L[1], rl_unset());
+    RLC_SET(L[0], rl_retain(argv[0]));
+    RLC_SET(L[1], rl_retain(argv[1]));
+    T[1] = rl_retain(K[546]);
+    T[2] = rl_retain(K[85]);
+    T[3] = rl_retain(L[0]);
+    if (rl_call(cx, E->slots[0], 3, &T[1], &T[0])) RLC_ERR(5, 716, 10, 716, 10, 716, 10, fail);
+    RLC_DROP(T[3]);
+    RLC_DROP(T[2]);
+    RLC_DROP(T[1]);
+    RLC_DROP(T[0]);
+    T[1] = rl_retain(K[546]);
+    T[2] = rl_retain(K[479]);
+    T[3] = rl_retain(L[1]);
+    if (rl_call(cx, E->slots[0], 3, &T[1], &T[0])) RLC_ERR(5, 717, 10, 717, 10, 717, 10, fail);
+    RLC_DROP(T[3]);
+    RLC_DROP(T[2]);
+    RLC_DROP(T[1]);
+    RLC_DROP(T[0]);
+    T[1] = rl_retain(L[0]);
+    T[2] = rl_retain(L[1]);
+    if (rl_call(cx, E->slots[8], 2, &T[1], &T[0])) RLC_ERR(5, 718, 19, 718, 19, 718, 19, fail);
+    RLC_DROP(T[2]);
+    RLC_DROP(T[1]);
+    if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(5, 718, 19, 718, 19, 718, 19, fail);
+    RLC_DROP(T[0]);
+    if (c_) {
+    T[0] = rl_retain(L[0]);
+    RLC_SET(R, T[0]); T[0] = rl_none();
+    goto done;
+    }
+    if (rl_add(cx, L[1], L[0], &T[0])) RLC_ERR(5, 720, 16, 720, 16, 720, 16, fail);
+    RLC_SET(R, T[0]); T[0] = rl_none();
+    goto done;
+    goto done;
+fail:
+    r = RL_ERR;
+done:
+    for (i_ = 0; i_ < 4; ++i_) rl_release(T[i_]);
+    for (i_ = 0; i_ < 2; ++i_) rl_release(L[i_]);
+    if (r == RL_OK) *out = R;
+    else { rl_release(R); *out = rl_none(); }
+    return r;
+}
+
+static int fn143_ensure_suffix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+    rl_value T[4];
+    rl_value L[2];
+    rl_scope *E = self->env;
+    rl_value R = rl_none();
+    int r = RL_OK, c_ = 0, i_;
+    (void)argc; (void)argv; (void)E;
+    (void)c_; (void)cx;
+    for (i_ = 0; i_ < 4; ++i_) T[i_] = rl_none();
+    for (i_ = 0; i_ < 2; ++i_) L[i_] = rl_unset();
+    RLC_SET(L[0], rl_unset());
+    RLC_SET(L[1], rl_unset());
+    RLC_SET(L[0], rl_retain(argv[0]));
+    RLC_SET(L[1], rl_retain(argv[1]));
+    T[1] = rl_retain(K[547]);
+    T[2] = rl_retain(K[85]);
+    T[3] = rl_retain(L[0]);
+    if (rl_call(cx, E->slots[0], 3, &T[1], &T[0])) RLC_ERR(5, 723, 10, 723, 10, 723, 10, fail);
+    RLC_DROP(T[3]);
+    RLC_DROP(T[2]);
+    RLC_DROP(T[1]);
+    RLC_DROP(T[0]);
+    T[1] = rl_retain(K[547]);
+    T[2] = rl_retain(K[481]);
+    T[3] = rl_retain(L[1]);
+    if (rl_call(cx, E->slots[0], 3, &T[1], &T[0])) RLC_ERR(5, 724, 10, 724, 10, 724, 10, fail);
+    RLC_DROP(T[3]);
+    RLC_DROP(T[2]);
+    RLC_DROP(T[1]);
+    RLC_DROP(T[0]);
+    T[1] = rl_retain(L[0]);
+    T[2] = rl_retain(L[1]);
+    if (rl_call(cx, E->slots[9], 2, &T[1], &T[0])) RLC_ERR(5, 725, 17, 725, 17, 725, 17, fail);
+    RLC_DROP(T[2]);
+    RLC_DROP(T[1]);
+    if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(5, 725, 17, 725, 17, 725, 17, fail);
+    RLC_DROP(T[0]);
+    if (c_) {
+    T[0] = rl_retain(L[0]);
+    RLC_SET(R, T[0]); T[0] = rl_none();
+    goto done;
+    }
+    if (rl_add(cx, L[0], L[1], &T[0])) RLC_ERR(5, 727, 14, 727, 14, 727, 14, fail);
+    RLC_SET(R, T[0]); T[0] = rl_none();
+    goto done;
+    goto done;
+fail:
+    r = RL_ERR;
+done:
+    for (i_ = 0; i_ < 4; ++i_) rl_release(T[i_]);
+    for (i_ = 0; i_ < 2; ++i_) rl_release(L[i_]);
+    if (r == RL_OK) *out = R;
+    else { rl_release(R); *out = rl_none(); }
+    return r;
+}
+
 static int rlc_mod_5(rl_ctx *cx, rl_scope *top) {
     rl_value T[3];
     rl_value R = rl_none();
@@ -17060,6 +17174,8 @@ static int rlc_mod_5(rl_ctx *cx, rl_scope *top) {
     RLC_SET(top->slots[61], rl_fun_std(rl_fun_new("squeeze", fn139_squeeze, 2, top), "strings"));
     RLC_SET(top->slots[62], rl_fun_std(rl_fun_new("slug", fn140_slug, 1, top), "strings"));
     RLC_SET(top->slots[63], rl_fun_std(rl_fun_new("wrap", fn141_wrap, 2, top), "strings"));
+    RLC_SET(top->slots[64], rl_fun_std(rl_fun_new("ensure_prefix", fn142_ensure_prefix, 2, top), "strings"));
+    RLC_SET(top->slots[65], rl_fun_std(rl_fun_new("ensure_suffix", fn143_ensure_suffix, 2, top), "strings"));
     goto done;
 fail:
     r = RL_ERR;
@@ -17069,7 +17185,7 @@ done:
     return r;
 }
 
-static int fn142_read(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn144_read(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17096,7 +17212,7 @@ done:
     return r;
 }
 
-static int fn143_write(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn145_write(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -17129,7 +17245,7 @@ done:
     return r;
 }
 
-static int fn144_append_text(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn146_append_text(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -17162,7 +17278,7 @@ done:
     return r;
 }
 
-static int fn145_exists(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn147_exists(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17189,7 +17305,7 @@ done:
     return r;
 }
 
-static int fn146_lines(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn148_lines(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17220,7 +17336,7 @@ done:
     return r;
 }
 
-static int fn147_list(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn149_list(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17247,7 +17363,7 @@ done:
     return r;
 }
 
-static int fn148_is_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn150_is_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17274,7 +17390,7 @@ done:
     return r;
 }
 
-static int fn149_make_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn151_make_dir(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17301,7 +17417,7 @@ done:
     return r;
 }
 
-static int fn150_remove(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn152_remove(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17328,7 +17444,7 @@ done:
     return r;
 }
 
-static int fn151_rename(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn153_rename(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -17361,7 +17477,7 @@ static int fn151_rename(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(4, 24, 31, 24, 31, 24, 31, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add(cx, K[546], L[0], &T[1])) RLC_ERR(4, 25, 47, 25, 47, 25, 47, fail);
+    if (rl_add(cx, K[548], L[0], &T[1])) RLC_ERR(4, 25, 47, 25, 47, 25, 47, fail);
     if (rl_call(cx, B[2], 1, &T[1], &T[0])) RLC_ERR(4, 25, 13, 25, 13, 25, 13, fail);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
@@ -17383,7 +17499,7 @@ done:
     return r;
 }
 
-static int fn152_size(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn154_size(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17410,7 +17526,7 @@ done:
     return r;
 }
 
-static int fn153_remove_tree(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn155_remove_tree(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[3];
     rl_value V[1];
@@ -17506,18 +17622,18 @@ static int rlc_mod_4(rl_ctx *cx, rl_scope *top) {
     for (i_ = 0; i_ < 1; ++i_) T[i_] = rl_none();
     if (rlc_use_5(cx, &T[0])) RLC_ERR(4, 2, 1, 2, 1, 2, 1, fail);
     RLC_SET(top->slots[0], T[0]); T[0] = rl_none();
-    RLC_SET(top->slots[1], rl_fun_std(rl_fun_new("read", fn142_read, 1, top), "files"));
-    RLC_SET(top->slots[2], rl_fun_std(rl_fun_new("write", fn143_write, 2, top), "files"));
-    RLC_SET(top->slots[3], rl_fun_std(rl_fun_new("append_text", fn144_append_text, 2, top), "files"));
-    RLC_SET(top->slots[4], rl_fun_std(rl_fun_new("exists", fn145_exists, 1, top), "files"));
-    RLC_SET(top->slots[5], rl_fun_std(rl_fun_new("lines", fn146_lines, 1, top), "files"));
-    RLC_SET(top->slots[6], rl_fun_std(rl_fun_new("list", fn147_list, 1, top), "files"));
-    RLC_SET(top->slots[7], rl_fun_std(rl_fun_new("is_dir", fn148_is_dir, 1, top), "files"));
-    RLC_SET(top->slots[8], rl_fun_std(rl_fun_new("make_dir", fn149_make_dir, 1, top), "files"));
-    RLC_SET(top->slots[9], rl_fun_std(rl_fun_new("remove", fn150_remove, 1, top), "files"));
-    RLC_SET(top->slots[10], rl_fun_std(rl_fun_new("rename", fn151_rename, 2, top), "files"));
-    RLC_SET(top->slots[11], rl_fun_std(rl_fun_new("size", fn152_size, 1, top), "files"));
-    RLC_SET(top->slots[12], rl_fun_std(rl_fun_new("remove_tree", fn153_remove_tree, 1, top), "files"));
+    RLC_SET(top->slots[1], rl_fun_std(rl_fun_new("read", fn144_read, 1, top), "files"));
+    RLC_SET(top->slots[2], rl_fun_std(rl_fun_new("write", fn145_write, 2, top), "files"));
+    RLC_SET(top->slots[3], rl_fun_std(rl_fun_new("append_text", fn146_append_text, 2, top), "files"));
+    RLC_SET(top->slots[4], rl_fun_std(rl_fun_new("exists", fn147_exists, 1, top), "files"));
+    RLC_SET(top->slots[5], rl_fun_std(rl_fun_new("lines", fn148_lines, 1, top), "files"));
+    RLC_SET(top->slots[6], rl_fun_std(rl_fun_new("list", fn149_list, 1, top), "files"));
+    RLC_SET(top->slots[7], rl_fun_std(rl_fun_new("is_dir", fn150_is_dir, 1, top), "files"));
+    RLC_SET(top->slots[8], rl_fun_std(rl_fun_new("make_dir", fn151_make_dir, 1, top), "files"));
+    RLC_SET(top->slots[9], rl_fun_std(rl_fun_new("remove", fn152_remove, 1, top), "files"));
+    RLC_SET(top->slots[10], rl_fun_std(rl_fun_new("rename", fn153_rename, 2, top), "files"));
+    RLC_SET(top->slots[11], rl_fun_std(rl_fun_new("size", fn154_size, 1, top), "files"));
+    RLC_SET(top->slots[12], rl_fun_std(rl_fun_new("remove_tree", fn155_remove_tree, 1, top), "files"));
     goto done;
 fail:
     r = RL_ERR;
@@ -17527,7 +17643,7 @@ done:
     return r;
 }
 
-static int fn154__byte_len(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn156__byte_len(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -17554,7 +17670,7 @@ done:
     return r;
 }
 
-static int fn155__window(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn157__window(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[13];
     rl_value V[3];
@@ -17736,7 +17852,7 @@ done:
     return r;
 }
 
-static int fn156_snippet(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn158_snippet(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -17823,7 +17939,7 @@ done:
     return r;
 }
 
-static int fn157_snippet_in(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn159_snippet_in(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[12];
     rl_value V[1];
@@ -18069,9 +18185,9 @@ static int fn157_snippet_in(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     goto top_248;
     brk_249: ;
-    T[1] = rl_retain(K[547]);
+    T[1] = rl_retain(K[549]);
     T[2] = rl_retain(L[4]);
-    T[3] = rl_retain(K[548]);
+    T[3] = rl_retain(K[550]);
     T[4] = rl_retain(L[7]);
     T[5] = rl_retain(L[9]);
     T[6] = rl_retain(K[83]);
@@ -18096,7 +18212,7 @@ done:
     return r;
 }
 
-static int fn158__end_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn160__end_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -18154,7 +18270,7 @@ done:
     return r;
 }
 
-static int fn159__hint_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn161__hint_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -18199,7 +18315,7 @@ done:
     return r;
 }
 
-static int fn160_show(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn162_show(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -18220,7 +18336,7 @@ static int fn160_show(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_field(cx, L[1], "line", &T[4])) RLC_ERR(3, 101, 24, 101, 24, 101, 24, fail);
     T[5] = rl_retain(K[53]);
     if (rl_field(cx, L[1], "col", &T[6])) RLC_ERR(3, 101, 35, 101, 35, 101, 35, fail);
-    T[7] = rl_retain(K[549]);
+    T[7] = rl_retain(K[551]);
     if (rl_field(cx, L[1], "msg", &T[8])) RLC_ERR(3, 101, 53, 101, 53, 101, 53, fail);
     rl_interp(7, &T[2], &T[1]);
     RLC_DROP(T[8]);
@@ -18272,7 +18388,7 @@ static int fn160_show(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(3, 106, 13, 106, 13, 106, 13, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[2] = rl_retain(K[550]);
+    T[2] = rl_retain(K[552]);
     T[3] = rl_retain(L[3]);
     rl_interp(2, &T[2], &T[1]);
     RLC_DROP(T[3]);
@@ -18303,13 +18419,13 @@ static int rlc_mod_3(rl_ctx *cx, rl_scope *top) {
     RLC_SET(top->slots[0], T[0]); T[0] = rl_none();
     if (rlc_use_5(cx, &T[0])) RLC_ERR(3, 4, 1, 4, 1, 4, 1, fail);
     RLC_SET(top->slots[1], T[0]); T[0] = rl_none();
-    RLC_SET(top->slots[2], rl_fun_new("_byte_len", fn154__byte_len, 1, top));
-    RLC_SET(top->slots[3], rl_fun_new("_window", fn155__window, 2, top));
-    RLC_SET(top->slots[4], rl_fun_new("snippet", fn156_snippet, 4, top));
-    RLC_SET(top->slots[5], rl_fun_new("snippet_in", fn157_snippet_in, 4, top));
-    RLC_SET(top->slots[6], rl_fun_new("_end_of", fn158__end_of, 1, top));
-    RLC_SET(top->slots[7], rl_fun_new("_hint_of", fn159__hint_of, 1, top));
-    RLC_SET(top->slots[8], rl_fun_new("show", fn160_show, 2, top));
+    RLC_SET(top->slots[2], rl_fun_new("_byte_len", fn156__byte_len, 1, top));
+    RLC_SET(top->slots[3], rl_fun_new("_window", fn157__window, 2, top));
+    RLC_SET(top->slots[4], rl_fun_new("snippet", fn158_snippet, 4, top));
+    RLC_SET(top->slots[5], rl_fun_new("snippet_in", fn159_snippet_in, 4, top));
+    RLC_SET(top->slots[6], rl_fun_new("_end_of", fn160__end_of, 1, top));
+    RLC_SET(top->slots[7], rl_fun_new("_hint_of", fn161__hint_of, 1, top));
+    RLC_SET(top->slots[8], rl_fun_new("show", fn162_show, 2, top));
     goto done;
 fail:
     r = RL_ERR;
@@ -18319,7 +18435,7 @@ done:
     return r;
 }
 
-static int fn161_oct3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn163_oct3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -18335,7 +18451,7 @@ static int fn161_oct3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_SET(L[3], rl_unset());
     RLC_SET(L[4], rl_unset());
     RLC_SET(L[0], rl_retain(argv[0]));
-    T[0] = rl_retain(K[551]);
+    T[0] = rl_retain(K[553]);
     RLC_SET(L[1], T[0]); T[0] = rl_none();
     if (rl_div(cx, L[0], rl_int(64LL), &T[2])) RLC_ERR(0, 29, 19, 29, 19, 29, 19, fail);
     if (rl_call(cx, B[5], 1, &T[2], &T[1])) { rl_std_boundary(cx, B[5]); RLC_ERR(0, 29, 16, 29, 16, 29, 16, fail); }
@@ -18375,7 +18491,7 @@ done:
     return r;
 }
 
-static int fn162_char_bytes(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn164_char_bytes(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -18511,7 +18627,7 @@ done:
     return r;
 }
 
-static int fn163_c_string(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn165_c_string(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[8];
     rl_value V[2];
@@ -18695,10 +18811,10 @@ static int fn163_c_string(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[4]);
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[552].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[554].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[553].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[555].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -18714,7 +18830,7 @@ done:
     return r;
 }
 
-static int fn164_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn166_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -18728,12 +18844,6 @@ static int fn164_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[0], rl_retain(argv[0]));
     T[0] = rl_map_new();
     T[1] = rl_retain(L[0]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[554].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[555].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[556].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_list_new(0);
@@ -18742,7 +18852,7 @@ static int fn164_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[558].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_map_new();
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[559].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_list_new(0);
@@ -18751,29 +18861,35 @@ static int fn164_new_cg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     T[1] = rl_map_new();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[561].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_int(0LL);
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[562].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_none();
+    T[1] = rl_map_new();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[563].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_int(0LL);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[564].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
+    T[1] = rl_none();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[565].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_map_new();
+    T[1] = rl_int(0LL);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[566].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_none();
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[567].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(L[0]);
+    T[1] = rl_map_new();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[568].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_none();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[569].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(L[0]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[570].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_none();
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[571].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -18786,7 +18902,7 @@ done:
     return r;
 }
 
-static int fn165_unsupported(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn167_unsupported(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -18810,7 +18926,7 @@ static int fn165_unsupported(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (c_) {
     T[0] = rl_map_new();
     if (rl_field(cx, L[0], "cur_file", &T[1])) RLC_ERR(0, 76, 27, 76, 27, 76, 27, fail);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[570].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[572].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[1], "line", &T[1])) RLC_ERR(0, 76, 45, 76, 45, 76, 45, fail);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[75].u.o, T[1]);
@@ -18819,7 +18935,7 @@ static int fn165_unsupported(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[76].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[571].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[573].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_set_field(cx, L[0], "bad", T[0])) RLC_ERR(0, 76, 11, 76, 11, 76, 11, fail);
     RLC_DROP(T[0]);
@@ -18835,7 +18951,7 @@ done:
     return r;
 }
 
-static int fn166_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn168_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -18891,7 +19007,7 @@ done:
     return r;
 }
 
-static int fn167_bslot(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn169_bslot(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -18932,7 +19048,7 @@ static int fn167_bslot(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv,
     RLC_DROP(T[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 97, 22, 97, 22, 97, 22, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[669], T[2], &T[1])) RLC_ERR(0, 97, 17, 97, 17, 97, 17, fail);
+    if (rl_add(cx, K[671], T[2], &T[1])) RLC_ERR(0, 97, 17, 97, 17, 97, 17, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 97, 37, 97, 37, 97, 37, fail);
     RLC_DROP(T[1]);
@@ -18949,7 +19065,7 @@ done:
     return r;
 }
 
-static int fn168_label(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn170_label(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -18988,7 +19104,7 @@ done:
     return r;
 }
 
-static int fn169_has_fun(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn171_has_fun(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[4];
     rl_value V[1];
@@ -19070,7 +19186,7 @@ done:
     return r;
 }
 
-static int fn170_new_fc(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn172_new_fc(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -19092,28 +19208,22 @@ static int fn170_new_fc(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[4], rl_retain(argv[4]));
     T[0] = rl_map_new();
     T[1] = rl_retain(L[0]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[670].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[672].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[1]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[671].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[673].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[672].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[674].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[3]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[425].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[4]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[673].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[675].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[507].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_int(0LL);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[674].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_int(0LL);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[675].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_int(0LL);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[676].u.o, T[1]);
@@ -19124,41 +19234,47 @@ static int fn170_new_fc(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     T[1] = rl_int(0LL);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[678].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
+    T[1] = rl_int(0LL);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[679].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
+    T[1] = rl_int(0LL);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[680].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_list_new(1);
-    T[2] = rl_retain(K[575]);
-    rl_list_push((rl_list *)T[1].u.o, T[2]);
-    RLC_DROP(T[2]);
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[681].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_map_new();
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[682].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_none();
+    T[1] = rl_list_new(1);
+    T[2] = rl_retain(K[577]);
+    rl_list_push((rl_list *)T[1].u.o, T[2]);
+    RLC_DROP(T[2]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[683].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
+    T[1] = rl_map_new();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[684].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
+    T[1] = rl_none();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[685].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[54]);
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[686].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[54]);
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[687].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(K[54]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[688].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_none();
+    T[1] = rl_retain(K[54]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[689].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(K[54]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[690].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_none();
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[691].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -19171,7 +19287,7 @@ done:
     return r;
 }
 
-static int fn171_emit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn173_emit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -19186,7 +19302,7 @@ static int fn171_emit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_SET(L[0], rl_retain(argv[0]));
     RLC_SET(L[1], rl_retain(argv[1]));
     if (rl_field(cx, L[0], "lines", &T[1])) RLC_ERR(0, 125, 14, 125, 14, 125, 14, fail);
-    if (rl_add(cx, K[547], L[1], &T[2])) RLC_ERR(0, 125, 29, 125, 29, 125, 29, fail);
+    if (rl_add(cx, K[549], L[1], &T[2])) RLC_ERR(0, 125, 29, 125, 29, 125, 29, fail);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 125, 11, 125, 11, 125, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -19202,7 +19318,7 @@ done:
     return r;
 }
 
-static int fn172_temp(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn174_temp(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -19248,7 +19364,7 @@ done:
     return r;
 }
 
-static int fn173_T(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn175_T(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -19263,7 +19379,7 @@ static int fn173_T(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_
     T[3] = rl_retain(L[0]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 134, 22, 134, 22, 134, 22, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[690], T[2], &T[1])) RLC_ERR(0, 134, 17, 134, 17, 134, 17, fail);
+    if (rl_add(cx, K[692], T[2], &T[1])) RLC_ERR(0, 134, 17, 134, 17, 134, 17, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 134, 26, 134, 26, 134, 26, fail);
     RLC_DROP(T[1]);
@@ -19279,7 +19395,7 @@ done:
     return r;
 }
 
-static int fn174_free_to(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn176_free_to(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -19308,9 +19424,9 @@ static int fn174_free_to(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     T[5] = rl_retain(L[2]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 140, 37, 140, 37, 140, 37, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[691], T[4], &T[3])) RLC_ERR(0, 140, 32, 140, 32, 140, 32, fail);
+    if (rl_add(cx, K[693], T[4], &T[3])) RLC_ERR(0, 140, 32, 140, 32, 140, 32, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[692], &T[2])) RLC_ERR(0, 140, 41, 140, 41, 140, 41, fail);
+    if (rl_add(cx, T[3], K[694], &T[2])) RLC_ERR(0, 140, 41, 140, 41, 140, 41, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 140, 13, 140, 13, 140, 13, fail); }
     RLC_DROP(T[2]);
@@ -19336,7 +19452,7 @@ done:
     return r;
 }
 
-static int fn175_new_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn177_new_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[9];
     rl_value V[3];
@@ -19359,28 +19475,28 @@ static int fn175_new_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_SET(L[2], rl_retain(argv[2]));
     T[0] = rl_map_new();
     T[1] = rl_map_new();
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[693].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_list_new(0);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[694].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_map_new();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[695].u.o, T[1]);
     RLC_DROP(T[1]);
-    if (rl_neg(cx, rl_int(1LL), &T[1])) RLC_ERR(0, 147, 52, 147, 52, 147, 52, fail);
+    T[1] = rl_list_new(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[696].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(L[0]);
+    T[1] = rl_map_new();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[697].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_bool(0);
+    if (rl_neg(cx, rl_int(1LL), &T[1])) RLC_ERR(0, 147, 52, 147, 52, 147, 52, fail);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[698].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[54]);
+    T[1] = rl_retain(L[0]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[699].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_int(0LL);
+    T[1] = rl_bool(0);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[700].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(K[54]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[701].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_int(0LL);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[702].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(L[3], T[0]); T[0] = rl_none();
     if (rl_loop_items(cx, L[2], &V[0])) RLC_ERR(0, 148, 14, 148, 14, 148, 14, fail);
@@ -19598,7 +19714,7 @@ done:
     return r;
 }
 
-static int fn176_hint_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn178_hint_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -19613,7 +19729,7 @@ static int fn176_hint_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     T[3] = rl_int(1LL);
     if (rl_call(cx, B[0], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[0]); RLC_ERR(0, 169, 26, 169, 26, 169, 26, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, T[2], K[701], &T[1])) RLC_ERR(0, 169, 30, 169, 30, 169, 30, fail);
+    if (rl_add(cx, T[2], K[703], &T[1])) RLC_ERR(0, 169, 30, 169, 30, 169, 30, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], L[0], &T[0])) RLC_ERR(0, 169, 40, 169, 40, 169, 40, fail);
     RLC_DROP(T[1]);
@@ -19629,7 +19745,7 @@ done:
     return r;
 }
 
-static int fn177_mixed_hints(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn179_mixed_hints(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[6];
     rl_value V[1];
@@ -19738,7 +19854,7 @@ done:
     return r;
 }
 
-static int fn178_declare(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn180_declare(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -19788,7 +19904,7 @@ static int fn178_declare(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     RLC_DROP(T[2]);
     T[2] = rl_map_new();
     T[3] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[702].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[704].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[3]);
     rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[88].u.o, T[3]);
@@ -19808,7 +19924,7 @@ done:
     return r;
 }
 
-static int fn179_env_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn181_env_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -19856,7 +19972,7 @@ static int fn179_env_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 202, 10, 202, 10, 202, 10, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[0] = rl_retain(K[703]);
+    T[0] = rl_retain(K[705]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
@@ -19874,7 +19990,7 @@ done:
     return r;
 }
 
-static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn182_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[5];
     rl_value V[1];
@@ -19904,7 +20020,7 @@ static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     T[0] = rl_bool(1);
     if (rl_set_field(cx, L[1], "exists", T[0])) RLC_ERR(0, 210, 10, 210, 10, 210, 10, fail);
     RLC_DROP(T[0]);
-    T[0] = rl_retain(K[703]);
+    T[0] = rl_retain(K[705]);
     if (rl_set_field(cx, L[1], "cvar", T[0])) RLC_ERR(0, 211, 10, 211, 10, 211, 10, fail);
     RLC_DROP(T[0]);
     }
@@ -19928,7 +20044,7 @@ static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_field(cx, L[0], "ns", &T[3])) RLC_ERR(0, 214, 31, 214, 31, 214, 31, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 214, 28, 214, 28, 214, 28, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[704], T[2], &T[1])) RLC_ERR(0, 214, 23, 214, 23, 214, 23, fail);
+    if (rl_add(cx, K[706], T[2], &T[1])) RLC_ERR(0, 214, 23, 214, 23, 214, 23, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 214, 36, 214, 36, 214, 36, fail);
     RLC_DROP(T[1]);
@@ -19941,7 +20057,7 @@ static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[1], "cvar", &T[7])) RLC_ERR(0, 216, 19, 216, 19, 216, 19, fail);
-    if (rl_add(cx, T[7], K[705], &T[6])) RLC_ERR(0, 216, 25, 216, 25, 216, 25, fail);
+    if (rl_add(cx, T[7], K[707], &T[6])) RLC_ERR(0, 216, 25, 216, 25, 216, 25, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[0]);
     if (rl_call(cx, E->slots[27], 1, &T[8], &T[7])) { rl_std_boundary(cx, E->slots[27]); RLC_ERR(0, 216, 56, 216, 56, 216, 56, fail); }
@@ -19949,7 +20065,7 @@ static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 216, 46, 216, 46, 216, 46, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 216, 61, 216, 61, 216, 61, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 216, 61, 216, 61, 216, 61, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 216, 73, 216, 73, 216, 73, fail); }
@@ -19957,7 +20073,7 @@ static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 216, 68, 216, 68, 216, 68, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 216, 77, 216, 77, 216, 77, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 216, 77, 216, 77, 216, 77, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 216, 13, 216, 13, 216, 13, fail); }
     RLC_DROP(T[2]);
@@ -19994,9 +20110,9 @@ static int fn180_open_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[6]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 221, 40, 221, 40, 221, 40, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[708], T[4], &T[3])) RLC_ERR(0, 221, 35, 221, 35, 221, 35, fail);
+    if (rl_add(cx, K[710], T[4], &T[3])) RLC_ERR(0, 221, 35, 221, 35, 221, 35, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 221, 53, 221, 53, 221, 53, fail);
+    if (rl_add(cx, T[3], K[711], &T[2])) RLC_ERR(0, 221, 53, 221, 53, 221, 53, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 221, 17, 221, 17, 221, 17, fail); }
     RLC_DROP(T[2]);
@@ -20030,7 +20146,7 @@ done:
     return r;
 }
 
-static int fn181_close_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn183_close_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -20053,7 +20169,7 @@ static int fn181_close_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (!c_) T[0] = rl_bool(0);
     else {
     if (rl_field(cx, L[1], "cvar", &T[2])) RLC_ERR(0, 227, 22, 227, 22, 227, 22, fail);
-    T[1] = rl_bool(!rl_equal(T[2], K[703]));
+    T[1] = rl_bool(!rl_equal(T[2], K[705]));
     RLC_DROP(T[2]);
     if (rl_cond(cx, T[1], "'and' operand", &c_)) RLC_ERR(0, 227, 28, 227, 28, 227, 28, fail);
     T[0] = rl_bool(c_);
@@ -20064,15 +20180,15 @@ static int fn181_close_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (c_) {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[1], "cvar", &T[6])) RLC_ERR(0, 228, 41, 228, 41, 228, 41, fail);
-    if (rl_add(cx, K[710], T[6], &T[5])) RLC_ERR(0, 228, 38, 228, 38, 228, 38, fail);
+    if (rl_add(cx, K[712], T[6], &T[5])) RLC_ERR(0, 228, 38, 228, 38, 228, 38, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 228, 47, 228, 47, 228, 47, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 228, 47, 228, 47, 228, 47, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[1], "cvar", &T[5])) RLC_ERR(0, 228, 58, 228, 58, 228, 58, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 228, 55, 228, 55, 228, 55, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[712], &T[2])) RLC_ERR(0, 228, 64, 228, 64, 228, 64, fail);
+    if (rl_add(cx, T[3], K[714], &T[2])) RLC_ERR(0, 228, 64, 228, 64, 228, 64, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 228, 13, 228, 13, 228, 13, fail); }
     RLC_DROP(T[2]);
@@ -20090,7 +20206,7 @@ done:
     return r;
 }
 
-static int fn182_slot_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn184_slot_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -20114,7 +20230,7 @@ static int fn182_slot_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     if (c_) {
     if (rl_field(cx, L[0], "cvar", &T[3])) RLC_ERR(0, 233, 17, 233, 17, 233, 17, fail);
-    if (rl_add(cx, T[3], K[713], &T[2])) RLC_ERR(0, 233, 23, 233, 23, 233, 23, fail);
+    if (rl_add(cx, T[3], K[715], &T[2])) RLC_ERR(0, 233, 23, 233, 23, 233, 23, fail);
     RLC_DROP(T[3]);
     T[4] = rl_retain(L[2]);
     if (rl_call(cx, B[10], 1, &T[4], &T[3])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 233, 41, 233, 41, 233, 41, fail); }
@@ -20132,7 +20248,7 @@ static int fn182_slot_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 234, 22, 234, 22, 234, 22, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[714], T[2], &T[1])) RLC_ERR(0, 234, 17, 234, 17, 234, 17, fail);
+    if (rl_add(cx, K[716], T[2], &T[1])) RLC_ERR(0, 234, 17, 234, 17, 234, 17, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 234, 35, 234, 35, 234, 35, fail);
     RLC_DROP(T[1]);
@@ -20149,7 +20265,7 @@ done:
     return r;
 }
 
-static int fn183_last_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn185_last_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[4];
     rl_value V[1];
@@ -20213,7 +20329,7 @@ done:
     return r;
 }
 
-static int fn184_same_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn186_same_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[2];
     rl_value V[1];
@@ -20264,7 +20380,7 @@ done:
     return r;
 }
 
-static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn187_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[8];
     rl_value L[15];
     rl_value V[3];
@@ -20350,10 +20466,10 @@ static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     if (rl_call(cx, E->slots[30], 2, &T[4], &T[3])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 271, 45, 271, 45, 271, 45, fail); }
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[715].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[717].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_bool(1);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[716].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[718].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[5], "decls", &T[5])) RLC_ERR(0, 271, 87, 271, 87, 271, 87, fail);
     if (rl_index(cx, T[5], L[2], &T[4])) RLC_ERR(0, 271, 93, 271, 87, 271, 94, fail);
@@ -20365,7 +20481,7 @@ static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[88].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_none();
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[717].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[719].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 271, 23, 271, 23, 271, 23, fail); }
     RLC_DROP(T[2]);
@@ -20457,7 +20573,7 @@ static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     RLC_SET(L[11], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
     if (rl_field(cx, L[8], "path", &T[3])) RLC_ERR(0, 285, 26, 285, 26, 285, 26, fail);
-    if (rl_add(cx, T[3], K[713], &T[2])) RLC_ERR(0, 285, 32, 285, 32, 285, 32, fail);
+    if (rl_add(cx, T[3], K[715], &T[2])) RLC_ERR(0, 285, 32, 285, 32, 285, 32, fail);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[9], "names", &T[5])) RLC_ERR(0, 285, 52, 285, 52, 285, 52, fail);
     T[7] = rl_retain(L[2]);
@@ -20478,7 +20594,7 @@ static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     RLC_DROP(T[0]);
     }
     if (rl_field(cx, L[8], "path", &T[3])) RLC_ERR(0, 286, 22, 286, 22, 286, 22, fail);
-    if (rl_add(cx, T[3], K[713], &T[2])) RLC_ERR(0, 286, 28, 286, 28, 286, 28, fail);
+    if (rl_add(cx, T[3], K[715], &T[2])) RLC_ERR(0, 286, 28, 286, 28, 286, 28, fail);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[9], "names", &T[5])) RLC_ERR(0, 286, 48, 286, 48, 286, 48, fail);
     if (rl_index(cx, T[5], L[2], &T[4])) RLC_ERR(0, 286, 54, 286, 48, 286, 55, fail);
@@ -20496,16 +20612,16 @@ static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     T[1] = rl_retain(L[3]);
     T[2] = rl_map_new();
     T[3] = rl_retain(L[13]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[715].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[717].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_bool(1);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[716].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[718].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[11]);
     rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[88].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[12]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[717].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[719].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 288, 23, 288, 23, 288, 23, fail); }
     RLC_DROP(T[2]);
@@ -20518,16 +20634,16 @@ static int fn185_resolve(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     T[1] = rl_retain(L[3]);
     T[2] = rl_map_new();
     T[3] = rl_retain(L[13]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[715].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[717].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_bool(0);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[716].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[718].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[11]);
     rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[88].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[12]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[717].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[719].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 290, 19, 290, 19, 290, 19, fail); }
     RLC_DROP(T[2]);
@@ -20553,7 +20669,7 @@ done:
     return r;
 }
 
-static int fn186_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn188_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[8];
     rl_value L[12];
     rl_value V[4];
@@ -20679,7 +20795,7 @@ static int fn186_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[2]);
-    T[2] = rl_retain(K[718]);
+    T[2] = rl_retain(K[720]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 313, 27, 313, 27, 313, 27, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -20762,7 +20878,7 @@ static int fn186_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     if (rl_field(cx, L[9], "path", &T[6])) RLC_ERR(0, 321, 38, 321, 38, 321, 38, fail);
     if (rl_add(cx, K[160], T[6], &T[5])) RLC_ERR(0, 321, 35, 321, 35, 321, 35, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 321, 44, 321, 44, 321, 44, fail);
+    if (rl_add(cx, T[5], K[715], &T[4])) RLC_ERR(0, 321, 44, 321, 44, 321, 44, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[10], "names", &T[7])) RLC_ERR(0, 321, 64, 321, 64, 321, 64, fail);
     if (rl_index(cx, T[7], L[11], &T[6])) RLC_ERR(0, 321, 70, 321, 64, 321, 71, fail);
@@ -20789,10 +20905,10 @@ static int fn186_visible_names(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_DROP(V[2]);
     T[0] = rl_map_new();
     T[1] = rl_retain(L[1]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[693].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[695].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[719].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[721].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -20808,7 +20924,7 @@ done:
     return r;
 }
 
-static int fn187_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn189_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[13];
     rl_value L[8];
     rl_scope *E = self->env;
@@ -20848,7 +20964,7 @@ static int fn187_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[1], "line", &T[3])) RLC_ERR(0, 333, 18, 333, 18, 333, 18, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 333, 16, 333, 16, 333, 16, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, T[2], K[706], &T[1])) RLC_ERR(0, 333, 25, 333, 25, 333, 25, fail);
+    if (rl_add(cx, T[2], K[708], &T[1])) RLC_ERR(0, 333, 25, 333, 25, 333, 25, fail);
     RLC_DROP(T[2]);
     if (rl_field(cx, L[1], "col", &T[3])) RLC_ERR(0, 333, 39, 333, 39, 333, 39, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 333, 37, 333, 37, 333, 37, fail); }
@@ -20868,7 +20984,7 @@ static int fn187_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[2], "line", &T[3])) RLC_ERR(0, 337, 19, 337, 19, 337, 19, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 337, 17, 337, 17, 337, 17, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, T[2], K[706], &T[1])) RLC_ERR(0, 337, 26, 337, 26, 337, 26, fail);
+    if (rl_add(cx, T[2], K[708], &T[1])) RLC_ERR(0, 337, 26, 337, 26, 337, 26, fail);
     RLC_DROP(T[2]);
     if (rl_field(cx, L[2], "col", &T[3])) RLC_ERR(0, 337, 40, 337, 40, 337, 40, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 337, 38, 337, 38, 337, 38, fail); }
@@ -20887,7 +21003,7 @@ static int fn187_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[3], "line", &T[3])) RLC_ERR(0, 339, 19, 339, 19, 339, 19, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 339, 17, 339, 17, 339, 17, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, T[2], K[706], &T[1])) RLC_ERR(0, 339, 26, 339, 26, 339, 26, fail);
+    if (rl_add(cx, T[2], K[708], &T[1])) RLC_ERR(0, 339, 26, 339, 26, 339, 26, fail);
     RLC_DROP(T[2]);
     if (rl_field(cx, L[3], "col", &T[3])) RLC_ERR(0, 339, 40, 339, 40, 339, 40, fail);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 339, 38, 339, 38, 339, 38, fail); }
@@ -20904,21 +21020,21 @@ static int fn187_on_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[12]);
     if (rl_call(cx, B[10], 1, &T[11], &T[10])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 340, 28, 340, 28, 340, 28, fail); }
     RLC_DROP(T[11]);
-    if (rl_add(cx, K[720], T[10], &T[9])) RLC_ERR(0, 340, 23, 340, 23, 340, 23, fail);
+    if (rl_add(cx, K[722], T[10], &T[9])) RLC_ERR(0, 340, 23, 340, 23, 340, 23, fail);
     RLC_DROP(T[10]);
-    if (rl_add(cx, T[9], K[706], &T[8])) RLC_ERR(0, 340, 40, 340, 40, 340, 40, fail);
+    if (rl_add(cx, T[9], K[708], &T[8])) RLC_ERR(0, 340, 40, 340, 40, 340, 40, fail);
     RLC_DROP(T[9]);
     if (rl_add(cx, T[8], L[5], &T[7])) RLC_ERR(0, 340, 47, 340, 47, 340, 47, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 340, 51, 340, 51, 340, 51, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 340, 51, 340, 51, 340, 51, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[6], &T[5])) RLC_ERR(0, 340, 58, 340, 58, 340, 58, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 340, 63, 340, 63, 340, 63, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 340, 63, 340, 63, 340, 63, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[7], &T[3])) RLC_ERR(0, 340, 70, 340, 70, 340, 70, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[706], &T[2])) RLC_ERR(0, 340, 75, 340, 75, 340, 75, fail);
+    if (rl_add(cx, T[3], K[708], &T[2])) RLC_ERR(0, 340, 75, 340, 75, 340, 75, fail);
     RLC_DROP(T[3]);
     if (rl_add(cx, T[2], L[4], &T[1])) RLC_ERR(0, 340, 82, 340, 82, 340, 82, fail);
     RLC_DROP(T[2]);
@@ -20937,7 +21053,7 @@ done:
     return r;
 }
 
-static int fn188_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn190_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -20954,8 +21070,8 @@ static int fn188_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv,
     RLC_SET(L[1], rl_retain(argv[1]));
     RLC_SET(L[2], rl_retain(argv[2]));
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[721], L[1], &T[5])) RLC_ERR(0, 343, 21, 343, 21, 343, 21, fail);
-    if (rl_add(cx, T[5], K[722], &T[4])) RLC_ERR(0, 343, 28, 343, 28, 343, 28, fail);
+    if (rl_add(cx, K[723], L[1], &T[5])) RLC_ERR(0, 343, 21, 343, 21, 343, 21, fail);
+    if (rl_add(cx, T[5], K[724], &T[4])) RLC_ERR(0, 343, 28, 343, 28, 343, 28, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[0]);
     T[7] = rl_retain(L[2]);
@@ -20986,7 +21102,7 @@ done:
     return r;
 }
 
-static int fn189_check3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn191_check3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -21007,8 +21123,8 @@ static int fn189_check3(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[3], rl_retain(argv[3]));
     RLC_SET(L[4], rl_retain(argv[4]));
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[721], L[1], &T[5])) RLC_ERR(0, 346, 21, 346, 21, 346, 21, fail);
-    if (rl_add(cx, T[5], K[722], &T[4])) RLC_ERR(0, 346, 28, 346, 28, 346, 28, fail);
+    if (rl_add(cx, K[723], L[1], &T[5])) RLC_ERR(0, 346, 21, 346, 21, 346, 21, fail);
+    if (rl_add(cx, T[5], K[724], &T[4])) RLC_ERR(0, 346, 28, 346, 28, 346, 28, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[0]);
     T[7] = rl_retain(L[2]);
@@ -21039,7 +21155,7 @@ done:
     return r;
 }
 
-static int fn190_fail_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn192_fail_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -21063,9 +21179,9 @@ static int fn190_fail_here(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[8]);
     if (rl_call(cx, B[10], 1, &T[7], &T[6])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 349, 50, 349, 50, 349, 50, fail); }
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[723], T[6], &T[5])) RLC_ERR(0, 349, 45, 349, 45, 349, 45, fail);
+    if (rl_add(cx, K[725], T[6], &T[5])) RLC_ERR(0, 349, 45, 349, 45, 349, 45, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[724], &T[4])) RLC_ERR(0, 349, 70, 349, 70, 349, 70, fail);
+    if (rl_add(cx, T[5], K[726], &T[4])) RLC_ERR(0, 349, 70, 349, 70, 349, 70, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[0]);
     T[7] = rl_retain(L[1]);
@@ -21096,7 +21212,7 @@ done:
     return r;
 }
 
-static int fn191__nonzero_digit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn193__nonzero_digit(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[2];
     rl_value L[2];
     rl_value V[1];
@@ -21135,7 +21251,7 @@ static int fn191__nonzero_digit(rl_ctx *cx, rl_fun *self, int argc, const rl_val
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
-    if (rl_compare(cx, ">=", L[1], K[725], &T[1])) RLC_ERR(0, 358, 14, 358, 14, 358, 14, fail);
+    if (rl_compare(cx, ">=", L[1], K[727], &T[1])) RLC_ERR(0, 358, 14, 358, 14, 358, 14, fail);
     if (rl_cond(cx, T[1], "'and' operand", &c_)) RLC_ERR(0, 358, 14, 358, 14, 358, 14, fail);
     RLC_DROP(T[1]);
     if (!c_) T[0] = rl_bool(0);
@@ -21171,7 +21287,7 @@ done:
     return r;
 }
 
-static int fn192_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn194_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[6];
     rl_scope *E = self->env;
@@ -21250,14 +21366,14 @@ static int fn192_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value
     RLC_DROP(T[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 374, 37, 374, 37, 374, 37, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[726], T[2], &T[1])) RLC_ERR(0, 374, 32, 374, 32, 374, 32, fail);
+    if (rl_add(cx, K[728], T[2], &T[1])) RLC_ERR(0, 374, 32, 374, 32, 374, 32, fail);
     RLC_DROP(T[2]);
-    if (rl_add(cx, T[1], K[727], &T[0])) RLC_ERR(0, 374, 72, 374, 72, 374, 72, fail);
+    if (rl_add(cx, T[1], K[729], &T[0])) RLC_ERR(0, 374, 72, 374, 72, 374, 72, fail);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
-    if (rl_add(cx, K[726], L[2], &T[1])) RLC_ERR(0, 375, 28, 375, 28, 375, 28, fail);
+    if (rl_add(cx, K[728], L[2], &T[1])) RLC_ERR(0, 375, 28, 375, 28, 375, 28, fail);
     if (rl_add(cx, T[1], K[150], &T[0])) RLC_ERR(0, 375, 32, 375, 32, 375, 32, fail);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
@@ -21318,7 +21434,7 @@ static int fn192_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value
     RLC_DROP(T[2]);
     if (!c_) T[1] = rl_bool(0);
     else {
-    if (rl_compare(cx, ">", L[3], K[728], &T[2])) RLC_ERR(0, 379, 58, 379, 58, 379, 58, fail);
+    if (rl_compare(cx, ">", L[3], K[730], &T[2])) RLC_ERR(0, 379, 58, 379, 58, 379, 58, fail);
     if (rl_cond(cx, T[2], "'and' operand", &c_)) RLC_ERR(0, 379, 58, 379, 58, 379, 58, fail);
     T[1] = rl_bool(c_);
     RLC_DROP(T[2]);
@@ -21334,8 +21450,8 @@ static int fn192_number_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
-    if (rl_add(cx, K[729], L[3], &T[1])) RLC_ERR(0, 381, 22, 381, 22, 381, 22, fail);
-    if (rl_add(cx, T[1], K[730], &T[0])) RLC_ERR(0, 381, 31, 381, 31, 381, 31, fail);
+    if (rl_add(cx, K[731], L[3], &T[1])) RLC_ERR(0, 381, 22, 381, 22, 381, 22, fail);
+    if (rl_add(cx, T[1], K[732], &T[0])) RLC_ERR(0, 381, 31, 381, 31, 381, 31, fail);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -21350,7 +21466,7 @@ done:
     return r;
 }
 
-static int fn193_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn195_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -21390,7 +21506,7 @@ static int fn193_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_DROP(T[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 389, 26, 389, 26, 389, 26, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[731], T[2], &T[1])) RLC_ERR(0, 389, 21, 389, 21, 389, 21, fail);
+    if (rl_add(cx, K[733], T[2], &T[1])) RLC_ERR(0, 389, 21, 389, 21, 389, 21, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 389, 49, 389, 49, 389, 49, fail);
     RLC_DROP(T[1]);
@@ -21401,7 +21517,7 @@ static int fn193_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 390, 10, 390, 10, 390, 10, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[0] = rl_retain(K[732]);
+    T[0] = rl_retain(K[734]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
@@ -21409,7 +21525,7 @@ static int fn193_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 392, 10, 392, 10, 392, 10, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[0] = rl_retain(K[733]);
+    T[0] = rl_retain(K[735]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
@@ -21417,7 +21533,7 @@ static int fn193_simple(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 394, 10, 394, 10, 394, 10, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[0] = rl_retain(K[734]);
+    T[0] = rl_retain(K[736]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
@@ -21501,7 +21617,7 @@ done:
     return r;
 }
 
-static int fn194_operand(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn196_operand(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -21529,10 +21645,10 @@ static int fn194_operand(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     if (c_) {
     T[0] = rl_map_new();
     T[1] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[735].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[737].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_neg(cx, rl_int(1LL), &T[1])) RLC_ERR(0, 409, 32, 409, 32, 409, 32, fail);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[736].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[738].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -21558,10 +21674,10 @@ static int fn194_operand(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     T[2] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[21], 1, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 412, 20, 412, 20, 412, 20, fail); }
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[735].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[737].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[3]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[736].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[738].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -21576,7 +21692,7 @@ done:
     return r;
 }
 
-static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn197_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[11];
     rl_value L[17];
     rl_value V[3];
@@ -21655,7 +21771,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (c_) {
     T[1] = rl_retain(L[0]);
     T[2] = rl_retain(L[1]);
-    T[3] = rl_retain(K[742]);
+    T[3] = rl_retain(K[744]);
     if (rl_call(cx, E->slots[38], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[38]); RLC_ERR(0, 426, 26, 426, 26, 426, 26, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
@@ -21665,7 +21781,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     else {
     T[1] = rl_retain(L[0]);
     T[2] = rl_retain(L[1]);
-    T[3] = rl_retain(K[743]);
+    T[3] = rl_retain(K[745]);
     if (rl_call(cx, E->slots[38], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[38]); RLC_ERR(0, 428, 26, 428, 26, 428, 26, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
@@ -21675,7 +21791,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     }
     else {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[5], K[744], &T[4])) RLC_ERR(0, 430, 26, 430, 26, 430, 26, fail);
+    if (rl_add(cx, L[5], K[746], &T[4])) RLC_ERR(0, 430, 26, 430, 26, 430, 26, fail);
     if (rl_add(cx, T[4], L[7], &T[3])) RLC_ERR(0, 430, 34, 430, 34, 430, 34, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 430, 38, 430, 38, 430, 38, fail);
@@ -21692,7 +21808,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[0]);
     if (c_) { fi_330 = 1;
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[5], K[745], &T[4])) RLC_ERR(0, 432, 22, 432, 22, 432, 22, fail);
+    if (rl_add(cx, L[5], K[747], &T[4])) RLC_ERR(0, 432, 22, 432, 22, 432, 22, fail);
     T[7] = rl_retain(L[3]);
     if (rl_field(cx, L[1], "text", &T[8])) RLC_ERR(0, 432, 59, 432, 59, 432, 59, fail);
     if (rl_call(cx, E->slots[14], 2, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[14]); RLC_ERR(0, 432, 53, 432, 53, 432, 53, fail); }
@@ -21703,7 +21819,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 432, 42, 432, 42, 432, 42, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[692], &T[2])) RLC_ERR(0, 432, 67, 432, 67, 432, 67, fail);
+    if (rl_add(cx, T[3], K[694], &T[2])) RLC_ERR(0, 432, 67, 432, 67, 432, 67, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 432, 13, 432, 13, 432, 13, fail); }
     RLC_DROP(T[2]);
@@ -21735,7 +21851,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[0]);
     if (c_) { fi_330 = 1;
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[5], K[744], &T[4])) RLC_ERR(0, 434, 22, 434, 22, 434, 22, fail);
+    if (rl_add(cx, L[5], K[746], &T[4])) RLC_ERR(0, 434, 22, 434, 22, 434, 22, fail);
     T[6] = rl_retain(L[0]);
     T[7] = rl_retain(L[1]);
     if (rl_call(cx, E->slots[41], 2, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[41]); RLC_ERR(0, 434, 38, 434, 38, 434, 38, fail); }
@@ -21809,9 +21925,9 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[10]);
     if (rl_call(cx, B[10], 1, &T[9], &T[8])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 441, 36, 441, 36, 441, 36, fail); }
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[746], T[8], &T[7])) RLC_ERR(0, 441, 31, 441, 31, 441, 31, fail);
+    if (rl_add(cx, K[748], T[8], &T[7])) RLC_ERR(0, 441, 31, 441, 31, 441, 31, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[747], &T[6])) RLC_ERR(0, 441, 50, 441, 50, 441, 50, fail);
+    if (rl_add(cx, T[7], K[749], &T[6])) RLC_ERR(0, 441, 50, 441, 50, 441, 50, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[8], &T[7])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 441, 65, 441, 65, 441, 65, fail); }
@@ -21819,11 +21935,11 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 441, 60, 441, 60, 441, 60, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[748], &T[4])) RLC_ERR(0, 441, 72, 441, 72, 441, 72, fail);
+    if (rl_add(cx, T[5], K[750], &T[4])) RLC_ERR(0, 441, 72, 441, 72, 441, 72, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[5], &T[3])) RLC_ERR(0, 441, 81, 441, 81, 441, 81, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 441, 87, 441, 87, 441, 87, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 441, 87, 441, 87, 441, 87, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 441, 13, 441, 13, 441, 13, fail); }
     RLC_DROP(T[2]);
@@ -21837,7 +21953,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[0]);
     if (c_) { fi_330 = 1;
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[5], K[749], &T[4])) RLC_ERR(0, 443, 22, 443, 22, 443, 22, fail);
+    if (rl_add(cx, L[5], K[751], &T[4])) RLC_ERR(0, 443, 22, 443, 22, 443, 22, fail);
     if (rl_field(cx, L[1], "kids", &T[7])) RLC_ERR(0, 443, 53, 443, 53, 443, 53, fail);
     if (rl_call(cx, B[4], 1, &T[7], &T[6])) { rl_std_boundary(cx, B[4]); RLC_ERR(0, 443, 51, 443, 51, 443, 51, fail); }
     RLC_DROP(T[7]);
@@ -21846,7 +21962,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 443, 42, 443, 42, 443, 42, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 443, 61, 443, 61, 443, 61, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 443, 61, 443, 61, 443, 61, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 443, 13, 443, 13, 443, 13, fail); }
     RLC_DROP(T[2]);
@@ -21875,8 +21991,8 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[750], L[5], &T[5])) RLC_ERR(0, 447, 49, 447, 49, 447, 49, fail);
-    if (rl_add(cx, T[5], K[751], &T[4])) RLC_ERR(0, 447, 55, 447, 55, 447, 55, fail);
+    if (rl_add(cx, K[752], L[5], &T[5])) RLC_ERR(0, 447, 49, 447, 49, 447, 49, fail);
+    if (rl_add(cx, T[5], K[753], &T[4])) RLC_ERR(0, 447, 55, 447, 55, 447, 55, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[11]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 447, 69, 447, 69, 447, 69, fail); }
@@ -21884,7 +22000,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 447, 66, 447, 66, 447, 66, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 447, 73, 447, 73, 447, 73, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 447, 73, 447, 73, 447, 73, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 447, 17, 447, 17, 447, 17, fail); }
     RLC_DROP(T[2]);
@@ -21908,7 +22024,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[0]);
     if (c_) { fi_330 = 1;
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[5], K[752], &T[2])) RLC_ERR(0, 450, 22, 450, 22, 450, 22, fail);
+    if (rl_add(cx, L[5], K[754], &T[2])) RLC_ERR(0, 450, 22, 450, 22, 450, 22, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 450, 13, 450, 13, 450, 13, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -21938,8 +22054,8 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[753], L[5], &T[7])) RLC_ERR(0, 454, 46, 454, 46, 454, 46, fail);
-    if (rl_add(cx, T[7], K[754], &T[6])) RLC_ERR(0, 454, 52, 454, 52, 454, 52, fail);
+    if (rl_add(cx, K[755], L[5], &T[7])) RLC_ERR(0, 454, 46, 454, 46, 454, 46, fail);
+    if (rl_add(cx, T[7], K[756], &T[6])) RLC_ERR(0, 454, 52, 454, 52, 454, 52, fail);
     RLC_DROP(T[7]);
     T[9] = rl_retain(L[3]);
     if (rl_field(cx, L[12], "text", &T[10])) RLC_ERR(0, 454, 95, 454, 95, 454, 95, fail);
@@ -21951,7 +22067,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 454, 75, 454, 75, 454, 75, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[755], &T[4])) RLC_ERR(0, 454, 103, 454, 103, 454, 103, fail);
+    if (rl_add(cx, T[5], K[757], &T[4])) RLC_ERR(0, 454, 103, 454, 103, 454, 103, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[13]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 454, 118, 454, 118, 454, 118, fail); }
@@ -21959,7 +22075,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 454, 115, 454, 115, 454, 115, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 454, 122, 454, 122, 454, 122, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 454, 122, 454, 122, 454, 122, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 454, 17, 454, 17, 454, 17, fail); }
     RLC_DROP(T[2]);
@@ -21994,7 +22110,7 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_SET(L[14], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[14], "expr", &T[4])) RLC_ERR(0, 459, 44, 459, 44, 459, 44, fail);
-    if (rl_add(cx, K[756], T[4], &T[3])) RLC_ERR(0, 459, 41, 459, 41, 459, 41, fail);
+    if (rl_add(cx, K[758], T[4], &T[3])) RLC_ERR(0, 459, 41, 459, 41, 459, 41, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], K[150], &T[2])) RLC_ERR(0, 459, 50, 459, 50, 459, 50, fail);
     RLC_DROP(T[3]);
@@ -22016,15 +22132,15 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_SET(L[15], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[14], "expr", &T[8])) RLC_ERR(0, 461, 39, 461, 39, 461, 39, fail);
-    if (rl_add(cx, K[757], T[8], &T[7])) RLC_ERR(0, 461, 36, 461, 36, 461, 36, fail);
+    if (rl_add(cx, K[759], T[8], &T[7])) RLC_ERR(0, 461, 36, 461, 36, 461, 36, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 461, 45, 461, 45, 461, 45, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 461, 45, 461, 45, 461, 45, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[15], "expr", &T[7])) RLC_ERR(0, 461, 55, 461, 55, 461, 55, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 461, 52, 461, 52, 461, 52, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 461, 61, 461, 61, 461, 61, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 461, 61, 461, 61, 461, 61, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[5], &T[3])) RLC_ERR(0, 461, 69, 461, 69, 461, 69, fail);
     RLC_DROP(T[4]);
@@ -22068,9 +22184,9 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (c_) {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[16], "expr", &T[6])) RLC_ERR(0, 465, 40, 465, 40, 465, 40, fail);
-    if (rl_add(cx, K[759], T[6], &T[5])) RLC_ERR(0, 465, 37, 465, 37, 465, 37, fail);
+    if (rl_add(cx, K[761], T[6], &T[5])) RLC_ERR(0, 465, 37, 465, 37, 465, 37, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 465, 46, 465, 46, 465, 46, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 465, 46, 465, 46, 465, 46, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[5], &T[3])) RLC_ERR(0, 465, 54, 465, 54, 465, 54, fail);
     RLC_DROP(T[4]);
@@ -22086,9 +22202,9 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     else {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[16], "expr", &T[6])) RLC_ERR(0, 467, 40, 467, 40, 467, 40, fail);
-    if (rl_add(cx, K[760], T[6], &T[5])) RLC_ERR(0, 467, 37, 467, 37, 467, 37, fail);
+    if (rl_add(cx, K[762], T[6], &T[5])) RLC_ERR(0, 467, 37, 467, 37, 467, 37, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 467, 46, 467, 46, 467, 46, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 467, 46, 467, 46, 467, 46, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[5], &T[3])) RLC_ERR(0, 467, 54, 467, 54, 467, 54, fail);
     RLC_DROP(T[4]);
@@ -22151,8 +22267,8 @@ static int fn195_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (!fi_330) {
     T[1] = rl_retain(L[3]);
     T[2] = rl_retain(L[1]);
-    if (rl_add(cx, K[761], L[4], &T[4])) RLC_ERR(0, 473, 33, 473, 33, 473, 33, fail);
-    if (rl_add(cx, T[4], K[762], &T[3])) RLC_ERR(0, 473, 37, 473, 37, 473, 37, fail);
+    if (rl_add(cx, K[763], L[4], &T[4])) RLC_ERR(0, 473, 33, 473, 33, 473, 33, fail);
+    if (rl_add(cx, T[4], K[764], &T[3])) RLC_ERR(0, 473, 37, 473, 37, 473, 37, fail);
     RLC_DROP(T[4]);
     if (rl_call(cx, E->slots[11], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[11]); RLC_ERR(0, 473, 20, 473, 20, 473, 20, fail); }
     RLC_DROP(T[3]);
@@ -22179,7 +22295,7 @@ done:
     return r;
 }
 
-static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn198_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[12];
     rl_value L[14];
     rl_value V[2];
@@ -22234,12 +22350,12 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_cond(cx, L[5], "'if' condition", &c_)) RLC_ERR(0, 483, 16, 483, 16, 483, 16, fail);
     if (c_) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[2], K[763], &T[4])) RLC_ERR(0, 484, 30, 484, 30, 484, 30, fail);
+    if (rl_add(cx, L[2], K[765], &T[4])) RLC_ERR(0, 484, 30, 484, 30, 484, 30, fail);
     if (rl_field(cx, L[11], "slot", &T[5])) RLC_ERR(0, 484, 51, 484, 51, 484, 51, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 484, 48, 484, 48, 484, 48, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 484, 57, 484, 57, 484, 57, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 484, 57, 484, 57, 484, 57, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 484, 21, 484, 21, 484, 21, fail); }
     RLC_DROP(T[2]);
@@ -22248,14 +22364,14 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     }
     else {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[764], L[2], &T[5])) RLC_ERR(0, 486, 34, 486, 34, 486, 34, fail);
-    if (rl_add(cx, T[5], K[763], &T[4])) RLC_ERR(0, 486, 40, 486, 40, 486, 40, fail);
+    if (rl_add(cx, K[766], L[2], &T[5])) RLC_ERR(0, 486, 34, 486, 34, 486, 34, fail);
+    if (rl_add(cx, T[5], K[765], &T[4])) RLC_ERR(0, 486, 40, 486, 40, 486, 40, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[11], "slot", &T[5])) RLC_ERR(0, 486, 61, 486, 61, 486, 61, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 486, 58, 486, 58, 486, 58, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 486, 67, 486, 67, 486, 67, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 486, 67, 486, 67, 486, 67, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 486, 21, 486, 21, 486, 21, fail); }
     RLC_DROP(T[2]);
@@ -22269,7 +22385,7 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     }
     else {
     RLC_SET(L[12], rl_unset());
-    T[0] = rl_retain(K[764]);
+    T[0] = rl_retain(K[766]);
     RLC_SET(L[12], T[0]); T[0] = rl_none();
     if (rl_cond(cx, L[5], "'if' condition", &c_)) RLC_ERR(0, 490, 16, 490, 16, 490, 16, fail);
     if (c_) {
@@ -22279,22 +22395,22 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[12], K[765], &T[8])) RLC_ERR(0, 492, 26, 492, 26, 492, 26, fail);
+    if (rl_add(cx, L[12], K[767], &T[8])) RLC_ERR(0, 492, 26, 492, 26, 492, 26, fail);
     if (rl_field(cx, L[11], "slot", &T[9])) RLC_ERR(0, 492, 45, 492, 45, 492, 45, fail);
     if (rl_add(cx, T[8], T[9], &T[7])) RLC_ERR(0, 492, 42, 492, 42, 492, 42, fail);
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[766], &T[6])) RLC_ERR(0, 492, 51, 492, 51, 492, 51, fail);
+    if (rl_add(cx, T[7], K[768], &T[6])) RLC_ERR(0, 492, 51, 492, 51, 492, 51, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[2], &T[5])) RLC_ERR(0, 492, 59, 492, 59, 492, 59, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[763], &T[4])) RLC_ERR(0, 492, 65, 492, 65, 492, 65, fail);
+    if (rl_add(cx, T[5], K[765], &T[4])) RLC_ERR(0, 492, 65, 492, 65, 492, 65, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[11], "slot", &T[5])) RLC_ERR(0, 492, 86, 492, 86, 492, 86, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 492, 83, 492, 83, 492, 83, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 492, 92, 492, 92, 492, 92, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 492, 92, 492, 92, 492, 92, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 492, 17, 492, 17, 492, 17, fail); }
     RLC_DROP(T[2]);
@@ -22314,7 +22430,7 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
-    T[0] = rl_retain(K[764]);
+    T[0] = rl_retain(K[766]);
     RLC_SET(L[7], T[0]); T[0] = rl_none();
     if (rl_cond(cx, L[5], "'if' condition", &c_)) RLC_ERR(0, 497, 8, 497, 8, 497, 8, fail);
     if (c_) {
@@ -22331,7 +22447,7 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (c_) {
     T[1] = rl_retain(L[0]);
     if (rl_add(cx, L[7], L[2], &T[5])) RLC_ERR(0, 500, 22, 500, 22, 500, 22, fail);
-    if (rl_add(cx, T[5], K[763], &T[4])) RLC_ERR(0, 500, 28, 500, 28, 500, 28, fail);
+    if (rl_add(cx, T[5], K[765], &T[4])) RLC_ERR(0, 500, 28, 500, 28, 500, 28, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[0], "cg", &T[6])) RLC_ERR(0, 500, 56, 500, 56, 500, 56, fail);
     if (rl_field(cx, L[1], "text", &T[7])) RLC_ERR(0, 500, 62, 500, 62, 500, 62, fail);
@@ -22341,7 +22457,7 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 500, 46, 500, 46, 500, 46, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 500, 69, 500, 69, 500, 69, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 500, 69, 500, 69, 500, 69, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 500, 13, 500, 13, 500, 13, fail); }
     RLC_DROP(T[2]);
@@ -22388,13 +22504,13 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[9]);
-    T[2] = rl_retain(K[718]);
+    T[2] = rl_retain(K[720]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 508, 15, 508, 15, 508, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     if (rl_field(cx, L[8], "slots", &T[1])) RLC_ERR(0, 509, 17, 509, 17, 509, 17, fail);
-    T[2] = rl_retain(K[718]);
+    T[2] = rl_retain(K[720]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 509, 15, 509, 15, 509, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -22402,13 +22518,13 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     }
     T[1] = rl_retain(L[0]);
     if (rl_add(cx, L[7], E->slots[5], &T[7])) RLC_ERR(0, 510, 18, 510, 18, 510, 18, fail);
-    if (rl_add(cx, T[7], K[767], &T[6])) RLC_ERR(0, 510, 23, 510, 23, 510, 23, fail);
+    if (rl_add(cx, T[7], K[769], &T[6])) RLC_ERR(0, 510, 23, 510, 23, 510, 23, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], E->slots[5], &T[5])) RLC_ERR(0, 510, 62, 510, 62, 510, 62, fail);
     RLC_DROP(T[6]);
     if (rl_method(cx, E->slots[4], "join", "strings, names, \042, \042", &T[7])) RLC_ERR(0, 510, 76, 510, 76, 510, 76, fail);
     T[8] = rl_retain(L[9]);
-    T[9] = rl_retain(K[706]);
+    T[9] = rl_retain(K[708]);
     if (rl_call(cx, T[7], 2, &T[8], &T[6])) { rl_std_boundary(cx, T[7]); RLC_ERR(0, 510, 81, 510, 81, 510, 81, fail); }
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
@@ -22425,10 +22541,10 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[768], E->slots[5], &T[5])) RLC_ERR(0, 511, 51, 511, 51, 511, 51, fail);
+    if (rl_add(cx, K[770], E->slots[5], &T[5])) RLC_ERR(0, 511, 51, 511, 51, 511, 51, fail);
     if (rl_method(cx, E->slots[4], "join", "strings, v.slots, \042, \042", &T[7])) RLC_ERR(0, 511, 65, 511, 65, 511, 65, fail);
     if (rl_field(cx, L[8], "slots", &T[8])) RLC_ERR(0, 511, 72, 511, 72, 511, 72, fail);
-    T[9] = rl_retain(K[706]);
+    T[9] = rl_retain(K[708]);
     if (rl_call(cx, T[7], 2, &T[8], &T[6])) { rl_std_boundary(cx, T[7]); RLC_ERR(0, 511, 70, 511, 70, 511, 70, fail); }
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
@@ -22450,9 +22566,9 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[11]);
     if (rl_field(cx, T[10], "lit", &T[9])) RLC_ERR(0, 512, 61, 512, 61, 512, 61, fail);
     RLC_DROP(T[10]);
-    if (rl_add(cx, K[769], T[9], &T[8])) RLC_ERR(0, 512, 43, 512, 43, 512, 43, fail);
+    if (rl_add(cx, K[771], T[9], &T[8])) RLC_ERR(0, 512, 43, 512, 43, 512, 43, fail);
     RLC_DROP(T[9]);
-    if (rl_add(cx, T[8], K[706], &T[7])) RLC_ERR(0, 512, 66, 512, 66, 512, 66, fail);
+    if (rl_add(cx, T[8], K[708], &T[7])) RLC_ERR(0, 512, 66, 512, 66, 512, 66, fail);
     RLC_DROP(T[8]);
     T[9] = rl_retain(L[10]);
     if (rl_call(cx, B[10], 1, &T[9], &T[8])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 512, 78, 512, 78, 512, 78, fail); }
@@ -22460,7 +22576,7 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[7], T[8], &T[6])) RLC_ERR(0, 512, 73, 512, 73, 512, 73, fail);
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[770], &T[5])) RLC_ERR(0, 512, 84, 512, 84, 512, 84, fail);
+    if (rl_add(cx, T[6], K[772], &T[5])) RLC_ERR(0, 512, 84, 512, 84, 512, 84, fail);
     RLC_DROP(T[6]);
     T[7] = rl_retain(L[0]);
     T[8] = rl_retain(L[1]);
@@ -22474,7 +22590,7 @@ static int fn196_name_value(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 512, 102, 512, 102, 512, 102, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[771], &T[3])) RLC_ERR(0, 512, 132, 512, 132, 512, 132, fail);
+    if (rl_add(cx, T[4], K[773], &T[3])) RLC_ERR(0, 512, 132, 512, 132, 512, 132, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 512, 139, 512, 139, 512, 139, fail);
     RLC_DROP(T[3]);
@@ -22494,7 +22610,7 @@ done:
     return r;
 }
 
-static int fn197_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn199_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[9];
     rl_scope *E = self->env;
@@ -22520,13 +22636,13 @@ static int fn197_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[73].u.o, T[2]);
     RLC_DROP(T[2]);
     T[2] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[772].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[774].u.o, T[2]);
     RLC_DROP(T[2]);
     T[2] = rl_int(0LL);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[773].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[775].u.o, T[2]);
     RLC_DROP(T[2]);
     if (rl_neg(cx, rl_int(1LL), &T[2])) RLC_ERR(0, 520, 50, 520, 50, 520, 50, fail);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[736].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[738].u.o, T[2]);
     RLC_DROP(T[2]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
@@ -22564,13 +22680,13 @@ static int fn197_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     T[4] = rl_retain(L[7]);
     if (rl_call(cx, E->slots[21], 1, &T[4], &T[3])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 525, 36, 525, 36, 525, 36, fail); }
     RLC_DROP(T[4]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[772].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[774].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[0], "nt", &T[3])) RLC_ERR(0, 525, 49, 525, 49, 525, 49, fail);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[773].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[775].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[7]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[736].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[738].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 525, 15, 525, 15, 525, 15, fail); }
     RLC_DROP(T[2]);
@@ -22628,10 +22744,10 @@ static int fn197_binary(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_DROP(T[0]);
     T[0] = rl_map_new();
     if (rl_field(cx, L[8], "dst", &T[1])) RLC_ERR(0, 533, 26, 533, 26, 533, 26, fail);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[735].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[737].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[8], "temp", &T[1])) RLC_ERR(0, 533, 40, 533, 40, 533, 40, fail);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[736].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[738].u.o, T[1]);
     RLC_DROP(T[1]);
     {
     RLC_SET(L[5], T[0]); T[0] = rl_none(); }
@@ -22654,7 +22770,7 @@ done:
     return r;
 }
 
-static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn200_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[9];
     rl_scope *E = self->env;
@@ -22693,7 +22809,7 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_SET(L[7], rl_unset());
     RLC_SET(L[8], rl_unset());
     if (rl_add(cx, K[103], L[4], &T[3])) RLC_ERR(0, 540, 33, 540, 33, 540, 33, fail);
-    if (rl_add(cx, T[3], K[774], &T[2])) RLC_ERR(0, 540, 38, 540, 38, 540, 38, fail);
+    if (rl_add(cx, T[3], K[776], &T[2])) RLC_ERR(0, 540, 38, 540, 38, 540, 38, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[9], 1, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 540, 28, 540, 28, 540, 28, fail); }
     RLC_DROP(T[2]);
@@ -22702,13 +22818,13 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_SET(L[7], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[6])) RLC_ERR(0, 541, 37, 541, 37, 541, 37, fail);
-    if (rl_add(cx, K[775], T[6], &T[5])) RLC_ERR(0, 541, 34, 541, 34, 541, 34, fail);
+    if (rl_add(cx, K[777], T[6], &T[5])) RLC_ERR(0, 541, 34, 541, 34, 541, 34, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 541, 43, 541, 43, 541, 43, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 541, 43, 541, 43, 541, 43, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[7], &T[3])) RLC_ERR(0, 541, 50, 541, 50, 541, 50, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[776], &T[2])) RLC_ERR(0, 541, 57, 541, 57, 541, 57, fail);
+    if (rl_add(cx, T[3], K[778], &T[2])) RLC_ERR(0, 541, 57, 541, 57, 541, 57, fail);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[1], "kids", &T[4])) RLC_ERR(0, 541, 70, 541, 70, 541, 70, fail);
     if (rl_index(cx, T[4], rl_int(0LL), &T[3])) RLC_ERR(0, 541, 75, 541, 70, 541, 76, fail);
@@ -22736,8 +22852,8 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[777], L[2], &T[3])) RLC_ERR(0, 545, 34, 545, 34, 545, 34, fail);
-    if (rl_add(cx, T[3], K[778], &T[2])) RLC_ERR(0, 545, 40, 545, 40, 545, 40, fail);
+    if (rl_add(cx, K[779], L[2], &T[3])) RLC_ERR(0, 545, 34, 545, 34, 545, 34, fail);
+    if (rl_add(cx, T[3], K[780], &T[2])) RLC_ERR(0, 545, 40, 545, 40, 545, 40, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 545, 17, 545, 17, 545, 17, fail); }
     RLC_DROP(T[2]);
@@ -22746,8 +22862,8 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     }
     else {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[779], L[2], &T[3])) RLC_ERR(0, 547, 33, 547, 33, 547, 33, fail);
-    if (rl_add(cx, T[3], K[780], &T[2])) RLC_ERR(0, 547, 39, 547, 39, 547, 39, fail);
+    if (rl_add(cx, K[781], L[2], &T[3])) RLC_ERR(0, 547, 33, 547, 33, 547, 33, fail);
+    if (rl_add(cx, T[3], K[782], &T[2])) RLC_ERR(0, 547, 39, 547, 39, 547, 39, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 547, 17, 547, 17, 547, 17, fail); }
     RLC_DROP(T[2]);
@@ -22755,7 +22871,7 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[764], E->slots[5], &T[2])) RLC_ERR(0, 548, 26, 548, 26, 548, 26, fail);
+    if (rl_add(cx, K[766], E->slots[5], &T[2])) RLC_ERR(0, 548, 26, 548, 26, 548, 26, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 548, 13, 548, 13, 548, 13, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -22770,13 +22886,13 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_SET(L[8], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[8], "expr", &T[6])) RLC_ERR(0, 550, 37, 550, 37, 550, 37, fail);
-    if (rl_add(cx, K[775], T[6], &T[5])) RLC_ERR(0, 550, 34, 550, 34, 550, 34, fail);
+    if (rl_add(cx, K[777], T[6], &T[5])) RLC_ERR(0, 550, 34, 550, 34, 550, 34, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 550, 43, 550, 43, 550, 43, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 550, 43, 550, 43, 550, 43, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[7], &T[3])) RLC_ERR(0, 550, 50, 550, 50, 550, 50, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[776], &T[2])) RLC_ERR(0, 550, 57, 550, 57, 550, 57, fail);
+    if (rl_add(cx, T[3], K[778], &T[2])) RLC_ERR(0, 550, 57, 550, 57, 550, 57, fail);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[1], "kids", &T[4])) RLC_ERR(0, 550, 70, 550, 70, 550, 70, fail);
     if (rl_index(cx, T[4], rl_int(1LL), &T[3])) RLC_ERR(0, 550, 75, 550, 70, 550, 76, fail);
@@ -22787,7 +22903,7 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[2], K[781], &T[2])) RLC_ERR(0, 551, 22, 551, 22, 551, 22, fail);
+    if (rl_add(cx, L[2], K[783], &T[2])) RLC_ERR(0, 551, 22, 551, 22, 551, 22, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 551, 13, 551, 13, 551, 13, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -22879,15 +22995,15 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (c_) { fi_352 = 1;
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[8])) RLC_ERR(0, 559, 40, 559, 40, 559, 40, fail);
-    if (rl_add(cx, K[782], T[8], &T[7])) RLC_ERR(0, 559, 37, 559, 37, 559, 37, fail);
+    if (rl_add(cx, K[784], T[8], &T[7])) RLC_ERR(0, 559, 37, 559, 37, 559, 37, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 559, 46, 559, 46, 559, 46, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 559, 46, 559, 46, 559, 46, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[5], "expr", &T[7])) RLC_ERR(0, 559, 56, 559, 56, 559, 56, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 559, 53, 559, 53, 559, 53, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 559, 62, 559, 62, 559, 62, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 559, 62, 559, 62, 559, 62, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 559, 70, 559, 70, 559, 70, fail);
     RLC_DROP(T[4]);
@@ -22907,19 +23023,19 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (c_) { fi_352 = 1;
     T[1] = rl_retain(L[0]);
     if (rl_index(cx, E->slots[43], L[4], &T[9])) RLC_ERR(0, 561, 24, 561, 19, 561, 25, fail);
-    if (rl_add(cx, T[9], K[783], &T[8])) RLC_ERR(0, 561, 29, 561, 29, 561, 29, fail);
+    if (rl_add(cx, T[9], K[785], &T[8])) RLC_ERR(0, 561, 29, 561, 29, 561, 29, fail);
     RLC_DROP(T[9]);
     if (rl_field(cx, L[3], "expr", &T[9])) RLC_ERR(0, 561, 42, 561, 42, 561, 42, fail);
     if (rl_add(cx, T[8], T[9], &T[7])) RLC_ERR(0, 561, 39, 561, 39, 561, 39, fail);
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 561, 48, 561, 48, 561, 48, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 561, 48, 561, 48, 561, 48, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[5], "expr", &T[7])) RLC_ERR(0, 561, 58, 561, 58, 561, 58, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 561, 55, 561, 55, 561, 55, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 561, 64, 561, 64, 561, 64, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 561, 64, 561, 64, 561, 64, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 561, 72, 561, 72, 561, 72, fail);
     RLC_DROP(T[4]);
@@ -22939,18 +23055,18 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     if (c_) { fi_352 = 1;
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[2], K[784], &T[6])) RLC_ERR(0, 563, 22, 563, 22, 563, 22, fail);
+    if (rl_add(cx, L[2], K[786], &T[6])) RLC_ERR(0, 563, 22, 563, 22, 563, 22, fail);
     if (rl_field(cx, L[3], "expr", &T[7])) RLC_ERR(0, 563, 50, 563, 50, 563, 50, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 563, 47, 563, 47, 563, 47, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 563, 56, 563, 56, 563, 56, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 563, 56, 563, 56, 563, 56, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[5], "expr", &T[5])) RLC_ERR(0, 563, 66, 563, 66, 563, 66, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 563, 63, 563, 63, 563, 63, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[785], &T[2])) RLC_ERR(0, 563, 72, 563, 72, 563, 72, fail);
+    if (rl_add(cx, T[3], K[787], &T[2])) RLC_ERR(0, 563, 72, 563, 72, 563, 72, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 563, 13, 563, 13, 563, 13, fail); }
     RLC_DROP(T[2]);
@@ -22964,18 +23080,18 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     if (c_) { fi_352 = 1;
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[2], K[786], &T[6])) RLC_ERR(0, 565, 22, 565, 22, 565, 22, fail);
+    if (rl_add(cx, L[2], K[788], &T[6])) RLC_ERR(0, 565, 22, 565, 22, 565, 22, fail);
     if (rl_field(cx, L[3], "expr", &T[7])) RLC_ERR(0, 565, 51, 565, 51, 565, 51, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 565, 48, 565, 48, 565, 48, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 565, 57, 565, 57, 565, 57, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 565, 57, 565, 57, 565, 57, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[5], "expr", &T[5])) RLC_ERR(0, 565, 67, 565, 67, 565, 67, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 565, 64, 565, 64, 565, 64, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[785], &T[2])) RLC_ERR(0, 565, 73, 565, 73, 565, 73, fail);
+    if (rl_add(cx, T[3], K[787], &T[2])) RLC_ERR(0, 565, 73, 565, 73, 565, 73, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 565, 13, 565, 13, 565, 13, fail); }
     RLC_DROP(T[2]);
@@ -22999,15 +23115,15 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (c_) { fi_352 = 1;
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[8])) RLC_ERR(0, 567, 35, 567, 35, 567, 35, fail);
-    if (rl_add(cx, K[787], T[8], &T[7])) RLC_ERR(0, 567, 32, 567, 32, 567, 32, fail);
+    if (rl_add(cx, K[789], T[8], &T[7])) RLC_ERR(0, 567, 32, 567, 32, 567, 32, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 567, 41, 567, 41, 567, 41, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 567, 41, 567, 41, 567, 41, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[5], "expr", &T[7])) RLC_ERR(0, 567, 51, 567, 51, 567, 51, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 567, 48, 567, 48, 567, 48, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 567, 57, 567, 57, 567, 57, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 567, 57, 567, 57, 567, 57, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 567, 65, 567, 65, 567, 65, fail);
     RLC_DROP(T[4]);
@@ -23024,8 +23140,8 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[760], L[2], &T[5])) RLC_ERR(0, 569, 37, 569, 37, 569, 37, fail);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 569, 43, 569, 43, 569, 43, fail);
+    if (rl_add(cx, K[762], L[2], &T[5])) RLC_ERR(0, 569, 37, 569, 37, 569, 37, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 569, 43, 569, 43, 569, 43, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 569, 51, 569, 51, 569, 51, fail);
     RLC_DROP(T[4]);
@@ -23042,20 +23158,20 @@ static int fn198_binary_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     }
     if (!fi_352) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[788], L[4], &T[9])) RLC_ERR(0, 571, 39, 571, 39, 571, 39, fail);
-    if (rl_add(cx, T[9], K[789], &T[8])) RLC_ERR(0, 571, 44, 571, 44, 571, 44, fail);
+    if (rl_add(cx, K[790], L[4], &T[9])) RLC_ERR(0, 571, 39, 571, 39, 571, 39, fail);
+    if (rl_add(cx, T[9], K[791], &T[8])) RLC_ERR(0, 571, 44, 571, 44, 571, 44, fail);
     RLC_DROP(T[9]);
     if (rl_field(cx, L[3], "expr", &T[9])) RLC_ERR(0, 571, 56, 571, 56, 571, 56, fail);
     if (rl_add(cx, T[8], T[9], &T[7])) RLC_ERR(0, 571, 53, 571, 53, 571, 53, fail);
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 571, 62, 571, 62, 571, 62, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 571, 62, 571, 62, 571, 62, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[5], "expr", &T[7])) RLC_ERR(0, 571, 72, 571, 72, 571, 72, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 571, 69, 571, 69, 571, 69, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 571, 78, 571, 78, 571, 78, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 571, 78, 571, 78, 571, 78, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 571, 86, 571, 86, 571, 86, fail);
     RLC_DROP(T[4]);
@@ -23080,7 +23196,7 @@ done:
     return r;
 }
 
-static int fn199_src_plain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn201_src_plain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[3];
     rl_value V[1];
@@ -23169,7 +23285,7 @@ done:
     return r;
 }
 
-static int fn200_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn202_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[1];
     rl_value L[3];
     rl_value V[1];
@@ -23199,7 +23315,7 @@ static int fn200_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 589, 14, 589, 14, 589, 14, fail);
     RLC_DROP(T[0]);
     if (c_) { fi_359 = 1;
-    if (rl_add_to(cx, &L[1], K[790], &T[0])) RLC_ERR(0, 590, 19, 590, 19, 590, 19, fail);
+    if (rl_add_to(cx, &L[1], K[792], &T[0])) RLC_ERR(0, 590, 19, 590, 19, 590, 19, fail);
     {
     RLC_SET(L[1], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23209,7 +23325,7 @@ static int fn200_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 591, 19, 591, 19, 591, 19, fail);
     RLC_DROP(T[0]);
     if (c_) { fi_359 = 1;
-    if (rl_add_to(cx, &L[1], K[791], &T[0])) RLC_ERR(0, 592, 19, 592, 19, 592, 19, fail);
+    if (rl_add_to(cx, &L[1], K[793], &T[0])) RLC_ERR(0, 592, 19, 592, 19, 592, 19, fail);
     {
     RLC_SET(L[1], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23220,7 +23336,7 @@ static int fn200_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 593, 19, 593, 19, 593, 19, fail);
     RLC_DROP(T[0]);
     if (c_) { fi_359 = 1;
-    if (rl_add_to(cx, &L[1], K[792], &T[0])) RLC_ERR(0, 594, 19, 594, 19, 594, 19, fail);
+    if (rl_add_to(cx, &L[1], K[794], &T[0])) RLC_ERR(0, 594, 19, 594, 19, 594, 19, fail);
     {
     RLC_SET(L[1], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23231,7 +23347,7 @@ static int fn200_src_quote(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 595, 19, 595, 19, 595, 19, fail);
     RLC_DROP(T[0]);
     if (c_) { fi_359 = 1;
-    if (rl_add_to(cx, &L[1], K[793], &T[0])) RLC_ERR(0, 596, 19, 596, 19, 596, 19, fail);
+    if (rl_add_to(cx, &L[1], K[795], &T[0])) RLC_ERR(0, 596, 19, 596, 19, 596, 19, fail);
     {
     RLC_SET(L[1], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23263,7 +23379,7 @@ done:
     return r;
 }
 
-static int fn201_src_atom_kind(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn203_src_atom_kind(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[11];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -23379,7 +23495,7 @@ done:
     return r;
 }
 
-static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn204_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[8];
     rl_value V[2];
@@ -23495,7 +23611,7 @@ static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 621, 18, 621, 18, 621, 18, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add_to(cx, &L[2], K[706], &T[0])) RLC_ERR(0, 622, 23, 622, 23, 622, 23, fail);
+    if (rl_add_to(cx, &L[2], K[708], &T[0])) RLC_ERR(0, 622, 23, 622, 23, 622, 23, fail);
     {
     RLC_SET(L[2], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23522,7 +23638,7 @@ static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[0]);
     }
     if (rl_add(cx, L[2], L[4], &T[2])) RLC_ERR(0, 626, 19, 626, 19, 626, 19, fail);
-    if (rl_add(cx, T[2], K[794], &T[1])) RLC_ERR(0, 626, 25, 626, 25, 626, 25, fail);
+    if (rl_add(cx, T[2], K[796], &T[1])) RLC_ERR(0, 626, 25, 626, 25, 626, 25, fail);
     RLC_DROP(T[2]);
     if (rl_field(cx, L[0], "kids", &T[6])) RLC_ERR(0, 626, 44, 626, 44, 626, 44, fail);
     if (rl_index(cx, T[6], L[3], &T[5])) RLC_ERR(0, 626, 49, 626, 44, 626, 50, fail);
@@ -23663,7 +23779,7 @@ static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_call(cx, T[2], 1, &T[3], &T[1])) { rl_std_boundary(cx, T[2]); RLC_ERR(0, 636, 37, 636, 37, 636, 37, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    if (rl_add(cx, K[795], T[1], &T[0])) RLC_ERR(0, 636, 27, 636, 27, 636, 27, fail);
+    if (rl_add(cx, K[797], T[1], &T[0])) RLC_ERR(0, 636, 27, 636, 27, 636, 27, fail);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -23766,7 +23882,7 @@ static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 643, 24, 643, 24, 643, 24, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[0] = rl_retain(K[796]);
+    T[0] = rl_retain(K[798]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
     }
@@ -23791,7 +23907,7 @@ static int fn202_src_expr(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 647, 18, 647, 18, 647, 18, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add_to(cx, &L[5], K[797], &T[0])) RLC_ERR(0, 648, 23, 648, 23, 648, 23, fail);
+    if (rl_add_to(cx, &L[5], K[799], &T[0])) RLC_ERR(0, 648, 23, 648, 23, 648, 23, fail);
     {
     RLC_SET(L[5], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23853,7 +23969,7 @@ done:
     return r;
 }
 
-static int fn203_src_atom(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn205_src_atom(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -23897,7 +24013,7 @@ done:
     return r;
 }
 
-static int fn204_src_join(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn206_src_join(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[3];
     rl_value V[1];
@@ -23933,7 +24049,7 @@ static int fn204_src_join(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 665, 14, 665, 14, 665, 14, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add_to(cx, &L[1], K[706], &T[0])) RLC_ERR(0, 666, 19, 666, 19, 666, 19, fail);
+    if (rl_add_to(cx, &L[1], K[708], &T[0])) RLC_ERR(0, 666, 19, 666, 19, 666, 19, fail);
     {
     RLC_SET(L[1], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -23965,7 +24081,7 @@ done:
     return r;
 }
 
-static int fn205_call_inside(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn207_call_inside(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[4];
     rl_value V[1];
@@ -24003,7 +24119,7 @@ static int fn205_call_inside(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     rl_gc_maybe();
     RLC_SET(L[3], rl_unset());
     RLC_SET(L[3], rl_retain(((rl_list *)V[0].u.o)->items[I[0]]));
-    if (rl_add(cx, L[2], K[706], &T[1])) RLC_ERR(0, 673, 15, 673, 15, 673, 15, fail);
+    if (rl_add(cx, L[2], K[708], &T[1])) RLC_ERR(0, 673, 15, 673, 15, 673, 15, fail);
     if (rl_field(cx, L[1], "kids", &T[4])) RLC_ERR(0, 673, 37, 673, 37, 673, 37, fail);
     if (rl_index(cx, T[4], L[3], &T[3])) RLC_ERR(0, 673, 42, 673, 37, 673, 43, fail);
     RLC_DROP(T[4]);
@@ -24034,7 +24150,7 @@ done:
     return r;
 }
 
-static int fn206_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn208_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[10];
     rl_scope *E = self->env;
@@ -24060,13 +24176,13 @@ static int fn206_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[73].u.o, T[2]);
     RLC_DROP(T[2]);
     T[2] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[798].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[800].u.o, T[2]);
     RLC_DROP(T[2]);
     T[2] = rl_int(0LL);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[773].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[775].u.o, T[2]);
     RLC_DROP(T[2]);
     if (rl_neg(cx, rl_int(1LL), &T[2])) RLC_ERR(0, 684, 46, 684, 46, 684, 46, fail);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[736].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[738].u.o, T[2]);
     RLC_DROP(T[2]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
@@ -24102,13 +24218,13 @@ static int fn206_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[73].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[7]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[798].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[800].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[0], "nt", &T[3])) RLC_ERR(0, 689, 44, 689, 44, 689, 44, fail);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[773].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[775].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[7]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[736].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[738].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 689, 15, 689, 15, 689, 15, fail); }
     RLC_DROP(T[2]);
@@ -24216,10 +24332,10 @@ static int fn206_postfix(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     if (rl_field(cx, L[8], "d", &T[2])) RLC_ERR(0, 700, 28, 700, 28, 700, 28, fail);
     if (rl_call(cx, E->slots[21], 1, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 700, 25, 700, 25, 700, 25, fail); }
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[735].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[737].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[8], "temp", &T[1])) RLC_ERR(0, 700, 41, 700, 41, 700, 41, fail);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[736].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[738].u.o, T[1]);
     RLC_DROP(T[1]);
     {
     RLC_SET(L[5], T[0]); T[0] = rl_none(); }
@@ -24242,7 +24358,7 @@ done:
     return r;
 }
 
-static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn209_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[12];
     rl_value L[8];
     rl_scope *E = self->env;
@@ -24304,9 +24420,9 @@ static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_SET(L[6], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[10])) RLC_ERR(0, 712, 43, 712, 43, 712, 43, fail);
-    if (rl_add(cx, K[799], T[10], &T[9])) RLC_ERR(0, 712, 40, 712, 40, 712, 40, fail);
+    if (rl_add(cx, K[801], T[10], &T[9])) RLC_ERR(0, 712, 40, 712, 40, 712, 40, fail);
     RLC_DROP(T[10]);
-    if (rl_add(cx, T[9], K[706], &T[8])) RLC_ERR(0, 712, 49, 712, 49, 712, 49, fail);
+    if (rl_add(cx, T[9], K[708], &T[8])) RLC_ERR(0, 712, 49, 712, 49, 712, 49, fail);
     RLC_DROP(T[9]);
     if (rl_field(cx, L[1], "text", &T[11])) RLC_ERR(0, 712, 68, 712, 68, 712, 68, fail);
     if (rl_call(cx, E->slots[9], 1, &T[11], &T[10])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 712, 66, 712, 66, 712, 66, fail); }
@@ -24316,7 +24432,7 @@ static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[8], T[9], &T[7])) RLC_ERR(0, 712, 56, 712, 56, 712, 56, fail);
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 712, 79, 712, 79, 712, 79, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 712, 79, 712, 79, 712, 79, fail);
     RLC_DROP(T[7]);
     T[9] = rl_retain(L[6]);
     if (rl_call(cx, E->slots[9], 1, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 712, 96, 712, 96, 712, 96, fail); }
@@ -24326,7 +24442,7 @@ static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 712, 86, 712, 86, 712, 86, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 712, 109, 712, 109, 712, 109, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 712, 109, 712, 109, 712, 109, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 712, 120, 712, 120, 712, 120, fail); }
@@ -24346,9 +24462,9 @@ static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     else {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[8])) RLC_ERR(0, 714, 42, 714, 42, 714, 42, fail);
-    if (rl_add(cx, K[800], T[8], &T[7])) RLC_ERR(0, 714, 39, 714, 39, 714, 39, fail);
+    if (rl_add(cx, K[802], T[8], &T[7])) RLC_ERR(0, 714, 39, 714, 39, 714, 39, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 714, 48, 714, 48, 714, 48, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 714, 48, 714, 48, 714, 48, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[1], "text", &T[9])) RLC_ERR(0, 714, 67, 714, 67, 714, 67, fail);
     if (rl_call(cx, E->slots[9], 1, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 714, 65, 714, 65, 714, 65, fail); }
@@ -24358,7 +24474,7 @@ static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 714, 55, 714, 55, 714, 55, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 714, 78, 714, 78, 714, 78, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 714, 78, 714, 78, 714, 78, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 714, 89, 714, 89, 714, 89, fail); }
@@ -24389,15 +24505,15 @@ static int fn207_postfix_op(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_SET(L[7], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[8])) RLC_ERR(0, 717, 39, 717, 39, 717, 39, fail);
-    if (rl_add(cx, K[801], T[8], &T[7])) RLC_ERR(0, 717, 36, 717, 36, 717, 36, fail);
+    if (rl_add(cx, K[803], T[8], &T[7])) RLC_ERR(0, 717, 36, 717, 36, 717, 36, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 717, 45, 717, 45, 717, 45, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 717, 45, 717, 45, 717, 45, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[7], "expr", &T[7])) RLC_ERR(0, 717, 55, 717, 55, 717, 55, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 717, 52, 717, 52, 717, 52, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 717, 61, 717, 61, 717, 61, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 717, 61, 717, 61, 717, 61, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 717, 72, 717, 72, 717, 72, fail); }
@@ -24434,7 +24550,7 @@ done:
     return r;
 }
 
-static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn210_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[11];
     rl_value L[9];
     rl_value V[1];
@@ -24497,7 +24613,7 @@ static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     goto top_379;
     brk_380: ;
     RLC_DROP(V[0]);
-    T[0] = rl_retain(K[718]);
+    T[0] = rl_retain(K[720]);
     RLC_SET(L[6], T[0]); T[0] = rl_none();
     if (rl_compare(cx, ">", L[5], rl_int(0LL), &T[0])) RLC_ERR(0, 725, 13, 725, 13, 725, 13, fail);
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 725, 13, 725, 13, 725, 13, fail);
@@ -24506,7 +24622,7 @@ static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     T[3] = rl_retain(L[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 726, 27, 726, 27, 726, 27, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[802], T[2], &T[1])) RLC_ERR(0, 726, 22, 726, 22, 726, 22, fail);
+    if (rl_add(cx, K[804], T[2], &T[1])) RLC_ERR(0, 726, 22, 726, 22, 726, 22, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 726, 34, 726, 34, 726, 34, fail);
     RLC_DROP(T[1]);
@@ -24515,9 +24631,9 @@ static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_DROP(T[0]);
     }
     if (rl_field(cx, L[3], "expr", &T[8])) RLC_ERR(0, 727, 36, 727, 36, 727, 36, fail);
-    if (rl_add(cx, K[803], T[8], &T[7])) RLC_ERR(0, 727, 28, 727, 28, 727, 28, fail);
+    if (rl_add(cx, K[805], T[8], &T[7])) RLC_ERR(0, 727, 28, 727, 28, 727, 28, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 727, 42, 727, 42, 727, 42, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 727, 42, 727, 42, 727, 42, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[5]);
     if (rl_call(cx, B[10], 1, &T[8], &T[7])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 727, 54, 727, 54, 727, 54, fail); }
@@ -24525,11 +24641,11 @@ static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 727, 49, 727, 49, 727, 49, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 727, 61, 727, 61, 727, 61, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 727, 61, 727, 61, 727, 61, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[6], &T[3])) RLC_ERR(0, 727, 68, 727, 68, 727, 68, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[758], &T[2])) RLC_ERR(0, 727, 75, 727, 75, 727, 75, fail);
+    if (rl_add(cx, T[3], K[760], &T[2])) RLC_ERR(0, 727, 75, 727, 75, 727, 75, fail);
     RLC_DROP(T[3]);
     T[4] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[21], 1, &T[4], &T[3])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 727, 86, 727, 86, 727, 86, fail); }
@@ -24557,18 +24673,18 @@ static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     }
     else {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[721], L[7], &T[10])) RLC_ERR(0, 732, 25, 732, 25, 732, 25, fail);
-    if (rl_add(cx, T[10], K[722], &T[9])) RLC_ERR(0, 732, 29, 732, 29, 732, 29, fail);
+    if (rl_add(cx, K[723], L[7], &T[10])) RLC_ERR(0, 732, 25, 732, 25, 732, 25, fail);
+    if (rl_add(cx, T[10], K[724], &T[9])) RLC_ERR(0, 732, 29, 732, 29, 732, 29, fail);
     RLC_DROP(T[10]);
     if (rl_add(cx, T[9], E->slots[5], &T[8])) RLC_ERR(0, 732, 36, 732, 36, 732, 36, fail);
     RLC_DROP(T[9]);
-    if (rl_add(cx, T[8], K[804], &T[7])) RLC_ERR(0, 732, 41, 732, 41, 732, 41, fail);
+    if (rl_add(cx, T[8], K[806], &T[7])) RLC_ERR(0, 732, 41, 732, 41, 732, 41, fail);
     RLC_DROP(T[8]);
     if (rl_field(cx, L[3], "expr", &T[8])) RLC_ERR(0, 732, 75, 732, 75, 732, 75, fail);
     if (rl_add(cx, T[7], T[8], &T[6])) RLC_ERR(0, 732, 67, 732, 67, 732, 67, fail);
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[711], &T[5])) RLC_ERR(0, 732, 81, 732, 81, 732, 81, fail);
+    if (rl_add(cx, T[6], K[713], &T[5])) RLC_ERR(0, 732, 81, 732, 81, 732, 81, fail);
     RLC_DROP(T[6]);
     T[7] = rl_retain(L[0]);
     T[8] = rl_retain(L[1]);
@@ -24582,7 +24698,7 @@ static int fn208_call(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 732, 89, 732, 89, 732, 89, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[771], &T[3])) RLC_ERR(0, 732, 119, 732, 119, 732, 119, fail);
+    if (rl_add(cx, T[4], K[773], &T[3])) RLC_ERR(0, 732, 119, 732, 119, 732, 119, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 732, 126, 732, 126, 732, 126, fail);
     RLC_DROP(T[3]);
@@ -24603,7 +24719,7 @@ done:
     return r;
 }
 
-static int fn209_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn211_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[5];
     rl_value V[1];
@@ -24671,7 +24787,7 @@ done:
     return r;
 }
 
-static int fn210_run_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn212_run_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[5];
     rl_value V[1];
@@ -24718,15 +24834,15 @@ static int fn210_run_block(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_call(cx, E->slots[30], 2, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 747, 40, 747, 40, 747, 40, fail); }
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[805], T[6], &T[5])) RLC_ERR(0, 747, 29, 747, 29, 747, 29, fail);
+    if (rl_add(cx, K[807], T[6], &T[5])) RLC_ERR(0, 747, 29, 747, 29, 747, 29, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 747, 52, 747, 52, 747, 52, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 747, 52, 747, 52, 747, 52, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[4], "init", &T[5])) RLC_ERR(0, 747, 62, 747, 62, 747, 62, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 747, 59, 747, 59, 747, 59, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 747, 68, 747, 68, 747, 68, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 747, 68, 747, 68, 747, 68, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 747, 13, 747, 13, 747, 13, fail); }
     RLC_DROP(T[2]);
@@ -24760,7 +24876,7 @@ done:
     return r;
 }
 
-static int fn211_hint_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn213_hint_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[8];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -24794,12 +24910,12 @@ static int fn211_hint_check(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[806], L[1], &T[7])) RLC_ERR(0, 753, 42, 753, 42, 753, 42, fail);
-    if (rl_add(cx, T[7], K[789], &T[6])) RLC_ERR(0, 753, 49, 753, 49, 753, 49, fail);
+    if (rl_add(cx, K[808], L[1], &T[7])) RLC_ERR(0, 753, 42, 753, 42, 753, 42, fail);
+    if (rl_add(cx, T[7], K[791], &T[6])) RLC_ERR(0, 753, 49, 753, 49, 753, 49, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[2], &T[5])) RLC_ERR(0, 753, 58, 753, 58, 753, 58, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 753, 66, 753, 66, 753, 66, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 753, 66, 753, 66, 753, 66, fail);
     RLC_DROP(T[5]);
     T[7] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[9], 1, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 753, 83, 753, 83, 753, 83, fail); }
@@ -24829,7 +24945,7 @@ done:
     return r;
 }
 
-static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn214_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[11];
     rl_value L[9];
     rl_scope *E = self->env;
@@ -24927,7 +25043,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_field(cx, L[1], "text", &T[6])) RLC_ERR(0, 767, 57, 767, 57, 767, 57, fail);
     if (rl_add(cx, K[103], T[6], &T[5])) RLC_ERR(0, 767, 54, 767, 54, 767, 54, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[807], &T[4])) RLC_ERR(0, 767, 63, 767, 63, 767, 63, fail);
+    if (rl_add(cx, T[5], K[809], &T[4])) RLC_ERR(0, 767, 63, 767, 63, 767, 63, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[1], "kids", &T[6])) RLC_ERR(0, 767, 79, 767, 79, 767, 79, fail);
     if (rl_index(cx, T[6], rl_int(0LL), &T[5])) RLC_ERR(0, 767, 84, 767, 79, 767, 85, fail);
@@ -24946,9 +25062,9 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_call(cx, E->slots[30], 2, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 768, 40, 768, 40, 768, 40, fail); }
     RLC_DROP(T[10]);
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[805], T[8], &T[7])) RLC_ERR(0, 768, 29, 768, 29, 768, 29, fail);
+    if (rl_add(cx, K[807], T[8], &T[7])) RLC_ERR(0, 768, 29, 768, 29, 768, 29, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 768, 52, 768, 52, 768, 52, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 768, 52, 768, 52, 768, 52, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[6]);
     if (rl_call(cx, E->slots[21], 1, &T[8], &T[7])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 768, 62, 768, 62, 768, 62, fail); }
@@ -24956,7 +25072,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 768, 59, 768, 59, 768, 59, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 768, 66, 768, 66, 768, 66, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 768, 66, 768, 66, 768, 66, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[6]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 768, 77, 768, 77, 768, 77, fail); }
@@ -24964,7 +25080,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 768, 74, 768, 74, 768, 74, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[808], &T[2])) RLC_ERR(0, 768, 81, 768, 81, 768, 81, fail);
+    if (rl_add(cx, T[3], K[810], &T[2])) RLC_ERR(0, 768, 81, 768, 81, 768, 81, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 768, 13, 768, 13, 768, 13, fail); }
     RLC_DROP(T[2]);
@@ -24981,7 +25097,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     if (c_) {
     RLC_SET(L[7], rl_unset());
-    T[0] = rl_retain(K[734]);
+    T[0] = rl_retain(K[736]);
     RLC_SET(L[7], T[0]); T[0] = rl_none();
     if (rl_field(cx, L[1], "kids", &T[3])) RLC_ERR(0, 771, 21, 771, 21, 771, 21, fail);
     if (rl_call(cx, B[4], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[4]); RLC_ERR(0, 771, 19, 771, 19, 771, 19, fail); }
@@ -25017,9 +25133,9 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 772, 41, 772, 41, 772, 41, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[809], T[2], &T[1])) RLC_ERR(0, 772, 36, 772, 36, 772, 36, fail);
+    if (rl_add(cx, K[811], T[2], &T[1])) RLC_ERR(0, 772, 36, 772, 36, 772, 36, fail);
     RLC_DROP(T[2]);
-    if (rl_add(cx, T[1], K[810], &T[0])) RLC_ERR(0, 772, 69, 772, 69, 772, 69, fail);
+    if (rl_add(cx, T[1], K[812], &T[0])) RLC_ERR(0, 772, 69, 772, 69, 772, 69, fail);
     RLC_DROP(T[1]);
     {
     RLC_SET(L[7], T[0]); T[0] = rl_none(); }
@@ -25033,13 +25149,13 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_call(cx, E->slots[30], 2, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 773, 44, 773, 44, 773, 44, fail); }
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[805], T[6], &T[5])) RLC_ERR(0, 773, 33, 773, 33, 773, 33, fail);
+    if (rl_add(cx, K[807], T[6], &T[5])) RLC_ERR(0, 773, 33, 773, 33, 773, 33, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 773, 67, 773, 67, 773, 67, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 773, 67, 773, 67, 773, 67, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[7], &T[3])) RLC_ERR(0, 773, 74, 773, 74, 773, 74, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 773, 78, 773, 78, 773, 78, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 773, 78, 773, 78, 773, 78, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 773, 17, 773, 17, 773, 17, fail); }
     RLC_DROP(T[2]);
@@ -25207,7 +25323,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (c_) {
     T[1] = rl_retain(L[0]);
     T[2] = rl_retain(L[1]);
-    T[3] = rl_retain(K[811]);
+    T[3] = rl_retain(K[813]);
     if (rl_call(cx, E->slots[38], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[38]); RLC_ERR(0, 792, 26, 792, 26, 792, 26, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
@@ -25217,7 +25333,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     else {
     T[1] = rl_retain(L[0]);
     T[2] = rl_retain(L[1]);
-    T[3] = rl_retain(K[812]);
+    T[3] = rl_retain(K[814]);
     if (rl_call(cx, E->slots[38], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[38]); RLC_ERR(0, 794, 26, 794, 26, 794, 26, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
@@ -25243,7 +25359,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (c_) {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[8], "brk", &T[4])) RLC_ERR(0, 798, 37, 798, 37, 798, 37, fail);
-    if (rl_add(cx, K[813], T[4], &T[3])) RLC_ERR(0, 798, 34, 798, 34, 798, 34, fail);
+    if (rl_add(cx, K[815], T[4], &T[3])) RLC_ERR(0, 798, 34, 798, 34, 798, 34, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 798, 42, 798, 42, 798, 42, fail);
     RLC_DROP(T[3]);
@@ -25255,7 +25371,7 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     else {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[8], "cont", &T[4])) RLC_ERR(0, 800, 37, 800, 37, 800, 37, fail);
-    if (rl_add(cx, K[813], T[4], &T[3])) RLC_ERR(0, 800, 34, 800, 34, 800, 34, fail);
+    if (rl_add(cx, K[815], T[4], &T[3])) RLC_ERR(0, 800, 34, 800, 34, 800, 34, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 800, 43, 800, 43, 800, 43, fail);
     RLC_DROP(T[3]);
@@ -25297,8 +25413,8 @@ static int fn212_statement(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (!fi_388) {
     T[1] = rl_retain(L[2]);
     T[2] = rl_retain(L[1]);
-    if (rl_add(cx, K[761], L[3], &T[4])) RLC_ERR(0, 805, 33, 805, 33, 805, 33, fail);
-    if (rl_add(cx, T[4], K[814], &T[3])) RLC_ERR(0, 805, 37, 805, 37, 805, 37, fail);
+    if (rl_add(cx, K[763], L[3], &T[4])) RLC_ERR(0, 805, 33, 805, 33, 805, 33, fail);
+    if (rl_add(cx, T[4], K[816], &T[3])) RLC_ERR(0, 805, 37, 805, 37, 805, 37, fail);
     RLC_DROP(T[4]);
     if (rl_call(cx, E->slots[11], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[11]); RLC_ERR(0, 805, 20, 805, 20, 805, 20, fail); }
     RLC_DROP(T[3]);
@@ -25318,7 +25434,7 @@ done:
     return r;
 }
 
-static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn215_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[13];
     rl_value L[16];
     rl_value V[1];
@@ -25445,7 +25561,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_index(cx, L[5], rl_int(0LL), &T[2])) RLC_ERR(0, 817, 34, 817, 32, 817, 35, fail);
     if (rl_field(cx, T[2], "slot", &T[1])) RLC_ERR(0, 817, 37, 817, 37, 817, 37, fail);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[715].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[717].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[4], "line", &T[1])) RLC_ERR(0, 817, 51, 817, 51, 817, 51, fail);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[75].u.o, T[1]);
@@ -25500,7 +25616,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[9], rl_unset());
     RLC_SET(L[10], rl_unset());
     RLC_SET(L[9], rl_retain(((rl_list *)V[0].u.o)->items[I[0]]));
-    T[0] = rl_retain(K[764]);
+    T[0] = rl_retain(K[766]);
     RLC_SET(L[10], T[0]); T[0] = rl_none();
     if (rl_cond(cx, L[7], "'if' condition", &c_)) RLC_ERR(0, 826, 16, 826, 16, 826, 16, fail);
     if (c_) {
@@ -25522,12 +25638,12 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     }
     else {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[10], K[765], &T[5])) RLC_ERR(0, 831, 30, 831, 30, 831, 30, fail);
+    if (rl_add(cx, L[10], K[767], &T[5])) RLC_ERR(0, 831, 30, 831, 30, 831, 30, fail);
     if (rl_field(cx, L[9], "slot", &T[6])) RLC_ERR(0, 831, 49, 831, 49, 831, 49, fail);
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 831, 46, 831, 46, 831, 46, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[766], &T[3])) RLC_ERR(0, 831, 55, 831, 55, 831, 55, fail);
+    if (rl_add(cx, T[4], K[768], &T[3])) RLC_ERR(0, 831, 55, 831, 55, 831, 55, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 831, 63, 831, 63, 831, 63, fail);
     RLC_DROP(T[3]);
@@ -25544,7 +25660,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_field(cx, L[2], "text", &T[6])) RLC_ERR(0, 832, 54, 832, 54, 832, 54, fail);
     if (rl_add(cx, K[103], T[6], &T[5])) RLC_ERR(0, 832, 46, 832, 46, 832, 46, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[807], &T[4])) RLC_ERR(0, 832, 60, 832, 60, 832, 60, fail);
+    if (rl_add(cx, T[5], K[809], &T[4])) RLC_ERR(0, 832, 60, 832, 60, 832, 60, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[1], "kids", &T[6])) RLC_ERR(0, 832, 76, 832, 76, 832, 76, fail);
     if (rl_index(cx, T[6], rl_int(1LL), &T[5])) RLC_ERR(0, 832, 81, 832, 76, 832, 82, fail);
@@ -25566,7 +25682,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_field(cx, L[2], "text", &T[4])) RLC_ERR(0, 834, 49, 834, 49, 834, 49, fail);
     if (rl_add(cx, K[103], T[4], &T[3])) RLC_ERR(0, 834, 41, 834, 41, 834, 41, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[807], &T[2])) RLC_ERR(0, 834, 55, 834, 55, 834, 55, fail);
+    if (rl_add(cx, T[3], K[809], &T[2])) RLC_ERR(0, 834, 55, 834, 55, 834, 55, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[9], 1, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 834, 36, 834, 36, 834, 36, fail); }
     RLC_DROP(T[2]);
@@ -25575,15 +25691,15 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[11], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[9], "hslot", &T[12])) RLC_ERR(0, 835, 36, 835, 36, 835, 36, fail);
-    if (rl_add(cx, K[721], T[12], &T[11])) RLC_ERR(0, 835, 33, 835, 33, 835, 33, fail);
+    if (rl_add(cx, K[723], T[12], &T[11])) RLC_ERR(0, 835, 33, 835, 33, 835, 33, fail);
     RLC_DROP(T[12]);
-    if (rl_add(cx, T[11], K[815], &T[10])) RLC_ERR(0, 835, 43, 835, 43, 835, 43, fail);
+    if (rl_add(cx, T[11], K[817], &T[10])) RLC_ERR(0, 835, 43, 835, 43, 835, 43, fail);
     RLC_DROP(T[11]);
     if (rl_field(cx, L[9], "hslot", &T[11])) RLC_ERR(0, 835, 96, 835, 96, 835, 96, fail);
     if (rl_add(cx, T[10], T[11], &T[9])) RLC_ERR(0, 835, 93, 835, 93, 835, 93, fail);
     RLC_DROP(T[11]);
     RLC_DROP(T[10]);
-    if (rl_add(cx, T[9], K[816], &T[8])) RLC_ERR(0, 835, 103, 835, 103, 835, 103, fail);
+    if (rl_add(cx, T[9], K[818], &T[8])) RLC_ERR(0, 835, 103, 835, 103, 835, 103, fail);
     RLC_DROP(T[9]);
     T[10] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[21], 1, &T[10], &T[9])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 835, 124, 835, 124, 835, 124, fail); }
@@ -25591,11 +25707,11 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_add(cx, T[8], T[9], &T[7])) RLC_ERR(0, 835, 121, 835, 121, 835, 121, fail);
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 835, 128, 835, 128, 835, 128, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 835, 128, 835, 128, 835, 128, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[11], &T[5])) RLC_ERR(0, 835, 135, 835, 135, 835, 135, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[766], &T[4])) RLC_ERR(0, 835, 142, 835, 142, 835, 142, fail);
+    if (rl_add(cx, T[5], K[768], &T[4])) RLC_ERR(0, 835, 142, 835, 142, 835, 142, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[0]);
     if (rl_field(cx, L[1], "kids", &T[8])) RLC_ERR(0, 835, 166, 835, 166, 835, 166, fail);
@@ -25620,9 +25736,9 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     }
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[9], "slot", &T[9])) RLC_ERR(0, 836, 36, 836, 36, 836, 36, fail);
-    if (rl_add(cx, K[805], T[9], &T[8])) RLC_ERR(0, 836, 33, 836, 33, 836, 33, fail);
+    if (rl_add(cx, K[807], T[9], &T[8])) RLC_ERR(0, 836, 33, 836, 33, 836, 33, fail);
     RLC_DROP(T[9]);
-    if (rl_add(cx, T[8], K[706], &T[7])) RLC_ERR(0, 836, 42, 836, 42, 836, 42, fail);
+    if (rl_add(cx, T[8], K[708], &T[7])) RLC_ERR(0, 836, 42, 836, 42, 836, 42, fail);
     RLC_DROP(T[8]);
     T[9] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[21], 1, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 836, 52, 836, 52, 836, 52, fail); }
@@ -25630,7 +25746,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_add(cx, T[7], T[8], &T[6])) RLC_ERR(0, 836, 49, 836, 49, 836, 49, fail);
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[711], &T[5])) RLC_ERR(0, 836, 56, 836, 56, 836, 56, fail);
+    if (rl_add(cx, T[6], K[713], &T[5])) RLC_ERR(0, 836, 56, 836, 56, 836, 56, fail);
     RLC_DROP(T[6]);
     T[7] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[21], 1, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 836, 67, 836, 67, 836, 67, fail); }
@@ -25638,7 +25754,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 836, 64, 836, 64, 836, 64, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[817], &T[3])) RLC_ERR(0, 836, 71, 836, 71, 836, 71, fail);
+    if (rl_add(cx, T[4], K[819], &T[3])) RLC_ERR(0, 836, 71, 836, 71, 836, 71, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 836, 90, 836, 90, 836, 90, fail);
     RLC_DROP(T[3]);
@@ -25669,7 +25785,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_DROP(T[0]);
     if (c_) {
     RLC_SET(L[12], rl_unset());
-    T[0] = rl_retain(K[764]);
+    T[0] = rl_retain(K[766]);
     RLC_SET(L[12], T[0]); T[0] = rl_none();
     if (rl_cond(cx, L[7], "'if' condition", &c_)) RLC_ERR(0, 843, 16, 843, 16, 843, 16, fail);
     if (c_) {
@@ -25689,13 +25805,13 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_field(cx, L[2], "text", &T[7])) RLC_ERR(0, 846, 47, 846, 47, 846, 47, fail);
     if (rl_add(cx, K[103], T[7], &T[6])) RLC_ERR(0, 846, 39, 846, 39, 846, 39, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[818], &T[5])) RLC_ERR(0, 846, 53, 846, 53, 846, 53, fail);
+    if (rl_add(cx, T[6], K[820], &T[5])) RLC_ERR(0, 846, 53, 846, 53, 846, 53, fail);
     RLC_DROP(T[6]);
     if (rl_field(cx, L[2], "text", &T[6])) RLC_ERR(0, 846, 94, 846, 94, 846, 94, fail);
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 846, 86, 846, 86, 846, 86, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[819], &T[3])) RLC_ERR(0, 846, 100, 846, 100, 846, 100, fail);
+    if (rl_add(cx, T[4], K[821], &T[3])) RLC_ERR(0, 846, 100, 846, 100, 846, 100, fail);
     RLC_DROP(T[4]);
     if (rl_call(cx, E->slots[38], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[38]); RLC_ERR(0, 846, 22, 846, 22, 846, 22, fail); }
     RLC_DROP(T[3]);
@@ -25728,9 +25844,9 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[13], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[13], "expr", &T[8])) RLC_ERR(0, 850, 42, 850, 42, 850, 42, fail);
-    if (rl_add(cx, K[820], T[8], &T[7])) RLC_ERR(0, 850, 39, 850, 39, 850, 39, fail);
+    if (rl_add(cx, K[822], T[8], &T[7])) RLC_ERR(0, 850, 39, 850, 39, 850, 39, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 850, 48, 850, 48, 850, 48, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 850, 48, 850, 48, 850, 48, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[2], "text", &T[9])) RLC_ERR(0, 850, 72, 850, 72, 850, 72, fail);
     if (rl_call(cx, E->slots[9], 1, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 850, 65, 850, 65, 850, 65, fail); }
@@ -25740,7 +25856,7 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 850, 55, 850, 55, 850, 55, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 850, 83, 850, 83, 850, 83, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 850, 83, 850, 83, 850, 83, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 850, 93, 850, 93, 850, 93, fail); }
@@ -25779,15 +25895,15 @@ static int fn213_assign(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv
     RLC_SET(L[15], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[14], "expr", &T[8])) RLC_ERR(0, 854, 43, 854, 43, 854, 43, fail);
-    if (rl_add(cx, K[821], T[8], &T[7])) RLC_ERR(0, 854, 40, 854, 40, 854, 40, fail);
+    if (rl_add(cx, K[823], T[8], &T[7])) RLC_ERR(0, 854, 40, 854, 40, 854, 40, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 854, 49, 854, 49, 854, 49, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 854, 49, 854, 49, 854, 49, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[15], "expr", &T[7])) RLC_ERR(0, 854, 59, 854, 59, 854, 59, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 854, 56, 854, 56, 854, 56, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 854, 65, 854, 65, 854, 65, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 854, 65, 854, 65, 854, 65, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 854, 75, 854, 75, 854, 75, fail); }
@@ -25831,7 +25947,7 @@ done:
     return r;
 }
 
-static int fn214_cond(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn216_cond(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[8];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -25856,9 +25972,9 @@ static int fn214_cond(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     RLC_SET(L[3], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "expr", &T[6])) RLC_ERR(0, 859, 33, 859, 33, 859, 33, fail);
-    if (rl_add(cx, K[775], T[6], &T[5])) RLC_ERR(0, 859, 30, 859, 30, 859, 30, fail);
+    if (rl_add(cx, K[777], T[6], &T[5])) RLC_ERR(0, 859, 30, 859, 30, 859, 30, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 859, 39, 859, 39, 859, 39, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 859, 39, 859, 39, 859, 39, fail);
     RLC_DROP(T[5]);
     T[7] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[9], 1, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 859, 56, 859, 56, 859, 56, fail); }
@@ -25868,7 +25984,7 @@ static int fn214_cond(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 859, 46, 859, 46, 859, 46, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[776], &T[2])) RLC_ERR(0, 859, 67, 859, 67, 859, 67, fail);
+    if (rl_add(cx, T[3], K[778], &T[2])) RLC_ERR(0, 859, 67, 859, 67, 859, 67, fail);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[1]);
     if (rl_call(cx, E->slots[36], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[36]); RLC_ERR(0, 859, 10, 859, 10, 859, 10, fail); }
@@ -25900,7 +26016,7 @@ done:
     return r;
 }
 
-static int fn215_if_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn217_if_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -25955,14 +26071,14 @@ static int fn215_if_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     if (rl_field(cx, L[1], "kids", &T[3])) RLC_ERR(0, 867, 15, 867, 15, 867, 15, fail);
     if (rl_index(cx, T[3], rl_int(0LL), &T[2])) RLC_ERR(0, 867, 20, 867, 15, 867, 21, fail);
     RLC_DROP(T[3]);
-    T[3] = rl_retain(K[822]);
+    T[3] = rl_retain(K[824]);
     if (rl_call(cx, E->slots[64], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[64]); RLC_ERR(0, 867, 9, 867, 9, 867, 9, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[779], E->slots[5], &T[2])) RLC_ERR(0, 868, 25, 868, 25, 868, 25, fail);
+    if (rl_add(cx, K[781], E->slots[5], &T[2])) RLC_ERR(0, 868, 25, 868, 25, 868, 25, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 868, 9, 868, 9, 868, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -25992,7 +26108,7 @@ static int fn215_if_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *arg
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[764], E->slots[5], &T[2])) RLC_ERR(0, 872, 26, 872, 26, 872, 26, fail);
+    if (rl_add(cx, K[766], E->slots[5], &T[2])) RLC_ERR(0, 872, 26, 872, 26, 872, 26, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 872, 13, 872, 13, 872, 13, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -26025,7 +26141,7 @@ done:
     return r;
 }
 
-static int fn216_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn218_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[7];
     rl_scope *E = self->env;
@@ -26043,16 +26159,16 @@ static int fn216_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_SET(L[0], rl_retain(argv[0]));
     RLC_SET(L[1], rl_retain(argv[1]));
     if (rl_field(cx, L[0], "cg", &T[1])) RLC_ERR(0, 881, 24, 881, 24, 881, 24, fail);
-    T[2] = rl_retain(K[823]);
+    T[2] = rl_retain(K[825]);
     if (rl_call(cx, E->slots[16], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 881, 21, 881, 21, 881, 21, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_SET(L[2], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, E->slots[5], K[824], &T[4])) RLC_ERR(0, 882, 17, 882, 17, 882, 17, fail);
+    if (rl_add(cx, E->slots[5], K[826], &T[4])) RLC_ERR(0, 882, 17, 882, 17, 882, 17, fail);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 882, 27, 882, 27, 882, 27, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[825], &T[2])) RLC_ERR(0, 882, 34, 882, 34, 882, 34, fail);
+    if (rl_add(cx, T[3], K[827], &T[2])) RLC_ERR(0, 882, 34, 882, 34, 882, 34, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 882, 9, 882, 9, 882, 9, fail); }
     RLC_DROP(T[2]);
@@ -26074,8 +26190,8 @@ static int fn216_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[826], L[2], &T[4])) RLC_ERR(0, 887, 30, 887, 30, 887, 30, fail);
-    if (rl_add(cx, T[4], K[722], &T[3])) RLC_ERR(0, 887, 37, 887, 37, 887, 37, fail);
+    if (rl_add(cx, K[828], L[2], &T[4])) RLC_ERR(0, 887, 30, 887, 30, 887, 30, fail);
+    if (rl_add(cx, T[4], K[724], &T[3])) RLC_ERR(0, 887, 37, 887, 37, 887, 37, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 887, 44, 887, 44, 887, 44, fail);
     RLC_DROP(T[3]);
@@ -26088,19 +26204,19 @@ static int fn216_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     if (rl_field(cx, L[3], "kids", &T[3])) RLC_ERR(0, 888, 21, 888, 21, 888, 21, fail);
     if (rl_index(cx, T[3], rl_int(0LL), &T[2])) RLC_ERR(0, 888, 26, 888, 21, 888, 27, fail);
     RLC_DROP(T[3]);
-    T[3] = rl_retain(K[822]);
+    T[3] = rl_retain(K[824]);
     if (rl_call(cx, E->slots[64], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[64]); RLC_ERR(0, 888, 13, 888, 13, 888, 13, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[779], E->slots[5], &T[5])) RLC_ERR(0, 889, 29, 889, 29, 889, 29, fail);
+    if (rl_add(cx, K[781], E->slots[5], &T[5])) RLC_ERR(0, 889, 29, 889, 29, 889, 29, fail);
     if (rl_add(cx, T[5], K[65], &T[4])) RLC_ERR(0, 889, 34, 889, 34, 889, 34, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[2], &T[3])) RLC_ERR(0, 889, 40, 889, 40, 889, 40, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[827], &T[2])) RLC_ERR(0, 889, 47, 889, 47, 889, 47, fail);
+    if (rl_add(cx, T[3], K[829], &T[2])) RLC_ERR(0, 889, 47, 889, 47, 889, 47, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 889, 13, 889, 13, 889, 13, fail); }
     RLC_DROP(T[2]);
@@ -26165,8 +26281,8 @@ static int fn216_else_if_chain(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     }
     else {
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[826], L[2], &T[4])) RLC_ERR(0, 901, 34, 901, 34, 901, 34, fail);
-    if (rl_add(cx, T[4], K[722], &T[3])) RLC_ERR(0, 901, 41, 901, 41, 901, 41, fail);
+    if (rl_add(cx, K[828], L[2], &T[4])) RLC_ERR(0, 901, 34, 901, 34, 901, 34, fail);
+    if (rl_add(cx, T[4], K[724], &T[3])) RLC_ERR(0, 901, 41, 901, 41, 901, 41, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 901, 48, 901, 48, 901, 48, fail);
     RLC_DROP(T[3]);
@@ -26213,7 +26329,7 @@ done:
     return r;
 }
 
-static int fn217_release_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn219_release_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[8];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -26244,9 +26360,9 @@ static int fn217_release_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value
     T[7] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[7], &T[6])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 911, 45, 911, 45, 911, 45, fail); }
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[828], T[6], &T[5])) RLC_ERR(0, 911, 40, 911, 40, 911, 40, fail);
+    if (rl_add(cx, K[830], T[6], &T[5])) RLC_ERR(0, 911, 40, 911, 40, 911, 40, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[829], &T[4])) RLC_ERR(0, 911, 49, 911, 49, 911, 49, fail);
+    if (rl_add(cx, T[5], K[831], &T[4])) RLC_ERR(0, 911, 49, 911, 49, 911, 49, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 911, 65, 911, 65, 911, 65, fail); }
@@ -26254,7 +26370,7 @@ static int fn217_release_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 911, 60, 911, 60, 911, 60, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[830], &T[2])) RLC_ERR(0, 911, 69, 911, 69, 911, 69, fail);
+    if (rl_add(cx, T[3], K[832], &T[2])) RLC_ERR(0, 911, 69, 911, 69, 911, 69, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 911, 13, 911, 13, 911, 13, fail); }
     RLC_DROP(T[2]);
@@ -26277,7 +26393,7 @@ done:
     return r;
 }
 
-static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn220_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -26295,25 +26411,25 @@ static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_SET(L[0], rl_retain(argv[0]));
     RLC_SET(L[1], rl_retain(argv[1]));
     if (rl_field(cx, L[0], "cg", &T[1])) RLC_ERR(0, 915, 23, 915, 23, 915, 23, fail);
-    T[2] = rl_retain(K[703]);
+    T[2] = rl_retain(K[705]);
     if (rl_call(cx, E->slots[16], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 915, 20, 915, 20, 915, 20, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_SET(L[2], T[0]); T[0] = rl_none();
     T[0] = rl_map_new();
     if (rl_field(cx, L[0], "cg", &T[2])) RLC_ERR(0, 916, 27, 916, 27, 916, 27, fail);
-    T[3] = rl_retain(K[831]);
+    T[3] = rl_retain(K[833]);
     if (rl_call(cx, E->slots[16], 2, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 916, 24, 916, 24, 916, 24, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[831].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[833].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[0], "cg", &T[2])) RLC_ERR(0, 916, 54, 916, 54, 916, 54, fail);
-    T[3] = rl_retain(K[832]);
+    T[3] = rl_retain(K[834]);
     if (rl_call(cx, E->slots[16], 2, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 916, 51, 916, 51, 916, 51, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[832].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[834].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(L[3], T[0]); T[0] = rl_none();
     if (rl_field(cx, L[0], "ns", &T[0])) RLC_ERR(0, 917, 20, 917, 20, 917, 20, fail);
@@ -26328,7 +26444,7 @@ static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_field(cx, L[1], "kids", &T[3])) RLC_ERR(0, 919, 15, 919, 15, 919, 15, fail);
     if (rl_index(cx, T[3], rl_int(0LL), &T[2])) RLC_ERR(0, 919, 20, 919, 15, 919, 21, fail);
     RLC_DROP(T[3]);
-    T[3] = rl_retain(K[833]);
+    T[3] = rl_retain(K[835]);
     if (rl_call(cx, E->slots[64], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[64]); RLC_ERR(0, 919, 9, 919, 9, 919, 9, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
@@ -26336,7 +26452,7 @@ static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "brk", &T[4])) RLC_ERR(0, 920, 34, 920, 34, 920, 34, fail);
-    if (rl_add(cx, K[834], T[4], &T[3])) RLC_ERR(0, 920, 31, 920, 31, 920, 31, fail);
+    if (rl_add(cx, K[836], T[4], &T[3])) RLC_ERR(0, 920, 31, 920, 31, 920, 31, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 920, 39, 920, 39, 920, 39, fail);
     RLC_DROP(T[3]);
@@ -26345,7 +26461,7 @@ static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    T[2] = rl_retain(K[835]);
+    T[2] = rl_retain(K[837]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 921, 9, 921, 9, 921, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -26396,7 +26512,7 @@ static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[813], L[2], &T[3])) RLC_ERR(0, 928, 22, 928, 22, 928, 22, fail);
+    if (rl_add(cx, K[815], L[2], &T[3])) RLC_ERR(0, 928, 22, 928, 22, 928, 22, fail);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 928, 28, 928, 28, 928, 28, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 928, 9, 928, 9, 928, 9, fail); }
@@ -26405,7 +26521,7 @@ static int fn218_while_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "brk", &T[3])) RLC_ERR(0, 929, 15, 929, 15, 929, 15, fail);
-    if (rl_add(cx, T[3], K[836], &T[2])) RLC_ERR(0, 929, 20, 929, 20, 929, 20, fail);
+    if (rl_add(cx, T[3], K[838], &T[2])) RLC_ERR(0, 929, 20, 929, 20, 929, 20, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 929, 9, 929, 9, 929, 9, fail); }
     RLC_DROP(T[2]);
@@ -26430,7 +26546,7 @@ done:
     return r;
 }
 
-static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn221_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[9];
     rl_scope *E = self->env;
@@ -26452,25 +26568,25 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_SET(L[0], rl_retain(argv[0]));
     RLC_SET(L[1], rl_retain(argv[1]));
     if (rl_field(cx, L[0], "cg", &T[1])) RLC_ERR(0, 933, 23, 933, 23, 933, 23, fail);
-    T[2] = rl_retain(K[703]);
+    T[2] = rl_retain(K[705]);
     if (rl_call(cx, E->slots[16], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 933, 20, 933, 20, 933, 20, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_SET(L[2], T[0]); T[0] = rl_none();
     T[0] = rl_map_new();
     if (rl_field(cx, L[0], "cg", &T[2])) RLC_ERR(0, 934, 27, 934, 27, 934, 27, fail);
-    T[3] = rl_retain(K[831]);
+    T[3] = rl_retain(K[833]);
     if (rl_call(cx, E->slots[16], 2, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 934, 24, 934, 24, 934, 24, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[831].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[833].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[0], "cg", &T[2])) RLC_ERR(0, 934, 54, 934, 54, 934, 54, fail);
-    T[3] = rl_retain(K[832]);
+    T[3] = rl_retain(K[834]);
     if (rl_call(cx, E->slots[16], 2, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[16]); RLC_ERR(0, 934, 51, 934, 51, 934, 51, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[832].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[834].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(L[3], T[0]); T[0] = rl_none();
     if (rl_field(cx, L[0], "nv", &T[0])) RLC_ERR(0, 935, 15, 935, 15, 935, 15, fail);
@@ -26483,7 +26599,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[3] = rl_retain(L[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 937, 27, 937, 27, 937, 27, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[837], T[2], &T[1])) RLC_ERR(0, 937, 22, 937, 22, 937, 22, fail);
+    if (rl_add(cx, K[839], T[2], &T[1])) RLC_ERR(0, 937, 22, 937, 22, 937, 22, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 937, 31, 937, 31, 937, 31, fail);
     RLC_DROP(T[1]);
@@ -26491,7 +26607,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[3] = rl_retain(L[4]);
     if (rl_call(cx, B[10], 1, &T[3], &T[2])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 938, 24, 938, 24, 938, 24, fail); }
     RLC_DROP(T[3]);
-    if (rl_add(cx, K[838], T[2], &T[1])) RLC_ERR(0, 938, 19, 938, 19, 938, 19, fail);
+    if (rl_add(cx, K[840], T[2], &T[1])) RLC_ERR(0, 938, 19, 938, 19, 938, 19, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], K[152], &T[0])) RLC_ERR(0, 938, 28, 938, 28, 938, 28, fail);
     RLC_DROP(T[1]);
@@ -26506,9 +26622,9 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_SET(L[7], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[7], "expr", &T[6])) RLC_ERR(0, 940, 41, 940, 41, 940, 41, fail);
-    if (rl_add(cx, K[839], T[6], &T[5])) RLC_ERR(0, 940, 36, 940, 36, 940, 36, fail);
+    if (rl_add(cx, K[841], T[6], &T[5])) RLC_ERR(0, 940, 36, 940, 36, 940, 36, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[758], &T[4])) RLC_ERR(0, 940, 47, 940, 47, 940, 47, fail);
+    if (rl_add(cx, T[5], K[760], &T[4])) RLC_ERR(0, 940, 47, 940, 47, 940, 47, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[5], &T[3])) RLC_ERR(0, 940, 55, 940, 55, 940, 55, fail);
     RLC_DROP(T[4]);
@@ -26538,7 +26654,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[0], "ns", &T[0])) RLC_ERR(0, 943, 20, 943, 20, 943, 20, fail);
     RLC_SET(L[8], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[6], K[825], &T[2])) RLC_ERR(0, 944, 17, 944, 17, 944, 17, fail);
+    if (rl_add(cx, L[6], K[827], &T[2])) RLC_ERR(0, 944, 17, 944, 17, 944, 17, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 944, 9, 944, 9, 944, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -26550,12 +26666,12 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[721], L[6], &T[7])) RLC_ERR(0, 946, 21, 946, 21, 946, 21, fail);
-    if (rl_add(cx, T[7], K[840], &T[6])) RLC_ERR(0, 946, 26, 946, 26, 946, 26, fail);
+    if (rl_add(cx, K[723], L[6], &T[7])) RLC_ERR(0, 946, 21, 946, 21, 946, 21, fail);
+    if (rl_add(cx, T[7], K[842], &T[6])) RLC_ERR(0, 946, 26, 946, 26, 946, 26, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[5], &T[5])) RLC_ERR(0, 946, 47, 946, 47, 946, 47, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[841], &T[4])) RLC_ERR(0, 946, 55, 946, 55, 946, 55, fail);
+    if (rl_add(cx, T[5], K[843], &T[4])) RLC_ERR(0, 946, 55, 946, 55, 946, 55, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[3], "brk", &T[5])) RLC_ERR(0, 946, 78, 946, 78, 946, 78, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 946, 75, 946, 75, 946, 75, fail);
@@ -26568,7 +26684,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    T[2] = rl_retain(K[835]);
+    T[2] = rl_retain(K[837]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 947, 9, 947, 9, 947, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -26586,19 +26702,19 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[3] = rl_list_new(1);
     T[4] = rl_map_new();
     if (rl_field(cx, L[1], "text", &T[5])) RLC_ERR(0, 949, 39, 949, 39, 949, 39, fail);
-    rl_map_set((rl_map *)T[4].u.o, (rl_str *)K[688].u.o, T[5]);
+    rl_map_set((rl_map *)T[4].u.o, (rl_str *)K[690].u.o, T[5]);
     RLC_DROP(T[5]);
     T[5] = rl_retain(K[54]);
     rl_map_set((rl_map *)T[4].u.o, (rl_str *)K[88].u.o, T[5]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[842], L[5], &T[8])) RLC_ERR(0, 949, 87, 949, 87, 949, 87, fail);
-    if (rl_add(cx, T[8], K[843], &T[7])) RLC_ERR(0, 949, 95, 949, 95, 949, 95, fail);
+    if (rl_add(cx, K[844], L[5], &T[8])) RLC_ERR(0, 949, 87, 949, 87, 949, 87, fail);
+    if (rl_add(cx, T[8], K[845], &T[7])) RLC_ERR(0, 949, 95, 949, 95, 949, 95, fail);
     RLC_DROP(T[8]);
     if (rl_add(cx, T[7], L[6], &T[6])) RLC_ERR(0, 949, 113, 949, 113, 949, 113, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[810], &T[5])) RLC_ERR(0, 949, 118, 949, 118, 949, 118, fail);
+    if (rl_add(cx, T[6], K[812], &T[5])) RLC_ERR(0, 949, 118, 949, 118, 949, 118, fail);
     RLC_DROP(T[6]);
-    rl_map_set((rl_map *)T[4].u.o, (rl_str *)K[844].u.o, T[5]);
+    rl_map_set((rl_map *)T[4].u.o, (rl_str *)K[846].u.o, T[5]);
     RLC_DROP(T[5]);
     rl_list_push((rl_list *)T[3].u.o, T[4]);
     RLC_DROP(T[4]);
@@ -26637,7 +26753,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[845], L[6], &T[3])) RLC_ERR(0, 954, 19, 954, 19, 954, 19, fail);
+    if (rl_add(cx, K[847], L[6], &T[3])) RLC_ERR(0, 954, 19, 954, 19, 954, 19, fail);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 954, 24, 954, 24, 954, 24, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 954, 9, 954, 9, 954, 9, fail); }
@@ -26645,7 +26761,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[813], L[2], &T[3])) RLC_ERR(0, 955, 22, 955, 22, 955, 22, fail);
+    if (rl_add(cx, K[815], L[2], &T[3])) RLC_ERR(0, 955, 22, 955, 22, 955, 22, fail);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 955, 28, 955, 28, 955, 28, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 955, 9, 955, 9, 955, 9, fail); }
@@ -26654,7 +26770,7 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[3], "brk", &T[3])) RLC_ERR(0, 956, 15, 956, 15, 956, 15, fail);
-    if (rl_add(cx, T[3], K[836], &T[2])) RLC_ERR(0, 956, 20, 956, 20, 956, 20, fail);
+    if (rl_add(cx, T[3], K[838], &T[2])) RLC_ERR(0, 956, 20, 956, 20, 956, 20, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 956, 9, 956, 9, 956, 9, fail); }
     RLC_DROP(T[2]);
@@ -26669,8 +26785,8 @@ static int fn219_for_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[846], L[5], &T[3])) RLC_ERR(0, 958, 26, 958, 26, 958, 26, fail);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 958, 34, 958, 34, 958, 34, fail);
+    if (rl_add(cx, K[848], L[5], &T[3])) RLC_ERR(0, 958, 26, 958, 26, 958, 26, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 958, 34, 958, 34, 958, 34, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 958, 9, 958, 9, 958, 9, fail); }
     RLC_DROP(T[2]);
@@ -26687,7 +26803,7 @@ done:
     return r;
 }
 
-static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn222_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[11];
     rl_value L[11];
     rl_scope *E = self->env;
@@ -26749,7 +26865,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[813], L[3], &T[3])) RLC_ERR(0, 969, 22, 969, 22, 969, 22, fail);
+    if (rl_add(cx, K[815], L[3], &T[3])) RLC_ERR(0, 969, 22, 969, 22, 969, 22, fail);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 969, 30, 969, 30, 969, 30, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 969, 9, 969, 9, 969, 9, fail); }
@@ -26770,7 +26886,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[0]);
-    T[2] = rl_retain(K[847]);
+    T[2] = rl_retain(K[849]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 972, 9, 972, 9, 972, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -26797,9 +26913,9 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[5] = rl_retain(L[7]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 976, 37, 976, 37, 976, 37, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[848], T[4], &T[3])) RLC_ERR(0, 976, 32, 976, 32, 976, 32, fail);
+    if (rl_add(cx, K[850], T[4], &T[3])) RLC_ERR(0, 976, 32, 976, 32, 976, 32, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[692], &T[2])) RLC_ERR(0, 976, 41, 976, 41, 976, 41, fail);
+    if (rl_add(cx, T[3], K[694], &T[2])) RLC_ERR(0, 976, 41, 976, 41, 976, 41, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 976, 13, 976, 13, 976, 13, fail); }
     RLC_DROP(T[2]);
@@ -26819,9 +26935,9 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[5] = rl_retain(L[8]);
     if (rl_call(cx, E->slots[21], 1, &T[5], &T[4])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 979, 34, 979, 34, 979, 34, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[849], T[4], &T[3])) RLC_ERR(0, 979, 31, 979, 31, 979, 31, fail);
+    if (rl_add(cx, K[851], T[4], &T[3])) RLC_ERR(0, 979, 31, 979, 31, 979, 31, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 979, 38, 979, 38, 979, 38, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 979, 38, 979, 38, 979, 38, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 979, 9, 979, 9, 979, 9, fail); }
     RLC_DROP(T[2]);
@@ -26838,7 +26954,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[0] = rl_list_new(1);
     T[1] = rl_map_new();
     if (rl_field(cx, L[1], "text", &T[2])) RLC_ERR(0, 982, 27, 982, 27, 982, 27, fail);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[688].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[690].u.o, T[2]);
     RLC_DROP(T[2]);
     T[2] = rl_retain(K[54]);
     rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[88].u.o, T[2]);
@@ -26846,7 +26962,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[3] = rl_retain(L[8]);
     if (rl_call(cx, E->slots[21], 1, &T[3], &T[2])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 982, 51, 982, 51, 982, 51, fail); }
     RLC_DROP(T[3]);
-    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[844].u.o, T[2]);
+    rl_map_set((rl_map *)T[1].u.o, (rl_str *)K[846].u.o, T[2]);
     RLC_DROP(T[2]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
@@ -26884,9 +27000,9 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_call(cx, E->slots[30], 2, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 985, 40, 985, 40, 985, 40, fail); }
     RLC_DROP(T[10]);
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[805], T[8], &T[7])) RLC_ERR(0, 985, 29, 985, 29, 985, 29, fail);
+    if (rl_add(cx, K[807], T[8], &T[7])) RLC_ERR(0, 985, 29, 985, 29, 985, 29, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 985, 52, 985, 52, 985, 52, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 985, 52, 985, 52, 985, 52, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[8]);
     if (rl_call(cx, E->slots[21], 1, &T[8], &T[7])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 985, 62, 985, 62, 985, 62, fail); }
@@ -26894,7 +27010,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 985, 59, 985, 59, 985, 59, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 985, 66, 985, 66, 985, 66, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 985, 66, 985, 66, 985, 66, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 985, 77, 985, 77, 985, 77, fail); }
@@ -26902,7 +27018,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 985, 74, 985, 74, 985, 74, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[808], &T[2])) RLC_ERR(0, 985, 81, 985, 81, 985, 81, fail);
+    if (rl_add(cx, T[3], K[810], &T[2])) RLC_ERR(0, 985, 81, 985, 81, 985, 81, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 985, 13, 985, 13, 985, 13, fail); }
     RLC_DROP(T[2]);
@@ -26914,9 +27030,9 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     T[5] = rl_retain(L[8]);
     if (rl_call(cx, E->slots[21], 1, &T[5], &T[4])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 987, 33, 987, 33, 987, 33, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[846], T[4], &T[3])) RLC_ERR(0, 987, 30, 987, 30, 987, 30, fail);
+    if (rl_add(cx, K[848], T[4], &T[3])) RLC_ERR(0, 987, 30, 987, 30, 987, 30, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 987, 37, 987, 37, 987, 37, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 987, 37, 987, 37, 987, 37, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 987, 13, 987, 13, 987, 13, fail); }
     RLC_DROP(T[2]);
@@ -26943,7 +27059,7 @@ static int fn220_try_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, L[3], K[836], &T[2])) RLC_ERR(0, 991, 20, 991, 20, 991, 20, fail);
+    if (rl_add(cx, L[3], K[838], &T[2])) RLC_ERR(0, 991, 20, 991, 20, 991, 20, fail);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 991, 9, 991, 9, 991, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -26959,7 +27075,7 @@ done:
     return r;
 }
 
-static int fn221_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn223_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[8];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -27010,7 +27126,7 @@ static int fn221_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     }
     T[1] = rl_retain(L[0]);
     T[2] = rl_retain(L[1]);
-    T[3] = rl_retain(K[850]);
+    T[3] = rl_retain(K[852]);
     if (rl_call(cx, E->slots[38], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[38]); RLC_ERR(0, 999, 18, 999, 18, 999, 18, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
@@ -27060,9 +27176,9 @@ static int fn221_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     T[7] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[21], 1, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1005, 31, 1005, 31, 1005, 31, fail); }
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[851], T[6], &T[5])) RLC_ERR(0, 1005, 28, 1005, 28, 1005, 28, fail);
+    if (rl_add(cx, K[853], T[6], &T[5])) RLC_ERR(0, 1005, 28, 1005, 28, 1005, 28, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 1005, 35, 1005, 35, 1005, 35, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 1005, 35, 1005, 35, 1005, 35, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[2]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1005, 46, 1005, 46, 1005, 46, fail); }
@@ -27070,7 +27186,7 @@ static int fn221_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1005, 43, 1005, 43, 1005, 43, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[808], &T[2])) RLC_ERR(0, 1005, 50, 1005, 50, 1005, 50, fail);
+    if (rl_add(cx, T[3], K[810], &T[2])) RLC_ERR(0, 1005, 50, 1005, 50, 1005, 50, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1005, 9, 1005, 9, 1005, 9, fail); }
     RLC_DROP(T[2]);
@@ -27080,7 +27196,7 @@ static int fn221_return_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (rl_set_field(cx, L[0], "nt", T[0])) RLC_ERR(0, 1006, 7, 1006, 7, 1006, 7, fail);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    T[2] = rl_retain(K[852]);
+    T[2] = rl_retain(K[854]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1007, 9, 1007, 9, 1007, 9, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -27096,7 +27212,7 @@ done:
     return r;
 }
 
-static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn224_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[11];
     rl_value L[16];
     rl_value V[2];
@@ -27198,7 +27314,7 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[0]);
     }
     if (rl_field(cx, L[1], "text", &T[1])) RLC_ERR(0, 1020, 21, 1020, 21, 1020, 21, fail);
-    if (rl_add(cx, T[1], K[853], &T[0])) RLC_ERR(0, 1020, 27, 1020, 27, 1020, 27, fail);
+    if (rl_add(cx, T[1], K[855], &T[0])) RLC_ERR(0, 1020, 27, 1020, 27, 1020, 27, fail);
     RLC_DROP(T[1]);
     if (rl_set_field(cx, L[7], "ret_what", T[0])) RLC_ERR(0, 1020, 8, 1020, 8, 1020, 8, fail);
     RLC_DROP(T[0]);
@@ -27230,19 +27346,19 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[7], "outer", &T[1])) RLC_ERR(0, 1028, 23, 1028, 23, 1028, 23, fail);
     T[2] = rl_map_new();
     T[3] = rl_retain(L[13]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[854].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[856].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[13], "cur", &T[3])) RLC_ERR(0, 1028, 50, 1028, 50, 1028, 50, fail);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[696].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[698].u.o, T[3]);
     RLC_DROP(T[3]);
     T[3] = rl_retain(L[8]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[554].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[556].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1028, 19, 1028, 19, 1028, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
-    if (rl_add_to(cx, &L[8], K[855], &T[0])) RLC_ERR(0, 1029, 25, 1029, 25, 1029, 25, fail);
+    if (rl_add_to(cx, &L[8], K[857], &T[0])) RLC_ERR(0, 1029, 25, 1029, 25, 1029, 25, fail);
     {
     RLC_SET(L[8], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -27265,10 +27381,10 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[7], "outer", &T[1])) RLC_ERR(0, 1032, 19, 1032, 19, 1032, 19, fail);
     T[2] = rl_map_new();
     if (rl_field(cx, L[14], "block", &T[3])) RLC_ERR(0, 1032, 36, 1032, 36, 1032, 36, fail);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[854].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[856].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[14], "cur", &T[3])) RLC_ERR(0, 1032, 50, 1032, 50, 1032, 50, fail);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[696].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[698].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[14], "path", &T[5])) RLC_ERR(0, 1032, 76, 1032, 76, 1032, 76, fail);
     T[6] = rl_int(1LL);
@@ -27281,7 +27397,7 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[5]);
     if (rl_add(cx, L[8], T[4], &T[3])) RLC_ERR(0, 1032, 67, 1032, 67, 1032, 67, fail);
     RLC_DROP(T[4]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[554].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[556].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1032, 15, 1032, 15, 1032, 15, fail); }
     RLC_DROP(T[2]);
@@ -27344,13 +27460,13 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[10]);
     if (rl_field(cx, T[9], "lit", &T[8])) RLC_ERR(0, 1038, 45, 1038, 45, 1038, 45, fail);
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[856], T[8], &T[7])) RLC_ERR(0, 1038, 27, 1038, 27, 1038, 27, fail);
+    if (rl_add(cx, K[858], T[8], &T[7])) RLC_ERR(0, 1038, 27, 1038, 27, 1038, 27, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 1038, 50, 1038, 50, 1038, 50, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 1038, 50, 1038, 50, 1038, 50, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[4], &T[5])) RLC_ERR(0, 1038, 57, 1038, 57, 1038, 57, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 1038, 65, 1038, 65, 1038, 65, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 1038, 65, 1038, 65, 1038, 65, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[11]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1038, 77, 1038, 77, 1038, 77, fail); }
@@ -27358,7 +27474,7 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1038, 72, 1038, 72, 1038, 72, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[706], &T[2])) RLC_ERR(0, 1038, 85, 1038, 85, 1038, 85, fail);
+    if (rl_add(cx, T[3], K[708], &T[2])) RLC_ERR(0, 1038, 85, 1038, 85, 1038, 85, fail);
     RLC_DROP(T[3]);
     T[4] = rl_retain(L[0]);
     if (rl_call(cx, E->slots[27], 1, &T[4], &T[3])) { rl_std_boundary(cx, E->slots[27]); RLC_ERR(0, 1038, 102, 1038, 102, 1038, 102, fail); }
@@ -27375,8 +27491,8 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1039, 14, 1039, 14, 1039, 14, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add(cx, K[857], L[12], &T[3])) RLC_ERR(0, 1040, 27, 1040, 27, 1040, 27, fail);
-    if (rl_add(cx, T[3], K[706], &T[2])) RLC_ERR(0, 1040, 31, 1040, 31, 1040, 31, fail);
+    if (rl_add(cx, K[859], L[12], &T[3])) RLC_ERR(0, 1040, 27, 1040, 27, 1040, 27, fail);
+    if (rl_add(cx, T[3], K[708], &T[2])) RLC_ERR(0, 1040, 31, 1040, 31, 1040, 31, fail);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[0], "mod", &T[6])) RLC_ERR(0, 1040, 51, 1040, 51, 1040, 51, fail);
     if (rl_field(cx, T[6], "name", &T[5])) RLC_ERR(0, 1040, 55, 1040, 55, 1040, 55, fail);
@@ -27400,13 +27516,13 @@ static int fn222_fun_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_call(cx, E->slots[30], 2, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 1041, 36, 1041, 36, 1041, 36, fail); }
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[805], T[6], &T[5])) RLC_ERR(0, 1041, 25, 1041, 25, 1041, 25, fail);
+    if (rl_add(cx, K[807], T[6], &T[5])) RLC_ERR(0, 1041, 25, 1041, 25, 1041, 25, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 1041, 48, 1041, 48, 1041, 48, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 1041, 48, 1041, 48, 1041, 48, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[12], &T[3])) RLC_ERR(0, 1041, 55, 1041, 55, 1041, 55, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1041, 59, 1041, 59, 1041, 59, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1041, 59, 1041, 59, 1041, 59, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1041, 9, 1041, 9, 1041, 9, fail); }
     RLC_DROP(T[2]);
@@ -27424,7 +27540,7 @@ done:
     return r;
 }
 
-static int fn223_safe_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn225_safe_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[4];
     rl_value V[1];
@@ -27552,7 +27668,7 @@ done:
     return r;
 }
 
-static int fn224_param_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn226_param_hint(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -27609,7 +27725,7 @@ done:
     return r;
 }
 
-static int fn225_param_default(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn227_param_default(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -27668,7 +27784,7 @@ done:
     return r;
 }
 
-static int fn226_hide_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn228_hide_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[10];
     rl_value V[2];
@@ -27717,17 +27833,17 @@ static int fn226_hide_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     T[1] = rl_retain(L[3]);
     T[2] = rl_map_new();
     T[3] = rl_retain(L[8]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[688].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[690].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[0], "names", &T[4])) RLC_ERR(0, 1078, 41, 1078, 41, 1078, 41, fail);
     if (rl_index(cx, T[4], L[8], &T[3])) RLC_ERR(0, 1078, 47, 1078, 41, 1078, 48, fail);
     RLC_DROP(T[4]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[858].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[860].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_field(cx, L[0], "decls", &T[4])) RLC_ERR(0, 1078, 63, 1078, 63, 1078, 63, fail);
     if (rl_index(cx, T[4], L[8], &T[3])) RLC_ERR(0, 1078, 69, 1078, 63, 1078, 70, fail);
     RLC_DROP(T[4]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[695].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[697].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1078, 15, 1078, 15, 1078, 15, fail); }
     RLC_DROP(T[2]);
@@ -27785,10 +27901,10 @@ static int fn226_hide_from(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     T[0] = rl_map_new();
     T[1] = rl_retain(L[3]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[859].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[861].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[6]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[694].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[696].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(R, T[0]); T[0] = rl_none();
     goto done;
@@ -27804,7 +27920,7 @@ done:
     return r;
 }
 
-static int fn227_show_saved(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn229_show_saved(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[3];
     rl_value V[1];
@@ -27863,7 +27979,7 @@ done:
     return r;
 }
 
-static int fn228_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn230_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -27891,17 +28007,17 @@ static int fn228_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     goto done;
     }
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[860], L[1], &T[7])) RLC_ERR(0, 1099, 41, 1099, 41, 1099, 41, fail);
-    if (rl_add(cx, T[7], K[789], &T[6])) RLC_ERR(0, 1099, 48, 1099, 48, 1099, 48, fail);
+    if (rl_add(cx, K[862], L[1], &T[7])) RLC_ERR(0, 1099, 41, 1099, 41, 1099, 41, fail);
+    if (rl_add(cx, T[7], K[791], &T[6])) RLC_ERR(0, 1099, 48, 1099, 48, 1099, 48, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[2], &T[5])) RLC_ERR(0, 1099, 57, 1099, 57, 1099, 57, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 1099, 65, 1099, 65, 1099, 65, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 1099, 65, 1099, 65, 1099, 65, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, L[3], K[861], &T[9])) RLC_ERR(0, 1099, 88, 1099, 88, 1099, 88, fail);
+    if (rl_add(cx, L[3], K[863], &T[9])) RLC_ERR(0, 1099, 88, 1099, 88, 1099, 88, fail);
     if (rl_add(cx, T[9], L[4], &T[8])) RLC_ERR(0, 1099, 106, 1099, 106, 1099, 106, fail);
     RLC_DROP(T[9]);
-    if (rl_add(cx, T[8], K[807], &T[7])) RLC_ERR(0, 1099, 114, 1099, 114, 1099, 114, fail);
+    if (rl_add(cx, T[8], K[809], &T[7])) RLC_ERR(0, 1099, 114, 1099, 114, 1099, 114, fail);
     RLC_DROP(T[8]);
     if (rl_call(cx, E->slots[9], 1, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 1099, 82, 1099, 82, 1099, 82, fail); }
     RLC_DROP(T[7]);
@@ -27910,7 +28026,7 @@ static int fn228_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1099, 72, 1099, 72, 1099, 72, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[862], &T[2])) RLC_ERR(0, 1099, 133, 1099, 133, 1099, 133, fail);
+    if (rl_add(cx, T[3], K[864], &T[2])) RLC_ERR(0, 1099, 133, 1099, 133, 1099, 133, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1099, 9, 1099, 9, 1099, 9, fail); }
     RLC_DROP(T[2]);
@@ -27918,7 +28034,7 @@ static int fn228_check_arg(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_DROP(T[0]);
     T[0] = rl_bool(1);
     if (rl_field(cx, L[0], "used", &T[1])) RLC_ERR(0, 1100, 7, 1100, 7, 1100, 7, fail);
-    if (rl_set_index(cx, T[1], K[575], T[0])) RLC_ERR(0, 1100, 12, 1100, 7, 1100, 13, fail);
+    if (rl_set_index(cx, T[1], K[577], T[0])) RLC_ERR(0, 1100, 12, 1100, 7, 1100, 13, fail);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     goto done;
@@ -27932,7 +28048,7 @@ done:
     return r;
 }
 
-static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn231_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[6];
     rl_scope *E = self->env;
@@ -27954,23 +28070,23 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_SET(L[3], rl_retain(argv[3]));
     T[0] = rl_bool(1);
     if (rl_field(cx, L[0], "used", &T[1])) RLC_ERR(0, 1106, 7, 1106, 7, 1106, 7, fail);
-    if (rl_set_index(cx, T[1], K[575], T[0])) RLC_ERR(0, 1106, 12, 1106, 7, 1106, 13, fail);
+    if (rl_set_index(cx, T[1], K[577], T[0])) RLC_ERR(0, 1106, 12, 1106, 7, 1106, 13, fail);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
-    if (rl_add(cx, L[1], K[863], &T[0])) RLC_ERR(0, 1107, 20, 1107, 20, 1107, 20, fail);
+    if (rl_add(cx, L[1], K[865], &T[0])) RLC_ERR(0, 1107, 20, 1107, 20, 1107, 20, fail);
     RLC_SET(L[4], T[0]); T[0] = rl_none();
     T[0] = rl_bool(rl_equal(L[2], rl_int(0LL)));
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1108, 14, 1108, 14, 1108, 14, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add(cx, L[4], K[864], &T[2])) RLC_ERR(0, 1109, 19, 1109, 19, 1109, 19, fail);
+    if (rl_add(cx, L[4], K[866], &T[2])) RLC_ERR(0, 1109, 19, 1109, 19, 1109, 19, fail);
     T[4] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[4], &T[3])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1109, 37, 1109, 37, 1109, 37, fail); }
     RLC_DROP(T[4]);
     if (rl_add(cx, T[2], T[3], &T[1])) RLC_ERR(0, 1109, 32, 1109, 32, 1109, 32, fail);
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    if (rl_add(cx, T[1], K[865], &T[0])) RLC_ERR(0, 1109, 44, 1109, 44, 1109, 44, fail);
+    if (rl_add(cx, T[1], K[867], &T[0])) RLC_ERR(0, 1109, 44, 1109, 44, 1109, 44, fail);
     RLC_DROP(T[1]);
     {
     RLC_SET(L[4], T[0]); T[0] = rl_none(); }
@@ -27979,7 +28095,7 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1110, 17, 1110, 17, 1110, 17, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    if (rl_add_to(cx, &L[4], K[866], &T[0])) RLC_ERR(0, 1111, 23, 1111, 23, 1111, 23, fail);
+    if (rl_add_to(cx, &L[4], K[868], &T[0])) RLC_ERR(0, 1111, 23, 1111, 23, 1111, 23, fail);
     {
     RLC_SET(L[4], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
@@ -27991,7 +28107,7 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[5]);
     if (rl_add(cx, L[4], T[4], &T[3])) RLC_ERR(0, 1113, 19, 1113, 19, 1113, 19, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[867], &T[2])) RLC_ERR(0, 1113, 32, 1113, 32, 1113, 32, fail);
+    if (rl_add(cx, T[3], K[869], &T[2])) RLC_ERR(0, 1113, 32, 1113, 32, 1113, 32, fail);
     RLC_DROP(T[3]);
     T[4] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[4], &T[3])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1113, 46, 1113, 46, 1113, 46, fail); }
@@ -27999,20 +28115,20 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[2], T[3], &T[1])) RLC_ERR(0, 1113, 41, 1113, 41, 1113, 41, fail);
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    if (rl_add(cx, T[1], K[868], &T[0])) RLC_ERR(0, 1113, 53, 1113, 53, 1113, 53, fail);
+    if (rl_add(cx, T[1], K[870], &T[0])) RLC_ERR(0, 1113, 53, 1113, 53, 1113, 53, fail);
     RLC_DROP(T[1]);
     {
     RLC_SET(L[4], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
     }
-    if (rl_add_to(cx, &L[4], K[869], &T[0])) RLC_ERR(0, 1114, 15, 1114, 15, 1114, 15, fail);
+    if (rl_add_to(cx, &L[4], K[871], &T[0])) RLC_ERR(0, 1114, 15, 1114, 15, 1114, 15, fail);
     {
     RLC_SET(L[4], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
     T[2] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[2], &T[1])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1115, 31, 1115, 31, 1115, 31, fail); }
     RLC_DROP(T[2]);
-    if (rl_add(cx, K[870], T[1], &T[0])) RLC_ERR(0, 1115, 26, 1115, 26, 1115, 26, fail);
+    if (rl_add(cx, K[872], T[1], &T[0])) RLC_ERR(0, 1115, 26, 1115, 26, 1115, 26, fail);
     RLC_DROP(T[1]);
     RLC_SET(L[5], T[0]); T[0] = rl_none();
     if (rl_compare(cx, ">", L[2], rl_int(0LL), &T[0])) RLC_ERR(0, 1116, 14, 1116, 14, 1116, 14, fail);
@@ -28022,9 +28138,9 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     T[4] = rl_retain(L[2]);
     if (rl_call(cx, B[10], 1, &T[4], &T[3])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1117, 31, 1117, 31, 1117, 31, fail); }
     RLC_DROP(T[4]);
-    if (rl_add(cx, K[871], T[3], &T[2])) RLC_ERR(0, 1117, 26, 1117, 26, 1117, 26, fail);
+    if (rl_add(cx, K[873], T[3], &T[2])) RLC_ERR(0, 1117, 26, 1117, 26, 1117, 26, fail);
     RLC_DROP(T[3]);
-    if (rl_add(cx, T[2], K[872], &T[1])) RLC_ERR(0, 1117, 39, 1117, 39, 1117, 39, fail);
+    if (rl_add(cx, T[2], K[874], &T[1])) RLC_ERR(0, 1117, 39, 1117, 39, 1117, 39, fail);
     RLC_DROP(T[2]);
     if (rl_add(cx, T[1], L[5], &T[0])) RLC_ERR(0, 1117, 48, 1117, 48, 1117, 48, fail);
     RLC_DROP(T[1]);
@@ -28033,12 +28149,12 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[721], L[5], &T[8])) RLC_ERR(0, 1118, 21, 1118, 21, 1118, 21, fail);
-    if (rl_add(cx, T[8], K[722], &T[7])) RLC_ERR(0, 1118, 28, 1118, 28, 1118, 28, fail);
+    if (rl_add(cx, K[723], L[5], &T[8])) RLC_ERR(0, 1118, 21, 1118, 21, 1118, 21, fail);
+    if (rl_add(cx, T[8], K[724], &T[7])) RLC_ERR(0, 1118, 28, 1118, 28, 1118, 28, fail);
     RLC_DROP(T[8]);
     if (rl_add(cx, T[7], E->slots[5], &T[6])) RLC_ERR(0, 1118, 35, 1118, 35, 1118, 35, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[873], &T[5])) RLC_ERR(0, 1118, 40, 1118, 40, 1118, 40, fail);
+    if (rl_add(cx, T[6], K[875], &T[5])) RLC_ERR(0, 1118, 40, 1118, 40, 1118, 40, fail);
     RLC_DROP(T[6]);
     T[8] = rl_retain(L[4]);
     if (rl_call(cx, E->slots[9], 1, &T[8], &T[7])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 1118, 68, 1118, 68, 1118, 68, fail); }
@@ -28048,7 +28164,7 @@ static int fn229_arity_fail(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 1118, 58, 1118, 58, 1118, 58, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[874], &T[3])) RLC_ERR(0, 1118, 78, 1118, 78, 1118, 78, fail);
+    if (rl_add(cx, T[4], K[876], &T[3])) RLC_ERR(0, 1118, 78, 1118, 78, 1118, 78, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 1118, 103, 1118, 103, 1118, 103, fail);
     RLC_DROP(T[3]);
@@ -28067,7 +28183,7 @@ done:
     return r;
 }
 
-static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn232_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[24];
     rl_value V[6];
@@ -28154,7 +28270,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[1] = rl_retain(L[7]);
     T[2] = rl_map_new();
     if (rl_field(cx, L[12], "text", &T[3])) RLC_ERR(0, 1134, 32, 1134, 32, 1134, 32, fail);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[688].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[690].u.o, T[3]);
     RLC_DROP(T[3]);
     T[4] = rl_retain(L[12]);
     if (rl_call(cx, E->slots[74], 1, &T[4], &T[3])) { rl_std_boundary(cx, E->slots[74]); RLC_ERR(0, 1134, 55, 1134, 55, 1134, 55, fail); }
@@ -28164,11 +28280,11 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1134, 89, 1134, 89, 1134, 89, fail); }
     RLC_DROP(T[6]);
-    if (rl_add(cx, K[875], T[5], &T[4])) RLC_ERR(0, 1134, 84, 1134, 84, 1134, 84, fail);
+    if (rl_add(cx, K[877], T[5], &T[4])) RLC_ERR(0, 1134, 84, 1134, 84, 1134, 84, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[810], &T[3])) RLC_ERR(0, 1134, 93, 1134, 93, 1134, 93, fail);
+    if (rl_add(cx, T[4], K[812], &T[3])) RLC_ERR(0, 1134, 93, 1134, 93, 1134, 93, fail);
     RLC_DROP(T[4]);
-    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[844].u.o, T[3]);
+    rl_map_set((rl_map *)T[2].u.o, (rl_str *)K[846].u.o, T[3]);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1134, 15, 1134, 15, 1134, 15, fail); }
     RLC_DROP(T[2]);
@@ -28231,7 +28347,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1143, 55, 1143, 55, 1143, 55, fail); }
     RLC_DROP(T[6]);
-    if (rl_add(cx, K[876], T[5], &T[4])) RLC_ERR(0, 1143, 50, 1143, 50, 1143, 50, fail);
+    if (rl_add(cx, K[878], T[5], &T[4])) RLC_ERR(0, 1143, 50, 1143, 50, 1143, 50, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], K[152], &T[3])) RLC_ERR(0, 1143, 59, 1143, 59, 1143, 59, fail);
     RLC_DROP(T[4]);
@@ -28265,15 +28381,15 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_call(cx, E->slots[30], 2, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 1146, 44, 1146, 44, 1146, 44, fail); }
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[805], T[6], &T[5])) RLC_ERR(0, 1146, 33, 1146, 33, 1146, 33, fail);
+    if (rl_add(cx, K[807], T[6], &T[5])) RLC_ERR(0, 1146, 33, 1146, 33, 1146, 33, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 1146, 56, 1146, 56, 1146, 56, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 1146, 56, 1146, 56, 1146, 56, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[14], "init", &T[5])) RLC_ERR(0, 1146, 66, 1146, 66, 1146, 66, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1146, 63, 1146, 63, 1146, 63, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1146, 72, 1146, 72, 1146, 72, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1146, 72, 1146, 72, 1146, 72, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1146, 17, 1146, 17, 1146, 17, fail); }
     RLC_DROP(T[2]);
@@ -28337,7 +28453,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1157, 47, 1157, 47, 1157, 47, fail); }
     RLC_DROP(T[6]);
-    if (rl_add(cx, K[876], T[5], &T[4])) RLC_ERR(0, 1157, 42, 1157, 42, 1157, 42, fail);
+    if (rl_add(cx, K[878], T[5], &T[4])) RLC_ERR(0, 1157, 42, 1157, 42, 1157, 42, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], K[152], &T[3])) RLC_ERR(0, 1157, 51, 1157, 51, 1157, 51, fail);
     RLC_DROP(T[4]);
@@ -28351,8 +28467,8 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[805], L[18], &T[5])) RLC_ERR(0, 1158, 37, 1158, 37, 1158, 37, fail);
-    if (rl_add(cx, T[5], K[877], &T[4])) RLC_ERR(0, 1158, 44, 1158, 44, 1158, 44, fail);
+    if (rl_add(cx, K[807], L[18], &T[5])) RLC_ERR(0, 1158, 37, 1158, 37, 1158, 37, fail);
+    if (rl_add(cx, T[5], K[879], &T[4])) RLC_ERR(0, 1158, 44, 1158, 44, 1158, 44, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1158, 71, 1158, 71, 1158, 71, fail); }
@@ -28360,7 +28476,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1158, 66, 1158, 66, 1158, 66, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[878], &T[2])) RLC_ERR(0, 1158, 75, 1158, 75, 1158, 75, fail);
+    if (rl_add(cx, T[3], K[880], &T[2])) RLC_ERR(0, 1158, 75, 1158, 75, 1158, 75, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1158, 21, 1158, 21, 1158, 21, fail); }
     RLC_DROP(T[2]);
@@ -28382,9 +28498,9 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1161, 45, 1161, 45, 1161, 45, fail); }
     RLC_DROP(T[6]);
-    if (rl_add(cx, K[879], T[5], &T[4])) RLC_ERR(0, 1161, 40, 1161, 40, 1161, 40, fail);
+    if (rl_add(cx, K[881], T[5], &T[4])) RLC_ERR(0, 1161, 40, 1161, 40, 1161, 40, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[722], &T[3])) RLC_ERR(0, 1161, 49, 1161, 49, 1161, 49, fail);
+    if (rl_add(cx, T[4], K[724], &T[3])) RLC_ERR(0, 1161, 49, 1161, 49, 1161, 49, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1161, 56, 1161, 56, 1161, 56, fail);
     RLC_DROP(T[3]);
@@ -28397,7 +28513,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1162, 47, 1162, 47, 1162, 47, fail); }
     RLC_DROP(T[6]);
-    if (rl_add(cx, K[876], T[5], &T[4])) RLC_ERR(0, 1162, 42, 1162, 42, 1162, 42, fail);
+    if (rl_add(cx, K[878], T[5], &T[4])) RLC_ERR(0, 1162, 42, 1162, 42, 1162, 42, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], K[152], &T[3])) RLC_ERR(0, 1162, 51, 1162, 51, 1162, 51, fail);
     RLC_DROP(T[4]);
@@ -28411,8 +28527,8 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[805], L[18], &T[5])) RLC_ERR(0, 1163, 37, 1163, 37, 1163, 37, fail);
-    if (rl_add(cx, T[5], K[877], &T[4])) RLC_ERR(0, 1163, 44, 1163, 44, 1163, 44, fail);
+    if (rl_add(cx, K[807], L[18], &T[5])) RLC_ERR(0, 1163, 37, 1163, 37, 1163, 37, fail);
+    if (rl_add(cx, T[5], K[879], &T[4])) RLC_ERR(0, 1163, 44, 1163, 44, 1163, 44, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1163, 71, 1163, 71, 1163, 71, fail); }
@@ -28420,14 +28536,14 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1163, 66, 1163, 66, 1163, 66, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[878], &T[2])) RLC_ERR(0, 1163, 75, 1163, 75, 1163, 75, fail);
+    if (rl_add(cx, T[3], K[880], &T[2])) RLC_ERR(0, 1163, 75, 1163, 75, 1163, 75, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1163, 21, 1163, 21, 1163, 21, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, E->slots[6], K[880], &T[3])) RLC_ERR(0, 1164, 29, 1164, 29, 1164, 29, fail);
+    if (rl_add(cx, E->slots[6], K[882], &T[3])) RLC_ERR(0, 1164, 29, 1164, 29, 1164, 29, fail);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1164, 40, 1164, 40, 1164, 40, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1164, 21, 1164, 21, 1164, 21, fail); }
@@ -28456,13 +28572,13 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_call(cx, E->slots[21], 1, &T[4], &T[3])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1168, 40, 1168, 40, 1168, 40, fail); }
     RLC_DROP(T[4]);
     if (rl_field(cx, L[0], "name", &T[7])) RLC_ERR(0, 1168, 47, 1168, 47, 1168, 47, fail);
-    if (rl_add(cx, T[7], K[861], &T[6])) RLC_ERR(0, 1168, 53, 1168, 53, 1168, 53, fail);
+    if (rl_add(cx, T[7], K[863], &T[6])) RLC_ERR(0, 1168, 53, 1168, 53, 1168, 53, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[15], "text", &T[7])) RLC_ERR(0, 1168, 74, 1168, 74, 1168, 74, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 1168, 71, 1168, 71, 1168, 71, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[807], &T[4])) RLC_ERR(0, 1168, 80, 1168, 80, 1168, 80, fail);
+    if (rl_add(cx, T[5], K[809], &T[4])) RLC_ERR(0, 1168, 80, 1168, 80, 1168, 80, fail);
     RLC_DROP(T[5]);
     T[5] = rl_retain(L[17]);
     if (rl_call(cx, E->slots[61], 5, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[61]); RLC_ERR(0, 1168, 31, 1168, 31, 1168, 31, fail); }
@@ -28474,8 +28590,8 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[805], L[18], &T[7])) RLC_ERR(0, 1169, 37, 1169, 37, 1169, 37, fail);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 1169, 44, 1169, 44, 1169, 44, fail);
+    if (rl_add(cx, K[807], L[18], &T[7])) RLC_ERR(0, 1169, 37, 1169, 37, 1169, 37, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 1169, 44, 1169, 44, 1169, 44, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[20]);
     if (rl_call(cx, E->slots[21], 1, &T[8], &T[7])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1169, 54, 1169, 54, 1169, 54, fail); }
@@ -28483,7 +28599,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 1169, 51, 1169, 51, 1169, 51, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 1169, 58, 1169, 58, 1169, 58, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 1169, 58, 1169, 58, 1169, 58, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[20]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1169, 69, 1169, 69, 1169, 69, fail); }
@@ -28491,7 +28607,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1169, 66, 1169, 66, 1169, 66, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[808], &T[2])) RLC_ERR(0, 1169, 73, 1169, 73, 1169, 73, fail);
+    if (rl_add(cx, T[3], K[810], &T[2])) RLC_ERR(0, 1169, 73, 1169, 73, 1169, 73, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1169, 21, 1169, 21, 1169, 21, fail); }
     RLC_DROP(T[2]);
@@ -28570,9 +28686,9 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_call(cx, E->slots[30], 2, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 1178, 44, 1178, 44, 1178, 44, fail); }
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[805], T[6], &T[5])) RLC_ERR(0, 1178, 33, 1178, 33, 1178, 33, fail);
+    if (rl_add(cx, K[807], T[6], &T[5])) RLC_ERR(0, 1178, 33, 1178, 33, 1178, 33, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[881], &T[4])) RLC_ERR(0, 1178, 67, 1178, 67, 1178, 67, fail);
+    if (rl_add(cx, T[5], K[883], &T[4])) RLC_ERR(0, 1178, 67, 1178, 67, 1178, 67, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[0], "cg", &T[7])) RLC_ERR(0, 1178, 100, 1178, 100, 1178, 100, fail);
     T[8] = rl_retain(L[22]);
@@ -28584,7 +28700,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1178, 86, 1178, 86, 1178, 86, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[878], &T[2])) RLC_ERR(0, 1178, 109, 1178, 109, 1178, 109, fail);
+    if (rl_add(cx, T[3], K[880], &T[2])) RLC_ERR(0, 1178, 109, 1178, 109, 1178, 109, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1178, 17, 1178, 17, 1178, 17, fail); }
     RLC_DROP(T[2]);
@@ -28617,7 +28733,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (c_) {
     T[1] = rl_retain(L[0]);
     if (rl_field(cx, L[0], "ret_hint", &T[2])) RLC_ERR(0, 1182, 30, 1182, 30, 1182, 30, fail);
-    T[3] = rl_retain(K[734]);
+    T[3] = rl_retain(K[736]);
     if (rl_field(cx, L[0], "ret_what", &T[4])) RLC_ERR(0, 1182, 56, 1182, 56, 1182, 56, fail);
     if (rl_field(cx, L[0], "fun_node", &T[5])) RLC_ERR(0, 1182, 69, 1182, 69, 1182, 69, fail);
     if (rl_call(cx, E->slots[61], 5, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[61]); RLC_ERR(0, 1182, 23, 1182, 23, 1182, 23, fail); }
@@ -28664,9 +28780,9 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     T[7] = rl_retain(L[23]);
     if (rl_call(cx, E->slots[21], 1, &T[7], &T[6])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1188, 35, 1188, 35, 1188, 35, fail); }
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[851], T[6], &T[5])) RLC_ERR(0, 1188, 32, 1188, 32, 1188, 32, fail);
+    if (rl_add(cx, K[853], T[6], &T[5])) RLC_ERR(0, 1188, 32, 1188, 32, 1188, 32, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 1188, 39, 1188, 39, 1188, 39, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 1188, 39, 1188, 39, 1188, 39, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[23]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1188, 50, 1188, 50, 1188, 50, fail); }
@@ -28674,7 +28790,7 @@ static int fn230_compile_function(rl_ctx *cx, rl_fun *self, int argc, const rl_v
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1188, 47, 1188, 47, 1188, 47, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[808], &T[2])) RLC_ERR(0, 1188, 54, 1188, 54, 1188, 54, fail);
+    if (rl_add(cx, T[3], K[810], &T[2])) RLC_ERR(0, 1188, 54, 1188, 54, 1188, 54, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1188, 13, 1188, 13, 1188, 13, fail); }
     RLC_DROP(T[2]);
@@ -28713,7 +28829,7 @@ done:
     return r;
 }
 
-static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn233_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[7];
     rl_value V[1];
@@ -28742,8 +28858,8 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_cond(cx, L[2], "'if' condition", &c_)) RLC_ERR(0, 1197, 8, 1197, 8, 1197, 8, fail);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[882], L[1], &T[4])) RLC_ERR(0, 1198, 35, 1198, 35, 1198, 35, fail);
-    if (rl_add(cx, T[4], K[883], &T[3])) RLC_ERR(0, 1198, 43, 1198, 43, 1198, 43, fail);
+    if (rl_add(cx, K[884], L[1], &T[4])) RLC_ERR(0, 1198, 35, 1198, 35, 1198, 35, fail);
+    if (rl_add(cx, T[4], K[885], &T[3])) RLC_ERR(0, 1198, 43, 1198, 43, 1198, 43, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1198, 76, 1198, 76, 1198, 76, fail);
     RLC_DROP(T[3]);
@@ -28754,16 +28870,16 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     }
     else {
     if (rl_field(cx, L[3], "protos", &T[1])) RLC_ERR(0, 1200, 18, 1200, 18, 1200, 18, fail);
-    if (rl_add(cx, K[882], L[1], &T[3])) RLC_ERR(0, 1200, 41, 1200, 41, 1200, 41, fail);
-    if (rl_add(cx, T[3], K[884], &T[2])) RLC_ERR(0, 1200, 49, 1200, 49, 1200, 49, fail);
+    if (rl_add(cx, K[884], L[1], &T[3])) RLC_ERR(0, 1200, 41, 1200, 41, 1200, 41, fail);
+    if (rl_add(cx, T[3], K[886], &T[2])) RLC_ERR(0, 1200, 49, 1200, 49, 1200, 49, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1200, 15, 1200, 15, 1200, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[882], L[1], &T[4])) RLC_ERR(0, 1201, 35, 1201, 35, 1201, 35, fail);
-    if (rl_add(cx, T[4], K[885], &T[3])) RLC_ERR(0, 1201, 43, 1201, 43, 1201, 43, fail);
+    if (rl_add(cx, K[884], L[1], &T[4])) RLC_ERR(0, 1201, 35, 1201, 35, 1201, 35, fail);
+    if (rl_add(cx, T[4], K[887], &T[3])) RLC_ERR(0, 1201, 43, 1201, 43, 1201, 43, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1201, 122, 1201, 122, 1201, 122, fail);
     RLC_DROP(T[3]);
@@ -28787,9 +28903,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[5] = rl_retain(L[5]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1205, 40, 1205, 40, 1205, 40, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[886], T[4], &T[3])) RLC_ERR(0, 1205, 35, 1205, 35, 1205, 35, fail);
+    if (rl_add(cx, K[888], T[4], &T[3])) RLC_ERR(0, 1205, 35, 1205, 35, 1205, 35, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1205, 45, 1205, 45, 1205, 45, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1205, 45, 1205, 45, 1205, 45, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1205, 11, 1205, 11, 1205, 11, fail); }
     RLC_DROP(T[2]);
@@ -28805,9 +28921,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nl", &T[5])) RLC_ERR(0, 1207, 47, 1207, 47, 1207, 47, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1207, 44, 1207, 44, 1207, 44, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[888], T[4], &T[3])) RLC_ERR(0, 1207, 39, 1207, 39, 1207, 39, fail);
+    if (rl_add(cx, K[890], T[4], &T[3])) RLC_ERR(0, 1207, 39, 1207, 39, 1207, 39, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1207, 52, 1207, 52, 1207, 52, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1207, 52, 1207, 52, 1207, 52, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1207, 15, 1207, 15, 1207, 15, fail); }
     RLC_DROP(T[2]);
@@ -28824,9 +28940,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nv", &T[5])) RLC_ERR(0, 1209, 47, 1209, 47, 1209, 47, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1209, 44, 1209, 44, 1209, 44, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[889], T[4], &T[3])) RLC_ERR(0, 1209, 39, 1209, 39, 1209, 39, fail);
+    if (rl_add(cx, K[891], T[4], &T[3])) RLC_ERR(0, 1209, 39, 1209, 39, 1209, 39, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1209, 52, 1209, 52, 1209, 52, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1209, 52, 1209, 52, 1209, 52, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1209, 15, 1209, 15, 1209, 15, fail); }
     RLC_DROP(T[2]);
@@ -28836,9 +28952,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nv", &T[5])) RLC_ERR(0, 1210, 45, 1210, 45, 1210, 45, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1210, 42, 1210, 42, 1210, 42, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[890], T[4], &T[3])) RLC_ERR(0, 1210, 37, 1210, 37, 1210, 37, fail);
+    if (rl_add(cx, K[892], T[4], &T[3])) RLC_ERR(0, 1210, 37, 1210, 37, 1210, 37, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1210, 50, 1210, 50, 1210, 50, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1210, 50, 1210, 50, 1210, 50, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1210, 15, 1210, 15, 1210, 15, fail); }
     RLC_DROP(T[2]);
@@ -28855,9 +28971,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "ns", &T[5])) RLC_ERR(0, 1212, 48, 1212, 48, 1212, 48, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1212, 45, 1212, 45, 1212, 45, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[891], T[4], &T[3])) RLC_ERR(0, 1212, 40, 1212, 40, 1212, 40, fail);
+    if (rl_add(cx, K[893], T[4], &T[3])) RLC_ERR(0, 1212, 40, 1212, 40, 1212, 40, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1212, 53, 1212, 53, 1212, 53, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1212, 53, 1212, 53, 1212, 53, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1212, 15, 1212, 15, 1212, 15, fail); }
     RLC_DROP(T[2]);
@@ -28869,20 +28985,20 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[892]);
+    T[2] = rl_retain(K[894]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1214, 15, 1214, 15, 1214, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[893]);
+    T[2] = rl_retain(K[895]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1215, 11, 1215, 11, 1215, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[894]);
+    T[2] = rl_retain(K[896]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1216, 11, 1216, 11, 1216, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -28892,14 +29008,14 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[895]);
+    T[2] = rl_retain(K[897]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1218, 15, 1218, 15, 1218, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[896]);
+    T[2] = rl_retain(K[898]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1219, 11, 1219, 11, 1219, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -28907,7 +29023,7 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_cond(cx, L[2], "'if' condition", &c_)) RLC_ERR(0, 1220, 8, 1220, 8, 1220, 8, fail);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[897]);
+    T[2] = rl_retain(K[899]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1221, 15, 1221, 15, 1221, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -28917,9 +29033,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[5] = rl_retain(L[5]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1222, 47, 1222, 47, 1222, 47, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1222, 42, 1222, 42, 1222, 42, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1222, 42, 1222, 42, 1222, 42, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[899], &T[2])) RLC_ERR(0, 1222, 52, 1222, 52, 1222, 52, fail);
+    if (rl_add(cx, T[3], K[901], &T[2])) RLC_ERR(0, 1222, 52, 1222, 52, 1222, 52, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1222, 11, 1222, 11, 1222, 11, fail); }
     RLC_DROP(T[2]);
@@ -28935,9 +29051,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nl", &T[5])) RLC_ERR(0, 1224, 54, 1224, 54, 1224, 54, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1224, 51, 1224, 51, 1224, 51, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1224, 46, 1224, 46, 1224, 46, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1224, 46, 1224, 46, 1224, 46, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[900], &T[2])) RLC_ERR(0, 1224, 59, 1224, 59, 1224, 59, fail);
+    if (rl_add(cx, T[3], K[902], &T[2])) RLC_ERR(0, 1224, 59, 1224, 59, 1224, 59, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1224, 15, 1224, 15, 1224, 15, fail); }
     RLC_DROP(T[2]);
@@ -28954,13 +29070,13 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nv", &T[8])) RLC_ERR(0, 1226, 54, 1226, 54, 1226, 54, fail);
     if (rl_call(cx, B[10], 1, &T[8], &T[7])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1226, 51, 1226, 51, 1226, 51, fail); }
     RLC_DROP(T[8]);
-    if (rl_add(cx, K[898], T[7], &T[6])) RLC_ERR(0, 1226, 46, 1226, 46, 1226, 46, fail);
+    if (rl_add(cx, K[900], T[7], &T[6])) RLC_ERR(0, 1226, 46, 1226, 46, 1226, 46, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[901], &T[5])) RLC_ERR(0, 1226, 59, 1226, 59, 1226, 59, fail);
+    if (rl_add(cx, T[6], K[903], &T[5])) RLC_ERR(0, 1226, 59, 1226, 59, 1226, 59, fail);
     RLC_DROP(T[6]);
     if (rl_add(cx, T[5], E->slots[5], &T[4])) RLC_ERR(0, 1226, 72, 1226, 72, 1226, 72, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[902], &T[3])) RLC_ERR(0, 1226, 77, 1226, 77, 1226, 77, fail);
+    if (rl_add(cx, T[4], K[904], &T[3])) RLC_ERR(0, 1226, 77, 1226, 77, 1226, 77, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 1226, 113, 1226, 113, 1226, 113, fail);
     RLC_DROP(T[3]);
@@ -28979,9 +29095,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "ns", &T[5])) RLC_ERR(0, 1228, 54, 1228, 54, 1228, 54, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1228, 51, 1228, 51, 1228, 51, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1228, 46, 1228, 46, 1228, 46, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1228, 46, 1228, 46, 1228, 46, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[903], &T[2])) RLC_ERR(0, 1228, 59, 1228, 59, 1228, 59, fail);
+    if (rl_add(cx, T[3], K[905], &T[2])) RLC_ERR(0, 1228, 59, 1228, 59, 1228, 59, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1228, 15, 1228, 15, 1228, 15, fail); }
     RLC_DROP(T[2]);
@@ -29008,32 +29124,32 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     brk_443: ;
     RLC_DROP(V[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[904]);
+    T[2] = rl_retain(K[906]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1231, 11, 1231, 11, 1231, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     if (rl_field(cx, L[0], "used", &T[1])) RLC_ERR(0, 1232, 20, 1232, 20, 1232, 20, fail);
-    if (rl_in(cx, K[575], T[1], &T[0])) RLC_ERR(0, 1232, 15, 1232, 15, 1232, 15, fail);
+    if (rl_in(cx, K[577], T[1], &T[0])) RLC_ERR(0, 1232, 15, 1232, 15, 1232, 15, fail);
     RLC_DROP(T[1]);
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1232, 15, 1232, 15, 1232, 15, fail);
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[905]);
+    T[2] = rl_retain(K[907]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1233, 15, 1233, 15, 1233, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[906]);
+    T[2] = rl_retain(K[908]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1234, 15, 1234, 15, 1234, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[907]);
+    T[2] = rl_retain(K[909]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1235, 11, 1235, 11, 1235, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -29042,9 +29158,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[5] = rl_retain(L[5]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1236, 47, 1236, 47, 1236, 47, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1236, 42, 1236, 42, 1236, 42, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1236, 42, 1236, 42, 1236, 42, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[908], &T[2])) RLC_ERR(0, 1236, 52, 1236, 52, 1236, 52, fail);
+    if (rl_add(cx, T[3], K[910], &T[2])) RLC_ERR(0, 1236, 52, 1236, 52, 1236, 52, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1236, 11, 1236, 11, 1236, 11, fail); }
     RLC_DROP(T[2]);
@@ -29060,9 +29176,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nl", &T[5])) RLC_ERR(0, 1238, 54, 1238, 54, 1238, 54, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1238, 51, 1238, 51, 1238, 51, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1238, 46, 1238, 46, 1238, 46, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1238, 46, 1238, 46, 1238, 46, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[909], &T[2])) RLC_ERR(0, 1238, 59, 1238, 59, 1238, 59, fail);
+    if (rl_add(cx, T[3], K[911], &T[2])) RLC_ERR(0, 1238, 59, 1238, 59, 1238, 59, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1238, 15, 1238, 15, 1238, 15, fail); }
     RLC_DROP(T[2]);
@@ -29079,9 +29195,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "nv", &T[5])) RLC_ERR(0, 1240, 54, 1240, 54, 1240, 54, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1240, 51, 1240, 51, 1240, 51, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1240, 46, 1240, 46, 1240, 46, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1240, 46, 1240, 46, 1240, 46, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[910], &T[2])) RLC_ERR(0, 1240, 59, 1240, 59, 1240, 59, fail);
+    if (rl_add(cx, T[3], K[912], &T[2])) RLC_ERR(0, 1240, 59, 1240, 59, 1240, 59, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1240, 15, 1240, 15, 1240, 15, fail); }
     RLC_DROP(T[2]);
@@ -29098,9 +29214,9 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_field(cx, L[0], "ns", &T[5])) RLC_ERR(0, 1242, 54, 1242, 54, 1242, 54, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1242, 51, 1242, 51, 1242, 51, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[898], T[4], &T[3])) RLC_ERR(0, 1242, 46, 1242, 46, 1242, 46, fail);
+    if (rl_add(cx, K[900], T[4], &T[3])) RLC_ERR(0, 1242, 46, 1242, 46, 1242, 46, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[911], &T[2])) RLC_ERR(0, 1242, 59, 1242, 59, 1242, 59, fail);
+    if (rl_add(cx, T[3], K[913], &T[2])) RLC_ERR(0, 1242, 59, 1242, 59, 1242, 59, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1242, 15, 1242, 15, 1242, 15, fail); }
     RLC_DROP(T[2]);
@@ -29110,7 +29226,7 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_cond(cx, L[2], "'if' condition", &c_)) RLC_ERR(0, 1243, 8, 1243, 8, 1243, 8, fail);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[912]);
+    T[2] = rl_retain(K[914]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1244, 15, 1244, 15, 1244, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -29118,14 +29234,14 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     }
     else {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[913]);
+    T[2] = rl_retain(K[915]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1246, 15, 1246, 15, 1246, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[914], E->slots[5], &T[4])) RLC_ERR(0, 1247, 33, 1247, 33, 1247, 33, fail);
-    if (rl_add(cx, T[4], K[915], &T[3])) RLC_ERR(0, 1247, 38, 1247, 38, 1247, 38, fail);
+    if (rl_add(cx, K[916], E->slots[5], &T[4])) RLC_ERR(0, 1247, 33, 1247, 33, 1247, 33, fail);
+    if (rl_add(cx, T[4], K[917], &T[3])) RLC_ERR(0, 1247, 38, 1247, 38, 1247, 38, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 1247, 77, 1247, 77, 1247, 77, fail);
     RLC_DROP(T[3]);
@@ -29135,7 +29251,7 @@ static int fn231_finish_function(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[916]);
+    T[2] = rl_retain(K[918]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1248, 11, 1248, 11, 1248, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -29170,7 +29286,7 @@ done:
     return r;
 }
 
-static int fn232_last_slash(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn234_last_slash(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[3];
     rl_value L[3];
     rl_value V[1];
@@ -29243,7 +29359,7 @@ done:
     return r;
 }
 
-static int fn233_folder_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn235_folder_of(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -29278,7 +29394,7 @@ done:
     return r;
 }
 
-static int fn234_use_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn236_use_name(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -29332,7 +29448,7 @@ done:
     return r;
 }
 
-static int fn235_is_absolute(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn237_is_absolute(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -29407,7 +29523,7 @@ done:
     return r;
 }
 
-static int fn236_path_key(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn238_path_key(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[5];
     rl_value V[1];
@@ -29601,7 +29717,7 @@ done:
     return r;
 }
 
-static int fn237_shown_file(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn239_shown_file(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[4];
     rl_scope *E = self->env;
@@ -29696,7 +29812,7 @@ done:
     return r;
 }
 
-static int fn238_in_std(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn240_in_std(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[7];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -29767,7 +29883,7 @@ done:
     return r;
 }
 
-static int fn239_file_stem(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn241_file_stem(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[3];
     rl_scope *E = self->env;
@@ -29843,7 +29959,7 @@ done:
     return r;
 }
 
-static int fn240_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn242_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[4];
     rl_value L[9];
     rl_scope *E = self->env;
@@ -29887,23 +30003,23 @@ static int fn240_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_field(cx, L[0], "mods", &T[2])) RLC_ERR(0, 1329, 24, 1329, 24, 1329, 24, fail);
     if (rl_call(cx, B[4], 1, &T[2], &T[1])) { rl_std_boundary(cx, B[4]); RLC_ERR(0, 1329, 21, 1329, 21, 1329, 21, fail); }
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[917].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[919].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[3]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[918].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[920].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[1]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[570].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[572].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[688].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[690].u.o, T[1]);
     RLC_DROP(T[1]);
     T[2] = rl_retain(L[0]);
     T[3] = rl_retain(L[3]);
     if (rl_call(cx, E->slots[88], 2, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[88]); RLC_ERR(0, 1329, 77, 1329, 77, 1329, 77, fail); }
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[919].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[921].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_none();
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[469].u.o, T[1]);
@@ -29912,7 +30028,7 @@ static int fn240_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[82].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_list_new(0);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[693].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[695].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(L[4], T[0]); T[0] = rl_none();
     if (rl_field(cx, L[0], "mods", &T[1])) RLC_ERR(0, 1330, 14, 1330, 14, 1330, 14, fail);
@@ -29942,7 +30058,7 @@ static int fn240_add_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     rl_catch(cx, &T[0]);
     RLC_SET(L[7], rl_unset());
     RLC_SET(L[7], T[0]); T[0] = rl_none();
-    T[2] = rl_retain(K[920]);
+    T[2] = rl_retain(K[922]);
     T[3] = rl_retain(L[1]);
     rl_interp(2, &T[2], &T[1]);
     RLC_DROP(T[3]);
@@ -30016,7 +30132,7 @@ done:
     return r;
 }
 
-static int fn241_compile_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn243_compile_module(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[5];
     rl_scope *E = self->env;
@@ -30087,9 +30203,9 @@ static int fn241_compile_module(rl_ctx *cx, rl_fun *self, int argc, const rl_val
     if (rl_field(cx, L[1], "ix", &T[5])) RLC_ERR(0, 1356, 52, 1356, 52, 1356, 52, fail);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1356, 50, 1356, 50, 1356, 50, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[921], T[4], &T[3])) RLC_ERR(0, 1356, 45, 1356, 45, 1356, 45, fail);
+    if (rl_add(cx, K[923], T[4], &T[3])) RLC_ERR(0, 1356, 45, 1356, 45, 1356, 45, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[922], &T[2])) RLC_ERR(0, 1356, 57, 1356, 57, 1356, 57, fail);
+    if (rl_add(cx, T[3], K[924], &T[2])) RLC_ERR(0, 1356, 57, 1356, 57, 1356, 57, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1356, 11, 1356, 11, 1356, 11, fail); }
     RLC_DROP(T[2]);
@@ -30099,7 +30215,7 @@ static int fn241_compile_module(rl_ctx *cx, rl_fun *self, int argc, const rl_val
     if (rl_field(cx, L[1], "ix", &T[4])) RLC_ERR(0, 1357, 43, 1357, 43, 1357, 43, fail);
     if (rl_call(cx, B[10], 1, &T[4], &T[3])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1357, 41, 1357, 41, 1357, 41, fail); }
     RLC_DROP(T[4]);
-    if (rl_add(cx, K[923], T[3], &T[2])) RLC_ERR(0, 1357, 36, 1357, 36, 1357, 36, fail);
+    if (rl_add(cx, K[925], T[3], &T[2])) RLC_ERR(0, 1357, 36, 1357, 36, 1357, 36, fail);
     RLC_DROP(T[3]);
     T[3] = rl_bool(1);
     if (rl_call(cx, E->slots[81], 3, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[81]); RLC_ERR(0, 1357, 20, 1357, 20, 1357, 20, fail); }
@@ -30121,7 +30237,7 @@ done:
     return r;
 }
 
-static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn244_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[12];
     rl_value L[8];
     rl_scope *E = self->env;
@@ -30153,7 +30269,7 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[2], T[3], &T[1])) RLC_ERR(0, 1363, 39, 1363, 39, 1363, 39, fail);
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    if (rl_add(cx, T[1], K[924], &T[0])) RLC_ERR(0, 1363, 48, 1363, 48, 1363, 48, fail);
+    if (rl_add(cx, T[1], K[926], &T[0])) RLC_ERR(0, 1363, 48, 1363, 48, 1363, 48, fail);
     RLC_DROP(T[1]);
     RLC_SET(L[4], T[0]); T[0] = rl_none();
     if (rl_field(cx, L[1], "text", &T[3])) RLC_ERR(0, 1364, 13, 1364, 13, 1364, 13, fail);
@@ -30172,7 +30288,7 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
     RLC_DROP(T[3]);
-    T[1] = rl_bool(rl_equal(T[2], K[925]));
+    T[1] = rl_bool(rl_equal(T[2], K[927]));
     RLC_DROP(T[2]);
     if (rl_cond(cx, T[1], "'and' operand", &c_)) RLC_ERR(0, 1364, 49, 1364, 49, 1364, 49, fail);
     T[0] = rl_bool(c_);
@@ -30194,7 +30310,7 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[2], T[3], &T[1])) RLC_ERR(0, 1365, 32, 1365, 32, 1365, 32, fail);
     RLC_DROP(T[3]);
     RLC_DROP(T[2]);
-    if (rl_add(cx, T[1], K[924], &T[0])) RLC_ERR(0, 1365, 64, 1365, 64, 1365, 64, fail);
+    if (rl_add(cx, T[1], K[926], &T[0])) RLC_ERR(0, 1365, 64, 1365, 64, 1365, 64, fail);
     RLC_DROP(T[1]);
     {
     RLC_SET(L[4], T[0]); T[0] = rl_none(); }
@@ -30229,11 +30345,11 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (c_) {
     T[1] = rl_retain(L[0]);
     T[2] = rl_retain(L[1]);
-    T[4] = rl_retain(K[926]);
+    T[4] = rl_retain(K[928]);
     if (rl_field(cx, L[1], "text", &T[5])) RLC_ERR(0, 1368, 49, 1368, 49, 1368, 49, fail);
-    T[6] = rl_retain(K[927]);
+    T[6] = rl_retain(K[929]);
     if (rl_field(cx, L[1], "text", &T[7])) RLC_ERR(0, 1368, 68, 1368, 68, 1368, 68, fail);
-    T[8] = rl_retain(K[928]);
+    T[8] = rl_retain(K[930]);
     rl_interp(5, &T[4], &T[3]);
     RLC_DROP(T[8]);
     RLC_DROP(T[7]);
@@ -30293,9 +30409,9 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_field(cx, L[6], "ix", &T[7])) RLC_ERR(0, 1374, 33, 1374, 33, 1374, 33, fail);
     if (rl_call(cx, B[10], 1, &T[7], &T[6])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1374, 31, 1374, 31, 1374, 31, fail); }
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[929], T[6], &T[5])) RLC_ERR(0, 1374, 26, 1374, 26, 1374, 26, fail);
+    if (rl_add(cx, K[931], T[6], &T[5])) RLC_ERR(0, 1374, 26, 1374, 26, 1374, 26, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[930], &T[4])) RLC_ERR(0, 1374, 38, 1374, 38, 1374, 38, fail);
+    if (rl_add(cx, T[5], K[932], &T[4])) RLC_ERR(0, 1374, 38, 1374, 38, 1374, 38, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[7]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1374, 52, 1374, 52, 1374, 52, fail); }
@@ -30319,9 +30435,9 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_call(cx, E->slots[30], 2, &T[9], &T[8])) { rl_std_boundary(cx, E->slots[30]); RLC_ERR(0, 1375, 36, 1375, 36, 1375, 36, fail); }
     RLC_DROP(T[10]);
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[805], T[8], &T[7])) RLC_ERR(0, 1375, 25, 1375, 25, 1375, 25, fail);
+    if (rl_add(cx, K[807], T[8], &T[7])) RLC_ERR(0, 1375, 25, 1375, 25, 1375, 25, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 1375, 53, 1375, 53, 1375, 53, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 1375, 53, 1375, 53, 1375, 53, fail);
     RLC_DROP(T[7]);
     T[8] = rl_retain(L[7]);
     if (rl_call(cx, E->slots[21], 1, &T[8], &T[7])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1375, 63, 1375, 63, 1375, 63, fail); }
@@ -30329,7 +30445,7 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 1375, 60, 1375, 60, 1375, 60, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[711], &T[4])) RLC_ERR(0, 1375, 67, 1375, 67, 1375, 67, fail);
+    if (rl_add(cx, T[5], K[713], &T[4])) RLC_ERR(0, 1375, 67, 1375, 67, 1375, 67, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[7]);
     if (rl_call(cx, E->slots[21], 1, &T[6], &T[5])) { rl_std_boundary(cx, E->slots[21]); RLC_ERR(0, 1375, 78, 1375, 78, 1375, 78, fail); }
@@ -30337,7 +30453,7 @@ static int fn242_use_stmt(rl_ctx *cx, rl_fun *self, int argc, const rl_value *ar
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1375, 75, 1375, 75, 1375, 75, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[808], &T[2])) RLC_ERR(0, 1375, 82, 1375, 82, 1375, 82, fail);
+    if (rl_add(cx, T[3], K[810], &T[2])) RLC_ERR(0, 1375, 82, 1375, 82, 1375, 82, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, E->slots[19], 2, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[19]); RLC_ERR(0, 1375, 9, 1375, 9, 1375, 9, fail); }
     RLC_DROP(T[2]);
@@ -30357,7 +30473,7 @@ done:
     return r;
 }
 
-static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn245_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[10];
     rl_value V[4];
@@ -30413,7 +30529,7 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[725]);
+    T[2] = rl_retain(K[727]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1387, 19, 1387, 19, 1387, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -30432,10 +30548,10 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     brk_458: ;
     RLC_DROP(V[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[931], E->slots[5], &T[5])) RLC_ERR(0, 1390, 57, 1390, 57, 1390, 57, fail);
+    if (rl_add(cx, K[933], E->slots[5], &T[5])) RLC_ERR(0, 1390, 57, 1390, 57, 1390, 57, fail);
     if (rl_method(cx, E->slots[4], "join", "strings, files_c, \042, \042", &T[7])) RLC_ERR(0, 1390, 71, 1390, 71, 1390, 71, fail);
     T[8] = rl_retain(L[3]);
-    T[9] = rl_retain(K[706]);
+    T[9] = rl_retain(K[708]);
     if (rl_call(cx, T[7], 2, &T[8], &T[6])) { rl_std_boundary(cx, T[7]); RLC_ERR(0, 1390, 76, 1390, 76, 1390, 76, fail); }
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
@@ -30452,10 +30568,10 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[932], E->slots[5], &T[5])) RLC_ERR(0, 1391, 47, 1391, 47, 1391, 47, fail);
+    if (rl_add(cx, K[934], E->slots[5], &T[5])) RLC_ERR(0, 1391, 47, 1391, 47, 1391, 47, fail);
     if (rl_method(cx, E->slots[4], "join", "strings, std_c, \042, \042", &T[7])) RLC_ERR(0, 1391, 61, 1391, 61, 1391, 61, fail);
     T[8] = rl_retain(L[4]);
-    T[9] = rl_retain(K[706]);
+    T[9] = rl_retain(K[708]);
     if (rl_call(cx, T[7], 2, &T[8], &T[6])) { rl_std_boundary(cx, T[7]); RLC_ERR(0, 1391, 66, 1391, 66, 1391, 66, fail); }
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
@@ -30475,9 +30591,9 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     T[5] = rl_retain(L[2]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1392, 43, 1392, 43, 1392, 43, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[933], T[4], &T[3])) RLC_ERR(0, 1392, 38, 1392, 38, 1392, 38, fail);
+    if (rl_add(cx, K[935], T[4], &T[3])) RLC_ERR(0, 1392, 38, 1392, 38, 1392, 38, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1392, 47, 1392, 47, 1392, 47, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1392, 47, 1392, 47, 1392, 47, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1392, 11, 1392, 11, 1392, 11, fail); }
     RLC_DROP(T[2]);
@@ -30487,9 +30603,9 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     T[5] = rl_retain(L[2]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1393, 43, 1393, 43, 1393, 43, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[934], T[4], &T[3])) RLC_ERR(0, 1393, 38, 1393, 38, 1393, 38, fail);
+    if (rl_add(cx, K[936], T[4], &T[3])) RLC_ERR(0, 1393, 38, 1393, 38, 1393, 38, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1393, 47, 1393, 47, 1393, 47, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1393, 47, 1393, 47, 1393, 47, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1393, 11, 1393, 11, 1393, 11, fail); }
     RLC_DROP(T[2]);
@@ -30539,7 +30655,7 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     RLC_DROP(T[0]);
     if (c_) {
     T[1] = rl_retain(L[7]);
-    T[2] = rl_retain(K[718]);
+    T[2] = rl_retain(K[720]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1399, 19, 1399, 19, 1399, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -30549,15 +30665,15 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     if (rl_field(cx, L[6], "ix", &T[9])) RLC_ERR(0, 1400, 56, 1400, 56, 1400, 56, fail);
     if (rl_call(cx, B[10], 1, &T[9], &T[8])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1400, 54, 1400, 54, 1400, 54, fail); }
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[935], T[8], &T[7])) RLC_ERR(0, 1400, 49, 1400, 49, 1400, 49, fail);
+    if (rl_add(cx, K[937], T[8], &T[7])) RLC_ERR(0, 1400, 49, 1400, 49, 1400, 49, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[936], &T[6])) RLC_ERR(0, 1400, 61, 1400, 61, 1400, 61, fail);
+    if (rl_add(cx, T[7], K[938], &T[6])) RLC_ERR(0, 1400, 61, 1400, 61, 1400, 61, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], E->slots[5], &T[5])) RLC_ERR(0, 1400, 71, 1400, 71, 1400, 71, fail);
     RLC_DROP(T[6]);
     if (rl_method(cx, E->slots[4], "join", "strings, names, \042, \042", &T[7])) RLC_ERR(0, 1400, 85, 1400, 85, 1400, 85, fail);
     T[8] = rl_retain(L[7]);
-    T[9] = rl_retain(K[706]);
+    T[9] = rl_retain(K[708]);
     if (rl_call(cx, T[7], 2, &T[8], &T[6])) { rl_std_boundary(cx, T[7]); RLC_ERR(0, 1400, 90, 1400, 90, 1400, 90, fail); }
     RLC_DROP(T[9]);
     RLC_DROP(T[8]);
@@ -30590,9 +30706,9 @@ static int fn243_module_tables(rl_ctx *cx, rl_fun *self, int argc, const rl_valu
     T[5] = rl_retain(L[9]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1402, 46, 1402, 46, 1402, 46, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[937], T[4], &T[3])) RLC_ERR(0, 1402, 41, 1402, 41, 1402, 41, fail);
+    if (rl_add(cx, K[939], T[4], &T[3])) RLC_ERR(0, 1402, 41, 1402, 41, 1402, 41, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[938], &T[2])) RLC_ERR(0, 1402, 51, 1402, 51, 1402, 51, fail);
+    if (rl_add(cx, T[3], K[940], &T[2])) RLC_ERR(0, 1402, 51, 1402, 51, 1402, 51, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1402, 15, 1402, 15, 1402, 15, fail); }
     RLC_DROP(T[2]);
@@ -30614,7 +30730,7 @@ done:
     return r;
 }
 
-static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn246_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[14];
     rl_value L[10];
     rl_value V[1];
@@ -30651,8 +30767,8 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     RLC_DROP(T[1]);
     RLC_SET(L[4], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[937], L[4], &T[4])) RLC_ERR(0, 1412, 41, 1412, 41, 1412, 41, fail);
-    if (rl_add(cx, T[4], K[939], &T[3])) RLC_ERR(0, 1412, 45, 1412, 45, 1412, 45, fail);
+    if (rl_add(cx, K[939], L[4], &T[4])) RLC_ERR(0, 1412, 41, 1412, 41, 1412, 41, fail);
+    if (rl_add(cx, T[4], K[941], &T[3])) RLC_ERR(0, 1412, 45, 1412, 45, 1412, 45, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1412, 78, 1412, 78, 1412, 78, fail);
     RLC_DROP(T[3]);
@@ -30661,14 +30777,14 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    T[2] = rl_retain(K[940]);
+    T[2] = rl_retain(K[942]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1413, 15, 1413, 15, 1413, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[941], L[4], &T[4])) RLC_ERR(0, 1414, 34, 1414, 34, 1414, 34, fail);
-    if (rl_add(cx, T[4], K[942], &T[3])) RLC_ERR(0, 1414, 38, 1414, 38, 1414, 38, fail);
+    if (rl_add(cx, K[943], L[4], &T[4])) RLC_ERR(0, 1414, 34, 1414, 34, 1414, 34, fail);
+    if (rl_add(cx, T[4], K[944], &T[3])) RLC_ERR(0, 1414, 38, 1414, 38, 1414, 38, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1414, 59, 1414, 59, 1414, 59, fail);
     RLC_DROP(T[3]);
@@ -30677,8 +30793,8 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[943], L[4], &T[5])) RLC_ERR(0, 1415, 33, 1415, 33, 1415, 33, fail);
-    if (rl_add(cx, T[5], K[944], &T[4])) RLC_ERR(0, 1415, 37, 1415, 37, 1415, 37, fail);
+    if (rl_add(cx, K[945], L[4], &T[5])) RLC_ERR(0, 1415, 33, 1415, 33, 1415, 33, fail);
+    if (rl_add(cx, T[5], K[946], &T[4])) RLC_ERR(0, 1415, 37, 1415, 37, 1415, 37, fail);
     RLC_DROP(T[5]);
     if (RLC_IS(E->slots[98])) T[7] = rl_retain(E->slots[98]);
     else { static const char *const nm_[] = {"ix", "m", "i", "cg", "o", "lexer", "parser", "errfmt", "files", "strings", "LB", "RB", "oct3", "char_bytes", "c_string", "new_cg", "unsupported", "builtin_names", "is_builtin", "konst", "bslot", "label", "has_fun", "new_fc", "emit", "temp", "T", "free_to", "new_block", "hint_name", "mixed_hints", "declare", "env_expr", "open_block", "close_block", "slot_here", "last_hint", "same_hint", "resolve", "visible_names", "on_error", "check", "check3", "fail_here", "_nonzero_digit", "number_value", "simple", "operand", "arith", "expr", "name_value", "binary", "binary_op", "src_plain", "src_quote", "src_atom_kind", "src_expr", "src_atom", "src_join", "call_inside", "postfix_kinds", "postfix", "postfix_op", "call", "block", "run_block", "hint_check", "statement", "assign", "cond", "if_stmt", "else_if_chain", "release_from", "while_stmt", "for_stmt", "try_stmt", "return_stmt", "fun_stmt", "safe_name", "param_hint", "param_default", "hide_from", "show_saved", "check_arg", "arity_fail", "compile_function", "finish_function", "last_slash", "folder_of", "use_name", "is_absolute", "path_key", "shown_file", "in_std", "file_stem", "add_module", "compile_module", "use_stmt", "module_tables", "module_uses", "compile_program", "max_literal", "long_konst", "max1", "safe_comment", "stub_skip", "stub_error", "argv", "src", "out_path", "stub", "root", "usage", "help", "usage_text", "source", "lexed", "err", "tree", "text"};
@@ -30695,15 +30811,15 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1415, 65, 1415, 65, 1415, 65, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1415, 91, 1415, 91, 1415, 91, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1415, 91, 1415, 91, 1415, 91, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1415, 15, 1415, 15, 1415, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[945], L[4], &T[11])) RLC_ERR(0, 1416, 34, 1416, 34, 1416, 34, fail);
-    if (rl_add(cx, T[11], K[946], &T[10])) RLC_ERR(0, 1416, 38, 1416, 38, 1416, 38, fail);
+    if (rl_add(cx, K[947], L[4], &T[11])) RLC_ERR(0, 1416, 34, 1416, 34, 1416, 34, fail);
+    if (rl_add(cx, T[11], K[948], &T[10])) RLC_ERR(0, 1416, 38, 1416, 38, 1416, 38, fail);
     RLC_DROP(T[11]);
     if (rl_field(cx, L[3], "name", &T[13])) RLC_ERR(0, 1416, 76, 1416, 76, 1416, 76, fail);
     if (rl_call(cx, E->slots[9], 1, &T[13], &T[12])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 1416, 74, 1416, 74, 1416, 74, fail); }
@@ -30713,11 +30829,11 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (rl_add(cx, T[10], T[11], &T[9])) RLC_ERR(0, 1416, 64, 1416, 64, 1416, 64, fail);
     RLC_DROP(T[11]);
     RLC_DROP(T[10]);
-    if (rl_add(cx, T[9], K[947], &T[8])) RLC_ERR(0, 1416, 87, 1416, 87, 1416, 87, fail);
+    if (rl_add(cx, T[9], K[949], &T[8])) RLC_ERR(0, 1416, 87, 1416, 87, 1416, 87, fail);
     RLC_DROP(T[9]);
     if (rl_add(cx, T[8], L[4], &T[7])) RLC_ERR(0, 1416, 97, 1416, 97, 1416, 97, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[948], &T[6])) RLC_ERR(0, 1416, 101, 1416, 101, 1416, 101, fail);
+    if (rl_add(cx, T[7], K[950], &T[6])) RLC_ERR(0, 1416, 101, 1416, 101, 1416, 101, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[3], "names", &T[9])) RLC_ERR(0, 1416, 120, 1416, 120, 1416, 120, fail);
     if (rl_call(cx, B[4], 1, &T[9], &T[8])) { rl_std_boundary(cx, B[4]); RLC_ERR(0, 1416, 118, 1416, 118, 1416, 118, fail); }
@@ -30727,11 +30843,11 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 1416, 109, 1416, 109, 1416, 109, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[949], &T[4])) RLC_ERR(0, 1416, 129, 1416, 129, 1416, 129, fail);
+    if (rl_add(cx, T[5], K[951], &T[4])) RLC_ERR(0, 1416, 129, 1416, 129, 1416, 129, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[4], &T[3])) RLC_ERR(0, 1416, 138, 1416, 138, 1416, 138, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1416, 142, 1416, 142, 1416, 142, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1416, 142, 1416, 142, 1416, 142, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1416, 15, 1416, 15, 1416, 15, fail); }
     RLC_DROP(T[2]);
@@ -30815,7 +30931,7 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     RLC_SET(L[8], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
     }
-    T[0] = rl_retain(K[718]);
+    T[0] = rl_retain(K[720]);
     RLC_SET(L[9], T[0]); T[0] = rl_none();
     if (rl_field(cx, L[3], "err", &T[3])) RLC_ERR(0, 1425, 27, 1425, 27, 1425, 27, fail);
     if (rl_in(cx, K[88], T[3], &T[2])) RLC_ERR(0, 1425, 23, 1425, 23, 1425, 23, fail);
@@ -30864,44 +30980,44 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     T[5] = rl_retain(L[5]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1427, 67, 1427, 67, 1427, 67, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[950], T[4], &T[3])) RLC_ERR(0, 1427, 62, 1427, 62, 1427, 62, fail);
+    if (rl_add(cx, K[952], T[4], &T[3])) RLC_ERR(0, 1427, 62, 1427, 62, 1427, 62, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[951], &T[2])) RLC_ERR(0, 1427, 71, 1427, 71, 1427, 71, fail);
+    if (rl_add(cx, T[3], K[953], &T[2])) RLC_ERR(0, 1427, 71, 1427, 71, 1427, 71, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1427, 19, 1427, 19, 1427, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[952], L[4], &T[13])) RLC_ERR(0, 1428, 59, 1428, 59, 1428, 59, fail);
-    if (rl_add(cx, T[13], K[953], &T[12])) RLC_ERR(0, 1428, 63, 1428, 63, 1428, 63, fail);
+    if (rl_add(cx, K[954], L[4], &T[13])) RLC_ERR(0, 1428, 59, 1428, 59, 1428, 59, fail);
+    if (rl_add(cx, T[13], K[955], &T[12])) RLC_ERR(0, 1428, 63, 1428, 63, 1428, 63, fail);
     RLC_DROP(T[13]);
     if (rl_add(cx, T[12], L[4], &T[11])) RLC_ERR(0, 1428, 79, 1428, 79, 1428, 79, fail);
     RLC_DROP(T[12]);
-    if (rl_add(cx, T[11], K[948], &T[10])) RLC_ERR(0, 1428, 83, 1428, 83, 1428, 83, fail);
+    if (rl_add(cx, T[11], K[950], &T[10])) RLC_ERR(0, 1428, 83, 1428, 83, 1428, 83, fail);
     RLC_DROP(T[11]);
     if (rl_add(cx, T[10], L[6], &T[9])) RLC_ERR(0, 1428, 91, 1428, 91, 1428, 91, fail);
     RLC_DROP(T[10]);
-    if (rl_add(cx, T[9], K[706], &T[8])) RLC_ERR(0, 1428, 98, 1428, 98, 1428, 98, fail);
+    if (rl_add(cx, T[9], K[708], &T[8])) RLC_ERR(0, 1428, 98, 1428, 98, 1428, 98, fail);
     RLC_DROP(T[9]);
     if (rl_add(cx, T[8], L[7], &T[7])) RLC_ERR(0, 1428, 105, 1428, 105, 1428, 105, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[706], &T[6])) RLC_ERR(0, 1428, 111, 1428, 111, 1428, 111, fail);
+    if (rl_add(cx, T[7], K[708], &T[6])) RLC_ERR(0, 1428, 111, 1428, 111, 1428, 111, fail);
     RLC_DROP(T[7]);
     if (rl_add(cx, T[6], L[8], &T[5])) RLC_ERR(0, 1428, 118, 1428, 118, 1428, 118, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 1428, 124, 1428, 124, 1428, 124, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 1428, 124, 1428, 124, 1428, 124, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[9], &T[3])) RLC_ERR(0, 1428, 131, 1428, 131, 1428, 131, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1428, 138, 1428, 138, 1428, 138, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1428, 138, 1428, 138, 1428, 138, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1428, 19, 1428, 19, 1428, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    T[2] = rl_retain(K[954]);
+    T[2] = rl_retain(K[956]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1429, 19, 1429, 19, 1429, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -30909,20 +31025,20 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     }
     else {
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[955], L[4], &T[5])) RLC_ERR(0, 1431, 46, 1431, 46, 1431, 46, fail);
-    if (rl_add(cx, T[5], K[956], &T[4])) RLC_ERR(0, 1431, 50, 1431, 50, 1431, 50, fail);
+    if (rl_add(cx, K[957], L[4], &T[5])) RLC_ERR(0, 1431, 46, 1431, 46, 1431, 46, fail);
+    if (rl_add(cx, T[5], K[958], &T[4])) RLC_ERR(0, 1431, 50, 1431, 50, 1431, 50, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], L[4], &T[3])) RLC_ERR(0, 1431, 63, 1431, 63, 1431, 63, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[957], &T[2])) RLC_ERR(0, 1431, 67, 1431, 67, 1431, 67, fail);
+    if (rl_add(cx, T[3], K[959], &T[2])) RLC_ERR(0, 1431, 67, 1431, 67, 1431, 67, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1431, 19, 1431, 19, 1431, 19, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[958], L[4], &T[3])) RLC_ERR(0, 1432, 59, 1432, 59, 1432, 59, fail);
-    if (rl_add(cx, T[3], K[692], &T[2])) RLC_ERR(0, 1432, 63, 1432, 63, 1432, 63, fail);
+    if (rl_add(cx, K[960], L[4], &T[3])) RLC_ERR(0, 1432, 59, 1432, 59, 1432, 59, fail);
+    if (rl_add(cx, T[3], K[694], &T[2])) RLC_ERR(0, 1432, 63, 1432, 63, 1432, 63, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1432, 19, 1432, 19, 1432, 19, fail); }
     RLC_DROP(T[2]);
@@ -30930,21 +31046,21 @@ static int fn244_module_uses(rl_ctx *cx, rl_fun *self, int argc, const rl_value 
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[547], E->slots[6], &T[2])) RLC_ERR(0, 1433, 26, 1433, 26, 1433, 26, fail);
+    if (rl_add(cx, K[549], E->slots[6], &T[2])) RLC_ERR(0, 1433, 26, 1433, 26, 1433, 26, fail);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1433, 15, 1433, 15, 1433, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    if (rl_add(cx, K[959], L[4], &T[3])) RLC_ERR(0, 1434, 47, 1434, 47, 1434, 47, fail);
-    if (rl_add(cx, T[3], K[692], &T[2])) RLC_ERR(0, 1434, 51, 1434, 51, 1434, 51, fail);
+    if (rl_add(cx, K[961], L[4], &T[3])) RLC_ERR(0, 1434, 47, 1434, 47, 1434, 47, fail);
+    if (rl_add(cx, T[3], K[694], &T[2])) RLC_ERR(0, 1434, 51, 1434, 51, 1434, 51, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1434, 15, 1434, 15, 1434, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[1]);
-    T[2] = rl_retain(K[960]);
+    T[2] = rl_retain(K[962]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1435, 15, 1435, 15, 1435, 15, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -30977,7 +31093,7 @@ done:
     return r;
 }
 
-static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn247_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[15];
     rl_value V[5];
@@ -31003,23 +31119,23 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_SET(L[1], rl_retain(argv[1]));
     T[0] = rl_map_new();
     T[1] = rl_int(0LL);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[917].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[919].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[0], "path", &T[2])) RLC_ERR(0, 1442, 40, 1442, 40, 1442, 40, fail);
     if (rl_call(cx, E->slots[86], 1, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[86]); RLC_ERR(0, 1442, 37, 1442, 37, 1442, 37, fail); }
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[918].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[920].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[0], "path", &T[1])) RLC_ERR(0, 1442, 56, 1442, 56, 1442, 56, fail);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[570].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[572].u.o, T[1]);
     RLC_DROP(T[1]);
     if (rl_field(cx, L[0], "path", &T[2])) RLC_ERR(0, 1442, 81, 1442, 81, 1442, 81, fail);
     if (rl_call(cx, E->slots[89], 1, &T[2], &T[1])) { rl_std_boundary(cx, E->slots[89]); RLC_ERR(0, 1442, 78, 1442, 78, 1442, 78, fail); }
     RLC_DROP(T[2]);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[688].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[690].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_bool(0);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[919].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[921].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(L[1]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[469].u.o, T[1]);
@@ -31028,7 +31144,7 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[82].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_list_new(0);
-    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[693].u.o, T[1]);
+    rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[695].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(L[2], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[0]);
@@ -31076,22 +31192,22 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_call(cx, T[5], 1, &T[6], &T[4])) { rl_std_boundary(cx, T[5]); RLC_ERR(0, 1449, 73, 1449, 73, 1449, 73, fail); }
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[961], T[4], &T[3])) RLC_ERR(0, 1449, 59, 1449, 59, 1449, 59, fail);
+    if (rl_add(cx, K[963], T[4], &T[3])) RLC_ERR(0, 1449, 59, 1449, 59, 1449, 59, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[962], &T[2])) RLC_ERR(0, 1449, 99, 1449, 99, 1449, 99, fail);
+    if (rl_add(cx, T[3], K[964], &T[2])) RLC_ERR(0, 1449, 99, 1449, 99, 1449, 99, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1449, 11, 1449, 11, 1449, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[963]);
+    T[2] = rl_retain(K[965]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1450, 11, 1450, 11, 1450, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[964]);
+    T[2] = rl_retain(K[966]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1451, 11, 1451, 11, 1451, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -31103,37 +31219,37 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[965]);
+    T[2] = rl_retain(K[967]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1453, 11, 1453, 11, 1453, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[966]);
+    T[2] = rl_retain(K[968]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1454, 11, 1454, 11, 1454, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[967]);
+    T[2] = rl_retain(K[969]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1455, 11, 1455, 11, 1455, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[968]);
+    T[2] = rl_retain(K[970]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1456, 11, 1456, 11, 1456, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[969]);
+    T[2] = rl_retain(K[971]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1457, 11, 1457, 11, 1457, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[970]);
+    T[2] = rl_retain(K[972]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1458, 11, 1458, 11, 1458, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -31145,60 +31261,60 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[971]);
+    T[2] = rl_retain(K[973]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1460, 11, 1460, 11, 1460, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[972], E->slots[5], &T[5])) RLC_ERR(0, 1461, 41, 1461, 41, 1461, 41, fail);
-    if (rl_add(cx, T[5], K[973], &T[4])) RLC_ERR(0, 1461, 46, 1461, 46, 1461, 46, fail);
+    if (rl_add(cx, K[974], E->slots[5], &T[5])) RLC_ERR(0, 1461, 41, 1461, 41, 1461, 41, fail);
+    if (rl_add(cx, T[5], K[975], &T[4])) RLC_ERR(0, 1461, 46, 1461, 46, 1461, 46, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], E->slots[6], &T[3])) RLC_ERR(0, 1461, 84, 1461, 84, 1461, 84, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[974], &T[2])) RLC_ERR(0, 1461, 89, 1461, 89, 1461, 89, fail);
+    if (rl_add(cx, T[3], K[976], &T[2])) RLC_ERR(0, 1461, 89, 1461, 89, 1461, 89, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1461, 11, 1461, 11, 1461, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[975], E->slots[5], &T[5])) RLC_ERR(0, 1462, 46, 1462, 46, 1462, 46, fail);
-    if (rl_add(cx, T[5], K[976], &T[4])) RLC_ERR(0, 1462, 51, 1462, 51, 1462, 51, fail);
+    if (rl_add(cx, K[977], E->slots[5], &T[5])) RLC_ERR(0, 1462, 46, 1462, 46, 1462, 46, fail);
+    if (rl_add(cx, T[5], K[978], &T[4])) RLC_ERR(0, 1462, 51, 1462, 51, 1462, 51, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], E->slots[6], &T[3])) RLC_ERR(0, 1462, 109, 1462, 109, 1462, 109, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[974], &T[2])) RLC_ERR(0, 1462, 114, 1462, 114, 1462, 114, fail);
+    if (rl_add(cx, T[3], K[976], &T[2])) RLC_ERR(0, 1462, 114, 1462, 114, 1462, 114, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1462, 11, 1462, 11, 1462, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[977]);
+    T[2] = rl_retain(K[979]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1463, 11, 1463, 11, 1463, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[978]);
+    T[2] = rl_retain(K[980]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1464, 11, 1464, 11, 1464, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[979]);
+    T[2] = rl_retain(K[981]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1465, 11, 1465, 11, 1465, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[980], E->slots[5], &T[5])) RLC_ERR(0, 1466, 70, 1466, 70, 1466, 70, fail);
-    if (rl_add(cx, T[5], K[981], &T[4])) RLC_ERR(0, 1466, 75, 1466, 75, 1466, 75, fail);
+    if (rl_add(cx, K[982], E->slots[5], &T[5])) RLC_ERR(0, 1466, 70, 1466, 70, 1466, 70, fail);
+    if (rl_add(cx, T[5], K[983], &T[4])) RLC_ERR(0, 1466, 75, 1466, 75, 1466, 75, fail);
     RLC_DROP(T[5]);
     if (rl_add(cx, T[4], E->slots[6], &T[3])) RLC_ERR(0, 1466, 154, 1466, 154, 1466, 154, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[974], &T[2])) RLC_ERR(0, 1466, 159, 1466, 159, 1466, 159, fail);
+    if (rl_add(cx, T[3], K[976], &T[2])) RLC_ERR(0, 1466, 159, 1466, 159, 1466, 159, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1466, 11, 1466, 11, 1466, 11, fail); }
     RLC_DROP(T[2]);
@@ -31263,9 +31379,9 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[6]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1474, 41, 1474, 41, 1474, 41, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[982], T[4], &T[3])) RLC_ERR(0, 1474, 36, 1474, 36, 1474, 36, fail);
+    if (rl_add(cx, K[984], T[4], &T[3])) RLC_ERR(0, 1474, 36, 1474, 36, 1474, 36, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1474, 52, 1474, 52, 1474, 52, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1474, 52, 1474, 52, 1474, 52, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1474, 11, 1474, 11, 1474, 11, fail); }
     RLC_DROP(T[2]);
@@ -31282,9 +31398,9 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[6]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1475, 41, 1475, 41, 1475, 41, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[983], T[4], &T[3])) RLC_ERR(0, 1475, 36, 1475, 36, 1475, 36, fail);
+    if (rl_add(cx, K[985], T[4], &T[3])) RLC_ERR(0, 1475, 36, 1475, 36, 1475, 36, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[887], &T[2])) RLC_ERR(0, 1475, 52, 1475, 52, 1475, 52, fail);
+    if (rl_add(cx, T[3], K[889], &T[2])) RLC_ERR(0, 1475, 52, 1475, 52, 1475, 52, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1475, 11, 1475, 11, 1475, 11, fail); }
     RLC_DROP(T[2]);
@@ -31357,31 +31473,31 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_SET(L[5], T[0]); T[0] = rl_none(); }
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[984], E->slots[5], &T[2])) RLC_ERR(0, 1485, 50, 1485, 50, 1485, 50, fail);
+    if (rl_add(cx, K[986], E->slots[5], &T[2])) RLC_ERR(0, 1485, 50, 1485, 50, 1485, 50, fail);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1485, 11, 1485, 11, 1485, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[985]);
+    T[2] = rl_retain(K[987]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1486, 11, 1486, 11, 1486, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[986]);
+    T[2] = rl_retain(K[988]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1487, 11, 1487, 11, 1487, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[987]);
+    T[2] = rl_retain(K[989]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1488, 11, 1488, 11, 1488, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[988]);
+    T[2] = rl_retain(K[990]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1489, 11, 1489, 11, 1489, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -31419,15 +31535,15 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[9] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[9], &T[8])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1494, 37, 1494, 37, 1494, 37, fail); }
     RLC_DROP(T[9]);
-    if (rl_add(cx, K[989], T[8], &T[7])) RLC_ERR(0, 1494, 32, 1494, 32, 1494, 32, fail);
+    if (rl_add(cx, K[991], T[8], &T[7])) RLC_ERR(0, 1494, 32, 1494, 32, 1494, 32, fail);
     RLC_DROP(T[8]);
-    if (rl_add(cx, T[7], K[990], &T[6])) RLC_ERR(0, 1494, 41, 1494, 41, 1494, 41, fail);
+    if (rl_add(cx, T[7], K[992], &T[6])) RLC_ERR(0, 1494, 41, 1494, 41, 1494, 41, fail);
     RLC_DROP(T[7]);
     if (rl_field(cx, L[13], "lit", &T[7])) RLC_ERR(0, 1494, 64, 1494, 64, 1494, 64, fail);
     if (rl_add(cx, T[6], T[7], &T[5])) RLC_ERR(0, 1494, 61, 1494, 61, 1494, 61, fail);
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[706], &T[4])) RLC_ERR(0, 1494, 69, 1494, 69, 1494, 69, fail);
+    if (rl_add(cx, T[5], K[708], &T[4])) RLC_ERR(0, 1494, 69, 1494, 69, 1494, 69, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[13], "bytes", &T[6])) RLC_ERR(0, 1494, 83, 1494, 83, 1494, 83, fail);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1494, 81, 1494, 81, 1494, 81, fail); }
@@ -31435,7 +31551,7 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1494, 76, 1494, 76, 1494, 76, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1494, 91, 1494, 91, 1494, 91, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1494, 91, 1494, 91, 1494, 91, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1494, 19, 1494, 19, 1494, 19, fail); }
     RLC_DROP(T[2]);
@@ -31481,8 +31597,8 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_SET(L[14], rl_unset());
     RLC_SET(L[14], rl_retain(((rl_list *)V[4].u.o)->items[I[4]]));
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[991], L[14], &T[5])) RLC_ERR(0, 1500, 39, 1500, 39, 1500, 39, fail);
-    if (rl_add(cx, T[5], K[992], &T[4])) RLC_ERR(0, 1500, 46, 1500, 46, 1500, 46, fail);
+    if (rl_add(cx, K[993], L[14], &T[5])) RLC_ERR(0, 1500, 39, 1500, 39, 1500, 39, fail);
+    if (rl_add(cx, T[5], K[994], &T[4])) RLC_ERR(0, 1500, 46, 1500, 46, 1500, 46, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[8]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1500, 63, 1500, 63, 1500, 63, fail); }
@@ -31490,7 +31606,7 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1500, 58, 1500, 58, 1500, 58, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[692], &T[2])) RLC_ERR(0, 1500, 67, 1500, 67, 1500, 67, fail);
+    if (rl_add(cx, T[3], K[694], &T[2])) RLC_ERR(0, 1500, 67, 1500, 67, 1500, 67, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1500, 15, 1500, 15, 1500, 15, fail); }
     RLC_DROP(T[2]);
@@ -31508,13 +31624,13 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[8] = rl_retain(L[7]);
     if (rl_call(cx, B[10], 1, &T[8], &T[7])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1502, 43, 1502, 43, 1502, 43, fail); }
     RLC_DROP(T[8]);
-    if (rl_add(cx, K[993], T[7], &T[6])) RLC_ERR(0, 1502, 38, 1502, 38, 1502, 38, fail);
+    if (rl_add(cx, K[995], T[7], &T[6])) RLC_ERR(0, 1502, 38, 1502, 38, 1502, 38, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[994], &T[5])) RLC_ERR(0, 1502, 48, 1502, 48, 1502, 48, fail);
+    if (rl_add(cx, T[6], K[996], &T[5])) RLC_ERR(0, 1502, 48, 1502, 48, 1502, 48, fail);
     RLC_DROP(T[6]);
     if (rl_add(cx, T[5], E->slots[5], &T[4])) RLC_ERR(0, 1502, 60, 1502, 60, 1502, 60, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[995], &T[3])) RLC_ERR(0, 1502, 65, 1502, 65, 1502, 65, fail);
+    if (rl_add(cx, T[4], K[997], &T[3])) RLC_ERR(0, 1502, 65, 1502, 65, 1502, 65, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 1502, 105, 1502, 105, 1502, 105, fail);
     RLC_DROP(T[3]);
@@ -31533,9 +31649,9 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[6]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1503, 54, 1503, 54, 1503, 54, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[996], T[4], &T[3])) RLC_ERR(0, 1503, 49, 1503, 49, 1503, 49, fail);
+    if (rl_add(cx, K[998], T[4], &T[3])) RLC_ERR(0, 1503, 49, 1503, 49, 1503, 49, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[707], &T[2])) RLC_ERR(0, 1503, 67, 1503, 67, 1503, 67, fail);
+    if (rl_add(cx, T[3], K[709], &T[2])) RLC_ERR(0, 1503, 67, 1503, 67, 1503, 67, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1503, 11, 1503, 11, 1503, 11, fail); }
     RLC_DROP(T[2]);
@@ -31547,9 +31663,9 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     RLC_DROP(T[8]);
     if (rl_field(cx, T[7], "lit", &T[6])) RLC_ERR(0, 1504, 69, 1504, 69, 1504, 69, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, K[997], T[6], &T[5])) RLC_ERR(0, 1504, 48, 1504, 48, 1504, 48, fail);
+    if (rl_add(cx, K[999], T[6], &T[5])) RLC_ERR(0, 1504, 48, 1504, 48, 1504, 48, fail);
     RLC_DROP(T[6]);
-    if (rl_add(cx, T[5], K[998], &T[4])) RLC_ERR(0, 1504, 74, 1504, 74, 1504, 74, fail);
+    if (rl_add(cx, T[5], K[1000], &T[4])) RLC_ERR(0, 1504, 74, 1504, 74, 1504, 74, fail);
     RLC_DROP(T[5]);
     T[6] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[6], &T[5])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1504, 93, 1504, 93, 1504, 93, fail); }
@@ -31557,32 +31673,32 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1504, 88, 1504, 88, 1504, 88, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[999], &T[2])) RLC_ERR(0, 1504, 100, 1504, 100, 1504, 100, fail);
+    if (rl_add(cx, T[3], K[1001], &T[2])) RLC_ERR(0, 1504, 100, 1504, 100, 1504, 100, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1504, 11, 1504, 11, 1504, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1000]);
+    T[2] = rl_retain(K[1002]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1505, 11, 1505, 11, 1505, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1001]);
+    T[2] = rl_retain(K[1003]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1506, 11, 1506, 11, 1506, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1002]);
+    T[2] = rl_retain(K[1004]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1507, 11, 1507, 11, 1507, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1003]);
+    T[2] = rl_retain(K[1005]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1508, 11, 1508, 11, 1508, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -31591,13 +31707,13 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[8] = rl_retain(L[7]);
     if (rl_call(cx, B[10], 1, &T[8], &T[7])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1509, 43, 1509, 43, 1509, 43, fail); }
     RLC_DROP(T[8]);
-    if (rl_add(cx, K[993], T[7], &T[6])) RLC_ERR(0, 1509, 38, 1509, 38, 1509, 38, fail);
+    if (rl_add(cx, K[995], T[7], &T[6])) RLC_ERR(0, 1509, 38, 1509, 38, 1509, 38, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[994], &T[5])) RLC_ERR(0, 1509, 48, 1509, 48, 1509, 48, fail);
+    if (rl_add(cx, T[6], K[996], &T[5])) RLC_ERR(0, 1509, 48, 1509, 48, 1509, 48, fail);
     RLC_DROP(T[6]);
     if (rl_add(cx, T[5], E->slots[5], &T[4])) RLC_ERR(0, 1509, 60, 1509, 60, 1509, 60, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[1004], &T[3])) RLC_ERR(0, 1509, 65, 1509, 65, 1509, 65, fail);
+    if (rl_add(cx, T[4], K[1006], &T[3])) RLC_ERR(0, 1509, 65, 1509, 65, 1509, 65, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 1509, 127, 1509, 127, 1509, 127, fail);
     RLC_DROP(T[3]);
@@ -31609,9 +31725,9 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[5] = rl_retain(L[5]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1510, 43, 1510, 43, 1510, 43, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[993], T[4], &T[3])) RLC_ERR(0, 1510, 38, 1510, 38, 1510, 38, fail);
+    if (rl_add(cx, K[995], T[4], &T[3])) RLC_ERR(0, 1510, 38, 1510, 38, 1510, 38, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[1005], &T[2])) RLC_ERR(0, 1510, 48, 1510, 48, 1510, 48, fail);
+    if (rl_add(cx, T[3], K[1007], &T[2])) RLC_ERR(0, 1510, 48, 1510, 48, 1510, 48, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1510, 11, 1510, 11, 1510, 11, fail); }
     RLC_DROP(T[2]);
@@ -31621,52 +31737,52 @@ static int fn245_compile_program(rl_ctx *cx, rl_fun *self, int argc, const rl_va
     T[5] = rl_retain(L[6]);
     if (rl_call(cx, B[10], 1, &T[5], &T[4])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1511, 43, 1511, 43, 1511, 43, fail); }
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[993], T[4], &T[3])) RLC_ERR(0, 1511, 38, 1511, 38, 1511, 38, fail);
+    if (rl_add(cx, K[995], T[4], &T[3])) RLC_ERR(0, 1511, 38, 1511, 38, 1511, 38, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[1006], &T[2])) RLC_ERR(0, 1511, 48, 1511, 48, 1511, 48, fail);
+    if (rl_add(cx, T[3], K[1008], &T[2])) RLC_ERR(0, 1511, 48, 1511, 48, 1511, 48, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1511, 11, 1511, 11, 1511, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1007]);
+    T[2] = rl_retain(K[1009]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1512, 11, 1512, 11, 1512, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1008]);
+    T[2] = rl_retain(K[1010]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1513, 11, 1513, 11, 1513, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[1009], E->slots[5], &T[2])) RLC_ERR(0, 1514, 100, 1514, 100, 1514, 100, fail);
+    if (rl_add(cx, K[1011], E->slots[5], &T[2])) RLC_ERR(0, 1514, 100, 1514, 100, 1514, 100, fail);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1514, 11, 1514, 11, 1514, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1010]);
+    T[2] = rl_retain(K[1012]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1515, 11, 1515, 11, 1515, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1011]);
+    T[2] = rl_retain(K[1013]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1516, 11, 1516, 11, 1516, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    if (rl_add(cx, K[547], E->slots[6], &T[2])) RLC_ERR(0, 1517, 22, 1517, 22, 1517, 22, fail);
+    if (rl_add(cx, K[549], E->slots[6], &T[2])) RLC_ERR(0, 1517, 22, 1517, 22, 1517, 22, fail);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1517, 11, 1517, 11, 1517, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[4]);
-    T[2] = rl_retain(K[1012]);
+    T[2] = rl_retain(K[1014]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1518, 11, 1518, 11, 1518, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -31700,7 +31816,7 @@ done:
     return r;
 }
 
-static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn248_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[9];
     rl_value L[7];
     rl_value V[2];
@@ -31723,8 +31839,8 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_SET(L[2], rl_retain(argv[2]));
     RLC_SET(L[3], rl_retain(argv[3]));
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[547], E->slots[5], &T[6])) RLC_ERR(0, 1527, 22, 1527, 22, 1527, 22, fail);
-    if (rl_add(cx, T[6], K[1013], &T[5])) RLC_ERR(0, 1527, 27, 1527, 27, 1527, 27, fail);
+    if (rl_add(cx, K[549], E->slots[5], &T[6])) RLC_ERR(0, 1527, 22, 1527, 22, 1527, 22, fail);
+    if (rl_add(cx, T[6], K[1015], &T[5])) RLC_ERR(0, 1527, 27, 1527, 27, 1527, 27, fail);
     RLC_DROP(T[6]);
     T[7] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[7], &T[6])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1527, 68, 1527, 68, 1527, 68, fail); }
@@ -31732,7 +31848,7 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 1527, 63, 1527, 63, 1527, 63, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[1014], &T[3])) RLC_ERR(0, 1527, 75, 1527, 75, 1527, 75, fail);
+    if (rl_add(cx, T[4], K[1016], &T[3])) RLC_ERR(0, 1527, 75, 1527, 75, 1527, 75, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[5], &T[2])) RLC_ERR(0, 1527, 84, 1527, 84, 1527, 84, fail);
     RLC_DROP(T[3]);
@@ -31784,7 +31900,7 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[7]);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[1015], T[4], &T[3])) RLC_ERR(0, 1533, 38, 1533, 38, 1533, 38, fail);
+    if (rl_add(cx, K[1017], T[4], &T[3])) RLC_ERR(0, 1533, 38, 1533, 38, 1533, 38, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], K[51], &T[2])) RLC_ERR(0, 1533, 63, 1533, 63, 1533, 63, fail);
     RLC_DROP(T[3]);
@@ -31821,7 +31937,7 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, K[1015], T[3], &T[2])) RLC_ERR(0, 1536, 30, 1536, 30, 1536, 30, fail);
+    if (rl_add(cx, K[1017], T[3], &T[2])) RLC_ERR(0, 1536, 30, 1536, 30, 1536, 30, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1536, 15, 1536, 15, 1536, 15, fail); }
     RLC_DROP(T[2]);
@@ -31829,7 +31945,7 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[0]);
     }
     T[1] = rl_retain(L[0]);
-    if (rl_add(cx, K[547], E->slots[6], &T[3])) RLC_ERR(0, 1537, 22, 1537, 22, 1537, 22, fail);
+    if (rl_add(cx, K[549], E->slots[6], &T[3])) RLC_ERR(0, 1537, 22, 1537, 22, 1537, 22, fail);
     if (rl_add(cx, T[3], K[170], &T[2])) RLC_ERR(0, 1537, 27, 1537, 27, 1537, 27, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1537, 11, 1537, 11, 1537, 11, fail); }
@@ -31840,9 +31956,9 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     T[8] = rl_retain(L[1]);
     if (rl_call(cx, B[10], 1, &T[8], &T[7])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1538, 29, 1538, 29, 1538, 29, fail); }
     RLC_DROP(T[8]);
-    if (rl_add(cx, K[989], T[7], &T[6])) RLC_ERR(0, 1538, 24, 1538, 24, 1538, 24, fail);
+    if (rl_add(cx, K[991], T[7], &T[6])) RLC_ERR(0, 1538, 24, 1538, 24, 1538, 24, fail);
     RLC_DROP(T[7]);
-    if (rl_add(cx, T[6], K[1016], &T[5])) RLC_ERR(0, 1538, 33, 1538, 33, 1538, 33, fail);
+    if (rl_add(cx, T[6], K[1018], &T[5])) RLC_ERR(0, 1538, 33, 1538, 33, 1538, 33, fail);
     RLC_DROP(T[6]);
     T[7] = rl_retain(L[3]);
     if (rl_call(cx, B[10], 1, &T[7], &T[6])) { rl_std_boundary(cx, B[10]); RLC_ERR(0, 1538, 76, 1538, 76, 1538, 76, fail); }
@@ -31850,7 +31966,7 @@ static int fn246_long_konst(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_add(cx, T[5], T[6], &T[4])) RLC_ERR(0, 1538, 71, 1538, 71, 1538, 71, fail);
     RLC_DROP(T[6]);
     RLC_DROP(T[5]);
-    if (rl_add(cx, T[4], K[711], &T[3])) RLC_ERR(0, 1538, 83, 1538, 83, 1538, 83, fail);
+    if (rl_add(cx, T[4], K[713], &T[3])) RLC_ERR(0, 1538, 83, 1538, 83, 1538, 83, fail);
     RLC_DROP(T[4]);
     if (rl_add(cx, T[3], E->slots[6], &T[2])) RLC_ERR(0, 1538, 91, 1538, 91, 1538, 91, fail);
     RLC_DROP(T[3]);
@@ -31870,7 +31986,7 @@ done:
     return r;
 }
 
-static int fn247_max1(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn249_max1(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[1];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -31904,7 +32020,7 @@ done:
     return r;
 }
 
-static int fn248_safe_comment(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn250_safe_comment(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[5];
     rl_value L[1];
     rl_scope *E = self->env;
@@ -31918,8 +32034,8 @@ static int fn248_safe_comment(rl_ctx *cx, rl_fun *self, int argc, const rl_value
     RLC_SET(L[0], rl_retain(argv[0]));
     if (rl_method(cx, E->slots[4], "replace", "strings, s, \042*/\042, \042* /\042", &T[1])) RLC_ERR(0, 1545, 30, 1545, 30, 1545, 30, fail);
     T[2] = rl_retain(L[0]);
-    T[3] = rl_retain(K[1017]);
-    T[4] = rl_retain(K[1018]);
+    T[3] = rl_retain(K[1019]);
+    T[4] = rl_retain(K[1020]);
     if (rl_call(cx, T[1], 3, &T[2], &T[0])) { rl_std_boundary(cx, T[1]); RLC_ERR(0, 1545, 38, 1545, 38, 1545, 38, fail); }
     RLC_DROP(T[4]);
     RLC_DROP(T[3]);
@@ -31937,7 +32053,7 @@ done:
     return r;
 }
 
-static int fn249_stub_skip(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn251_stub_skip(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[6];
     rl_value L[2];
     rl_scope *E = self->env;
@@ -31950,18 +32066,18 @@ static int fn249_stub_skip(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a
     RLC_SET(L[0], rl_unset());
     RLC_SET(L[1], rl_unset());
     RLC_SET(L[0], rl_retain(argv[0]));
-    if (rl_add(cx, K[1019], L[0], &T[1])) RLC_ERR(0, 1550, 36, 1550, 36, 1550, 36, fail);
+    if (rl_add(cx, K[1021], L[0], &T[1])) RLC_ERR(0, 1550, 36, 1550, 36, 1550, 36, fail);
     if (rl_call(cx, E->slots[9], 1, &T[1], &T[0])) { rl_std_boundary(cx, E->slots[9]); RLC_ERR(0, 1550, 21, 1550, 21, 1550, 21, fail); }
     RLC_DROP(T[1]);
     RLC_SET(L[1], T[0]); T[0] = rl_none();
-    if (rl_add(cx, K[1020], E->slots[5], &T[5])) RLC_ERR(0, 1551, 50, 1551, 50, 1551, 50, fail);
-    if (rl_add(cx, T[5], K[1021], &T[4])) RLC_ERR(0, 1551, 55, 1551, 55, 1551, 55, fail);
+    if (rl_add(cx, K[1022], E->slots[5], &T[5])) RLC_ERR(0, 1551, 50, 1551, 50, 1551, 50, fail);
+    if (rl_add(cx, T[5], K[1023], &T[4])) RLC_ERR(0, 1551, 55, 1551, 55, 1551, 55, fail);
     RLC_DROP(T[5]);
     if (rl_field(cx, L[1], "lit", &T[5])) RLC_ERR(0, 1551, 74, 1551, 74, 1551, 74, fail);
     if (rl_add(cx, T[4], T[5], &T[3])) RLC_ERR(0, 1551, 71, 1551, 71, 1551, 71, fail);
     RLC_DROP(T[5]);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[1022], &T[2])) RLC_ERR(0, 1551, 79, 1551, 79, 1551, 79, fail);
+    if (rl_add(cx, T[3], K[1024], &T[2])) RLC_ERR(0, 1551, 79, 1551, 79, 1551, 79, fail);
     RLC_DROP(T[3]);
     if (rl_add(cx, T[2], E->slots[6], &T[1])) RLC_ERR(0, 1551, 103, 1551, 103, 1551, 103, fail);
     RLC_DROP(T[2]);
@@ -31980,7 +32096,7 @@ done:
     return r;
 }
 
-static int fn250_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
+static int fn252_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) {
     rl_value T[10];
     rl_value L[6];
     rl_scope *E = self->env;
@@ -32050,7 +32166,7 @@ static int fn250_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_field(cx, L[1], "line", &T[4])) RLC_ERR(0, 1559, 28, 1559, 28, 1559, 28, fail);
     T[5] = rl_retain(K[53]);
     if (rl_field(cx, L[1], "col", &T[6])) RLC_ERR(0, 1559, 39, 1559, 39, 1559, 39, fail);
-    T[7] = rl_retain(K[549]);
+    T[7] = rl_retain(K[551]);
     if (rl_field(cx, L[1], "msg", &T[8])) RLC_ERR(0, 1559, 57, 1559, 57, 1559, 57, fail);
     T[9] = rl_retain(K[83]);
     rl_interp(8, &T[2], &T[1]);
@@ -32091,7 +32207,7 @@ static int fn250_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1560, 43, 1560, 43, 1560, 43, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[2] = rl_retain(K[550]);
+    T[2] = rl_retain(K[552]);
     if (rl_field(cx, L[1], "hint", &T[3])) RLC_ERR(0, 1561, 34, 1561, 34, 1561, 34, fail);
     T[4] = rl_retain(K[83]);
     rl_interp(3, &T[2], &T[1]);
@@ -32107,13 +32223,13 @@ static int fn250_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     T[0] = rl_list_new(0);
     RLC_SET(L[5], T[0]); T[0] = rl_none();
     T[1] = rl_retain(L[5]);
-    T[2] = rl_retain(K[1023]);
+    T[2] = rl_retain(K[1025]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1563, 11, 1563, 11, 1563, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[5]);
-    if (rl_add(cx, K[1024], E->slots[5], &T[2])) RLC_ERR(0, 1564, 37, 1564, 37, 1564, 37, fail);
+    if (rl_add(cx, K[1026], E->slots[5], &T[2])) RLC_ERR(0, 1564, 37, 1564, 37, 1564, 37, fail);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1564, 11, 1564, 11, 1564, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -32124,16 +32240,16 @@ static int fn250_stub_error(rl_ctx *cx, rl_fun *self, int argc, const rl_value *
     RLC_DROP(T[6]);
     if (rl_field(cx, T[5], "lit", &T[4])) RLC_ERR(0, 1565, 48, 1565, 48, 1565, 48, fail);
     RLC_DROP(T[5]);
-    if (rl_add(cx, K[1025], T[4], &T[3])) RLC_ERR(0, 1565, 32, 1565, 32, 1565, 32, fail);
+    if (rl_add(cx, K[1027], T[4], &T[3])) RLC_ERR(0, 1565, 32, 1565, 32, 1565, 32, fail);
     RLC_DROP(T[4]);
-    if (rl_add(cx, T[3], K[1026], &T[2])) RLC_ERR(0, 1565, 53, 1565, 53, 1565, 53, fail);
+    if (rl_add(cx, T[3], K[1028], &T[2])) RLC_ERR(0, 1565, 53, 1565, 53, 1565, 53, fail);
     RLC_DROP(T[3]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1565, 11, 1565, 11, 1565, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     T[1] = rl_retain(L[5]);
-    T[2] = rl_retain(K[1027]);
+    T[2] = rl_retain(K[1029]);
     if (rl_call(cx, B[3], 2, &T[1], &T[0])) { rl_std_boundary(cx, B[3]); RLC_ERR(0, 1566, 11, 1566, 11, 1566, 11, fail); }
     RLC_DROP(T[2]);
     RLC_DROP(T[1]);
@@ -32192,31 +32308,25 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     RLC_SET(top->slots[5], T[0]); T[0] = rl_none();
     T[0] = rl_retain(K[69]);
     RLC_SET(top->slots[6], T[0]); T[0] = rl_none();
-    RLC_SET(top->slots[7], rl_fun_new("oct3", fn161_oct3, 1, top));
-    RLC_SET(top->slots[8], rl_fun_new("char_bytes", fn162_char_bytes, 1, top));
-    RLC_SET(top->slots[9], rl_fun_new("c_string", fn163_c_string, 1, top));
-    RLC_SET(top->slots[10], rl_fun_new("new_cg", fn164_new_cg, 1, top));
-    RLC_SET(top->slots[11], rl_fun_new("unsupported", fn165_unsupported, 3, top));
+    RLC_SET(top->slots[7], rl_fun_new("oct3", fn163_oct3, 1, top));
+    RLC_SET(top->slots[8], rl_fun_new("char_bytes", fn164_char_bytes, 1, top));
+    RLC_SET(top->slots[9], rl_fun_new("c_string", fn165_c_string, 1, top));
+    RLC_SET(top->slots[10], rl_fun_new("new_cg", fn166_new_cg, 1, top));
+    RLC_SET(top->slots[11], rl_fun_new("unsupported", fn167_unsupported, 3, top));
     T[0] = rl_list_new(102);
     T[1] = rl_retain(K[335]);
-    rl_list_push((rl_list *)T[0].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_retain(K[572]);
-    rl_list_push((rl_list *)T[0].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_retain(K[337]);
-    rl_list_push((rl_list *)T[0].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_retain(K[573]);
-    rl_list_push((rl_list *)T[0].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_retain(K[370]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(K[574]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
+    T[1] = rl_retain(K[337]);
+    rl_list_push((rl_list *)T[0].u.o, T[1]);
+    RLC_DROP(T[1]);
     T[1] = rl_retain(K[575]);
+    rl_list_push((rl_list *)T[0].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(K[370]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(K[576]);
@@ -32237,16 +32347,16 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     T[1] = rl_retain(K[581]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[323]);
-    rl_list_push((rl_list *)T[0].u.o, T[1]);
-    RLC_DROP(T[1]);
-    T[1] = rl_retain(K[329]);
-    rl_list_push((rl_list *)T[0].u.o, T[1]);
-    RLC_DROP(T[1]);
     T[1] = rl_retain(K[582]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(K[583]);
+    rl_list_push((rl_list *)T[0].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(K[323]);
+    rl_list_push((rl_list *)T[0].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(K[329]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
     T[1] = rl_retain(K[584]);
@@ -32504,6 +32614,12 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     T[1] = rl_retain(K[668]);
     rl_list_push((rl_list *)T[0].u.o, T[1]);
     RLC_DROP(T[1]);
+    T[1] = rl_retain(K[669]);
+    rl_list_push((rl_list *)T[0].u.o, T[1]);
+    RLC_DROP(T[1]);
+    T[1] = rl_retain(K[670]);
+    rl_list_push((rl_list *)T[0].u.o, T[1]);
+    RLC_DROP(T[1]);
     RLC_SET(top->slots[12], T[0]); T[0] = rl_none();
     T[0] = rl_map_new();
     RLC_SET(top->slots[13], T[0]); T[0] = rl_none();
@@ -32524,63 +32640,63 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     brk_258: ;
     rl_scope_release(S[0]); S[0] = NULL;
     RLC_DROP(V[0]);
-    RLC_SET(top->slots[14], rl_fun_new("konst", fn166_konst, 2, top));
-    RLC_SET(top->slots[15], rl_fun_new("bslot", fn167_bslot, 2, top));
-    RLC_SET(top->slots[16], rl_fun_new("label", fn168_label, 2, top));
-    RLC_SET(top->slots[17], rl_fun_new("has_fun", fn169_has_fun, 1, top));
-    RLC_SET(top->slots[18], rl_fun_new("new_fc", fn170_new_fc, 5, top));
-    RLC_SET(top->slots[19], rl_fun_new("emit", fn171_emit, 2, top));
-    RLC_SET(top->slots[20], rl_fun_new("temp", fn172_temp, 1, top));
-    RLC_SET(top->slots[21], rl_fun_new("T", fn173_T, 1, top));
-    RLC_SET(top->slots[22], rl_fun_new("free_to", fn174_free_to, 2, top));
-    RLC_SET(top->slots[23], rl_fun_new("new_block", fn175_new_block, 3, top));
-    RLC_SET(top->slots[24], rl_fun_new("hint_name", fn176_hint_name, 1, top));
-    RLC_SET(top->slots[25], rl_fun_new("mixed_hints", fn177_mixed_hints, 1, top));
-    RLC_SET(top->slots[26], rl_fun_new("declare", fn178_declare, 4, top));
-    RLC_SET(top->slots[27], rl_fun_new("env_expr", fn179_env_expr, 1, top));
-    RLC_SET(top->slots[28], rl_fun_new("open_block", fn180_open_block, 3, top));
-    RLC_SET(top->slots[29], rl_fun_new("close_block", fn181_close_block, 1, top));
-    RLC_SET(top->slots[30], rl_fun_new("slot_here", fn182_slot_here, 2, top));
-    RLC_SET(top->slots[31], rl_fun_new("last_hint", fn183_last_hint, 2, top));
-    RLC_SET(top->slots[32], rl_fun_new("same_hint", fn184_same_hint, 1, top));
-    RLC_SET(top->slots[33], rl_fun_new("resolve", fn185_resolve, 3, top));
-    RLC_SET(top->slots[34], rl_fun_new("visible_names", fn186_visible_names, 1, top));
-    RLC_SET(top->slots[35], rl_fun_new("on_error", fn187_on_error, 4, top));
-    RLC_SET(top->slots[36], rl_fun_new("check", fn188_check, 3, top));
-    RLC_SET(top->slots[37], rl_fun_new("check3", fn189_check3, 5, top));
-    RLC_SET(top->slots[38], rl_fun_new("fail_here", fn190_fail_here, 3, top));
-    RLC_SET(top->slots[39], rl_fun_new("_nonzero_digit", fn191__nonzero_digit, 1, top));
-    RLC_SET(top->slots[40], rl_fun_new("number_value", fn192_number_value, 2, top));
-    RLC_SET(top->slots[41], rl_fun_new("simple", fn193_simple, 2, top));
-    RLC_SET(top->slots[42], rl_fun_new("operand", fn194_operand, 2, top));
+    RLC_SET(top->slots[14], rl_fun_new("konst", fn168_konst, 2, top));
+    RLC_SET(top->slots[15], rl_fun_new("bslot", fn169_bslot, 2, top));
+    RLC_SET(top->slots[16], rl_fun_new("label", fn170_label, 2, top));
+    RLC_SET(top->slots[17], rl_fun_new("has_fun", fn171_has_fun, 1, top));
+    RLC_SET(top->slots[18], rl_fun_new("new_fc", fn172_new_fc, 5, top));
+    RLC_SET(top->slots[19], rl_fun_new("emit", fn173_emit, 2, top));
+    RLC_SET(top->slots[20], rl_fun_new("temp", fn174_temp, 1, top));
+    RLC_SET(top->slots[21], rl_fun_new("T", fn175_T, 1, top));
+    RLC_SET(top->slots[22], rl_fun_new("free_to", fn176_free_to, 2, top));
+    RLC_SET(top->slots[23], rl_fun_new("new_block", fn177_new_block, 3, top));
+    RLC_SET(top->slots[24], rl_fun_new("hint_name", fn178_hint_name, 1, top));
+    RLC_SET(top->slots[25], rl_fun_new("mixed_hints", fn179_mixed_hints, 1, top));
+    RLC_SET(top->slots[26], rl_fun_new("declare", fn180_declare, 4, top));
+    RLC_SET(top->slots[27], rl_fun_new("env_expr", fn181_env_expr, 1, top));
+    RLC_SET(top->slots[28], rl_fun_new("open_block", fn182_open_block, 3, top));
+    RLC_SET(top->slots[29], rl_fun_new("close_block", fn183_close_block, 1, top));
+    RLC_SET(top->slots[30], rl_fun_new("slot_here", fn184_slot_here, 2, top));
+    RLC_SET(top->slots[31], rl_fun_new("last_hint", fn185_last_hint, 2, top));
+    RLC_SET(top->slots[32], rl_fun_new("same_hint", fn186_same_hint, 1, top));
+    RLC_SET(top->slots[33], rl_fun_new("resolve", fn187_resolve, 3, top));
+    RLC_SET(top->slots[34], rl_fun_new("visible_names", fn188_visible_names, 1, top));
+    RLC_SET(top->slots[35], rl_fun_new("on_error", fn189_on_error, 4, top));
+    RLC_SET(top->slots[36], rl_fun_new("check", fn190_check, 3, top));
+    RLC_SET(top->slots[37], rl_fun_new("check3", fn191_check3, 5, top));
+    RLC_SET(top->slots[38], rl_fun_new("fail_here", fn192_fail_here, 3, top));
+    RLC_SET(top->slots[39], rl_fun_new("_nonzero_digit", fn193__nonzero_digit, 1, top));
+    RLC_SET(top->slots[40], rl_fun_new("number_value", fn194_number_value, 2, top));
+    RLC_SET(top->slots[41], rl_fun_new("simple", fn195_simple, 2, top));
+    RLC_SET(top->slots[42], rl_fun_new("operand", fn196_operand, 2, top));
     T[0] = rl_map_new();
-    T[1] = rl_retain(K[737]);
+    T[1] = rl_retain(K[739]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[41].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[738]);
+    T[1] = rl_retain(K[740]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[43].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[739]);
+    T[1] = rl_retain(K[741]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[45].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[740]);
+    T[1] = rl_retain(K[742]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[47].u.o, T[1]);
     RLC_DROP(T[1]);
-    T[1] = rl_retain(K[741]);
+    T[1] = rl_retain(K[743]);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[49].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(top->slots[43], T[0]); T[0] = rl_none();
-    RLC_SET(top->slots[44], rl_fun_new("expr", fn195_expr, 3, top));
-    RLC_SET(top->slots[45], rl_fun_new("name_value", fn196_name_value, 3, top));
-    RLC_SET(top->slots[46], rl_fun_new("binary", fn197_binary, 3, top));
-    RLC_SET(top->slots[47], rl_fun_new("binary_op", fn198_binary_op, 4, top));
-    RLC_SET(top->slots[48], rl_fun_new("src_plain", fn199_src_plain, 1, top));
-    RLC_SET(top->slots[49], rl_fun_new("src_quote", fn200_src_quote, 1, top));
-    RLC_SET(top->slots[50], rl_fun_new("src_atom_kind", fn201_src_atom_kind, 1, top));
-    RLC_SET(top->slots[51], rl_fun_new("src_expr", fn202_src_expr, 1, top));
-    RLC_SET(top->slots[52], rl_fun_new("src_atom", fn203_src_atom, 1, top));
-    RLC_SET(top->slots[53], rl_fun_new("src_join", fn204_src_join, 1, top));
-    RLC_SET(top->slots[54], rl_fun_new("call_inside", fn205_call_inside, 2, top));
+    RLC_SET(top->slots[44], rl_fun_new("expr", fn197_expr, 3, top));
+    RLC_SET(top->slots[45], rl_fun_new("name_value", fn198_name_value, 3, top));
+    RLC_SET(top->slots[46], rl_fun_new("binary", fn199_binary, 3, top));
+    RLC_SET(top->slots[47], rl_fun_new("binary_op", fn200_binary_op, 4, top));
+    RLC_SET(top->slots[48], rl_fun_new("src_plain", fn201_src_plain, 1, top));
+    RLC_SET(top->slots[49], rl_fun_new("src_quote", fn202_src_quote, 1, top));
+    RLC_SET(top->slots[50], rl_fun_new("src_atom_kind", fn203_src_atom_kind, 1, top));
+    RLC_SET(top->slots[51], rl_fun_new("src_expr", fn204_src_expr, 1, top));
+    RLC_SET(top->slots[52], rl_fun_new("src_atom", fn205_src_atom, 1, top));
+    RLC_SET(top->slots[53], rl_fun_new("src_join", fn206_src_join, 1, top));
+    RLC_SET(top->slots[54], rl_fun_new("call_inside", fn207_call_inside, 2, top));
     T[0] = rl_map_new();
     T[1] = rl_bool(1);
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[445].u.o, T[1]);
@@ -32592,53 +32708,53 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     rl_map_set((rl_map *)T[0].u.o, (rl_str *)K[435].u.o, T[1]);
     RLC_DROP(T[1]);
     RLC_SET(top->slots[55], T[0]); T[0] = rl_none();
-    RLC_SET(top->slots[56], rl_fun_new("postfix", fn206_postfix, 3, top));
-    RLC_SET(top->slots[57], rl_fun_new("postfix_op", fn207_postfix_op, 5, top));
-    RLC_SET(top->slots[58], rl_fun_new("call", fn208_call, 4, top));
-    RLC_SET(top->slots[59], rl_fun_new("block", fn209_block, 3, top));
-    RLC_SET(top->slots[60], rl_fun_new("run_block", fn210_run_block, 3, top));
-    RLC_SET(top->slots[61], rl_fun_new("hint_check", fn211_hint_check, 5, top));
-    RLC_SET(top->slots[62], rl_fun_new("statement", fn212_statement, 2, top));
-    RLC_SET(top->slots[63], rl_fun_new("assign", fn213_assign, 2, top));
-    RLC_SET(top->slots[64], rl_fun_new("cond", fn214_cond, 3, top));
-    RLC_SET(top->slots[65], rl_fun_new("if_stmt", fn215_if_stmt, 2, top));
-    RLC_SET(top->slots[66], rl_fun_new("else_if_chain", fn216_else_if_chain, 2, top));
-    RLC_SET(top->slots[67], rl_fun_new("release_from", fn217_release_from, 3, top));
-    RLC_SET(top->slots[68], rl_fun_new("while_stmt", fn218_while_stmt, 2, top));
-    RLC_SET(top->slots[69], rl_fun_new("for_stmt", fn219_for_stmt, 2, top));
-    RLC_SET(top->slots[70], rl_fun_new("try_stmt", fn220_try_stmt, 2, top));
-    RLC_SET(top->slots[71], rl_fun_new("return_stmt", fn221_return_stmt, 2, top));
-    RLC_SET(top->slots[72], rl_fun_new("fun_stmt", fn222_fun_stmt, 3, top));
-    RLC_SET(top->slots[73], rl_fun_new("safe_name", fn223_safe_name, 1, top));
-    RLC_SET(top->slots[74], rl_fun_new("param_hint", fn224_param_hint, 1, top));
-    RLC_SET(top->slots[75], rl_fun_new("param_default", fn225_param_default, 1, top));
-    RLC_SET(top->slots[76], rl_fun_new("hide_from", fn226_hide_from, 3, top));
-    RLC_SET(top->slots[77], rl_fun_new("show_saved", fn227_show_saved, 2, top));
-    RLC_SET(top->slots[78], rl_fun_new("check_arg", fn228_check_arg, 5, top));
-    RLC_SET(top->slots[79], rl_fun_new("arity_fail", fn229_arity_fail, 4, top));
-    RLC_SET(top->slots[80], rl_fun_new("compile_function", fn230_compile_function, 4, top));
-    RLC_SET(top->slots[81], rl_fun_new("finish_function", fn231_finish_function, 3, top));
-    RLC_SET(top->slots[82], rl_fun_new("last_slash", fn232_last_slash, 1, top));
-    RLC_SET(top->slots[83], rl_fun_new("folder_of", fn233_folder_of, 1, top));
-    RLC_SET(top->slots[84], rl_fun_new("use_name", fn234_use_name, 1, top));
-    RLC_SET(top->slots[85], rl_fun_new("is_absolute", fn235_is_absolute, 1, top));
-    RLC_SET(top->slots[86], rl_fun_new("path_key", fn236_path_key, 1, top));
-    RLC_SET(top->slots[87], rl_fun_new("shown_file", fn237_shown_file, 2, top));
-    RLC_SET(top->slots[88], rl_fun_new("in_std", fn238_in_std, 2, top));
-    RLC_SET(top->slots[89], rl_fun_new("file_stem", fn239_file_stem, 1, top));
-    RLC_SET(top->slots[90], rl_fun_new("add_module", fn240_add_module, 3, top));
-    RLC_SET(top->slots[91], rl_fun_new("compile_module", fn241_compile_module, 2, top));
-    RLC_SET(top->slots[92], rl_fun_new("use_stmt", fn242_use_stmt, 3, top));
-    RLC_SET(top->slots[93], rl_fun_new("module_tables", fn243_module_tables, 2, top));
-    RLC_SET(top->slots[94], rl_fun_new("module_uses", fn244_module_uses, 2, top));
-    RLC_SET(top->slots[95], rl_fun_new("compile_program", fn245_compile_program, 2, top));
+    RLC_SET(top->slots[56], rl_fun_new("postfix", fn208_postfix, 3, top));
+    RLC_SET(top->slots[57], rl_fun_new("postfix_op", fn209_postfix_op, 5, top));
+    RLC_SET(top->slots[58], rl_fun_new("call", fn210_call, 4, top));
+    RLC_SET(top->slots[59], rl_fun_new("block", fn211_block, 3, top));
+    RLC_SET(top->slots[60], rl_fun_new("run_block", fn212_run_block, 3, top));
+    RLC_SET(top->slots[61], rl_fun_new("hint_check", fn213_hint_check, 5, top));
+    RLC_SET(top->slots[62], rl_fun_new("statement", fn214_statement, 2, top));
+    RLC_SET(top->slots[63], rl_fun_new("assign", fn215_assign, 2, top));
+    RLC_SET(top->slots[64], rl_fun_new("cond", fn216_cond, 3, top));
+    RLC_SET(top->slots[65], rl_fun_new("if_stmt", fn217_if_stmt, 2, top));
+    RLC_SET(top->slots[66], rl_fun_new("else_if_chain", fn218_else_if_chain, 2, top));
+    RLC_SET(top->slots[67], rl_fun_new("release_from", fn219_release_from, 3, top));
+    RLC_SET(top->slots[68], rl_fun_new("while_stmt", fn220_while_stmt, 2, top));
+    RLC_SET(top->slots[69], rl_fun_new("for_stmt", fn221_for_stmt, 2, top));
+    RLC_SET(top->slots[70], rl_fun_new("try_stmt", fn222_try_stmt, 2, top));
+    RLC_SET(top->slots[71], rl_fun_new("return_stmt", fn223_return_stmt, 2, top));
+    RLC_SET(top->slots[72], rl_fun_new("fun_stmt", fn224_fun_stmt, 3, top));
+    RLC_SET(top->slots[73], rl_fun_new("safe_name", fn225_safe_name, 1, top));
+    RLC_SET(top->slots[74], rl_fun_new("param_hint", fn226_param_hint, 1, top));
+    RLC_SET(top->slots[75], rl_fun_new("param_default", fn227_param_default, 1, top));
+    RLC_SET(top->slots[76], rl_fun_new("hide_from", fn228_hide_from, 3, top));
+    RLC_SET(top->slots[77], rl_fun_new("show_saved", fn229_show_saved, 2, top));
+    RLC_SET(top->slots[78], rl_fun_new("check_arg", fn230_check_arg, 5, top));
+    RLC_SET(top->slots[79], rl_fun_new("arity_fail", fn231_arity_fail, 4, top));
+    RLC_SET(top->slots[80], rl_fun_new("compile_function", fn232_compile_function, 4, top));
+    RLC_SET(top->slots[81], rl_fun_new("finish_function", fn233_finish_function, 3, top));
+    RLC_SET(top->slots[82], rl_fun_new("last_slash", fn234_last_slash, 1, top));
+    RLC_SET(top->slots[83], rl_fun_new("folder_of", fn235_folder_of, 1, top));
+    RLC_SET(top->slots[84], rl_fun_new("use_name", fn236_use_name, 1, top));
+    RLC_SET(top->slots[85], rl_fun_new("is_absolute", fn237_is_absolute, 1, top));
+    RLC_SET(top->slots[86], rl_fun_new("path_key", fn238_path_key, 1, top));
+    RLC_SET(top->slots[87], rl_fun_new("shown_file", fn239_shown_file, 2, top));
+    RLC_SET(top->slots[88], rl_fun_new("in_std", fn240_in_std, 2, top));
+    RLC_SET(top->slots[89], rl_fun_new("file_stem", fn241_file_stem, 1, top));
+    RLC_SET(top->slots[90], rl_fun_new("add_module", fn242_add_module, 3, top));
+    RLC_SET(top->slots[91], rl_fun_new("compile_module", fn243_compile_module, 2, top));
+    RLC_SET(top->slots[92], rl_fun_new("use_stmt", fn244_use_stmt, 3, top));
+    RLC_SET(top->slots[93], rl_fun_new("module_tables", fn245_module_tables, 2, top));
+    RLC_SET(top->slots[94], rl_fun_new("module_uses", fn246_module_uses, 2, top));
+    RLC_SET(top->slots[95], rl_fun_new("compile_program", fn247_compile_program, 2, top));
     T[0] = rl_int(4000LL);
     RLC_SET(top->slots[96], T[0]); T[0] = rl_none();
-    RLC_SET(top->slots[97], rl_fun_new("long_konst", fn246_long_konst, 4, top));
-    RLC_SET(top->slots[98], rl_fun_new("max1", fn247_max1, 1, top));
-    RLC_SET(top->slots[99], rl_fun_new("safe_comment", fn248_safe_comment, 1, top));
-    RLC_SET(top->slots[100], rl_fun_new("stub_skip", fn249_stub_skip, 1, top));
-    RLC_SET(top->slots[101], rl_fun_new("stub_error", fn250_stub_error, 2, top));
+    RLC_SET(top->slots[97], rl_fun_new("long_konst", fn248_long_konst, 4, top));
+    RLC_SET(top->slots[98], rl_fun_new("max1", fn249_max1, 1, top));
+    RLC_SET(top->slots[99], rl_fun_new("safe_comment", fn250_safe_comment, 1, top));
+    RLC_SET(top->slots[100], rl_fun_new("stub_skip", fn251_stub_skip, 1, top));
+    RLC_SET(top->slots[101], rl_fun_new("stub_error", fn252_stub_error, 2, top));
     if (rl_call(cx, B[27], 0, NULL, &T[0])) { rl_std_boundary(cx, B[27]); RLC_ERR(0, 1572, 16, 1572, 16, 1572, 16, fail); }
     RLC_SET(top->slots[102], T[0]); T[0] = rl_none();
     T[0] = rl_none();
@@ -32655,7 +32771,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     RLC_SET(top->slots[108], T[0]); T[0] = rl_none();
     T[0] = rl_bool(0);
     RLC_SET(top->slots[109], T[0]); T[0] = rl_none();
-    T[0] = rl_retain(K[1028]);
+    T[0] = rl_retain(K[1030]);
     RLC_SET(top->slots[110], T[0]); T[0] = rl_none();
     top_493:
     T[2] = rl_retain(top->slots[102]);
@@ -32671,7 +32787,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     if (rl_index(cx, top->slots[102], top->slots[107], &T[0])) RLC_ERR(0, 1582, 17, 1582, 13, 1582, 18, fail);
     RLC_SET(S[1]->slots[0], T[0]); T[0] = rl_none();
     { int fi_496 = 0;
-    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1029]));
+    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1031]));
     if (rl_cond(cx, T[1], "'and' operand", &c_)) RLC_ERR(0, 1583, 10, 1583, 10, 1583, 10, fail);
     RLC_DROP(T[1]);
     if (!c_) T[0] = rl_bool(0);
@@ -32702,7 +32818,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     RLC_DROP(T[0]);
     }
     if (!fi_496) {
-    T[0] = rl_bool(rl_equal(S[1]->slots[0], K[1030]));
+    T[0] = rl_bool(rl_equal(S[1]->slots[0], K[1032]));
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1586, 15, 1586, 15, 1586, 15, fail);
     RLC_DROP(T[0]);
     if (c_) { fi_496 = 1;
@@ -32713,7 +32829,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     }
     }
     if (!fi_496) {
-    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1031]));
+    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1033]));
     if (rl_cond(cx, T[1], "'and' operand", &c_)) RLC_ERR(0, 1588, 15, 1588, 15, 1588, 15, fail);
     RLC_DROP(T[1]);
     if (!c_) T[0] = rl_bool(0);
@@ -32745,12 +32861,12 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     }
     }
     if (!fi_496) {
-    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1032]));
+    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1034]));
     if (rl_cond(cx, T[1], "'or' operand", &c_)) RLC_ERR(0, 1591, 15, 1591, 15, 1591, 15, fail);
     RLC_DROP(T[1]);
     if (c_) T[0] = rl_bool(1);
     else {
-    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1033]));
+    T[1] = rl_bool(rl_equal(S[1]->slots[0], K[1035]));
     if (rl_cond(cx, T[1], "'or' operand", &c_)) RLC_ERR(0, 1591, 32, 1591, 32, 1591, 32, fail);
     T[0] = rl_bool(c_);
     RLC_DROP(T[1]);
@@ -32923,7 +33039,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     if (rl_cond(cx, T[0], "'if' condition", &c_)) RLC_ERR(0, 1607, 26, 1607, 26, 1607, 26, fail);
     RLC_DROP(T[0]);
     if (c_) {
-    T[2] = rl_retain(K[920]);
+    T[2] = rl_retain(K[922]);
     T[3] = rl_retain(top->slots[103]);
     rl_interp(2, &T[2], &T[1]);
     RLC_DROP(T[3]);
@@ -32952,7 +33068,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     rl_catch(cx, &T[0]);
     S[2] = rl_scope_new(top, 1);
     RLC_SET(S[2]->slots[0], T[0]); T[0] = rl_none();
-    T[2] = rl_retain(K[920]);
+    T[2] = rl_retain(K[922]);
     T[3] = rl_retain(top->slots[103]);
     rl_interp(2, &T[2], &T[1]);
     RLC_DROP(T[3]);
@@ -33064,7 +33180,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     if (rl_field(cx, top->slots[115], "bad", &T[6])) RLC_ERR(0, 1633, 47, 1633, 47, 1633, 47, fail);
     if (rl_field(cx, T[6], "col", &T[5])) RLC_ERR(0, 1633, 51, 1633, 51, 1633, 51, fail);
     RLC_DROP(T[6]);
-    T[6] = rl_retain(K[1034]);
+    T[6] = rl_retain(K[1036]);
     if (rl_field(cx, top->slots[115], "bad", &T[8])) RLC_ERR(0, 1633, 80, 1633, 80, 1633, 80, fail);
     if (rl_field(cx, T[8], "what", &T[7])) RLC_ERR(0, 1633, 84, 1633, 84, 1633, 84, fail);
     RLC_DROP(T[8]);
@@ -33094,7 +33210,7 @@ static int rlc_mod_0(rl_ctx *cx, rl_scope *top) {
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
     }
-    if (rl_add(cx, K[1035], S[4]->slots[0], &T[1])) RLC_ERR(0, 1637, 21, 1637, 21, 1637, 21, fail);
+    if (rl_add(cx, K[1037], S[4]->slots[0], &T[1])) RLC_ERR(0, 1637, 21, 1637, 21, 1637, 21, fail);
     if (rl_call(cx, B[21], 1, &T[1], &T[0])) { rl_std_boundary(cx, B[21]); RLC_ERR(0, 1637, 11, 1637, 11, 1637, 11, fail); }
     RLC_DROP(T[1]);
     RLC_DROP(T[0]);
@@ -33674,496 +33790,498 @@ int main(int argc, char **argv) {
     K[543] = rl_str_new("slug", 4);
     K[544] = rl_str_new("wrap", 4);
     K[545] = rl_str_new("strings.wrap(): width must be a whole number, 1 or more, got ", 61);
-    K[546] = rl_str_new("files.rename(): cannot rename ", 30);
-    K[547] = rl_str_new("    ", 4);
-    K[548] = rl_str_new("\012    ", 5);
-    K[549] = rl_str_new(": error: ", 9);
-    K[550] = rl_str_new("hint: ", 6);
-    K[551] = rl_str_new("01234567", 8);
-    K[552] = rl_str_new("lit", 3);
-    K[553] = rl_str_new("bytes", 5);
-    K[554] = rl_str_new("path", 4);
-    K[555] = rl_str_new("funs", 4);
-    K[556] = rl_str_new("protos", 6);
-    K[557] = rl_str_new("uses", 4);
-    K[558] = rl_str_new("consts", 6);
-    K[559] = rl_str_new("const_ix", 8);
-    K[560] = rl_str_new("bnames", 6);
-    K[561] = rl_str_new("bix", 3);
-    K[562] = rl_str_new("nfun", 4);
-    K[563] = rl_str_new("bad", 3);
-    K[564] = rl_str_new("nlabel", 6);
-    K[565] = rl_str_new("mods", 4);
-    K[566] = rl_str_new("mod_ix", 6);
-    K[567] = rl_str_new("std_key", 7);
-    K[568] = rl_str_new("cur_file", 8);
-    K[569] = rl_str_new("root", 4);
-    K[570] = rl_str_new("file", 4);
-    K[571] = rl_str_new("what", 4);
-    K[572] = rl_str_new("eprint", 6);
-    K[573] = rl_str_new("append", 6);
-    K[574] = rl_str_new("keys", 4);
-    K[575] = rl_str_new("fail", 4);
-    K[576] = rl_str_new("gc", 2);
-    K[577] = rl_str_new("type", 4);
-    K[578] = rl_str_new("slice", 5);
-    K[579] = rl_str_new("ord", 3);
-    K[580] = rl_str_new("chr", 3);
-    K[581] = rl_str_new("num", 3);
-    K[582] = rl_str_new("pop", 3);
-    K[583] = rl_str_new("insert", 6);
-    K[584] = rl_str_new("remove", 6);
-    K[585] = rl_str_new("args", 4);
-    K[586] = rl_str_new("host_args", 9);
-    K[587] = rl_str_new("host_read_file", 14);
-    K[588] = rl_str_new("host_write_file", 15);
-    K[589] = rl_str_new("host_file_exists", 16);
-    K[590] = rl_str_new("host_clock", 10);
-    K[591] = rl_str_new("host_now", 8);
-    K[592] = rl_str_new("host_floor", 10);
-    K[593] = rl_str_new("host_sqrt", 9);
-    K[594] = rl_str_new("host_sin", 8);
-    K[595] = rl_str_new("host_cos", 8);
-    K[596] = rl_str_new("host_exp", 8);
-    K[597] = rl_str_new("host_log", 8);
-    K[598] = rl_str_new("host_pow", 8);
-    K[599] = rl_str_new("host_list_dir", 13);
-    K[600] = rl_str_new("host_is_dir", 11);
-    K[601] = rl_str_new("host_make_dir", 13);
-    K[602] = rl_str_new("host_remove", 11);
-    K[603] = rl_str_new("host_rename", 11);
-    K[604] = rl_str_new("host_file_size", 14);
-    K[605] = rl_str_new("host_cwd", 8);
-    K[606] = rl_str_new("host_env", 8);
-    K[607] = rl_str_new("host_read_line", 14);
-    K[608] = rl_str_new("host_exit", 9);
-    K[609] = rl_str_new("host_program", 12);
-    K[610] = rl_str_new("host_run", 8);
-    K[611] = rl_str_new("host_sleep", 10);
-    K[612] = rl_str_new("host_byte_len", 13);
-    K[613] = rl_str_new("host_same", 9);
-    K[614] = rl_str_new("host_find", 9);
-    K[615] = rl_str_new("host_sort", 9);
-    K[616] = rl_str_new("host_std_root", 13);
-    K[617] = rl_str_new("host_names", 10);
-    K[618] = rl_str_new("host_call", 9);
-    K[619] = rl_str_new("host_gfx_available", 18);
-    K[620] = rl_str_new("host_gfx_has_png", 16);
-    K[621] = rl_str_new("host_gfx_has_fonts", 18);
-    K[622] = rl_str_new("host_gfx_open", 13);
-    K[623] = rl_str_new("host_gfx_close", 14);
-    K[624] = rl_str_new("host_gfx_clear", 14);
-    K[625] = rl_str_new("host_gfx_rect", 13);
-    K[626] = rl_str_new("host_gfx_pixel", 14);
-    K[627] = rl_str_new("host_gfx_present", 16);
-    K[628] = rl_str_new("host_gfx_quit_requested", 23);
-    K[629] = rl_str_new("host_gfx_wait", 13);
-    K[630] = rl_str_new("host_gfx_key_down", 17);
-    K[631] = rl_str_new("host_gfx_next_key", 17);
-    K[632] = rl_str_new("host_gfx_mouse_x", 16);
-    K[633] = rl_str_new("host_gfx_mouse_y", 16);
-    K[634] = rl_str_new("host_gfx_mouse_down", 19);
-    K[635] = rl_str_new("host_gfx_text", 13);
-    K[636] = rl_str_new("host_gfx_image_load", 19);
-    K[637] = rl_str_new("host_gfx_image", 14);
-    K[638] = rl_str_new("host_gfx_image_width", 20);
-    K[639] = rl_str_new("host_gfx_image_height", 21);
-    K[640] = rl_str_new("host_gfx_font_load", 18);
-    K[641] = rl_str_new("host_gfx_font_text", 18);
-    K[642] = rl_str_new("host_gfx_font_size", 18);
-    K[643] = rl_str_new("host_gfx_next_event", 19);
-    K[644] = rl_str_new("host_gfx_simulate", 17);
-    K[645] = rl_str_new("host_gfx_size", 13);
-    K[646] = rl_str_new("host_gfx_line", 13);
-    K[647] = rl_str_new("host_gfx_outline", 16);
-    K[648] = rl_str_new("host_gfx_rect_alpha", 19);
-    K[649] = rl_str_new("host_gfx_clip", 13);
-    K[650] = rl_str_new("host_gfx_canvas", 15);
-    K[651] = rl_str_new("host_gfx_draw_to", 16);
-    K[652] = rl_str_new("host_gfx_title", 14);
-    K[653] = rl_str_new("host_gfx_set_title", 18);
-    K[654] = rl_str_new("host_gfx_window_size", 20);
-    K[655] = rl_str_new("host_gfx_set_window_size", 24);
-    K[656] = rl_str_new("host_gfx_scale", 14);
-    K[657] = rl_str_new("host_gfx_fullscreen", 19);
-    K[658] = rl_str_new("host_gfx_set_fullscreen", 23);
-    K[659] = rl_str_new("host_gfx_set_cursor", 19);
-    K[660] = rl_str_new("host_gfx_show_cursor", 20);
-    K[661] = rl_str_new("host_gfx_cursor_visible", 23);
-    K[662] = rl_str_new("host_gfx_set_vsync", 18);
-    K[663] = rl_str_new("host_gfx_vsync", 14);
-    K[664] = rl_str_new("host_gfx_ticks", 14);
-    K[665] = rl_str_new("host_gfx_frame_time", 19);
-    K[666] = rl_str_new("host_gfx_present_capped", 23);
-    K[667] = rl_str_new("host_clipboard_set", 18);
-    K[668] = rl_str_new("host_clipboard_get", 18);
-    K[669] = rl_str_new("B[", 2);
-    K[670] = rl_str_new("cg", 2);
-    K[671] = rl_str_new("parent", 6);
-    K[672] = rl_str_new("heap", 4);
-    K[673] = rl_str_new("mod", 3);
-    K[674] = rl_str_new("nt", 2);
-    K[675] = rl_str_new("maxt", 4);
-    K[676] = rl_str_new("nl", 2);
-    K[677] = rl_str_new("nv", 2);
-    K[678] = rl_str_new("ns", 2);
-    K[679] = rl_str_new("blocks", 6);
-    K[680] = rl_str_new("loops", 5);
-    K[681] = rl_str_new("targets", 7);
-    K[682] = rl_str_new("used", 4);
-    K[683] = rl_str_new("fun_node", 8);
-    K[684] = rl_str_new("outer", 5);
-    K[685] = rl_str_new("chain", 5);
-    K[686] = rl_str_new("ret_hint", 8);
-    K[687] = rl_str_new("ret_what", 8);
-    K[688] = rl_str_new("name", 4);
-    K[689] = rl_str_new("add_to", 6);
-    K[690] = rl_str_new("T[", 2);
-    K[691] = rl_str_new("RLC_DROP(T[", 11);
-    K[692] = rl_str_new("]);", 3);
-    K[693] = rl_str_new("names", 5);
-    K[694] = rl_str_new("order", 5);
-    K[695] = rl_str_new("decls", 5);
-    K[696] = rl_str_new("cur", 3);
-    K[697] = rl_str_new("fc", 2);
-    K[698] = rl_str_new("exists", 6);
-    K[699] = rl_str_new("cvar", 4);
-    K[700] = rl_str_new("base", 4);
-    K[701] = rl_str_new("hint ", 5);
-    K[702] = rl_str_new("idx", 3);
-    K[703] = rl_str_new("top", 3);
-    K[704] = rl_str_new("S[", 2);
-    K[705] = rl_str_new(" = rl_scope_new(", 16);
-    K[706] = rl_str_new(", ", 2);
-    K[707] = rl_str_new(");", 2);
-    K[708] = rl_str_new("RLC_SET(L[", 10);
-    K[709] = rl_str_new("], rl_unset());", 15);
-    K[710] = rl_str_new("rl_scope_release(", 17);
-    K[711] = rl_str_new("); ", 3);
-    K[712] = rl_str_new(" = NULL;", 8);
-    K[713] = rl_str_new("->slots[", 8);
-    K[714] = rl_str_new("L[", 2);
-    K[715] = rl_str_new("slot", 4);
-    K[716] = rl_str_new("static", 6);
-    K[717] = rl_str_new("hslot", 5);
-    K[718] = rl_str_new("NULL", 4);
-    K[719] = rl_str_new("slots", 5);
-    K[720] = rl_str_new("RLC_ERR(", 8);
-    K[721] = rl_str_new("if (", 4);
-    K[722] = rl_str_new(") ", 2);
-    K[723] = rl_str_new("rl_fail_str(cx, (rl_str *)K[", 28);
-    K[724] = rl_str_new("].u.o); ", 8);
-    K[725] = rl_str_new("1", 1);
-    K[726] = rl_str_new("rl_float(", 9);
-    K[727] = rl_str_new(".0 * (2.2250738585072014e-308 / 4503599627370496.0))", 52);
-    K[728] = rl_str_new("9223372036854775807", 19);
-    K[729] = rl_str_new("rl_int(", 7);
-    K[730] = rl_str_new("LL)", 3);
-    K[731] = rl_str_new("K[", 2);
-    K[732] = rl_str_new("rl_bool(1)", 10);
-    K[733] = rl_str_new("rl_bool(0)", 10);
-    K[734] = rl_str_new("rl_none()", 9);
-    K[735] = rl_str_new("expr", 4);
-    K[736] = rl_str_new("temp", 4);
-    K[737] = rl_str_new("rl_add", 6);
-    K[738] = rl_str_new("rl_sub", 6);
-    K[739] = rl_str_new("rl_mul", 6);
-    K[740] = rl_str_new("rl_div", 6);
-    K[741] = rl_str_new("rl_mod", 6);
-    K[742] = rl_str_new("float is too large", 18);
-    K[743] = rl_str_new("int is too large (the limit is 9223372036854775807)", 51);
-    K[744] = rl_str_new(" = ", 3);
-    K[745] = rl_str_new(" = rl_retain(K[", 15);
-    K[746] = rl_str_new("rl_interp(", 10);
-    K[747] = rl_str_new(", &T[", 5);
-    K[748] = rl_str_new("], &", 4);
-    K[749] = rl_str_new(" = rl_list_new(", 15);
-    K[750] = rl_str_new("rl_list_push((rl_list *)", 24);
-    K[751] = rl_str_new(".u.o, ", 6);
-    K[752] = rl_str_new(" = rl_map_new();", 16);
-    K[753] = rl_str_new("rl_map_set((rl_map *)", 21);
-    K[754] = rl_str_new(".u.o, (rl_str *)K[", 18);
-    K[755] = rl_str_new("].u.o, ", 7);
-    K[756] = rl_str_new("rl_range_start(cx, ", 19);
-    K[757] = rl_str_new("rl_range(cx, ", 13);
-    K[758] = rl_str_new(", &", 3);
-    K[759] = rl_str_new("rl_neg(cx, ", 11);
-    K[760] = rl_str_new("rl_not(cx, ", 11);
-    K[761] = rl_str_new("a ", 2);
-    K[762] = rl_str_new(" expression", 11);
-    K[763] = rl_str_new(" = rl_retain(", 13);
-    K[764] = rl_str_new("else ", 5);
-    K[765] = rl_str_new("if (RLC_IS(", 11);
-    K[766] = rl_str_new(")) ", 3);
-    K[767] = rl_str_new(" static const char *const nm_[] = ", 34);
-    K[768] = rl_str_new("    const rl_value *const sl_[] = ", 34);
-    K[769] = rl_str_new("    rl_fail_undefined(cx, ", 26);
-    K[770] = rl_str_new(", nm_, sl_); ", 13);
-    K[771] = rl_str_new("; ", 2);
-    K[772] = rl_str_new("dst", 3);
-    K[773] = rl_str_new("mark", 4);
-    K[774] = rl_str_new("' operand", 9);
-    K[775] = rl_str_new("rl_cond(cx, ", 12);
-    K[776] = rl_str_new(", &c_)", 6);
-    K[777] = rl_str_new("if (!c_) ", 9);
-    K[778] = rl_str_new(" = rl_bool(0);", 14);
-    K[779] = rl_str_new("if (c_) ", 8);
-    K[780] = rl_str_new(" = rl_bool(1);", 14);
-    K[781] = rl_str_new(" = rl_bool(c_);", 15);
-    K[782] = rl_str_new("rl_add_to(cx, &", 15);
-    K[783] = rl_str_new("(cx, ", 5);
-    K[784] = rl_str_new(" = rl_bool(rl_equal(", 20);
-    K[785] = rl_str_new("));", 3);
-    K[786] = rl_str_new(" = rl_bool(!rl_equal(", 21);
-    K[787] = rl_str_new("rl_in(cx, ", 10);
-    K[788] = rl_str_new("rl_compare(cx, \042", 16);
-    K[789] = rl_str_new("\042, ", 3);
-    K[790] = rl_str_new("\134n", 2);
-    K[791] = rl_str_new("\134t", 2);
-    K[792] = rl_str_new("\134\042", 2);
-    K[793] = rl_str_new("\134\134", 2);
-    K[794] = rl_str_new(": ", 2);
-    K[795] = rl_str_new("not ", 4);
-    K[796] = rl_str_new("\042\042", 2);
-    K[797] = rl_str_new(" + ", 3);
-    K[798] = rl_str_new("d", 1);
-    K[799] = rl_str_new("rl_method(cx, ", 14);
-    K[800] = rl_str_new("rl_field(cx, ", 13);
-    K[801] = rl_str_new("rl_index(cx, ", 13);
-    K[802] = rl_str_new("&T[", 3);
-    K[803] = rl_str_new("rl_call(cx, ", 12);
-    K[804] = rl_str_new(" rl_std_boundary(cx, ", 21);
-    K[805] = rl_str_new("RLC_SET(", 8);
-    K[806] = rl_str_new("rl_check_type(cx, \042", 19);
-    K[807] = rl_str_new("' must be", 9);
-    K[808] = rl_str_new(" = rl_none();", 13);
-    K[809] = rl_str_new("rl_retain(K[", 12);
-    K[810] = rl_str_new("])", 2);
-    K[811] = rl_str_new("'break' outside a loop", 22);
-    K[812] = rl_str_new("'next' outside a loop", 21);
-    K[813] = rl_str_new("goto ", 5);
-    K[814] = rl_str_new(" statement", 10);
-    K[815] = rl_str_new(".k == RL_STR && rl_check_type(cx, ((rl_str *)", 45);
-    K[816] = rl_str_new(".u.o)->data, ", 13);
-    K[817] = rl_str_new(" = rl_none(); ", 14);
-    K[818] = rl_str_new("' is not declared; use 'let ", 28);
-    K[819] = rl_str_new(" = ...'", 7);
-    K[820] = rl_str_new("rl_set_field(cx, ", 17);
-    K[821] = rl_str_new("rl_set_index(cx, ", 17);
-    K[822] = rl_str_new("'if' condition", 14);
-    K[823] = rl_str_new("fi", 2);
-    K[824] = rl_str_new(" int ", 5);
-    K[825] = rl_str_new(" = 0;", 5);
-    K[826] = rl_str_new("if (!", 5);
-    K[827] = rl_str_new(" = 1;", 5);
-    K[828] = rl_str_new("rl_scope_release(S[", 19);
-    K[829] = rl_str_new("]); S[", 6);
-    K[830] = rl_str_new("] = NULL;", 9);
-    K[831] = rl_str_new("brk", 3);
-    K[832] = rl_str_new("cont", 4);
-    K[833] = rl_str_new("'while' condition", 17);
-    K[834] = rl_str_new("if (!c_) goto ", 14);
-    K[835] = rl_str_new("rl_gc_maybe();", 14);
-    K[836] = rl_str_new(": ;", 3);
-    K[837] = rl_str_new("V[", 2);
-    K[838] = rl_str_new("I[", 2);
-    K[839] = rl_str_new("rl_loop_items(cx, ", 18);
-    K[840] = rl_str_new(" >= ((rl_list *)", 16);
-    K[841] = rl_str_new(".u.o)->n) goto ", 15);
-    K[842] = rl_str_new("rl_retain(((rl_list *)", 22);
-    K[843] = rl_str_new(".u.o)->items[", 13);
-    K[844] = rl_str_new("init", 4);
-    K[845] = rl_str_new("++", 2);
-    K[846] = rl_str_new("RLC_DROP(", 9);
-    K[847] = rl_str_new("for (i_ = 0; i_ < (int)(sizeof T / sizeof T[0]); ++i_) RLC_DROP(T[i_]);", 71);
-    K[848] = rl_str_new("RLC_DROP(V[", 11);
-    K[849] = rl_str_new("rl_catch(cx, &", 14);
-    K[850] = rl_str_new("'return' outside a function", 27);
-    K[851] = rl_str_new("RLC_SET(R, ", 11);
-    K[852] = rl_str_new("goto done;", 10);
-    K[853] = rl_str_new("() must return", 14);
-    K[854] = rl_str_new("block", 5);
-    K[855] = rl_str_new("->parent", 8);
-    K[856] = rl_str_new("rl_fun_new(", 11);
-    K[857] = rl_str_new("rl_fun_std(", 11);
-    K[858] = rl_str_new("at", 2);
-    K[859] = rl_str_new("items", 5);
-    K[860] = rl_str_new("if (rl_check_type(cx, \042", 23);
-    K[861] = rl_str_new("() argument '", 13);
-    K[862] = rl_str_new(")) goto fail;", 13);
-    K[863] = rl_str_new("() takes ", 9);
-    K[864] = rl_str_new("at most ", 8);
-    K[865] = rl_str_new(" argument", 9);
-    K[866] = rl_str_new("s", 1);
-    K[867] = rl_str_new(" to ", 4);
-    K[868] = rl_str_new(" arguments", 10);
-    K[869] = rl_str_new(", got %d", 8);
-    K[870] = rl_str_new("argc > ", 7);
-    K[871] = rl_str_new("argc < ", 7);
-    K[872] = rl_str_new(" || ", 4);
-    K[873] = rl_str_new(" rl_fail(cx, ", 13);
-    K[874] = rl_str_new(", argc); goto fail; ", 20);
-    K[875] = rl_str_new("rl_retain(argv[", 15);
-    K[876] = rl_str_new("argv[", 5);
-    K[877] = rl_str_new(", rl_retain(argv[", 17);
-    K[878] = rl_str_new("]));", 4);
-    K[879] = rl_str_new("if (argc > ", 11);
-    K[880] = rl_str_new(" else ", 6);
-    K[881] = rl_str_new(", rl_retain(K[", 14);
-    K[882] = rl_str_new("static int ", 11);
-    K[883] = rl_str_new("(rl_ctx *cx, rl_scope *top) ", 28);
-    K[884] = rl_str_new("(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);", 74);
-    K[885] = rl_str_new("(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) ", 74);
-    K[886] = rl_str_new("    rl_value T[", 15);
-    K[887] = rl_str_new("];", 2);
-    K[888] = rl_str_new("    rl_value L[", 15);
-    K[889] = rl_str_new("    rl_value V[", 15);
-    K[890] = rl_str_new("    size_t I[", 13);
-    K[891] = rl_str_new("    rl_scope *S[", 16);
-    K[892] = rl_str_new("    rl_scope *E = self->env;", 28);
-    K[893] = rl_str_new("    rl_value R = rl_none();", 27);
-    K[894] = rl_str_new("    int r = RL_OK, c_ = 0, i_;", 30);
-    K[895] = rl_str_new("    (void)argc; (void)argv; (void)E;", 36);
-    K[896] = rl_str_new("    (void)c_; (void)cx;", 23);
-    K[897] = rl_str_new("    (void)top;", 14);
-    K[898] = rl_str_new("    for (i_ = 0; i_ < ", 22);
-    K[899] = rl_str_new("; ++i_) T[i_] = rl_none();", 26);
-    K[900] = rl_str_new("; ++i_) L[i_] = rl_unset();", 27);
-    K[901] = rl_str_new("; ++i_) ", 8);
-    K[902] = rl_str_new(" V[i_] = rl_none(); I[i_] = 0; ", 31);
-    K[903] = rl_str_new("; ++i_) S[i_] = NULL;", 21);
-    K[904] = rl_str_new("    goto done;", 14);
-    K[905] = rl_str_new("fail:", 5);
-    K[906] = rl_str_new("    r = RL_ERR;", 15);
-    K[907] = rl_str_new("done:", 5);
-    K[908] = rl_str_new("; ++i_) rl_release(T[i_]);", 26);
-    K[909] = rl_str_new("; ++i_) rl_release(L[i_]);", 26);
-    K[910] = rl_str_new("; ++i_) rl_release(V[i_]);", 26);
-    K[911] = rl_str_new("; ++i_) rl_scope_release(S[i_]);", 32);
-    K[912] = rl_str_new("    rl_release(R);", 18);
-    K[913] = rl_str_new("    if (r == RL_OK) *out = R;", 29);
-    K[914] = rl_str_new("    else ", 9);
-    K[915] = rl_str_new(" rl_release(R); *out = rl_none(); ", 34);
-    K[916] = rl_str_new("    return r;", 13);
-    K[917] = rl_str_new("ix", 2);
-    K[918] = rl_str_new("key", 3);
-    K[919] = rl_str_new("std", 3);
-    K[920] = rl_str_new("relicc: cannot open ", 20);
-    K[921] = rl_str_new("static int rlc_mod_", 19);
-    K[922] = rl_str_new("(rl_ctx *cx, rl_scope *top);", 28);
-    K[923] = rl_str_new("rlc_mod_", 8);
-    K[924] = rl_str_new(".relic", 6);
-    K[925] = rl_str_new("std/", 4);
-    K[926] = rl_str_new("cannot find module '", 20);
-    K[927] = rl_str_new("' (no file ", 11);
-    K[928] = rl_str_new(".relic)", 7);
-    K[929] = rl_str_new("rlc_use_", 8);
-    K[930] = rl_str_new("(cx, &", 6);
-    K[931] = rl_str_new("static const char *const RLC_FILES[] = ", 39);
-    K[932] = rl_str_new("static const int RLC_STD[] = ", 29);
-    K[933] = rl_str_new("static rl_value MOD[", 20);
-    K[934] = rl_str_new("static rl_scope *MS[", 20);
-    K[935] = rl_str_new("static const char *const NM", 27);
-    K[936] = rl_str_new("[] = ", 5);
-    K[937] = rl_str_new("static int rlc_use_", 19);
-    K[938] = rl_str_new("(rl_ctx *cx, rl_value *out);", 28);
-    K[939] = rl_str_new("(rl_ctx *cx, rl_value *out) ", 28);
-    K[940] = rl_str_new("    *out = rl_none();", 21);
-    K[941] = rl_str_new("    if (MOD[", 12);
-    K[942] = rl_str_new("].k == RL_NONE) ", 16);
-    K[943] = rl_str_new("        MS[", 11);
-    K[944] = rl_str_new("] = rl_scope_new(NULL, ", 23);
-    K[945] = rl_str_new("        MOD[", 12);
-    K[946] = rl_str_new("] = rl_module_scoped(", 21);
-    K[947] = rl_str_new(", MS[", 5);
-    K[948] = rl_str_new("], ", 3);
-    K[949] = rl_str_new(", NM", 4);
-    K[950] = rl_str_new("        rl_fail_str(cx, (rl_str *)K[", 36);
-    K[951] = rl_str_new("].u.o);", 7);
-    K[952] = rl_str_new("        rl_at_note(cx, RLC_FILES[", 33);
-    K[953] = rl_str_new("], RLC_STD[", 11);
-    K[954] = rl_str_new("        return RL_ERR;", 22);
-    K[955] = rl_str_new("        if (rlc_mod_", 20);
-    K[956] = rl_str_new("(cx, MS[", 8);
-    K[957] = rl_str_new("])) return RL_ERR;", 18);
-    K[958] = rl_str_new("        rl_module_mark_ready(MOD[", 33);
-    K[959] = rl_str_new("    *out = rl_retain(MOD[", 25);
-    K[960] = rl_str_new("    return RL_OK;", 17);
-    K[961] = rl_str_new("/* Generated by selfhost/cgen.relic from ", 41);
-    K[962] = rl_str_new(". Do not edit. */", 17);
-    K[963] = rl_str_new("#include \042relic.h\042", 18);
-    K[964] = rl_str_new("#include <stdlib.h>", 19);
-    K[965] = rl_str_new("/* Generated code jumps out of a block (to fail: or a catch label) and keeps", 76);
-    K[966] = rl_str_new(" * compiling what follows, so MSVC /W4 sees unreachable code (C4702). That is", 77);
-    K[967] = rl_str_new(" * expected here and not a bug, so only that warning is turned off. */", 70);
-    K[968] = rl_str_new("#ifdef _MSC_VER", 15);
-    K[969] = rl_str_new("#pragma warning(disable: 4702)", 30);
-    K[970] = rl_str_new("#endif", 6);
-    K[971] = rl_str_new("#define RLC_IS(v) ((v).k != RL_UNSET)", 37);
-    K[972] = rl_str_new("#define RLC_DROP(v) do ", 23);
-    K[973] = rl_str_new(" rl_release(v); (v) = rl_none(); ", 33);
-    K[974] = rl_str_new(" while (0)", 10);
-    K[975] = rl_str_new("#define RLC_SET(slot, v) do ", 28);
-    K[976] = rl_str_new(" rl_value o_ = (slot); (slot) = (v); rl_release(o_); ", 53);
-    K[977] = rl_str_new("/* Error positions, option A: every call site that can fail marks its", 69);
-    K[978] = rl_str_new(" * position (m is the module, for its file). This macro and on_error() in", 73);
-    K[979] = rl_str_new(" * cgen.relic are the only places that know how. */", 51);
-    K[980] = rl_str_new("#define RLC_ERR(m, l, c, l1, c1, l2, c2, target) do ", 52);
-    K[981] = rl_str_new(" rl_at3(cx, RLC_FILES[m], RLC_STD[m], l, c, l1, c1, l2, c2); goto target; ", 74);
-    K[982] = rl_str_new("static rl_value K[", 18);
-    K[983] = rl_str_new("static rl_value B[", 18);
-    K[984] = rl_str_new("int main(int argc, char **argv) ", 32);
-    K[985] = rl_str_new("    rl_ctx cx;", 14);
-    K[986] = rl_str_new("    int r, i;", 13);
-    K[987] = rl_str_new("    rl_ctx_init(&cx, argc - 1, argv + 1);", 41);
-    K[988] = rl_str_new("    (void)RLC_FILES; (void)RLC_STD;", 35);
-    K[989] = rl_str_new("    K[", 6);
-    K[990] = rl_str_new("] = rl_str_new(", 15);
-    K[991] = rl_str_new("    rl_builtin(\042", 16);
-    K[992] = rl_str_new("\042, &B[", 6);
-    K[993] = rl_str_new("    for (i = 0; i < ", 20);
-    K[994] = rl_str_new("; ++i) ", 7);
-    K[995] = rl_str_new(" MOD[i] = rl_none(); MS[i] = NULL; ", 35);
-    K[996] = rl_str_new("    MS[0] = rl_scope_new(NULL, ", 31);
-    K[997] = rl_str_new("    MOD[0] = rl_module_scoped(", 30);
-    K[998] = rl_str_new(", MS[0], ", 9);
-    K[999] = rl_str_new(", NM0);", 7);
-    K[1000] = rl_str_new("    r = rlc_mod_0(&cx, MS[0]);", 30);
-    K[1001] = rl_str_new("    if (!r) rl_module_mark_ready(MOD[0]);", 41);
-    K[1002] = rl_str_new("    fflush(stdout);", 19);
-    K[1003] = rl_str_new("    if (r) rl_report(&cx, stderr, NULL);", 40);
-    K[1004] = rl_str_new(" rl_release(MOD[i]); if (MS[i]) rl_scope_release(MS[i]); ", 57);
-    K[1005] = rl_str_new("; ++i) rl_release(K[i]);", 24);
-    K[1006] = rl_str_new("; ++i) rl_release(B[i]);", 24);
-    K[1007] = rl_str_new("    rl_ctx_free(&cx);", 21);
-    K[1008] = rl_str_new("    rl_gc_collect();", 20);
-    K[1009] = rl_str_new("    if (getenv(\042RELIC_LEAK_CHECK\042) && (rl_live_objects() || rl_live_strings())) ", 80);
-    K[1010] = rl_str_new("        fprintf(stderr, \042leak: %lu containers, %lu strings\134n\042, (unsigned long)rl_live_objects(), (unsigned long)rl_live_strings());", 131);
-    K[1011] = rl_str_new("        return 3;", 17);
-    K[1012] = rl_str_new("    return r \077 1 : 0;", 21);
-    K[1013] = rl_str_new(" static const unsigned char k_[", 31);
-    K[1014] = rl_str_new("] = ", 4);
-    K[1015] = rl_str_new("        ", 8);
-    K[1016] = rl_str_new("] = rl_str_new((const char *)k_, ", 33);
-    K[1017] = rl_str_new("*/", 2);
-    K[1018] = rl_str_new("* /", 3);
-    K[1019] = rl_str_new("cgen-skip: ", 11);
-    K[1020] = rl_str_new("#include <stdio.h>\012int main(void) ", 34);
-    K[1021] = rl_str_new("\012    puts(", 10);
-    K[1022] = rl_str_new(");\012    return 0;\012", 17);
-    K[1023] = rl_str_new("#include <stdio.h>", 18);
-    K[1024] = rl_str_new("int main(void) ", 15);
-    K[1025] = rl_str_new("    fputs(", 10);
-    K[1026] = rl_str_new(", stderr);", 10);
-    K[1027] = rl_str_new("    return 1;", 13);
-    K[1028] = rl_str_new("usage: relic selfhost/cgen.relic FILE -o OUT.c [--stub] [--root DIR]", 68);
-    K[1029] = rl_str_new("-o", 2);
-    K[1030] = rl_str_new("--stub", 6);
-    K[1031] = rl_str_new("--root", 6);
-    K[1032] = rl_str_new("--help", 6);
-    K[1033] = rl_str_new("-h", 2);
-    K[1034] = rl_str_new(": not supported yet: ", 21);
-    K[1035] = rl_str_new("cgen: ", 6);
+    K[546] = rl_str_new("ensure_prefix", 13);
+    K[547] = rl_str_new("ensure_suffix", 13);
+    K[548] = rl_str_new("files.rename(): cannot rename ", 30);
+    K[549] = rl_str_new("    ", 4);
+    K[550] = rl_str_new("\012    ", 5);
+    K[551] = rl_str_new(": error: ", 9);
+    K[552] = rl_str_new("hint: ", 6);
+    K[553] = rl_str_new("01234567", 8);
+    K[554] = rl_str_new("lit", 3);
+    K[555] = rl_str_new("bytes", 5);
+    K[556] = rl_str_new("path", 4);
+    K[557] = rl_str_new("funs", 4);
+    K[558] = rl_str_new("protos", 6);
+    K[559] = rl_str_new("uses", 4);
+    K[560] = rl_str_new("consts", 6);
+    K[561] = rl_str_new("const_ix", 8);
+    K[562] = rl_str_new("bnames", 6);
+    K[563] = rl_str_new("bix", 3);
+    K[564] = rl_str_new("nfun", 4);
+    K[565] = rl_str_new("bad", 3);
+    K[566] = rl_str_new("nlabel", 6);
+    K[567] = rl_str_new("mods", 4);
+    K[568] = rl_str_new("mod_ix", 6);
+    K[569] = rl_str_new("std_key", 7);
+    K[570] = rl_str_new("cur_file", 8);
+    K[571] = rl_str_new("root", 4);
+    K[572] = rl_str_new("file", 4);
+    K[573] = rl_str_new("what", 4);
+    K[574] = rl_str_new("eprint", 6);
+    K[575] = rl_str_new("append", 6);
+    K[576] = rl_str_new("keys", 4);
+    K[577] = rl_str_new("fail", 4);
+    K[578] = rl_str_new("gc", 2);
+    K[579] = rl_str_new("type", 4);
+    K[580] = rl_str_new("slice", 5);
+    K[581] = rl_str_new("ord", 3);
+    K[582] = rl_str_new("chr", 3);
+    K[583] = rl_str_new("num", 3);
+    K[584] = rl_str_new("pop", 3);
+    K[585] = rl_str_new("insert", 6);
+    K[586] = rl_str_new("remove", 6);
+    K[587] = rl_str_new("args", 4);
+    K[588] = rl_str_new("host_args", 9);
+    K[589] = rl_str_new("host_read_file", 14);
+    K[590] = rl_str_new("host_write_file", 15);
+    K[591] = rl_str_new("host_file_exists", 16);
+    K[592] = rl_str_new("host_clock", 10);
+    K[593] = rl_str_new("host_now", 8);
+    K[594] = rl_str_new("host_floor", 10);
+    K[595] = rl_str_new("host_sqrt", 9);
+    K[596] = rl_str_new("host_sin", 8);
+    K[597] = rl_str_new("host_cos", 8);
+    K[598] = rl_str_new("host_exp", 8);
+    K[599] = rl_str_new("host_log", 8);
+    K[600] = rl_str_new("host_pow", 8);
+    K[601] = rl_str_new("host_list_dir", 13);
+    K[602] = rl_str_new("host_is_dir", 11);
+    K[603] = rl_str_new("host_make_dir", 13);
+    K[604] = rl_str_new("host_remove", 11);
+    K[605] = rl_str_new("host_rename", 11);
+    K[606] = rl_str_new("host_file_size", 14);
+    K[607] = rl_str_new("host_cwd", 8);
+    K[608] = rl_str_new("host_env", 8);
+    K[609] = rl_str_new("host_read_line", 14);
+    K[610] = rl_str_new("host_exit", 9);
+    K[611] = rl_str_new("host_program", 12);
+    K[612] = rl_str_new("host_run", 8);
+    K[613] = rl_str_new("host_sleep", 10);
+    K[614] = rl_str_new("host_byte_len", 13);
+    K[615] = rl_str_new("host_same", 9);
+    K[616] = rl_str_new("host_find", 9);
+    K[617] = rl_str_new("host_sort", 9);
+    K[618] = rl_str_new("host_std_root", 13);
+    K[619] = rl_str_new("host_names", 10);
+    K[620] = rl_str_new("host_call", 9);
+    K[621] = rl_str_new("host_gfx_available", 18);
+    K[622] = rl_str_new("host_gfx_has_png", 16);
+    K[623] = rl_str_new("host_gfx_has_fonts", 18);
+    K[624] = rl_str_new("host_gfx_open", 13);
+    K[625] = rl_str_new("host_gfx_close", 14);
+    K[626] = rl_str_new("host_gfx_clear", 14);
+    K[627] = rl_str_new("host_gfx_rect", 13);
+    K[628] = rl_str_new("host_gfx_pixel", 14);
+    K[629] = rl_str_new("host_gfx_present", 16);
+    K[630] = rl_str_new("host_gfx_quit_requested", 23);
+    K[631] = rl_str_new("host_gfx_wait", 13);
+    K[632] = rl_str_new("host_gfx_key_down", 17);
+    K[633] = rl_str_new("host_gfx_next_key", 17);
+    K[634] = rl_str_new("host_gfx_mouse_x", 16);
+    K[635] = rl_str_new("host_gfx_mouse_y", 16);
+    K[636] = rl_str_new("host_gfx_mouse_down", 19);
+    K[637] = rl_str_new("host_gfx_text", 13);
+    K[638] = rl_str_new("host_gfx_image_load", 19);
+    K[639] = rl_str_new("host_gfx_image", 14);
+    K[640] = rl_str_new("host_gfx_image_width", 20);
+    K[641] = rl_str_new("host_gfx_image_height", 21);
+    K[642] = rl_str_new("host_gfx_font_load", 18);
+    K[643] = rl_str_new("host_gfx_font_text", 18);
+    K[644] = rl_str_new("host_gfx_font_size", 18);
+    K[645] = rl_str_new("host_gfx_next_event", 19);
+    K[646] = rl_str_new("host_gfx_simulate", 17);
+    K[647] = rl_str_new("host_gfx_size", 13);
+    K[648] = rl_str_new("host_gfx_line", 13);
+    K[649] = rl_str_new("host_gfx_outline", 16);
+    K[650] = rl_str_new("host_gfx_rect_alpha", 19);
+    K[651] = rl_str_new("host_gfx_clip", 13);
+    K[652] = rl_str_new("host_gfx_canvas", 15);
+    K[653] = rl_str_new("host_gfx_draw_to", 16);
+    K[654] = rl_str_new("host_gfx_title", 14);
+    K[655] = rl_str_new("host_gfx_set_title", 18);
+    K[656] = rl_str_new("host_gfx_window_size", 20);
+    K[657] = rl_str_new("host_gfx_set_window_size", 24);
+    K[658] = rl_str_new("host_gfx_scale", 14);
+    K[659] = rl_str_new("host_gfx_fullscreen", 19);
+    K[660] = rl_str_new("host_gfx_set_fullscreen", 23);
+    K[661] = rl_str_new("host_gfx_set_cursor", 19);
+    K[662] = rl_str_new("host_gfx_show_cursor", 20);
+    K[663] = rl_str_new("host_gfx_cursor_visible", 23);
+    K[664] = rl_str_new("host_gfx_set_vsync", 18);
+    K[665] = rl_str_new("host_gfx_vsync", 14);
+    K[666] = rl_str_new("host_gfx_ticks", 14);
+    K[667] = rl_str_new("host_gfx_frame_time", 19);
+    K[668] = rl_str_new("host_gfx_present_capped", 23);
+    K[669] = rl_str_new("host_clipboard_set", 18);
+    K[670] = rl_str_new("host_clipboard_get", 18);
+    K[671] = rl_str_new("B[", 2);
+    K[672] = rl_str_new("cg", 2);
+    K[673] = rl_str_new("parent", 6);
+    K[674] = rl_str_new("heap", 4);
+    K[675] = rl_str_new("mod", 3);
+    K[676] = rl_str_new("nt", 2);
+    K[677] = rl_str_new("maxt", 4);
+    K[678] = rl_str_new("nl", 2);
+    K[679] = rl_str_new("nv", 2);
+    K[680] = rl_str_new("ns", 2);
+    K[681] = rl_str_new("blocks", 6);
+    K[682] = rl_str_new("loops", 5);
+    K[683] = rl_str_new("targets", 7);
+    K[684] = rl_str_new("used", 4);
+    K[685] = rl_str_new("fun_node", 8);
+    K[686] = rl_str_new("outer", 5);
+    K[687] = rl_str_new("chain", 5);
+    K[688] = rl_str_new("ret_hint", 8);
+    K[689] = rl_str_new("ret_what", 8);
+    K[690] = rl_str_new("name", 4);
+    K[691] = rl_str_new("add_to", 6);
+    K[692] = rl_str_new("T[", 2);
+    K[693] = rl_str_new("RLC_DROP(T[", 11);
+    K[694] = rl_str_new("]);", 3);
+    K[695] = rl_str_new("names", 5);
+    K[696] = rl_str_new("order", 5);
+    K[697] = rl_str_new("decls", 5);
+    K[698] = rl_str_new("cur", 3);
+    K[699] = rl_str_new("fc", 2);
+    K[700] = rl_str_new("exists", 6);
+    K[701] = rl_str_new("cvar", 4);
+    K[702] = rl_str_new("base", 4);
+    K[703] = rl_str_new("hint ", 5);
+    K[704] = rl_str_new("idx", 3);
+    K[705] = rl_str_new("top", 3);
+    K[706] = rl_str_new("S[", 2);
+    K[707] = rl_str_new(" = rl_scope_new(", 16);
+    K[708] = rl_str_new(", ", 2);
+    K[709] = rl_str_new(");", 2);
+    K[710] = rl_str_new("RLC_SET(L[", 10);
+    K[711] = rl_str_new("], rl_unset());", 15);
+    K[712] = rl_str_new("rl_scope_release(", 17);
+    K[713] = rl_str_new("); ", 3);
+    K[714] = rl_str_new(" = NULL;", 8);
+    K[715] = rl_str_new("->slots[", 8);
+    K[716] = rl_str_new("L[", 2);
+    K[717] = rl_str_new("slot", 4);
+    K[718] = rl_str_new("static", 6);
+    K[719] = rl_str_new("hslot", 5);
+    K[720] = rl_str_new("NULL", 4);
+    K[721] = rl_str_new("slots", 5);
+    K[722] = rl_str_new("RLC_ERR(", 8);
+    K[723] = rl_str_new("if (", 4);
+    K[724] = rl_str_new(") ", 2);
+    K[725] = rl_str_new("rl_fail_str(cx, (rl_str *)K[", 28);
+    K[726] = rl_str_new("].u.o); ", 8);
+    K[727] = rl_str_new("1", 1);
+    K[728] = rl_str_new("rl_float(", 9);
+    K[729] = rl_str_new(".0 * (2.2250738585072014e-308 / 4503599627370496.0))", 52);
+    K[730] = rl_str_new("9223372036854775807", 19);
+    K[731] = rl_str_new("rl_int(", 7);
+    K[732] = rl_str_new("LL)", 3);
+    K[733] = rl_str_new("K[", 2);
+    K[734] = rl_str_new("rl_bool(1)", 10);
+    K[735] = rl_str_new("rl_bool(0)", 10);
+    K[736] = rl_str_new("rl_none()", 9);
+    K[737] = rl_str_new("expr", 4);
+    K[738] = rl_str_new("temp", 4);
+    K[739] = rl_str_new("rl_add", 6);
+    K[740] = rl_str_new("rl_sub", 6);
+    K[741] = rl_str_new("rl_mul", 6);
+    K[742] = rl_str_new("rl_div", 6);
+    K[743] = rl_str_new("rl_mod", 6);
+    K[744] = rl_str_new("float is too large", 18);
+    K[745] = rl_str_new("int is too large (the limit is 9223372036854775807)", 51);
+    K[746] = rl_str_new(" = ", 3);
+    K[747] = rl_str_new(" = rl_retain(K[", 15);
+    K[748] = rl_str_new("rl_interp(", 10);
+    K[749] = rl_str_new(", &T[", 5);
+    K[750] = rl_str_new("], &", 4);
+    K[751] = rl_str_new(" = rl_list_new(", 15);
+    K[752] = rl_str_new("rl_list_push((rl_list *)", 24);
+    K[753] = rl_str_new(".u.o, ", 6);
+    K[754] = rl_str_new(" = rl_map_new();", 16);
+    K[755] = rl_str_new("rl_map_set((rl_map *)", 21);
+    K[756] = rl_str_new(".u.o, (rl_str *)K[", 18);
+    K[757] = rl_str_new("].u.o, ", 7);
+    K[758] = rl_str_new("rl_range_start(cx, ", 19);
+    K[759] = rl_str_new("rl_range(cx, ", 13);
+    K[760] = rl_str_new(", &", 3);
+    K[761] = rl_str_new("rl_neg(cx, ", 11);
+    K[762] = rl_str_new("rl_not(cx, ", 11);
+    K[763] = rl_str_new("a ", 2);
+    K[764] = rl_str_new(" expression", 11);
+    K[765] = rl_str_new(" = rl_retain(", 13);
+    K[766] = rl_str_new("else ", 5);
+    K[767] = rl_str_new("if (RLC_IS(", 11);
+    K[768] = rl_str_new(")) ", 3);
+    K[769] = rl_str_new(" static const char *const nm_[] = ", 34);
+    K[770] = rl_str_new("    const rl_value *const sl_[] = ", 34);
+    K[771] = rl_str_new("    rl_fail_undefined(cx, ", 26);
+    K[772] = rl_str_new(", nm_, sl_); ", 13);
+    K[773] = rl_str_new("; ", 2);
+    K[774] = rl_str_new("dst", 3);
+    K[775] = rl_str_new("mark", 4);
+    K[776] = rl_str_new("' operand", 9);
+    K[777] = rl_str_new("rl_cond(cx, ", 12);
+    K[778] = rl_str_new(", &c_)", 6);
+    K[779] = rl_str_new("if (!c_) ", 9);
+    K[780] = rl_str_new(" = rl_bool(0);", 14);
+    K[781] = rl_str_new("if (c_) ", 8);
+    K[782] = rl_str_new(" = rl_bool(1);", 14);
+    K[783] = rl_str_new(" = rl_bool(c_);", 15);
+    K[784] = rl_str_new("rl_add_to(cx, &", 15);
+    K[785] = rl_str_new("(cx, ", 5);
+    K[786] = rl_str_new(" = rl_bool(rl_equal(", 20);
+    K[787] = rl_str_new("));", 3);
+    K[788] = rl_str_new(" = rl_bool(!rl_equal(", 21);
+    K[789] = rl_str_new("rl_in(cx, ", 10);
+    K[790] = rl_str_new("rl_compare(cx, \042", 16);
+    K[791] = rl_str_new("\042, ", 3);
+    K[792] = rl_str_new("\134n", 2);
+    K[793] = rl_str_new("\134t", 2);
+    K[794] = rl_str_new("\134\042", 2);
+    K[795] = rl_str_new("\134\134", 2);
+    K[796] = rl_str_new(": ", 2);
+    K[797] = rl_str_new("not ", 4);
+    K[798] = rl_str_new("\042\042", 2);
+    K[799] = rl_str_new(" + ", 3);
+    K[800] = rl_str_new("d", 1);
+    K[801] = rl_str_new("rl_method(cx, ", 14);
+    K[802] = rl_str_new("rl_field(cx, ", 13);
+    K[803] = rl_str_new("rl_index(cx, ", 13);
+    K[804] = rl_str_new("&T[", 3);
+    K[805] = rl_str_new("rl_call(cx, ", 12);
+    K[806] = rl_str_new(" rl_std_boundary(cx, ", 21);
+    K[807] = rl_str_new("RLC_SET(", 8);
+    K[808] = rl_str_new("rl_check_type(cx, \042", 19);
+    K[809] = rl_str_new("' must be", 9);
+    K[810] = rl_str_new(" = rl_none();", 13);
+    K[811] = rl_str_new("rl_retain(K[", 12);
+    K[812] = rl_str_new("])", 2);
+    K[813] = rl_str_new("'break' outside a loop", 22);
+    K[814] = rl_str_new("'next' outside a loop", 21);
+    K[815] = rl_str_new("goto ", 5);
+    K[816] = rl_str_new(" statement", 10);
+    K[817] = rl_str_new(".k == RL_STR && rl_check_type(cx, ((rl_str *)", 45);
+    K[818] = rl_str_new(".u.o)->data, ", 13);
+    K[819] = rl_str_new(" = rl_none(); ", 14);
+    K[820] = rl_str_new("' is not declared; use 'let ", 28);
+    K[821] = rl_str_new(" = ...'", 7);
+    K[822] = rl_str_new("rl_set_field(cx, ", 17);
+    K[823] = rl_str_new("rl_set_index(cx, ", 17);
+    K[824] = rl_str_new("'if' condition", 14);
+    K[825] = rl_str_new("fi", 2);
+    K[826] = rl_str_new(" int ", 5);
+    K[827] = rl_str_new(" = 0;", 5);
+    K[828] = rl_str_new("if (!", 5);
+    K[829] = rl_str_new(" = 1;", 5);
+    K[830] = rl_str_new("rl_scope_release(S[", 19);
+    K[831] = rl_str_new("]); S[", 6);
+    K[832] = rl_str_new("] = NULL;", 9);
+    K[833] = rl_str_new("brk", 3);
+    K[834] = rl_str_new("cont", 4);
+    K[835] = rl_str_new("'while' condition", 17);
+    K[836] = rl_str_new("if (!c_) goto ", 14);
+    K[837] = rl_str_new("rl_gc_maybe();", 14);
+    K[838] = rl_str_new(": ;", 3);
+    K[839] = rl_str_new("V[", 2);
+    K[840] = rl_str_new("I[", 2);
+    K[841] = rl_str_new("rl_loop_items(cx, ", 18);
+    K[842] = rl_str_new(" >= ((rl_list *)", 16);
+    K[843] = rl_str_new(".u.o)->n) goto ", 15);
+    K[844] = rl_str_new("rl_retain(((rl_list *)", 22);
+    K[845] = rl_str_new(".u.o)->items[", 13);
+    K[846] = rl_str_new("init", 4);
+    K[847] = rl_str_new("++", 2);
+    K[848] = rl_str_new("RLC_DROP(", 9);
+    K[849] = rl_str_new("for (i_ = 0; i_ < (int)(sizeof T / sizeof T[0]); ++i_) RLC_DROP(T[i_]);", 71);
+    K[850] = rl_str_new("RLC_DROP(V[", 11);
+    K[851] = rl_str_new("rl_catch(cx, &", 14);
+    K[852] = rl_str_new("'return' outside a function", 27);
+    K[853] = rl_str_new("RLC_SET(R, ", 11);
+    K[854] = rl_str_new("goto done;", 10);
+    K[855] = rl_str_new("() must return", 14);
+    K[856] = rl_str_new("block", 5);
+    K[857] = rl_str_new("->parent", 8);
+    K[858] = rl_str_new("rl_fun_new(", 11);
+    K[859] = rl_str_new("rl_fun_std(", 11);
+    K[860] = rl_str_new("at", 2);
+    K[861] = rl_str_new("items", 5);
+    K[862] = rl_str_new("if (rl_check_type(cx, \042", 23);
+    K[863] = rl_str_new("() argument '", 13);
+    K[864] = rl_str_new(")) goto fail;", 13);
+    K[865] = rl_str_new("() takes ", 9);
+    K[866] = rl_str_new("at most ", 8);
+    K[867] = rl_str_new(" argument", 9);
+    K[868] = rl_str_new("s", 1);
+    K[869] = rl_str_new(" to ", 4);
+    K[870] = rl_str_new(" arguments", 10);
+    K[871] = rl_str_new(", got %d", 8);
+    K[872] = rl_str_new("argc > ", 7);
+    K[873] = rl_str_new("argc < ", 7);
+    K[874] = rl_str_new(" || ", 4);
+    K[875] = rl_str_new(" rl_fail(cx, ", 13);
+    K[876] = rl_str_new(", argc); goto fail; ", 20);
+    K[877] = rl_str_new("rl_retain(argv[", 15);
+    K[878] = rl_str_new("argv[", 5);
+    K[879] = rl_str_new(", rl_retain(argv[", 17);
+    K[880] = rl_str_new("]));", 4);
+    K[881] = rl_str_new("if (argc > ", 11);
+    K[882] = rl_str_new(" else ", 6);
+    K[883] = rl_str_new(", rl_retain(K[", 14);
+    K[884] = rl_str_new("static int ", 11);
+    K[885] = rl_str_new("(rl_ctx *cx, rl_scope *top) ", 28);
+    K[886] = rl_str_new("(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out);", 74);
+    K[887] = rl_str_new("(rl_ctx *cx, rl_fun *self, int argc, const rl_value *argv, rl_value *out) ", 74);
+    K[888] = rl_str_new("    rl_value T[", 15);
+    K[889] = rl_str_new("];", 2);
+    K[890] = rl_str_new("    rl_value L[", 15);
+    K[891] = rl_str_new("    rl_value V[", 15);
+    K[892] = rl_str_new("    size_t I[", 13);
+    K[893] = rl_str_new("    rl_scope *S[", 16);
+    K[894] = rl_str_new("    rl_scope *E = self->env;", 28);
+    K[895] = rl_str_new("    rl_value R = rl_none();", 27);
+    K[896] = rl_str_new("    int r = RL_OK, c_ = 0, i_;", 30);
+    K[897] = rl_str_new("    (void)argc; (void)argv; (void)E;", 36);
+    K[898] = rl_str_new("    (void)c_; (void)cx;", 23);
+    K[899] = rl_str_new("    (void)top;", 14);
+    K[900] = rl_str_new("    for (i_ = 0; i_ < ", 22);
+    K[901] = rl_str_new("; ++i_) T[i_] = rl_none();", 26);
+    K[902] = rl_str_new("; ++i_) L[i_] = rl_unset();", 27);
+    K[903] = rl_str_new("; ++i_) ", 8);
+    K[904] = rl_str_new(" V[i_] = rl_none(); I[i_] = 0; ", 31);
+    K[905] = rl_str_new("; ++i_) S[i_] = NULL;", 21);
+    K[906] = rl_str_new("    goto done;", 14);
+    K[907] = rl_str_new("fail:", 5);
+    K[908] = rl_str_new("    r = RL_ERR;", 15);
+    K[909] = rl_str_new("done:", 5);
+    K[910] = rl_str_new("; ++i_) rl_release(T[i_]);", 26);
+    K[911] = rl_str_new("; ++i_) rl_release(L[i_]);", 26);
+    K[912] = rl_str_new("; ++i_) rl_release(V[i_]);", 26);
+    K[913] = rl_str_new("; ++i_) rl_scope_release(S[i_]);", 32);
+    K[914] = rl_str_new("    rl_release(R);", 18);
+    K[915] = rl_str_new("    if (r == RL_OK) *out = R;", 29);
+    K[916] = rl_str_new("    else ", 9);
+    K[917] = rl_str_new(" rl_release(R); *out = rl_none(); ", 34);
+    K[918] = rl_str_new("    return r;", 13);
+    K[919] = rl_str_new("ix", 2);
+    K[920] = rl_str_new("key", 3);
+    K[921] = rl_str_new("std", 3);
+    K[922] = rl_str_new("relicc: cannot open ", 20);
+    K[923] = rl_str_new("static int rlc_mod_", 19);
+    K[924] = rl_str_new("(rl_ctx *cx, rl_scope *top);", 28);
+    K[925] = rl_str_new("rlc_mod_", 8);
+    K[926] = rl_str_new(".relic", 6);
+    K[927] = rl_str_new("std/", 4);
+    K[928] = rl_str_new("cannot find module '", 20);
+    K[929] = rl_str_new("' (no file ", 11);
+    K[930] = rl_str_new(".relic)", 7);
+    K[931] = rl_str_new("rlc_use_", 8);
+    K[932] = rl_str_new("(cx, &", 6);
+    K[933] = rl_str_new("static const char *const RLC_FILES[] = ", 39);
+    K[934] = rl_str_new("static const int RLC_STD[] = ", 29);
+    K[935] = rl_str_new("static rl_value MOD[", 20);
+    K[936] = rl_str_new("static rl_scope *MS[", 20);
+    K[937] = rl_str_new("static const char *const NM", 27);
+    K[938] = rl_str_new("[] = ", 5);
+    K[939] = rl_str_new("static int rlc_use_", 19);
+    K[940] = rl_str_new("(rl_ctx *cx, rl_value *out);", 28);
+    K[941] = rl_str_new("(rl_ctx *cx, rl_value *out) ", 28);
+    K[942] = rl_str_new("    *out = rl_none();", 21);
+    K[943] = rl_str_new("    if (MOD[", 12);
+    K[944] = rl_str_new("].k == RL_NONE) ", 16);
+    K[945] = rl_str_new("        MS[", 11);
+    K[946] = rl_str_new("] = rl_scope_new(NULL, ", 23);
+    K[947] = rl_str_new("        MOD[", 12);
+    K[948] = rl_str_new("] = rl_module_scoped(", 21);
+    K[949] = rl_str_new(", MS[", 5);
+    K[950] = rl_str_new("], ", 3);
+    K[951] = rl_str_new(", NM", 4);
+    K[952] = rl_str_new("        rl_fail_str(cx, (rl_str *)K[", 36);
+    K[953] = rl_str_new("].u.o);", 7);
+    K[954] = rl_str_new("        rl_at_note(cx, RLC_FILES[", 33);
+    K[955] = rl_str_new("], RLC_STD[", 11);
+    K[956] = rl_str_new("        return RL_ERR;", 22);
+    K[957] = rl_str_new("        if (rlc_mod_", 20);
+    K[958] = rl_str_new("(cx, MS[", 8);
+    K[959] = rl_str_new("])) return RL_ERR;", 18);
+    K[960] = rl_str_new("        rl_module_mark_ready(MOD[", 33);
+    K[961] = rl_str_new("    *out = rl_retain(MOD[", 25);
+    K[962] = rl_str_new("    return RL_OK;", 17);
+    K[963] = rl_str_new("/* Generated by selfhost/cgen.relic from ", 41);
+    K[964] = rl_str_new(". Do not edit. */", 17);
+    K[965] = rl_str_new("#include \042relic.h\042", 18);
+    K[966] = rl_str_new("#include <stdlib.h>", 19);
+    K[967] = rl_str_new("/* Generated code jumps out of a block (to fail: or a catch label) and keeps", 76);
+    K[968] = rl_str_new(" * compiling what follows, so MSVC /W4 sees unreachable code (C4702). That is", 77);
+    K[969] = rl_str_new(" * expected here and not a bug, so only that warning is turned off. */", 70);
+    K[970] = rl_str_new("#ifdef _MSC_VER", 15);
+    K[971] = rl_str_new("#pragma warning(disable: 4702)", 30);
+    K[972] = rl_str_new("#endif", 6);
+    K[973] = rl_str_new("#define RLC_IS(v) ((v).k != RL_UNSET)", 37);
+    K[974] = rl_str_new("#define RLC_DROP(v) do ", 23);
+    K[975] = rl_str_new(" rl_release(v); (v) = rl_none(); ", 33);
+    K[976] = rl_str_new(" while (0)", 10);
+    K[977] = rl_str_new("#define RLC_SET(slot, v) do ", 28);
+    K[978] = rl_str_new(" rl_value o_ = (slot); (slot) = (v); rl_release(o_); ", 53);
+    K[979] = rl_str_new("/* Error positions, option A: every call site that can fail marks its", 69);
+    K[980] = rl_str_new(" * position (m is the module, for its file). This macro and on_error() in", 73);
+    K[981] = rl_str_new(" * cgen.relic are the only places that know how. */", 51);
+    K[982] = rl_str_new("#define RLC_ERR(m, l, c, l1, c1, l2, c2, target) do ", 52);
+    K[983] = rl_str_new(" rl_at3(cx, RLC_FILES[m], RLC_STD[m], l, c, l1, c1, l2, c2); goto target; ", 74);
+    K[984] = rl_str_new("static rl_value K[", 18);
+    K[985] = rl_str_new("static rl_value B[", 18);
+    K[986] = rl_str_new("int main(int argc, char **argv) ", 32);
+    K[987] = rl_str_new("    rl_ctx cx;", 14);
+    K[988] = rl_str_new("    int r, i;", 13);
+    K[989] = rl_str_new("    rl_ctx_init(&cx, argc - 1, argv + 1);", 41);
+    K[990] = rl_str_new("    (void)RLC_FILES; (void)RLC_STD;", 35);
+    K[991] = rl_str_new("    K[", 6);
+    K[992] = rl_str_new("] = rl_str_new(", 15);
+    K[993] = rl_str_new("    rl_builtin(\042", 16);
+    K[994] = rl_str_new("\042, &B[", 6);
+    K[995] = rl_str_new("    for (i = 0; i < ", 20);
+    K[996] = rl_str_new("; ++i) ", 7);
+    K[997] = rl_str_new(" MOD[i] = rl_none(); MS[i] = NULL; ", 35);
+    K[998] = rl_str_new("    MS[0] = rl_scope_new(NULL, ", 31);
+    K[999] = rl_str_new("    MOD[0] = rl_module_scoped(", 30);
+    K[1000] = rl_str_new(", MS[0], ", 9);
+    K[1001] = rl_str_new(", NM0);", 7);
+    K[1002] = rl_str_new("    r = rlc_mod_0(&cx, MS[0]);", 30);
+    K[1003] = rl_str_new("    if (!r) rl_module_mark_ready(MOD[0]);", 41);
+    K[1004] = rl_str_new("    fflush(stdout);", 19);
+    K[1005] = rl_str_new("    if (r) rl_report(&cx, stderr, NULL);", 40);
+    K[1006] = rl_str_new(" rl_release(MOD[i]); if (MS[i]) rl_scope_release(MS[i]); ", 57);
+    K[1007] = rl_str_new("; ++i) rl_release(K[i]);", 24);
+    K[1008] = rl_str_new("; ++i) rl_release(B[i]);", 24);
+    K[1009] = rl_str_new("    rl_ctx_free(&cx);", 21);
+    K[1010] = rl_str_new("    rl_gc_collect();", 20);
+    K[1011] = rl_str_new("    if (getenv(\042RELIC_LEAK_CHECK\042) && (rl_live_objects() || rl_live_strings())) ", 80);
+    K[1012] = rl_str_new("        fprintf(stderr, \042leak: %lu containers, %lu strings\134n\042, (unsigned long)rl_live_objects(), (unsigned long)rl_live_strings());", 131);
+    K[1013] = rl_str_new("        return 3;", 17);
+    K[1014] = rl_str_new("    return r \077 1 : 0;", 21);
+    K[1015] = rl_str_new(" static const unsigned char k_[", 31);
+    K[1016] = rl_str_new("] = ", 4);
+    K[1017] = rl_str_new("        ", 8);
+    K[1018] = rl_str_new("] = rl_str_new((const char *)k_, ", 33);
+    K[1019] = rl_str_new("*/", 2);
+    K[1020] = rl_str_new("* /", 3);
+    K[1021] = rl_str_new("cgen-skip: ", 11);
+    K[1022] = rl_str_new("#include <stdio.h>\012int main(void) ", 34);
+    K[1023] = rl_str_new("\012    puts(", 10);
+    K[1024] = rl_str_new(");\012    return 0;\012", 17);
+    K[1025] = rl_str_new("#include <stdio.h>", 18);
+    K[1026] = rl_str_new("int main(void) ", 15);
+    K[1027] = rl_str_new("    fputs(", 10);
+    K[1028] = rl_str_new(", stderr);", 10);
+    K[1029] = rl_str_new("    return 1;", 13);
+    K[1030] = rl_str_new("usage: relic selfhost/cgen.relic FILE -o OUT.c [--stub] [--root DIR]", 68);
+    K[1031] = rl_str_new("-o", 2);
+    K[1032] = rl_str_new("--stub", 6);
+    K[1033] = rl_str_new("--root", 6);
+    K[1034] = rl_str_new("--help", 6);
+    K[1035] = rl_str_new("-h", 2);
+    K[1036] = rl_str_new(": not supported yet: ", 21);
+    K[1037] = rl_str_new("cgen: ", 6);
     rl_builtin("chr", &B[0]);
     rl_builtin("ord", &B[1]);
     rl_builtin("fail", &B[2]);
@@ -34201,7 +34319,7 @@ int main(int argc, char **argv) {
     fflush(stdout);
     if (r) rl_report(&cx, stderr, NULL);
     for (i = 0; i < 6; ++i) { rl_release(MOD[i]); if (MS[i]) rl_scope_release(MS[i]); }
-    for (i = 0; i < 1036; ++i) rl_release(K[i]);
+    for (i = 0; i < 1038; ++i) rl_release(K[i]);
     for (i = 0; i < 29; ++i) rl_release(B[i]);
     rl_ctx_free(&cx);
     rl_gc_collect();

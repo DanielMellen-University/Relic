@@ -1,0 +1,4 @@
+# strings.ensure_prefix: adds a prefix or suffix only when the text does not already have it, the opposite of remove_prefix and remove_suffix.
+use std/strings
+print(strings.ensure_prefix("example.com/a", "https://"))
+print(strings.ensure_suffix("report", ".csv"))

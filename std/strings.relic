@@ -709,3 +709,19 @@ fun wrap(s, width)
     if line != ""
         append(lines_out, line)
     return lines_out
+
+# s with pre in front, unless it already starts with pre; and the same for
+# suf at the end. ensure_suffix("notes", ".txt") is "notes.txt".
+fun ensure_prefix(s, pre)
+    _text("ensure_prefix", "text", s)
+    _text("ensure_prefix", "prefix", pre)
+    if starts_with(s, pre)
+        return s
+    return pre + s
+
+fun ensure_suffix(s, suf)
+    _text("ensure_suffix", "text", s)
+    _text("ensure_suffix", "suffix", suf)
+    if ends_with(s, suf)
+        return s
+    return s + suf
