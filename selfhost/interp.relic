@@ -958,7 +958,8 @@ let method_for_string = {
     is_blank: "strings.is_blank",
     swapcase: "strings.swapcase",
     is_alnum: "strings.is_alnum",
-    trim_chars: "strings.trim_chars"
+    trim_chars: "strings.trim_chars",
+    indent: "strings.indent"
 }
 
 fun method_spell(t, name)
