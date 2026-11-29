@@ -135,3 +135,13 @@ Program: [end_of_year.relic](../../examples/ref/time/end_of_year.relic).
 `quarter(from_date(2020, 12, 31))` → `4`
 
 Program: [quarter.relic](../../examples/ref/time/quarter.relic).
+
+### is_weekend
+
+`is_weekend(secs)` is true when the UTC date is a Saturday or a Sunday. 1 January 1970 was a Thursday.
+
+`is_weekend(from_date(1970, 1, 3))` → `true`
+
+`is_weekend(from_date(1970, 1, 5))` → `false`
+
+Program: [is_weekend.relic](../../examples/ref/time/is_weekend.relic).
