@@ -165,3 +165,11 @@ Program: [invert_all.relic](../../examples/ref/maps/invert_all.relic).
 `get_path({user: {name: "Ann"}}, ["user", "age"], 0)` → `0`
 
 Program: [get_path.relic](../../examples/ref/maps/get_path.relic).
+
+### set_path
+
+`set_path(m, path, value)` is a new nested map with `value` at a non-empty list of string keys. Maps along the path are copied, so the original is left as it is. A missing mid key becomes a new map. A mid value that is present and not a map is an error.
+
+`set_path({user: {name: "Ann"}}, ["user", "age"], 3)` → `{user: {name: "Ann", age: 3}}`
+
+Program: [set_path.relic](../../examples/ref/maps/set_path.relic).

@@ -346,3 +346,37 @@ fun get_path(m, path, fallback)
         cur = cur[k]
         i = i + 1
     return cur
+
+# A new nested map with value at path, a non-empty list of string keys.
+# Each map along the path is copied, so the original is not changed. A
+# missing mid key becomes a new map. A mid value that is present and
+# not a map is an error.
+fun set_path(m, path, value)
+    _map("set_path", "m", m)
+    if type(path) != "list" or len(path) == 0
+        let got = type(path)
+        if got == "list"
+            got = "an empty list"
+        fail("maps.set_path(): path must be a non-empty list of keys, got " + got)
+    let i = 0
+    for k in path
+        if type(k) != "string"
+            fail("maps.set_path(): item " + str(i) + " must be a string, got " + type(k))
+        i = i + 1
+    return _set_path(m, path, 0, value)
+
+fun _set_path(m, path, i, value)
+    let k = path[i]
+    let out = {}
+    for key in m
+        out[key] = m[key]
+    if i == len(path) - 1
+        out[k] = value
+        return out
+    let child = {}
+    if k in m
+        if type(m[k]) != "map"
+            fail("maps.set_path(): the value of \"" + k + "\" must be a map, got " + type(m[k]))
+        child = m[k]
+    out[k] = _set_path(child, path, i + 1, value)
+    return out

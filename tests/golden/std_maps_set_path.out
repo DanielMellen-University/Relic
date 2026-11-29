@@ -1,0 +1,7 @@
+{user: {name: "Bo"}}
+{user: {name: "Ann", age: 3}}
+{user: {name: "Ann"}, other: {x: 1}}
+{user: {name: "Ann"}}
+maps.set_path(): the value of "name" must be a map, got string
+maps.set_path(): path must be a non-empty list of keys, got an empty list
+maps.set_path(): m must be a map, got int
