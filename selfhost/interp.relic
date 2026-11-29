@@ -952,7 +952,8 @@ let method_for_string = {
     sum_by: "lists.sum_by",
     copy: "lists.copy",
     sort_by: "lists.sort_by",
-    sort: "lists.sort"
+    sort: "lists.sort",
+    title: "strings.title"
 }
 
 fun method_spell(t, name)
