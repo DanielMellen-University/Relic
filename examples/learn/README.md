@@ -135,5 +135,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `pancake_sort.relic` | pancake sort, flipping prefixes of a stack |
 
+| `radix_sort.relic` | LSD radix sort for non-negative integers, in base 10 |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
