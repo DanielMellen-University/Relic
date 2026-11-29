@@ -864,7 +864,8 @@ let method_for_list = {
     concat: "lists.concat",
     intersperse: "lists.intersperse",
     compact: "lists.compact",
-    reject: "lists.reject"
+    reject: "lists.reject",
+    find_last: "lists.find_last"
 }
 let method_for_map = {
     keys: "keys",
