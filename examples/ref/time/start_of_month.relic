@@ -1,0 +1,3 @@
+# time.start_of_month is midnight UTC on the first day of the month.
+use std/time
+print(time.iso(time.start_of_month(time.from_date(2020, 3, 15, 12, 30, 5))))

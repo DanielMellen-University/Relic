@@ -1,0 +1,6 @@
+3
+2
+1
+0
+2
+paths.normalize(): path must be a string, got int

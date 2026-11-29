@@ -1,0 +1,4 @@
+# maps.set_path returns a new nested map with a value set at a list of keys.
+use std/maps
+let m = {user: {name: "Ann"}}
+print(maps.set_path(m, ["user", "age"], 3))

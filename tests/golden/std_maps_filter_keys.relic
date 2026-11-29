@@ -1,0 +1,16 @@
+# std/maps.filter_keys: a new map keeping the keys a test is true for.
+use std/maps
+
+fun is_a(k) = k == "a" or k == "c"
+print(maps.filter_keys({a: 1, b: 2, c: 3}, is_a))
+print(maps.filter_keys({a: 1}, is_a))
+fun none_k(k) = false
+print(maps.filter_keys({a: 1}, none_k))
+try
+    maps.filter_keys({a: 1}, 0)
+catch e
+    print(e.message)
+try
+    maps.filter_keys(0, is_a)
+catch e
+    print(e.message)

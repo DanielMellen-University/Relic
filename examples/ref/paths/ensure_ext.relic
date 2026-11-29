@@ -1,0 +1,4 @@
+# paths.ensure_ext sets the extension unless the path already has it.
+use std/paths
+print(paths.ensure_ext("notes", ".txt"))
+print(paths.ensure_ext("notes.txt", ".txt"))

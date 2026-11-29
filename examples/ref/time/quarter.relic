@@ -1,0 +1,3 @@
+# time.quarter is the quarter of the UTC date, 1 to 4.
+use std/time
+print(time.quarter(time.from_date(2020, 4, 1)))

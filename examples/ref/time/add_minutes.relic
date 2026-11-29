@@ -1,0 +1,3 @@
+# time.add_minutes moves secs by a whole number of minutes.
+use std/time
+print(time.add_minutes(0, 1))

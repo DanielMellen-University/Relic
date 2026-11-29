@@ -1,0 +1,3 @@
+# maps.has_key is true when the map has the key, even if the value is none.
+use std/maps
+print(maps.has_key({a: 1, b: none}, "b"), maps.has_key({a: 1}, "z"))

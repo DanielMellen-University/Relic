@@ -1,0 +1,4 @@
+# maps.filter_keys keeps the keys a test is true for.
+use std/maps
+fun is_a(k) = k == "a" or k == "c"
+print(maps.filter_keys({a: 1, b: 2, c: 3}, is_a))

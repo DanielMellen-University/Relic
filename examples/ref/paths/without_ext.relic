@@ -1,0 +1,3 @@
+# paths.without_ext removes the extension of a path.
+use std/paths
+print(paths.without_ext("a/b/c.txt"))

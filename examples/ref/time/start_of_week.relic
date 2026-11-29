@@ -1,0 +1,3 @@
+# time.start_of_week is midnight UTC on the Monday of the week that holds secs.
+use std/time
+print(time.iso(time.start_of_week(time.from_date(2020, 3, 15))))

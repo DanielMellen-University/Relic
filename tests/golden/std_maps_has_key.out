@@ -1,0 +1,5 @@
+true
+true
+false
+maps.has_key(): key must be a string, got int
+maps.has_key(): m must be a map, got int

@@ -233,3 +233,150 @@ fun rename(m, old, new)
         else
             out[k] = m[k]
     return out
+
+# true when m has the key k, even when the value is none. k must be a
+# string, and m a map.
+fun has_key(m, k)
+    _map("has_key", "m", m)
+    _key("has_key", "key", k)
+    return k in m
+
+# true when m has no keys.
+fun is_empty(m)
+    _map("is_empty", "m", m)
+    return len(m) == 0
+
+# A new map: everything in m, then each key of d that m does not have.
+# Keys already in m keep m's value, including when that value is none.
+fun defaults(m, d)
+    _map("defaults", "m", m)
+    _map("defaults", "d", d)
+    let out = {}
+    for k in m
+        out[k] = m[k]
+    for k in d
+        if not k in out
+            out[k] = d[k]
+    return out
+
+# A new map with each key in keys set to value. keys must be a list of
+# strings. A later repeat of a key keeps the same value.
+fun from_keys(keys, value)
+    if type(keys) != "list"
+        fail("maps.from_keys(): keys must be a list, got " + type(keys))
+    let out = {}
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.from_keys(): item " + str(i) + " must be a string, got " + type(k))
+        out[k] = value
+        i = i + 1
+    return out
+
+# A new map with the number at k increased by n (1 if n is omitted). A
+# missing key is treated as 0. The original map is not changed. The
+# current value, when present, must be a number, and n must be a number.
+fun increment(m, k, n = 1)
+    _map("increment", "m", m)
+    _key("increment", "key", k)
+    if type(n) != "int" and type(n) != "float"
+        fail("maps.increment(): n must be a number, got " + type(n))
+    let out = {}
+    for key in m
+        out[key] = m[key]
+    let cur = 0
+    if k in m
+        let t = type(m[k])
+        if t != "int" and t != "float"
+            fail("maps.increment(): the value of \"" + k + "\" must be a number, got " + t)
+        cur = m[k]
+    out[k] = cur + n
+    return out
+
+# The keys of m, in natural sort order, as a new list.
+fun keys_sorted(m)
+    _map("keys_sorted", "m", m)
+    let out = []
+    for k in m
+        append(out, k)
+    let r = host_sort(out)
+    if r == none
+        fail("maps.keys_sorted(): the keys could not be sorted")
+    return r
+
+# A new map with the keys keep(k) is true for, in the original order.
+# Values stay with their keys.
+fun filter_keys(m, keep)
+    _map("filter_keys", "m", m)
+    _fn("filter_keys", "keep", keep)
+    let out = {}
+    for k in m
+        if keep(k)
+            out[k] = m[k]
+    return out
+
+# A new map: each value of m, which must be a string, maps to the list of
+# keys that had that value, in the order those keys first appeared.
+fun invert_all(m)
+    _map("invert_all", "m", m)
+    let out = {}
+    for k in m
+        let v = m[k]
+        if type(v) != "string"
+            fail("maps.invert_all(): the value of \"" + k + "\" must be a string, got " + type(v))
+        if not v in out
+            out[v] = []
+        append(out[v], k)
+    return out
+
+# Walk path, a list of string keys, through nested maps. When a key is
+# missing or a value on the way is not a map, the result is fallback.
+# An empty path returns m itself.
+fun get_path(m, path, fallback)
+    _map("get_path", "m", m)
+    if type(path) != "list"
+        fail("maps.get_path(): path must be a list, got " + type(path))
+    let cur = m
+    let i = 0
+    for k in path
+        if type(k) != "string"
+            fail("maps.get_path(): item " + str(i) + " must be a string, got " + type(k))
+        if type(cur) != "map" or not k in cur
+            return fallback
+        cur = cur[k]
+        i = i + 1
+    return cur
+
+# A new nested map with value at path, a non-empty list of string keys.
+# Each map along the path is copied, so the original is not changed. A
+# missing mid key becomes a new map. A mid value that is present and
+# not a map is an error.
+fun set_path(m, path, value)
+    _map("set_path", "m", m)
+    if type(path) != "list" or len(path) == 0
+        let got = type(path)
+        if got == "list"
+            got = "an empty list"
+        fail("maps.set_path(): path must be a non-empty list of keys, got " + got)
+    let i = 0
+    for k in path
+        if type(k) != "string"
+            fail("maps.set_path(): item " + str(i) + " must be a string, got " + type(k))
+        i = i + 1
+    return _set_path(m, path, 0, value)
+
+fun _set_path(m, path, i, value)
+    let k = path[i]
+    let out = {}
+    for key in m
+        out[key] = m[key]
+    if i == len(path) - 1
+        out[k] = value
+        return out
+    let child = {}
+    if k in m
+        if type(m[k]) != "map"
+            fail("maps.set_path(): the value of \"" + k + "\" must be a map, got " + type(m[k]))
+        child = m[k]
+    out[k] = _set_path(child, path, i + 1, value)
+    return out

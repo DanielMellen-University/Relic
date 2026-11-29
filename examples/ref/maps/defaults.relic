@@ -1,0 +1,3 @@
+# maps.defaults fills in keys from d that m does not already have.
+use std/maps
+print(maps.defaults({a: 1}, {a: 9, b: 2}))
