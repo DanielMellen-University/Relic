@@ -497,3 +497,13 @@ Program: [index_of_sub.relic](../../examples/ref/lists/index_of_sub.relic).
 `symmetric_difference([1, 2, 3], [3, 4, 5])` → `[1, 2, 4, 5]`
 
 Program: [symmetric_difference.relic](../../examples/ref/lists/symmetric_difference.relic).
+
+### is_subset
+
+`is_subset(a, b)` is true when every item of `a` also appears in `b`. A duplicate in `a` does not need a second copy in `b`. An empty `a` is true.
+
+`is_subset([1, 2], [1, 2, 3])` → `true`
+
+`is_subset([1, 4], [1, 2, 3])` → `false`
+
+Program: [is_subset.relic](../../examples/ref/lists/is_subset.relic).

@@ -1314,3 +1314,15 @@ fun symmetric_difference(a, b)
         if not y in as_ and not y in out
             append(out, y)
     return out
+
+# true when every item of a also appears in b. A duplicate in a does not
+# need a second copy in b: this is set membership, not a multiset count.
+# An empty a is true.
+fun is_subset(a, b)
+    _seq_named("is_subset", "a", a)
+    _seq_named("is_subset", "b", b)
+    let bs = _items(b)
+    for x in a
+        if not x in bs
+            return false
+    return true
