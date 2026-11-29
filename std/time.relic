@@ -1,13 +1,13 @@
 # std/time: clocks, in seconds.
 
-fun now() = host_now()       # seconds since 1970-01-01 UTC
-fun clock() = host_clock()   # steady clock for measuring; only differences mean anything
+fun now() = host_now()  # seconds since 1970-01-01 UTC
+fun clock() = host_clock()  # steady clock for measuring; only differences mean anything
 # seconds since a clock() reading
 fun since(start)
     if type(start) != "int" and type(start) != "float"
         fail("time.since(): start must be a number, got " + type(start))
     return host_clock() - start
-fun sleep(ms) = host_sleep(ms)           # in milliseconds, unlike the clocks
+fun sleep(ms) = host_sleep(ms)  # in milliseconds, unlike the clocks
 
 # Frame timer: tick(t) once per frame gives seconds since the last tick and
 # keeps t.fps up to date (averaged over about one second).
@@ -54,8 +54,8 @@ fun limit(t, fps)
 # every number stays below 2^53 and the arithmetic is exact. Days to a date and
 # back follow Howard Hinnant's civil_from_days and days_from_civil.
 
-let _min_secs = -62135596800   # 0001-01-01 00:00:00
-let _max_secs = 253402300799   # 9999-12-31 23:59:59
+let _min_secs = -62135596800  # 0001-01-01 00:00:00
+let _max_secs = 253402300799  # 9999-12-31 23:59:59
 
 # a / b rounded down, for ints well below 2^53: a - a % b is a multiple of b,
 # so the float division is exact.
@@ -253,3 +253,9 @@ fun month_name(month)
         fail("time.month_name(): month must be from 1 to 12, got " + str(month))
     let names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     return names[month - 1]
+
+# Midnight UTC on the first day of the month that holds secs.
+fun start_of_month(secs)
+    let s = _secs("start_of_month", secs)
+    let d = date(s)
+    return from_date(d.year, d.month, 1)

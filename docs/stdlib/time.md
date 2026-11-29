@@ -91,3 +91,11 @@ Calendar dates in UTC, for years 1 to 9999, with no leap seconds. `secs` counts 
 `month_name(1)` → `"January"`
 
 `month_name(12)` → `"December"`
+
+### start_of_month
+
+`start_of_month(secs)` is midnight UTC on the first day of the month that holds `secs`.
+
+`start_of_month(from_date(2020, 3, 15, 12, 30, 5))` → `1583020800`
+
+Program: [start_of_month.relic](../../examples/ref/time/start_of_month.relic).
