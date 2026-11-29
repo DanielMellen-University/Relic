@@ -353,3 +353,11 @@ Program: [zip_with.relic](../../examples/ref/lists/zip_with.relic).
 `unzip([])` → `[[], []]`
 
 Program: [unzip.relic](../../examples/ref/lists/unzip.relic).
+
+### transpose
+
+`transpose(rows)` turns rows into columns. Every item must be a list, and all of them the same length. An empty list gives `[]`.
+
+`transpose([[1, 2, 3], [4, 5, 6]])` → `[[1, 4], [2, 5], [3, 6]]`
+
+Program: [transpose.relic](../../examples/ref/lists/transpose.relic).

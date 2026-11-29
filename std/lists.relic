@@ -1018,3 +1018,30 @@ fun unzip(pairs)
         append(right, p[1])
         i = i + 1
     return [left, right]
+
+# Rows into columns. Every item must be a list, and all of them the same
+# length. An empty list gives []. A list of empty rows gives [].
+fun transpose(rows)
+    if type(rows) != "list"
+        fail("lists.transpose(): rows must be a list, got " + type(rows))
+    if len(rows) == 0
+        return []
+    let width = none
+    let i = 0
+    for row in rows
+        if type(row) != "list"
+            fail("lists.transpose(): item " + str(i) + " must be a list, got " + type(row))
+        if width == none
+            width = len(row)
+        else if len(row) != width
+            fail("lists.transpose(): item " + str(i) + " has length " + str(len(row)) + ", expected " + str(width))
+        i = i + 1
+    let out = []
+    let c = 0
+    while c < width
+        let col = []
+        for row in rows
+            append(col, row[c])
+        append(out, col)
+        c = c + 1
+    return out
