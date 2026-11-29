@@ -1,0 +1,3 @@
+name_rstrip.relic:1:7: warning: 'rstrip' is not defined (rstrip is strings.trim_end, from std/strings)
+    print(rstrip("hi  "))
+          ^

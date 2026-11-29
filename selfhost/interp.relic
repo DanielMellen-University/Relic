@@ -382,6 +382,8 @@ fun name_note(name)
         return "isspace is strings.is_space, from std/strings"
     if name == "lstrip"
         return "lstrip is strings.trim_start, from std/strings"
+    if name == "rstrip"
+        return "rstrip is strings.trim_end, from std/strings"
     return ""
 
 fun edit_distance(a, b)

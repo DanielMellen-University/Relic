@@ -826,6 +826,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "isalpha", 0, NULL, NULL), "'isalpha' is not defined (isalpha is strings.is_alpha, from std/strings)");
     ERR(rl_fail_undefined(&cx, "isspace", 0, NULL, NULL), "'isspace' is not defined (isspace is strings.is_space, from std/strings)");
     ERR(rl_fail_undefined(&cx, "lstrip", 0, NULL, NULL), "'lstrip' is not defined (lstrip is strings.trim_start, from std/strings)");
+    ERR(rl_fail_undefined(&cx, "rstrip", 0, NULL, NULL), "'rstrip' is not defined (rstrip is strings.trim_end, from std/strings)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
