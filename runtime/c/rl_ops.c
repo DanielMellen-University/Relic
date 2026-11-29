@@ -478,6 +478,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "isspace") == 0) return "isspace is strings.is_space, from std/strings";
     if (strcmp(name, "lstrip") == 0) return "lstrip is strings.trim_start, from std/strings";
     if (strcmp(name, "rstrip") == 0) return "rstrip is strings.trim_end, from std/strings";
+    if (strcmp(name, "dirname") == 0) return "dirname is paths.dir, from std/paths";
     return NULL;
 }
 
