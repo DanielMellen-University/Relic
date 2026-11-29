@@ -319,3 +319,11 @@ Program: [repeat.relic](../../examples/ref/lists/repeat.relic).
 `indexes([])` → `[]`
 
 Program: [indexes.relic](../../examples/ref/lists/indexes.relic).
+
+### find_indices
+
+`find_indices(xs, test)` is the 0-based indexes of the items `test(x)` is true for, in order.
+
+For `fun odd(x) = x % 2 == 1`, `find_indices([1, 2, 3, 4, 5], odd)` → `[0, 2, 4]`
+
+Program: [find_indices.relic](../../examples/ref/lists/find_indices.relic).

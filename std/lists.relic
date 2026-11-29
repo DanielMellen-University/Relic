@@ -961,3 +961,15 @@ fun indexes(xs)
         append(out, i)
         i = i + 1
     return out
+
+# The 0-based indexes of the items test(x) is true for, in order.
+fun find_indices(xs, test)
+    _seq("find_indices", xs)
+    _fn("find_indices", "test", test)
+    let out = []
+    let i = 0
+    for x in xs
+        if test(x)
+            append(out, i)
+        i = i + 1
+    return out
