@@ -370,6 +370,7 @@ const Pair kNames[] = {
         {"isFinite", "isFinite is math.is_finite, from std/math"},
         {"raw_input", "read a line with os.prompt, from std/os"},
         {"capitalize", "capitalize is strings.capitalize, from std/strings"},
+        {"factorial", "factorial is math.factorial, from std/math"},
     {nullptr, nullptr},
 };
 

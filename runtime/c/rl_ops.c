@@ -444,6 +444,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "isFinite") == 0) return "isFinite is math.is_finite, from std/math";
     if (strcmp(name, "raw_input") == 0) return "read a line with os.prompt, from std/os";
     if (strcmp(name, "capitalize") == 0) return "capitalize is strings.capitalize, from std/strings";
+    if (strcmp(name, "factorial") == 0) return "factorial is math.factorial, from std/math";
     return NULL;
 }
 

@@ -316,6 +316,8 @@ fun name_note(name)
         return "read a line with os.prompt, from std/os"
     if name == "capitalize"
         return "capitalize is strings.capitalize, from std/strings"
+    if name == "factorial"
+        return "factorial is math.factorial, from std/math"
     return ""
 
 fun edit_distance(a, b)
