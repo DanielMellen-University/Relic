@@ -806,6 +806,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "io", 0, NULL, NULL), "'io' is not defined (file copy and line helpers are in std/io; add 'use std/io' first)");
     ERR(rl_fail_undefined(&cx, "all", 0, NULL, NULL), "'all' is not defined (all is lists.all, from std/lists)");
     ERR(rl_fail_undefined(&cx, "any", 0, NULL, NULL), "'any' is not defined (any is lists.any, from std/lists)");
+    ERR(rl_fail_undefined(&cx, "log", 0, NULL, NULL), "'log' is not defined (log is math.log, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

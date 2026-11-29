@@ -383,6 +383,7 @@ const Pair kNames[] = {
         {"io", "file copy and line helpers are in std/io; add 'use std/io' first"},
         {"all", "all is lists.all, from std/lists"},
         {"any", "any is lists.any, from std/lists"},
+        {"log", "log is math.log, from std/math"},
     {nullptr, nullptr},
 };
 

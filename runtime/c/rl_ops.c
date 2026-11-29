@@ -457,6 +457,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "io") == 0) return "file copy and line helpers are in std/io; add 'use std/io' first";
     if (strcmp(name, "all") == 0) return "all is lists.all, from std/lists";
     if (strcmp(name, "any") == 0) return "any is lists.any, from std/lists";
+    if (strcmp(name, "log") == 0) return "log is math.log, from std/math";
     return NULL;
 }
 

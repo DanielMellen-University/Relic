@@ -342,6 +342,8 @@ fun name_note(name)
         return "all is lists.all, from std/lists"
     if name == "any"
         return "any is lists.any, from std/lists"
+    if name == "log"
+        return "log is math.log, from std/math"
     return ""
 
 fun edit_distance(a, b)
