@@ -1,0 +1,14 @@
+# std/lists.argmin: the 0-based index of the first least item.
+use std/lists
+
+print(lists.argmin([3, 1, 4, 1, 5]))
+print(lists.argmin([7]))
+print(lists.argmin("bca"))
+try
+    lists.argmin([])
+catch e
+    print(e.message)
+try
+    lists.argmin(0)
+catch e
+    print(e.message)

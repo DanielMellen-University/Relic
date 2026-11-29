@@ -443,3 +443,11 @@ Program: [running_max.relic](../../examples/ref/lists/running_max.relic).
 `running_min([3, 1, 4, 1, 5, 9, 2])` → `[3, 1, 1, 1, 1, 1, 1]`
 
 Program: [running_min.relic](../../examples/ref/lists/running_min.relic).
+
+### argmin
+
+`argmin(xs)` is the 0-based index of the first least item, using the same order as `min()`. An empty list is an error.
+
+`argmin([3, 1, 4, 1, 5])` → `1`
+
+Program: [argmin.relic](../../examples/ref/lists/argmin.relic).

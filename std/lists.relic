@@ -1210,3 +1210,17 @@ fun running_min(xs)
             seen = true
         append(out, m)
     return out
+
+# The 0-based index of the first least item, using the same order as min().
+# An empty list is an error.
+fun argmin(xs)
+    _empty("argmin", xs)
+    let best = _first(xs)
+    let best_i = 0
+    let i = 0
+    for x in xs
+        if x < best
+            best = x
+            best_i = i
+        i = i + 1
+    return best_i
