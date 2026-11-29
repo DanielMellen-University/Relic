@@ -1,0 +1,23 @@
+# How many ways there are to walk from the top-left corner of a grid to
+# the bottom-right, stepping only right or down. Each cell is the sum of
+# the cell above it and the cell to its left.
+#   relic examples/learn/unique_paths.relic
+
+fun paths(rows, cols)
+    if rows <= 0 or cols <= 0
+        return 0
+    let row = []
+    for c in 0..cols
+        append(row, 1)
+    for r in 1..rows
+        for c in 1..cols
+            row[c] = row[c] + row[c - 1]
+    return row[cols - 1]
+
+print(paths(1, 1))
+print(paths(2, 3))
+print(paths(3, 3))
+print(paths(3, 7))
+print(paths(5, 5))
+print(paths(0, 4))
+print(paths(4, 0))
