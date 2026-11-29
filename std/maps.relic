@@ -292,3 +292,14 @@ fun increment(m, k, n = 1)
         cur = m[k]
     out[k] = cur + n
     return out
+
+# The keys of m, in natural sort order, as a new list.
+fun keys_sorted(m)
+    _map("keys_sorted", "m", m)
+    let out = []
+    for k in m
+        append(out, k)
+    let r = host_sort(out)
+    if r == none
+        fail("maps.keys_sorted(): the keys could not be sorted")
+    return r

@@ -131,3 +131,11 @@ Program: [from_keys.relic](../../examples/ref/maps/from_keys.relic).
 `increment({a: 1}, "c")` → `{a: 1, c: 1}`
 
 Program: [increment.relic](../../examples/ref/maps/increment.relic).
+
+### keys_sorted
+
+`keys_sorted(m)` is the keys of `m`, in natural sort order, as a new list.
+
+`keys_sorted({c: 1, a: 2, b: 3})` → `["a", "b", "c"]`
+
+Program: [keys_sorted.relic](../../examples/ref/maps/keys_sorted.relic).
