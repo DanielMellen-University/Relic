@@ -147,3 +147,11 @@ Program: [keys_sorted.relic](../../examples/ref/maps/keys_sorted.relic).
 With `is_a` a function that is true for the keys `"a"` and `"c"`, `filter_keys` on `{a: 1, b: 2, c: 3}` gives `{a: 1, c: 3}`.
 
 Program: [filter_keys.relic](../../examples/ref/maps/filter_keys.relic).
+
+### invert_all
+
+`invert_all(m)` is a new map from each string value to the list of keys that had it, in the original key order. A non-string value is an error.
+
+`invert_all({a: "x", b: "y", c: "x"})` → `{x: ["a", "c"], y: ["b"]}`
+
+Program: [invert_all.relic](../../examples/ref/maps/invert_all.relic).

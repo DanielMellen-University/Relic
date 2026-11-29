@@ -1,0 +1,14 @@
+# std/maps.invert_all: values to lists of keys, for string values.
+use std/maps
+
+print(maps.invert_all({a: "x", b: "y", c: "x"}))
+print(maps.invert_all({}))
+print(maps.invert_all({a: "x"}))
+try
+    maps.invert_all({a: 1})
+catch e
+    print(e.message)
+try
+    maps.invert_all(0)
+catch e
+    print(e.message)

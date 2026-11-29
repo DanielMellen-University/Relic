@@ -314,3 +314,17 @@ fun filter_keys(m, keep)
         if keep(k)
             out[k] = m[k]
     return out
+
+# A new map: each value of m, which must be a string, maps to the list of
+# keys that had that value, in the order those keys first appeared.
+fun invert_all(m)
+    _map("invert_all", "m", m)
+    let out = {}
+    for k in m
+        let v = m[k]
+        if type(v) != "string"
+            fail("maps.invert_all(): the value of \"" + k + "\" must be a string, got " + type(v))
+        if not v in out
+            out[v] = []
+        append(out[v], k)
+    return out
