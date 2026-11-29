@@ -359,6 +359,7 @@ const Pair kNames[] = {
         {"listdir", "list a folder with files.list, from std/files"},
         {"mkdir", "mkdir is files.make_dir, from std/files"},
         {"getcwd", "getcwd is os.cwd, from std/os"},
+        {"files", "file helpers are in std/files; add 'use std/files' first"},
     {nullptr, nullptr},
 };
 

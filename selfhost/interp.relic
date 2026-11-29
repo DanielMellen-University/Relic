@@ -294,6 +294,8 @@ fun name_note(name)
         return "mkdir is files.make_dir, from std/files"
     if name == "getcwd"
         return "getcwd is os.cwd, from std/os"
+    if name == "files"
+        return "file helpers are in std/files; add 'use std/files' first"
     return ""
 
 fun edit_distance(a, b)
