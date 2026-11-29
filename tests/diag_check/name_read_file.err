@@ -1,0 +1,3 @@
+name_read_file.relic:1:7: warning: 'read_file' is not defined (read a file with files.read, from std/files)
+    print(read_file("a.txt"))
+          ^

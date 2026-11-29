@@ -429,6 +429,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "basename") == 0) return "basename is paths.base, from std/paths";
     if (strcmp(name, "loads") == 0) return "parse JSON with json.decode, from std/json";
     if (strcmp(name, "dumps") == 0) return "write JSON with json.encode, from std/json";
+    if (strcmp(name, "read_file") == 0) return "read a file with files.read, from std/files";
     return NULL;
 }
 

@@ -286,6 +286,8 @@ fun name_note(name)
         return "parse JSON with json.decode, from std/json"
     if name == "dumps"
         return "write JSON with json.encode, from std/json"
+    if name == "read_file"
+        return "read a file with files.read, from std/files"
     return ""
 
 fun edit_distance(a, b)
