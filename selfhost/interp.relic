@@ -863,7 +863,8 @@ let method_for_list = {
     enumerate: "lists.enumerate",
     concat: "lists.concat",
     intersperse: "lists.intersperse",
-    compact: "lists.compact"
+    compact: "lists.compact",
+    reject: "lists.reject"
 }
 let method_for_map = {
     keys: "keys",
