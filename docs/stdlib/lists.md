@@ -239,3 +239,13 @@ Program: [get.relic](../../examples/ref/lists/get.relic).
 `is_empty([1])` → `false`
 
 Program: [is_empty.relic](../../examples/ref/lists/is_empty.relic).
+
+### is_sorted
+
+`is_sorted(xs)` is true when each item is less than or equal to the one after it, in the same order as `sort()`. An empty or single-item list is sorted.
+
+`is_sorted([1, 2, 2, 3])` → `true`
+
+`is_sorted([1, 3, 2])` → `false`
+
+Program: [is_sorted.relic](../../examples/ref/lists/is_sorted.relic).

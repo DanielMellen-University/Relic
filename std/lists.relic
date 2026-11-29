@@ -860,3 +860,16 @@ fun get(xs, i, fallback)
 fun is_empty(xs)
     _seq("is_empty", xs)
     return len(xs) == 0
+
+# true when each item is <= the next, using the same order as sort(). An
+# empty or single-item list is sorted.
+fun is_sorted(xs)
+    _seq("is_sorted", xs)
+    let prev = none
+    let seen = false
+    for x in xs
+        if seen and x < prev
+            return false
+        prev = x
+        seen = true
+    return true
