@@ -271,3 +271,7 @@ fun ensure_ext(p, e)
     if ext(x) == e
         return x
     return with_ext(x, e)
+
+# p with its extension removed, the same result as with_ext(p, "").
+fun without_ext(p)
+    return with_ext(p, "")

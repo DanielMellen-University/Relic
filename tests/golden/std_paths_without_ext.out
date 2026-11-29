@@ -1,0 +1,5 @@
+a/b/c
+a/b/c
+.bashrc
+a/b.tar
+paths.with_ext(): path must be a string, got int

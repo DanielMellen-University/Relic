@@ -141,3 +141,13 @@ Program: [with_name.relic](../../examples/ref/paths/with_name.relic).
 `ensure_ext("notes.md", ".txt")` → `"notes.txt"`
 
 Program: [ensure_ext.relic](../../examples/ref/paths/ensure_ext.relic).
+
+### without_ext
+
+`without_ext(p)` is `p` with its extension removed, the same result as `with_ext(p, "")`. A leading dot in the name stays, so `.bashrc` is unchanged.
+
+`without_ext("a/b/c.txt")` → `"a/b/c"`
+
+`without_ext("a/b.tar.gz")` → `"a/b.tar"`
+
+Program: [without_ext.relic](../../examples/ref/paths/without_ext.relic).
