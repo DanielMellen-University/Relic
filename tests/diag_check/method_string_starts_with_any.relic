@@ -1,0 +1,2 @@
+let s = "abc"
+s.starts_with_any(["a", "b"])
