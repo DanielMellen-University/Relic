@@ -111,3 +111,13 @@ Program: [is_empty.relic](../../examples/ref/maps/is_empty.relic).
 `defaults({a: 1}, {a: 9, b: 2})` → `{a: 1, b: 2}`
 
 Program: [defaults.relic](../../examples/ref/maps/defaults.relic).
+
+### from_keys
+
+`from_keys(keys, value)` is a new map with each key in the list set to `value`. Each key must be a string.
+
+`from_keys(["a", "b"], 0)` → `{a: 0, b: 0}`
+
+`from_keys([], 1)` → `{}`
+
+Program: [from_keys.relic](../../examples/ref/maps/from_keys.relic).

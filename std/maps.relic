@@ -258,3 +258,17 @@ fun defaults(m, d)
         if not k in out
             out[k] = d[k]
     return out
+
+# A new map with each key in keys set to value. keys must be a list of
+# strings. A later repeat of a key keeps the same value.
+fun from_keys(keys, value)
+    if type(keys) != "list"
+        fail("maps.from_keys(): keys must be a list, got " + type(keys))
+    let out = {}
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.from_keys(): item " + str(i) + " must be a string, got " + type(k))
+        out[k] = value
+        i = i + 1
+    return out
