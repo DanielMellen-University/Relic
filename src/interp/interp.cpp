@@ -341,6 +341,7 @@ static const Meth kMethods[] = {
     {"list", "intersect", "lists.intersect"},
     {"list", "difference", "lists.difference"},
     {"list", "take_while", "lists.take_while"},
+    {"list", "drop_while", "lists.drop_while"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
