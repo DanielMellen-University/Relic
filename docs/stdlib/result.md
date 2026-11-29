@@ -92,3 +92,13 @@ Program: [unwrap_or_else.relic](../../examples/ref/result/unwrap_or_else.relic).
 `from_maybe(none, "no")` → `{kind: "err", message: "no"}`
 
 Program: [from_maybe.relic](../../examples/ref/result/from_maybe.relic).
+
+### to_maybe
+
+`to_maybe(r)` is the value of an ok result, or `none` when it is an err. The err message is dropped.
+
+`to_maybe(result.ok(3))` → `3`
+
+`to_maybe(result.err("no"))` → `none`
+
+Program: [to_maybe.relic](../../examples/ref/result/to_maybe.relic).

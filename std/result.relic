@@ -116,3 +116,11 @@ fun from_maybe(v, message)
     if v == none
         return err(message)
     return ok(v)
+
+# The value of an ok result, or none when it is an err. The err message
+# is dropped.
+fun to_maybe(r)
+    _result("to_maybe", r)
+    if r.kind == "err"
+        return none
+    return r.value

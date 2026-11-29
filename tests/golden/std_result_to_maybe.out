@@ -1,0 +1,4 @@
+3
+none
+none
+result.to_maybe(): r must be a result from result.ok or result.err, got int
