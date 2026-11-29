@@ -1,0 +1,3 @@
+# math.next_prime is the least prime strictly greater than n.
+use std/math
+print(math.next_prime(8), math.next_prime(2))

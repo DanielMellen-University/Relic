@@ -1,0 +1,7 @@
+true
+true
+true
+false
+true
+false
+math.is_square(): argument must be an int, got float

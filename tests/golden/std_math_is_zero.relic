@@ -1,0 +1,12 @@
+# std/math.is_zero: true when x is 0 or 0.0.
+use std/math
+
+print(math.is_zero(0))
+print(math.is_zero(0.0))
+print(math.is_zero(1))
+print(math.is_zero(-0.0))
+print(math.is_zero(math.sqrt(-1)))
+try
+    math.is_zero("x")
+catch e
+    print(e.message)

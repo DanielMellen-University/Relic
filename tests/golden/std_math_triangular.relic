@@ -1,0 +1,15 @@
+# std/math.triangular: n * (n + 1) / 2, for n an int 0 or more.
+use std/math
+
+print(math.triangular(0))
+print(math.triangular(1))
+print(math.triangular(7))
+print(math.triangular(8))
+try
+    math.triangular(-1)
+catch e
+    print(e.message)
+try
+    math.triangular(1.0)
+catch e
+    print(e.message)

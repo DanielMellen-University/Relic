@@ -1,0 +1,10 @@
+# std/math.tan: sin(x) / cos(x), for an angle in radians.
+use std/math
+
+print(math.tan(0))
+print(math.tan(0.0))
+print(math.fixed(math.tan(math.pi / 4), 6))
+try
+    math.tan("x")
+catch e
+    print(e.message)

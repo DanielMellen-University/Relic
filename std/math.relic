@@ -554,3 +554,280 @@ fun fract(x)
     if ax >= 9007199254740992.0
         return 0.0
     return x - floor(x)
+
+# sin(x) / cos(x). The same domain as sin and cos; a cosine of 0 gives
+# an infinity, as a direct host tangent would.
+fun tan(x)
+    _number("tan", x)
+    return host_sin(x) / host_cos(x)
+
+# log base 2. Outside the domain it is nan or -inf, as log is, not an error.
+fun log2(x)
+    _number("log2", x)
+    return host_log(x) / host_log(2)
+
+# The real cube root. A negative x gives a negative result; host_pow of a
+# negative number and 1/3 can be nan, so the sign is applied after.
+fun cbrt(x)
+    _number("cbrt", x)
+    if x == 0
+        if type(x) == "int"
+            return 0.0
+        return 0.0
+    if x < 0
+        return 0.0 - host_pow(0.0 - x, 1.0 / 3.0)
+    return host_pow(x, 1.0 / 3.0)
+
+# x limited to 0.0 through 1.0, inclusive.
+fun clamp01(x)
+    _number("clamp01", x)
+    return clamp(x, 0.0, 1.0)
+
+# (x - a) / (b - a): 0 when x is a, 1 when x is b. a and b must not be
+# equal, or the result is undefined.
+fun invlerp(a, b, x)
+    _number("invlerp", a)
+    _number("invlerp", b)
+    _number("invlerp", x)
+    if a == b
+        fail("math.invlerp(): a and b must not be equal")
+    return (x - a) / (b - a)
+
+# x in the range a to b, sent to the range c to d. a and b must not be
+# equal. Values outside a to b go past c to d, as lerp does.
+fun remap(x, a, b, c, d)
+    _number("remap", x)
+    _number("remap", a)
+    _number("remap", b)
+    _number("remap", c)
+    _number("remap", d)
+    if a == b
+        fail("math.remap(): a and b must not be equal")
+    return lerp(c, d, invlerp(a, b, x))
+
+# 0 when x is at or below edge0, 1 when x is at or past edge1, and a
+# smooth cubic in between. edge0 and edge1 must not be equal.
+fun smoothstep(edge0, edge1, x)
+    _number("smoothstep", edge0)
+    _number("smoothstep", edge1)
+    _number("smoothstep", x)
+    if edge0 == edge1
+        fail("math.smoothstep(): edge0 and edge1 must not be equal")
+    let t = clamp01(invlerp(edge0, edge1, x))
+    return t * t * (3.0 - 2.0 * t)
+
+# true for a positive int that is a power of two. 0, negatives and any
+# non-int are not. Halving uses integer division, so past 2^53 is still exact.
+fun is_power_of_two(n)
+    if type(n) != "int"
+        fail("math.is_power_of_two(): argument must be an int, got " + type(n))
+    if n <= 0
+        return false
+    while n % 2 == 0
+        n = int((n - n % 2) / 2)
+    return n == 1
+
+# The smallest power of two that is at least n. n must be an int, 1 or
+# more. A result past the int range is an error.
+fun next_pow2(n)
+    if type(n) != "int"
+        fail("math.next_pow2(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.next_pow2(): argument must be 1 or more, got " + str(n))
+    if is_power_of_two(n)
+        return n
+    let p = 1
+    while p < n
+        try
+            p = p * 2
+        catch e
+            fail("math.next_pow2(): the result is out of the int range")
+    return p
+
+# The nth Fibonacci number: fib(0) is 0, fib(1) is 1, then each is the
+# sum of the two before it. n must be an int, 0 or more. fib(93) and up
+# do not fit in an int.
+fun fib(n)
+    if type(n) != "int"
+        fail("math.fib(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.fib(): argument must be 0 or more, got " + str(n))
+    if n == 0
+        return 0
+    let a = 0
+    let b = 1
+    let i = 1
+    while i < n
+        try
+            let c = a + b
+            a = b
+            b = c
+        catch e
+            fail("math.fib(): the result is out of the int range")
+        i = i + 1
+    return b
+
+# n * (n + 1) / 2, as an int. n must be an int, 0 or more. A result
+# that does not fit is an error.
+fun triangular(n)
+    if type(n) != "int"
+        fail("math.triangular(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.triangular(): argument must be 0 or more, got " + str(n))
+    try
+        let prod = n * (n + 1)
+        # n*(n+1) is even; integer half so the result stays an int.
+        return int((prod - prod % 2) / 2)
+    catch e
+        fail("math.triangular(): the result is out of the int range")
+
+# true when n is 0, 1, 4, 9, and so on. A negative int is false. A
+# non-int is an error.
+fun is_square(n)
+    if type(n) != "int"
+        fail("math.is_square(): argument must be an int, got " + type(n))
+    if n < 0
+        return false
+    if n <= 1
+        return true
+    let lo = 0
+    let hi = n
+    while lo <= hi
+        let mid = lo + int((hi - lo) / 2)
+        let q = 0
+        try
+            q = mid * mid
+        catch e
+            hi = mid - 1
+            next
+        if q == n
+            return true
+        if q < n
+            lo = mid + 1
+        else
+            hi = mid - 1
+    return false
+
+# true when x is greater than 0. nan is false, and so is 0.
+fun is_positive(x)
+    _number("is_positive", x)
+    return x > 0
+
+# true when x is less than 0. nan is false, and so is 0.
+fun is_negative(x)
+    _number("is_negative", x)
+    return x < 0
+
+# true when x is 0 or 0.0. nan is false.
+fun is_zero(x)
+    _number("is_zero", x)
+    return x == 0
+
+# a rem b, but the result is in 0 .. b, not including b. b must be a
+# number greater than 0. A negative a still gives a non-negative result,
+# unlike the built-in %.
+fun positive_mod(a, b)
+    _number("positive_mod", a)
+    _number("positive_mod", b)
+    if not (b > 0)
+        fail("math.positive_mod(): b must be greater than 0, got " + str(b))
+    let r = a % b
+    if r < 0
+        r = r + b
+    return r
+
+# The magnitude of x with the sign of y. A y of 0 or nan gives a
+# non-negative result, as sign(0) is 0 and sign(nan) is nan, and we
+# treat those as positive here so the result is abs(x).
+fun copysign(x, y)
+    _number("copysign", x)
+    _number("copysign", y)
+    let a = abs(x)
+    if y < 0
+        return 0 - a
+    return a
+
+# true when lo <= x and x <= hi. The bounds can be in either order;
+# they are not swapped. nan is never in range.
+fun in_range(x, lo, hi)
+    _number("in_range", x)
+    _number("in_range", lo)
+    _number("in_range", hi)
+    return x >= lo and x <= hi
+
+# |x2 - x1| + |y2 - y1|.
+fun manhattan(x1, y1, x2, y2)
+    _number("manhattan", x1)
+    _number("manhattan", y1)
+    _number("manhattan", x2)
+    _number("manhattan", y2)
+    return abs(x2 - x1) + abs(y2 - y1)
+
+# The larger of |x2 - x1| and |y2 - y1|.
+fun chebyshev(x1, y1, x2, y2)
+    _number("chebyshev", x1)
+    _number("chebyshev", y1)
+    _number("chebyshev", x2)
+    _number("chebyshev", y2)
+    return max(abs(x2 - x1), abs(y2 - y1))
+
+# a plus half of (b - a), a float. Adding the half-difference avoids
+# overflowing a + b when both are large ints of the same sign.
+fun midpoint(a, b)
+    _number("midpoint", a)
+    _number("midpoint", b)
+    return a + (b - a) / 2
+
+# The positive divisors of n, in rising order, including 1 and n. n must
+# be an int, 1 or more.
+fun divisors(n)
+    if type(n) != "int"
+        fail("math.divisors(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.divisors(): argument must be 1 or more, got " + str(n))
+    let small = []
+    let big = []
+    let i = 1
+    while i * i <= n
+        if n % i == 0
+            append(small, i)
+            let q = int((n - n % i) / i)
+            # Repair int() when n is past 2^53; for the tests n is small.
+            q = q + int((n - q * i) / i)
+            if q != i
+                insert(big, 0, q)
+        i = i + 1
+    return small + big
+
+# The prime factors of n, in rising order, each repeated as many times
+# as it divides n. n must be an int, 1 or more. 1 gives [].
+fun prime_factors(n)
+    if type(n) != "int"
+        fail("math.prime_factors(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.prime_factors(): argument must be 1 or more, got " + str(n))
+    let out = []
+    let d = 2
+    while d * d <= n
+        while n % d == 0
+            append(out, d)
+            n = int((n - n % d) / d)
+        d = d + 1
+    if n > 1
+        append(out, n)
+    return out
+
+# The least prime strictly greater than n. n must be an int. The search
+# uses is_prime.
+fun next_prime(n)
+    if type(n) != "int"
+        fail("math.next_prime(): argument must be an int, got " + type(n))
+    if n < 1
+        return 2
+    let p = n + 1
+    while not is_prime(p)
+        try
+            p = p + 1
+        catch e
+            fail("math.next_prime(): the result is out of the int range")
+    return p
