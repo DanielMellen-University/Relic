@@ -233,3 +233,10 @@ fun rename(m, old, new)
         else
             out[k] = m[k]
     return out
+
+# true when m has the key k, even when the value is none. k must be a
+# string, and m a map.
+fun has_key(m, k)
+    _map("has_key", "m", m)
+    _key("has_key", "key", k)
+    return k in m

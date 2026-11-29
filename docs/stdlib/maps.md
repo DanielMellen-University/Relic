@@ -83,3 +83,13 @@ Look up, reshape and merge maps. `use std/maps`. Keys are strings. A value that 
 `rename(m, old, new)` is a new map with `old` renamed to `new`, in the same place. `old` must be there, and `new` must not be, unless the two names are the same.
 
 `rename({a: 1, b: 2}, "a", "z")` → `{z: 1, b: 2}`
+
+### has_key
+
+`has_key(m, k)` is true when `m` has the key `k`, even if the value is `none`.
+
+`has_key({a: 1, b: none}, "b")` → `true`
+
+`has_key({a: 1}, "z")` → `false`
+
+Program: [has_key.relic](../../examples/ref/maps/has_key.relic).
