@@ -262,6 +262,8 @@ fun name_note(name)
         return "take the first item with remove(list, 0)"
     if name == "eval"
         return "Relic has no eval"
+    if name == "set"
+        return "Relic has no set type; use a list, or a map of keys"
     return ""
 
 fun edit_distance(a, b)

@@ -766,6 +766,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "hasOwnProperty", 0, NULL, NULL), "'hasOwnProperty' is not defined (test for a key with 'key in map')");
     ERR(rl_fail_undefined(&cx, "shift", 0, NULL, NULL), "'shift' is not defined (take the first item with remove(list, 0))");
     ERR(rl_fail_undefined(&cx, "eval", 0, NULL, NULL), "'eval' is not defined (Relic has no eval)");
+    ERR(rl_fail_undefined(&cx, "set", 0, NULL, NULL), "'set' is not defined (Relic has no set type; use a list, or a map of keys)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

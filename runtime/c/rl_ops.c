@@ -417,6 +417,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "hasOwnProperty") == 0) return "test for a key with 'key in map'";
     if (strcmp(name, "shift") == 0) return "take the first item with remove(list, 0)";
     if (strcmp(name, "eval") == 0) return "Relic has no eval";
+    if (strcmp(name, "set") == 0) return "Relic has no set type; use a list, or a map of keys";
     return NULL;
 }
 
