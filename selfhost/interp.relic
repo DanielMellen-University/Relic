@@ -350,6 +350,8 @@ fun name_note(name)
         return "cos is math.cos, from std/math"
     if name == "exp"
         return "exp is math.exp, from std/math"
+    if name == "sys"
+        return "process and environment helpers are in std/os; add 'use std/os' first"
     return ""
 
 fun edit_distance(a, b)
