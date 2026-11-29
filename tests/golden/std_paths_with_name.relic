@@ -1,0 +1,18 @@
+# std/paths.with_name: the path with its final component replaced.
+use std/paths
+
+print(paths.with_name("a/b/c.txt", "d.md"))
+print(paths.with_name("c.txt", "d.md"))
+print(paths.with_name("/a/b", "c"))
+try
+    paths.with_name("a/b", "c/d")
+catch e
+    print(e.message)
+try
+    paths.with_name("a/b", 1)
+catch e
+    print(e.message)
+try
+    paths.with_name(0, "a")
+catch e
+    print(e.message)

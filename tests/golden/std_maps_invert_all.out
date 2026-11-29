@@ -1,0 +1,5 @@
+{x: ["a", "c"], y: ["b"]}
+{}
+{x: ["a"]}
+maps.invert_all(): the value of "a" must be a string, got int
+maps.invert_all(): m must be a map, got int

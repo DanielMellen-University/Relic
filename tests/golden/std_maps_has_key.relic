@@ -1,0 +1,14 @@
+# std/maps.has_key: true when the map has the key, even if the value is none.
+use std/maps
+
+print(maps.has_key({a: 1, b: none}, "a"))
+print(maps.has_key({a: 1, b: none}, "b"))
+print(maps.has_key({a: 1}, "z"))
+try
+    maps.has_key({a: 1}, 1)
+catch e
+    print(e.message)
+try
+    maps.has_key(0, "a")
+catch e
+    print(e.message)

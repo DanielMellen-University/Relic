@@ -1,0 +1,5 @@
+{a: 1, c: 3}
+{a: 1}
+{}
+maps.filter_keys(): keep must be a function, got int
+maps.filter_keys(): m must be a map, got int

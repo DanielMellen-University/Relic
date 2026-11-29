@@ -1,0 +1,10 @@
+# std/maps.keys_sorted: the keys of a map, in natural sort order.
+use std/maps
+
+print(maps.keys_sorted({c: 1, a: 2, b: 3}))
+print(maps.keys_sorted({}))
+print(maps.keys_sorted({only: 1}))
+try
+    maps.keys_sorted([])
+catch e
+    print(e.message)

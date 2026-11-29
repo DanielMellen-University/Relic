@@ -1,0 +1,13 @@
+# std/paths.is_hidden: true when the final name starts with a dot, except . and ...
+use std/paths
+
+print(paths.is_hidden(".bashrc"))
+print(paths.is_hidden("a/.env"))
+print(paths.is_hidden("a/b"))
+print(paths.is_hidden("."))
+print(paths.is_hidden(".."))
+print(paths.is_hidden("a/."))
+try
+    paths.is_hidden(0)
+catch e
+    print(e.message)

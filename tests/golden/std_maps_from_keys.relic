@@ -1,0 +1,14 @@
+# std/maps.from_keys: each key in the list set to the same value.
+use std/maps
+
+print(maps.from_keys(["a", "b"], 0))
+print(maps.from_keys([], 1))
+print(maps.from_keys(["a", "a"], true))
+try
+    maps.from_keys([1], 0)
+catch e
+    print(e.message)
+try
+    maps.from_keys(0, 1)
+catch e
+    print(e.message)

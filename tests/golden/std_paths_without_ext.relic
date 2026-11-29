@@ -1,0 +1,11 @@
+# std/paths.without_ext: the path with its extension removed.
+use std/paths
+
+print(paths.without_ext("a/b/c.txt"))
+print(paths.without_ext("a/b/c"))
+print(paths.without_ext(".bashrc"))
+print(paths.without_ext("a/b.tar.gz"))
+try
+    paths.without_ext(0)
+catch e
+    print(e.message)

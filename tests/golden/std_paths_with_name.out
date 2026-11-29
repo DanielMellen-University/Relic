@@ -1,0 +1,6 @@
+a/b/d.md
+d.md
+/a/c
+paths.with_name(): name must not hold / or \, got "c/d"
+paths.with_name(): name must be a string, got int
+paths.with_name(): path must be a string, got int

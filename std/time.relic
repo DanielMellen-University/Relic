@@ -1,13 +1,13 @@
 # std/time: clocks, in seconds.
 
-fun now() = host_now()       # seconds since 1970-01-01 UTC
-fun clock() = host_clock()   # steady clock for measuring; only differences mean anything
+fun now() = host_now()  # seconds since 1970-01-01 UTC
+fun clock() = host_clock()  # steady clock for measuring; only differences mean anything
 # seconds since a clock() reading
 fun since(start)
     if type(start) != "int" and type(start) != "float"
         fail("time.since(): start must be a number, got " + type(start))
     return host_clock() - start
-fun sleep(ms) = host_sleep(ms)           # in milliseconds, unlike the clocks
+fun sleep(ms) = host_sleep(ms)  # in milliseconds, unlike the clocks
 
 # Frame timer: tick(t) once per frame gives seconds since the last tick and
 # keeps t.fps up to date (averaged over about one second).
@@ -54,8 +54,8 @@ fun limit(t, fps)
 # every number stays below 2^53 and the arithmetic is exact. Days to a date and
 # back follow Howard Hinnant's civil_from_days and days_from_civil.
 
-let _min_secs = -62135596800   # 0001-01-01 00:00:00
-let _max_secs = 253402300799   # 9999-12-31 23:59:59
+let _min_secs = -62135596800  # 0001-01-01 00:00:00
+let _max_secs = 253402300799  # 9999-12-31 23:59:59
 
 # a / b rounded down, for ints well below 2^53: a - a % b is a multiple of b,
 # so the float division is exact.
@@ -253,3 +253,84 @@ fun month_name(month)
         fail("time.month_name(): month must be from 1 to 12, got " + str(month))
     let names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     return names[month - 1]
+
+# Midnight UTC on the first day of the month that holds secs.
+fun start_of_month(secs)
+    let s = _secs("start_of_month", secs)
+    let d = date(s)
+    return from_date(d.year, d.month, 1)
+
+# Midnight UTC on the last day of the month that holds secs.
+fun end_of_month(secs)
+    let s = _secs("end_of_month", secs)
+    let d = date(s)
+    return from_date(d.year, d.month, days_in_month(d.year, d.month))
+
+# Midnight UTC on 1 January of the year that holds secs.
+fun start_of_year(secs)
+    let s = _secs("start_of_year", secs)
+    let d = date(s)
+    return from_date(d.year, 1, 1)
+
+# Midnight UTC on 31 December of the year that holds secs.
+fun end_of_year(secs)
+    let s = _secs("end_of_year", secs)
+    let d = date(s)
+    return from_date(d.year, 12, 31)
+
+# The quarter of the UTC date, 1 to 4: January to March is 1, April to
+# June is 2, and so on.
+fun quarter(secs)
+    let s = _secs("quarter", secs)
+    let d = date(s)
+    return int((d.month - 1) / 3) + 1
+
+# true when the UTC date is Saturday or Sunday (weekday 6 or 7).
+fun is_weekend(secs)
+    let s = _secs("is_weekend", secs)
+    let d = date(s)
+    return d.weekday >= 6
+
+# true when the UTC date is Monday through Friday (weekday 1 to 5).
+fun is_weekday(secs)
+    let s = _secs("is_weekday", secs)
+    let d = date(s)
+    return d.weekday <= 5
+
+# true when a and b fall on the same UTC calendar day. The time of day
+# does not count.
+fun is_same_day(a, b)
+    let sa = _secs("is_same_day", a)
+    let sb = _secs("is_same_day", b)
+    return start_of_day(sa) == start_of_day(sb)
+
+# secs moved by a whole number of hours. hours may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_hours(secs, hours)
+    let s = _secs("add_hours", secs)
+    _whole("add_hours", "hours", hours)
+    if hours > 100000000 or hours < -100000000
+        fail("time.add_hours(): the result is outside the years 1 to 9999")
+    let out = s + hours * 3600
+    if out < _min_secs or out > _max_secs
+        fail("time.add_hours(): the result is outside the years 1 to 9999")
+    return out
+
+# secs moved by a whole number of minutes. minutes may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_minutes(secs, minutes)
+    let s = _secs("add_minutes", secs)
+    _whole("add_minutes", "minutes", minutes)
+    if minutes > 4000000000 or minutes < -4000000000
+        fail("time.add_minutes(): the result is outside the years 1 to 9999")
+    let out = s + minutes * 60
+    if out < _min_secs or out > _max_secs
+        fail("time.add_minutes(): the result is outside the years 1 to 9999")
+    return out
+
+# Midnight UTC on the Monday of the week that holds secs. Weeks start
+# on Monday, the same weekday numbering as date().
+fun start_of_week(secs)
+    let s = _secs("start_of_week", secs)
+    let d = date(s)
+    return add_days(start_of_day(s), 1 - d.weekday)
