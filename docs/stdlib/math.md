@@ -235,3 +235,11 @@ Rounding, roots, angles and whole-number helpers. `use std/math`.
 `fract(-1.25)` → `0.75`
 
 `fract(4)` → `0.0`
+
+### tan
+
+`tan(x)` is the tangent of an angle in radians, `sin(x) / cos(x)`.
+
+`tan(0)` → `0.0`
+
+Program: [tan.relic](../../examples/ref/math/tan.relic).
