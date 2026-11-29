@@ -243,3 +243,15 @@ Rounding, roots, angles and whole-number helpers. `use std/math`.
 `tan(0)` → `0.0`
 
 Program: [tan.relic](../../examples/ref/math/tan.relic).
+
+### log2
+
+`log2(x)` is the logarithm base 2. Outside the domain it is nan or -inf, as `log` is, not an error.
+
+`log2(1)` → `0.0`
+
+`log2(8)` → `3.0`
+
+`log2(0.5)` → `-1.0`
+
+Program: [log2.relic](../../examples/ref/math/log2.relic).

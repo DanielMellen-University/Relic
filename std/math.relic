@@ -560,3 +560,8 @@ fun fract(x)
 fun tan(x)
     _number("tan", x)
     return host_sin(x) / host_cos(x)
+
+# log base 2. Outside the domain it is nan or -inf, as log is, not an error.
+fun log2(x)
+    _number("log2", x)
+    return host_log(x) / host_log(2)
