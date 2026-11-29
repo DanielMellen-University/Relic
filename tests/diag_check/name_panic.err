@@ -1,0 +1,3 @@
+name_panic.relic:1:7: warning: 'panic' is not defined (raise an error with fail(message))
+    print(panic("x"))
+          ^

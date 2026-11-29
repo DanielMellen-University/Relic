@@ -1,0 +1,3 @@
+name_getenv.relic:1:7: error: 'getenv' is not defined (environment variables are os.env, from std/os)
+    print(getenv("PATH"))
+          ^

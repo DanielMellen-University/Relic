@@ -1,0 +1,3 @@
+name_hasattr.relic:1:7: warning: 'hasattr' is not defined (test for a key with 'key in map')
+    print(hasattr({}, "x"))
+          ^

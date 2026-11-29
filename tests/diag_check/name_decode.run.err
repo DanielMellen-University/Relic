@@ -1,0 +1,3 @@
+name_decode.relic:1:7: error: 'decode' is not defined (decode is json.decode, from std/json)
+    print(decode("[1]"))
+          ^

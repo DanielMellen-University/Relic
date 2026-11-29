@@ -1,0 +1,3 @@
+name_capitalize.relic:1:7: error: 'capitalize' is not defined (capitalize is strings.capitalize, from std/strings)
+    print(capitalize("hi"))
+          ^

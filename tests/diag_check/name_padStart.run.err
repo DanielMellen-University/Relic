@@ -1,0 +1,3 @@
+name_padStart.relic:1:7: error: 'padStart' is not defined (padStart is strings.pad_left, from std/strings)
+    print(padStart("1", 2, "0"))
+          ^

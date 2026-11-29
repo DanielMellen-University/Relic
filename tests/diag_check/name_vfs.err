@@ -1,0 +1,3 @@
+name_vfs.relic:1:7: warning: 'vfs' is not defined (a virtual file tree is in std/vfs; add 'use std/vfs' first)
+    print(vfs)
+          ^

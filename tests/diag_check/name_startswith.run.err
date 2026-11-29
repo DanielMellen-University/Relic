@@ -1,0 +1,3 @@
+name_startswith.relic:1:7: error: 'startswith' is not defined (startswith is strings.starts_with, from std/strings)
+    print(startswith("ab", "a"))
+          ^
