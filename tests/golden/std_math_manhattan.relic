@@ -1,0 +1,10 @@
+# std/math.manhattan: |x2 - x1| + |y2 - y1|.
+use std/math
+
+print(math.manhattan(0, 0, 3, 4))
+print(math.manhattan(1, 1, 1, 1))
+print(math.manhattan(-1, 2, 2, -1))
+try
+    math.manhattan("x", 0, 1, 1)
+catch e
+    print(e.message)

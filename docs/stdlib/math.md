@@ -431,3 +431,11 @@ Program: [copysign.relic](../../examples/ref/math/copysign.relic).
 `in_range(1, 1, 10)` → `true`
 
 Program: [in_range.relic](../../examples/ref/math/in_range.relic).
+
+### manhattan
+
+`manhattan(x1, y1, x2, y2)` is `|x2 - x1| + |y2 - y1|`.
+
+`manhattan(0, 0, 3, 4)` → `7`
+
+Program: [manhattan.relic](../../examples/ref/math/manhattan.relic).
