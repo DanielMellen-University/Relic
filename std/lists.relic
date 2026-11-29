@@ -951,3 +951,13 @@ fun repeat(xs, n)
             append(out, x)
         i = i + 1
     return out
+
+# The 0-based indexes, in order: indexes([a, b, c]) is [0, 1, 2].
+fun indexes(xs)
+    _seq("indexes", xs)
+    let out = []
+    let i = 0
+    while i < len(xs)
+        append(out, i)
+        i = i + 1
+    return out

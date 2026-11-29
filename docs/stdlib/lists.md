@@ -309,3 +309,13 @@ Program: [filled.relic](../../examples/ref/lists/filled.relic).
 `repeat([1], 0)` → `[]`
 
 Program: [repeat.relic](../../examples/ref/lists/repeat.relic).
+
+### indexes
+
+`indexes(xs)` is the 0-based indexes, in order.
+
+`indexes([10, 20, 30])` → `[0, 1, 2]`
+
+`indexes([])` → `[]`
+
+Program: [indexes.relic](../../examples/ref/lists/indexes.relic).
