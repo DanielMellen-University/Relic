@@ -1,0 +1,42 @@
+# The Siamese method for an odd-order magic square. Start in the middle
+# of the top row and walk up and to the right, wrapping around the
+# edges. When that cell is taken, step down from the cell just filled
+# instead. The common line sum is n * (n * n + 1) / 2.
+#   relic examples/learn/magic_square.relic
+
+fun wrap(x, n)
+    let r = x % n
+    if r < 0
+        r = r + n
+    return r
+
+fun siamese(n)
+    let grid = []
+    for r in 0..n
+        let row = []
+        for c in 0..n
+            append(row, 0)
+        append(grid, row)
+    let r = 0
+    let c = int(n / 2)
+    let k = 1
+    while k <= n * n
+        grid[r][c] = k
+        let r2 = wrap(r - 1, n)
+        let c2 = wrap(c + 1, n)
+        if grid[r2][c2] != 0
+            r = wrap(r + 1, n)
+        else
+            r = r2
+            c = c2
+        k = k + 1
+    return grid
+
+fun line_sum(n)
+    return int(n * (n * n + 1) / 2)
+
+for n in [3, 5]
+    print("n =", n, "sum", line_sum(n))
+    let grid = siamese(n)
+    for row in grid
+        print(row)

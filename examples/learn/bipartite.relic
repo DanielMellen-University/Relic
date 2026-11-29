@@ -1,0 +1,37 @@
+# A graph is bipartite when its vertices can be colored with two colors
+# so every edge joins different colors. A breadth-first pass assigns the
+# colors, and an edge inside a color means there is an odd cycle.
+#   relic examples/learn/bipartite.relic
+
+fun color(n, edges)
+    let adj = []
+    for i in 0..n
+        append(adj, [])
+    for e in edges
+        append(adj[e[0]], e[1])
+        append(adj[e[1]], e[0])
+    let side = []
+    for i in 0..n
+        append(side, -1)
+    for start in 0..n
+        if side[start] != -1
+            next
+        side[start] = 0
+        let queue = [start]
+        let q = 0
+        while q < len(queue)
+            let u = queue[q]
+            q = q + 1
+            for v in adj[u]
+                if side[v] == -1
+                    side[v] = 1 - side[u]
+                    append(queue, v)
+                else if side[v] == side[u]
+                    return "not bipartite"
+    return side
+
+# A square is bipartite; adding a diagonal creates a triangle.
+print(color(4, [[0, 1], [1, 2], [2, 3], [3, 0]]))
+print(color(4, [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]]))
+print(color(1, []))
+print(color(3, [[0, 1]]))

@@ -1,0 +1,14 @@
+# The number of derangements of n items, also written !n: the permutations
+# with no item in its original place. The counts follow
+# !n = (n - 1) * (!(n - 1) + !(n - 2)), with !0 = 1 and !1 = 0.
+#   relic examples/learn/derangements.relic
+
+fun derangements(limit)
+    let out = [1, 0]
+    let n = 2
+    while n <= limit
+        append(out, (n - 1) * (out[n - 1] + out[n - 2]))
+        n = n + 1
+    return out
+
+print(derangements(15))

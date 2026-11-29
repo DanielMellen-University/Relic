@@ -1,0 +1,58 @@
+# Kosaraju's algorithm. A depth-first pass records the finish order, then
+# a pass on the reversed edges, in that order, yields the components.
+#   relic examples/learn/kosaraju.relic
+
+fun dfs_finish(n, adj)
+    let seen = []
+    for i in 0..n
+        append(seen, false)
+    let order = []
+    fun visit(u)
+        if seen[u]
+            return
+        seen[u] = true
+        for v in adj[u]
+            visit(v)
+        append(order, u)
+    for u in 0..n
+        visit(u)
+    return order
+
+fun components(n, adj, order)
+    let seen = []
+    for i in 0..n
+        append(seen, false)
+    let out = []
+    fun collect(u, bucket)
+        if seen[u]
+            return
+        seen[u] = true
+        append(bucket, u)
+        for v in adj[u]
+            collect(v, bucket)
+    let i = len(order) - 1
+    while i >= 0
+        let u = order[i]
+        if not seen[u]
+            let bucket = []
+            collect(u, bucket)
+            append(out, bucket)
+        i = i - 1
+    return out
+
+fun kosaraju(n, edges)
+    let adj = []
+    let rev = []
+    for i in 0..n
+        append(adj, [])
+        append(rev, [])
+    for e in edges
+        append(adj[e[0]], e[1])
+        append(rev[e[1]], e[0])
+    let order = dfs_finish(n, adj)
+    return components(n, rev, order)
+
+# Two components: 0,1,2 cycle together, and 3 points at them.
+let scc = kosaraju(4, [[0, 1], [1, 2], [2, 0], [3, 1], [3, 2]])
+for c in scc
+    print(c)

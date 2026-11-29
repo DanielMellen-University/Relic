@@ -1,0 +1,40 @@
+# Knuth-Morris-Pratt string search. The prefix table says how far to slide
+# the pattern after a mismatch, so each character of the text is read once.
+#   relic examples/learn/kmp.relic
+
+fun prefix_table(pat)
+    let pi = [0]
+    let j = 0
+    for i in 1..len(pat)
+        while j > 0 and pat[i] != pat[j]
+            j = pi[j - 1]
+        if pat[i] == pat[j]
+            j = j + 1
+        append(pi, j)
+    return pi
+
+fun find_all(text, pat)
+    let out = []
+    if pat == ""
+        for i in 0..(len(text) + 1)
+            append(out, i)
+        return out
+    let pi = prefix_table(pat)
+    let j = 0
+    for i in 0..len(text)
+        while j > 0 and text[i] != pat[j]
+            j = pi[j - 1]
+        if text[i] == pat[j]
+            j = j + 1
+            if j == len(pat)
+                append(out, i - j + 1)
+                j = pi[j - 1]
+    return out
+
+print(prefix_table("ABCDABD"))
+print(find_all("ABC ABCDAB ABCDABCDABDE", "ABCDABD"))
+print(find_all("aaaaa", "aa"))
+print(find_all("hello", "x"))
+print(find_all("abc", ""))
+print(find_all("", "a"))
+print(find_all("", ""))

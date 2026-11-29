@@ -1,0 +1,38 @@
+# The Möbius function mu(n). It is 0 when n has a squared prime factor,
+# 1 when n is 1 or a product of an even number of distinct primes, and
+# -1 when that number is odd. The values are built from the smallest
+# prime factor of each n.
+#   relic examples/learn/mobius.relic
+
+fun mobius_table(limit)
+    let spf = [0, 1]
+    let mu = [0, 1]
+    for i in 2..(limit + 1)
+        append(spf, 0)
+        append(mu, 0)
+    let primes = []
+    let i = 2
+    while i <= limit
+        if spf[i] == 0
+            spf[i] = i
+            append(primes, i)
+        for p in primes
+            let k = i * p
+            if k > limit or p > spf[i]
+                break
+            spf[k] = p
+        i = i + 1
+    let n = 2
+    while n <= limit
+        let p = spf[n]
+        let m = int(n / p)
+        if m % p == 0
+            mu[n] = 0
+        else
+            mu[n] = -mu[m]
+        n = n + 1
+    return mu
+
+let mu = mobius_table(30)
+for n in 1..31
+    print(n, mu[n])

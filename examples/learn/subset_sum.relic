@@ -1,0 +1,47 @@
+# Subset sum. A boolean table records whether each total up to the
+# target can be made. When it can, one subset is recovered by walking
+# the same table backwards.
+#   relic examples/learn/subset_sum.relic
+
+fun subset_sum(xs, target)
+    if target < 0
+        return none
+    let can = [true]
+    let used = [-1]
+    for t in 1..(target + 1)
+        append(can, false)
+        append(used, -1)
+    for i in 0..len(xs)
+        let x = xs[i]
+        let t = target
+        while t >= x
+            if (not can[t]) and can[t - x]
+                can[t] = true
+                used[t] = i
+            t = t - 1
+    if not can[target]
+        return none
+    let out = []
+    let t = target
+    while t > 0
+        let i = used[t]
+        append(out, xs[i])
+        t = t - xs[i]
+    return out
+
+fun show(xs, target)
+    let got = subset_sum(xs, target)
+    if got == none
+        print(xs, target, "none")
+    else
+        print(xs, target, got)
+
+show([3, 1, 5, 2, 7], 9)
+show([3, 1, 5, 2, 7], 4)
+show([3, 1, 5, 2, 7], 0)
+show([3, 1, 5, 2, 7], 18)
+show([3, 1, 5, 2, 7], 19)
+show([], 0)
+show([], 1)
+show([5], 5)
+show([5], 4)

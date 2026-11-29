@@ -1,0 +1,32 @@
+# Rod cutting. price[i] is what a piece of length i + 1 sells for. The
+# best price for each length is filled in from shorter pieces, and one
+# list of cuts is recovered at the end.
+#   relic examples/learn/rod_cutting.relic
+
+fun cut_rod(price, n)
+    let best = [0]
+    let first = [0]
+    for size in 1..(n + 1)
+        let top = -1
+        let piece = 0
+        for i in 1..(size + 1)
+            if i - 1 >= len(price)
+                break
+            let value = price[i - 1] + best[size - i]
+            if value > top
+                top = value
+                piece = i
+        append(best, top)
+        append(first, piece)
+    let parts = []
+    let left = n
+    while left > 0
+        append(parts, first[left])
+        left = left - first[left]
+    return [best[n], parts]
+
+# The classic prices for lengths 1 through 8.
+let price = [1, 5, 8, 9, 10, 17, 17, 20]
+for n in 1..9
+    let got = cut_rod(price, n)
+    print(n, got[0], got[1])

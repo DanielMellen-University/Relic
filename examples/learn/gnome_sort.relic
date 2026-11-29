@@ -1,0 +1,24 @@
+# Gnome sort. Walk forward while the pair is in order, and step back
+# one place after a swap, the way a garden gnome would rearrange pots.
+#   relic examples/learn/gnome_sort.relic
+
+fun gnome(xs)
+    let a = []
+    for x in xs
+        append(a, x)
+    let i = 0
+    while i < len(a)
+        if i == 0 or a[i - 1] <= a[i]
+            i = i + 1
+        else
+            let t = a[i - 1]
+            a[i - 1] = a[i]
+            a[i] = t
+            i = i - 1
+    return a
+
+print(gnome([3, 1, 4, 1, 5, 9, 2, 6]))
+print(gnome([]))
+print(gnome([1]))
+print(gnome([2, 1]))
+print(gnome(["pear", "apple", "plum", "fig"]))

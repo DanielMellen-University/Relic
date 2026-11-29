@@ -1,0 +1,37 @@
+# Floyd-Warshall. After one pass for each intermediate vertex, dist[i][j]
+# is the shortest path from i to j, or -1 if j cannot be reached.
+#   relic examples/learn/floyd_warshall.relic
+
+fun floyd(n, edges)
+    let inf = 1000000
+    let dist = []
+    for i in 0..n
+        let row = []
+        for j in 0..n
+            if i == j
+                append(row, 0)
+            else
+                append(row, inf)
+        append(dist, row)
+    for e in edges
+        let a = e[0]
+        let b = e[1]
+        let w = e[2]
+        if w < dist[a][b]
+            dist[a][b] = w
+    for k in 0..n
+        for i in 0..n
+            for j in 0..n
+                let through = dist[i][k] + dist[k][j]
+                if through < dist[i][j]
+                    dist[i][j] = through
+    for i in 0..n
+        for j in 0..n
+            if dist[i][j] >= inf
+                dist[i][j] = -1
+    return dist
+
+# A small directed graph: 0->1 (3), 0->2 (8), 1->2 (2), 1->3 (5), 2->3 (1).
+let dist = floyd(4, [[0, 1, 3], [0, 2, 8], [1, 2, 2], [1, 3, 5], [2, 3, 1]])
+for row in dist
+    print(row)

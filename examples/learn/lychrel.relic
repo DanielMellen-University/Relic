@@ -1,0 +1,32 @@
+# Reverse-and-add. Most seeds reach a palindrome in a few steps. A seed
+# that has not done so after the cap is reported as unresolved, the way
+# 196 is after 30 steps here (it is the smallest candidate for a
+# Lychrel number in base 10).
+#   relic examples/learn/lychrel.relic
+
+fun rev(n)
+    let r = 0
+    let x = n
+    while x > 0
+        r = r * 10 + x % 10
+        x = int(x / 10)
+    return r
+
+fun is_pal(n)
+    return n == rev(n)
+
+fun lychrel(seed, cap)
+    let n = seed
+    let steps = 0
+    if is_pal(n) and steps == 0
+        return [n, 0]
+    while steps < cap
+        n = n + rev(n)
+        steps = steps + 1
+        if is_pal(n)
+            return [n, steps]
+    return ["unresolved", cap]
+
+for seed in [10, 11, 19, 59, 89, 196]
+    let got = lychrel(seed, 30)
+    print(seed, got[0], got[1])

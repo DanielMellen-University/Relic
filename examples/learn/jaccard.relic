@@ -1,0 +1,49 @@
+# The Jaccard index of two lists, treated as sets: the size of the
+# intersection over the size of the union. The result is printed as a
+# reduced fraction so it stays exact. Two empty lists are 1/1.
+#   relic examples/learn/jaccard.relic
+
+fun has(xs, x)
+    for y in xs
+        if y == x
+            return true
+    return false
+
+fun unique(xs)
+    let out = []
+    for x in xs
+        if not has(out, x)
+            append(out, x)
+    return out
+
+fun gcd(a, b)
+    while b != 0
+        let t = a % b
+        a = b
+        b = t
+    if a < 0
+        return -a
+    return a
+
+fun jaccard(a, b)
+    let A = unique(a)
+    let B = unique(b)
+    let both = 0
+    for x in A
+        if has(B, x)
+            both = both + 1
+    let uni = len(A) + len(B) - both
+    if uni == 0
+        return [1, 1]
+    let g = gcd(both, uni)
+    return [int(both / g), int(uni / g)]
+
+fun show(a, b)
+    let f = jaccard(a, b)
+    print(a, b, str(f[0]) + "/" + str(f[1]))
+
+show(["cat", "dog", "rat"], ["dog", "rat", "bat"])
+show([1, 2, 3], [1, 2, 3])
+show([1, 2, 3], [4, 5, 6])
+show([], [])
+show(["aa", "bb"], ["aa", "aa", "bb"])

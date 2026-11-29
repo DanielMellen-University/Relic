@@ -129,5 +129,77 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 | `rule30.relic` | rules 30 and 90, one-dimensional automata |
 | `excel_columns.relic` | spreadsheet column names and back |
 | `goldbach.relic` | Goldbach pairs up to 100 |
+| `cocktail_sort.relic` | cocktail shaker sort, bubbling both ways |
+
+| `gnome_sort.relic` | gnome sort, walking back after a swap |
+
+| `pancake_sort.relic` | pancake sort, flipping prefixes of a stack |
+
+| `radix_sort.relic` | LSD radix sort for non-negative integers, in base 10 |
+
+| `comb_sort.relic` | comb sort, shrinking the gap until the list is ordered |
+
+| `kmp.relic` | Knuth-Morris-Pratt string search and its prefix table |
+
+| `damerau.relic` | Damerau-Levenshtein distance, with adjacent transpositions |
+
+| `floyd_warshall.relic` | Floyd-Warshall shortest paths between every pair of vertices |
+
+| `bellman_ford.relic` | Bellman-Ford distances, including one negative edge |
+
+| `kruskal.relic` | Kruskal's minimum spanning tree, with union-find |
+
+| `prim.relic` | Prim's minimum spanning tree, grown from vertex 0 |
+
+| `kosaraju.relic` | Kosaraju's strongly connected components of a directed graph |
+
+| `bipartite.relic` | 2-coloring a graph, and the odd cycle that makes it fail |
+
+| `combinations.relic` | every k-element subset of a list, in lexicographic order |
+
+| `binomial.relic` | binomial coefficients from Pascal's triangle |
+
+| `bell_numbers.relic` | Bell numbers from the Bell triangle, up to 15 items |
+
+| `derangements.relic` | subfactorials, from the usual two-term recurrence |
+
+| `totient.relic` | Euler's totient for 1 through 30, from a linear sieve |
+
+| `mobius.relic` | the Möbius function for 1 through 30 |
+
+| `subset_sum.relic` | subset sum, with one subset that hits the target |
+
+| `rod_cutting.relic` | rod cutting, with the best price and one list of cuts |
+
+| `unique_paths.relic` | paths across a grid, stepping only right or down |
+
+| `house_robber.relic` | the house-robber recurrence, skipping adjacent houses |
+
+| `isbn13.relic` | ISBN-13 check digits, with alternating weights 1 and 3 |
+
+| `easter.relic` | the Anonymous Gregorian computus for Easter Sunday |
+
+| `magic_square.relic` | odd-order magic squares, built with the Siamese method |
+
+| `nim.relic` | subtraction Nim, and the mex of three independent heaps |
+
+| `lychrel.relic` | reverse-and-add until a palindrome, or until the step cap |
+
+| `circular_primes.relic` | circular primes below 200, by rotating each prime's digits |
+
+| `miller_rabin.relic` | a deterministic Miller-Rabin test with witnesses 2, 3 and 5 |
+
+| `taxicab.relic` | taxicab numbers, sums of two positive cubes in two ways |
+
+| `fenwick.relic` | a Fenwick tree for point updates and prefix sums |
+
+| `word_ladder.relic` | a word ladder, by breadth-first search through four-letter words |
+
+| `common_prefix.relic` | the longest common prefix of a list of strings |
+
+| `jaccard.relic` | the Jaccard index of two lists, as a reduced fraction |
+
+| `base64.relic` | Base64 encoding and decoding for ASCII text, including padding |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.

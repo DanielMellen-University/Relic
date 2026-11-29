@@ -1,0 +1,28 @@
+# The longest common prefix of a list of strings. An empty list, or a
+# list that contains the empty string, has an empty prefix. Comparison
+# is exact, so case and accents are significant.
+#   relic examples/learn/common_prefix.relic
+
+fun common_prefix(xs)
+    if len(xs) == 0
+        return ""
+    let p = xs[0]
+    for s in xs
+        let n = len(p)
+        if len(s) < n
+            n = len(s)
+        let i = 0
+        while i < n and p[i] == s[i]
+            i = i + 1
+        p = slice(p, 0, i)
+        if p == ""
+            return p
+    return p
+
+print(common_prefix(["flower", "flow", "flight"]))
+print(common_prefix(["dog", "racecar", "car"]))
+print(common_prefix(["prefix", "prefix", "prefix"]))
+print(common_prefix(["", "abc"]))
+print(common_prefix([]))
+print(common_prefix(["solo"]))
+print(common_prefix(["Été", "Étang"]))

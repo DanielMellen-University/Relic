@@ -1,0 +1,20 @@
+# Bell numbers. B(n) is how many ways there are to partition n items.
+# Each row of the Bell triangle starts with the last entry of the row
+# above, and then each entry is the sum of the one on its left and the
+# one above that left neighbor. The first entry of row n is B(n).
+#   relic examples/learn/bell_numbers.relic
+
+fun bells(limit)
+    let out = [1]
+    let row = [1]
+    let n = 1
+    while n <= limit
+        let ahead = [row[len(row) - 1]]
+        for i in 0..len(row)
+            append(ahead, ahead[i] + row[i])
+        row = ahead
+        append(out, row[0])
+        n = n + 1
+    return out
+
+print(bells(15))

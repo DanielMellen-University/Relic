@@ -1,0 +1,42 @@
+# ISBN-13. The twelve leading digits, weighted 1, 3, 1, 3, ..., have a
+# check digit that makes the weighted sum a multiple of 10.
+#   relic examples/learn/isbn13.relic
+
+fun digits_of(s)
+    let out = []
+    for c in s
+        if c >= "0" and c <= "9"
+            append(out, ord(c) - ord("0"))
+        else if c != "-" and c != " "
+            return none
+    return out
+
+fun isbn13_ok(s)
+    let d = digits_of(s)
+    if d == none or len(d) != 13
+        return false
+    let sum = 0
+    for i in 0..13
+        if i % 2 == 0
+            sum = sum + d[i]
+        else
+            sum = sum + 3 * d[i]
+    return sum % 10 == 0
+
+fun isbn13_check(s)
+    let d = digits_of(s)
+    if d == none or len(d) != 12
+        return none
+    let sum = 0
+    for i in 0..12
+        if i % 2 == 0
+            sum = sum + d[i]
+        else
+            sum = sum + 3 * d[i]
+    return (10 - sum % 10) % 10
+
+for s in ["978-0-306-40615-7", "978-0-306-40615-8", "9780306406157", "978030640615", ""]
+    let label = s
+    if s == ""
+        label = "(empty)"
+    print(label, isbn13_ok(s), isbn13_check(s))
