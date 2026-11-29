@@ -577,6 +577,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "take_while", "lists.take_while"},
     {"list", "drop_while", "lists.drop_while"},
     {"list", "unique_by", "lists.unique_by"},
+    {"list", "bisect", "lists.bisect"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
