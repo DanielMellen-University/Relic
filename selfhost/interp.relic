@@ -869,7 +869,8 @@ let method_for_list = {
     count_if: "lists.count_if",
     without: "lists.without",
     dedupe: "lists.dedupe",
-    split_at: "lists.split_at"
+    split_at: "lists.split_at",
+    take_last: "lists.take_last"
 }
 let method_for_map = {
     keys: "keys",
