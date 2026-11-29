@@ -963,7 +963,8 @@ let method_for_string = {
     dedent: "strings.dedent",
     wrap: "strings.wrap",
     rot13: "strings.rot13",
-    is_ascii: "strings.is_ascii"
+    is_ascii: "strings.is_ascii",
+    quote: "strings.quote"
 }
 
 fun method_spell(t, name)
