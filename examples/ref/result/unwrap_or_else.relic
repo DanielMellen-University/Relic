@@ -1,0 +1,5 @@
+# result.unwrap_or_else is the ok value, or a function of the err message.
+use std/result
+fun fallback(s) = "missing: " + s
+print(result.unwrap_or_else(result.ok(3), fallback))
+print(result.unwrap_or_else(result.err("no"), fallback))

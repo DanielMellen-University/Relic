@@ -1,0 +1,16 @@
+# std/result.map: apply a function to an ok value, leave an err alone.
+use std/result
+
+fun double(x) = x * 2
+print(result.map(result.ok(3), double))
+print(result.map(result.err("no"), double))
+fun ident(x) = x
+print(result.map(result.ok(none), ident))
+try
+    result.map(1, double)
+catch e
+    print(e.message)
+try
+    result.map(result.ok(1), 0)
+catch e
+    print(e.message)

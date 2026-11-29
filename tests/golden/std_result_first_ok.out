@@ -1,0 +1,6 @@
+{kind: "ok", value: 2}
+{kind: "err", message: "b"}
+{kind: "err", message: "result.first_ok(): empty"}
+{kind: "ok", value: 1}
+result.first_ok(): rs must be a list, got int
+result.first_ok(): r must be a result from result.ok or result.err, got int

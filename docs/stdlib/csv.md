@@ -37,3 +37,9 @@ So `write([["a", "b,c"]])` is the text `a,"b,c"` and a line break.
 ### headers
 
 `headers(text, sep)` is the first row, the names `records` would key by. `sep` defaults to `","`. An empty text has no header. A first row of name,age comes back as those two names.
+
+### write_records
+
+`write_records(rows, names)` is the CSV text of a list of maps, with `names` as the header and the column order. Every record must hold each name. Extra keys are skipped.
+
+Program: [write_records.relic](../../examples/ref/csv/write_records.relic).

@@ -1,0 +1,6 @@
+{kind: "ok", value: [1, 2, 3]}
+{kind: "err", message: "no"}
+{kind: "ok", value: []}
+{kind: "ok", value: [none]}
+result.collect(): rs must be a list, got int
+result.collect(): r must be a result from result.ok or result.err, got int

@@ -1,0 +1,15 @@
+# std/result.first_ok: the first ok result, or the last err, or empty.
+use std/result
+
+print(result.first_ok([result.err("a"), result.ok(2), result.ok(3)]))
+print(result.first_ok([result.err("a"), result.err("b")]))
+print(result.first_ok([]))
+print(result.first_ok([result.ok(1)]))
+try
+    result.first_ok(1)
+catch e
+    print(e.message)
+try
+    result.first_ok([1])
+catch e
+    print(e.message)

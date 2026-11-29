@@ -1,0 +1,4 @@
+3
+missing: no
+result.unwrap_or_else(): f must be a function, got int
+result.unwrap_or_else(): r must be a result from result.ok or result.err, got int

@@ -75,7 +75,7 @@ fun _digits15(t)
         m = slice(m, 0, dot) + slice(m, dot + 1, len(m))
     let d = int(num(m))
     let nd = len(str(d))
-    while nd > 15 and d % 10 == 0   # the ".0" str() puts on a whole number
+    while nd > 15 and d % 10 == 0  # the ".0" str() puts on a whole number
         d = int(d / 10)
         ex = ex + 1
         nd = nd - 1
@@ -136,7 +136,7 @@ fun _float(v)
         a = -v
     let p = _digits15(str(a))
     let x = _num_or_none(_float_text("", p[0], p[1]))
-    if x == none   # 15 digits rounded past the largest float
+    if x == none  # 15 digits rounded past the largest float
         p[0] = p[0] - 1
         x = num(_float_text("", p[0], p[1]))
     # a and x are within a factor of 2, so a - x is exact; u is it in units of
@@ -510,3 +510,18 @@ fun kind(v)
     if t == "map"
         return "object"
     fail("json.kind(): cannot describe a " + t)
+
+# A shallow merge of two JSON objects. a and b must be maps. Each key in
+# b replaces the same key in a. Nested maps are not merged, they are
+# replaced as a whole. The input maps are not changed.
+fun merge(a, b)
+    if type(a) != "map"
+        fail("json.merge(): a must be a map, got " + type(a))
+    if type(b) != "map"
+        fail("json.merge(): b must be a map, got " + type(b))
+    let out = {}
+    for k in a
+        out[k] = a[k]
+    for k in b
+        out[k] = b[k]
+    return out

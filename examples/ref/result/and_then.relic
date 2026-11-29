@@ -1,0 +1,8 @@
+# result.and_then chains a function that itself returns a result.
+use std/result
+fun half(x)
+    if x % 2 != 0
+        return result.err("odd")
+    return result.ok(int(x / 2))
+print(result.and_then(result.ok(8), half))
+print(result.and_then(result.ok(3), half))

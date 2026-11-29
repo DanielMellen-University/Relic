@@ -1,0 +1,19 @@
+# std/result.and_then: chain a function that itself returns a result.
+use std/result
+
+fun half(x)
+    if x % 2 != 0
+        return result.err("odd")
+    return result.ok(int(x / 2))
+print(result.and_then(result.ok(8), half))
+print(result.and_then(result.ok(3), half))
+print(result.and_then(result.err("no"), half))
+fun bad(x) = 1
+try
+    result.and_then(result.ok(1), bad)
+catch e
+    print(e.message)
+try
+    result.and_then(1, half)
+catch e
+    print(e.message)

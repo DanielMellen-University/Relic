@@ -1,0 +1,15 @@
+# std/result.collect: ok of every value, or the first err in the list.
+use std/result
+
+print(result.collect([result.ok(1), result.ok(2), result.ok(3)]))
+print(result.collect([result.ok(1), result.err("no"), result.ok(3)]))
+print(result.collect([]))
+print(result.collect([result.ok(none)]))
+try
+    result.collect(1)
+catch e
+    print(e.message)
+try
+    result.collect([1])
+catch e
+    print(e.message)

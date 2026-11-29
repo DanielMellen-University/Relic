@@ -1,0 +1,4 @@
+# result.to_maybe is the ok value, or none when the result is an err.
+use std/result
+print(result.to_maybe(result.ok(3)))
+print(result.to_maybe(result.err("no")))
