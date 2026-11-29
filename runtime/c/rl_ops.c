@@ -582,6 +582,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "enumerate", "lists.enumerate"},
     {"list", "concat", "lists.concat"},
     {"list", "intersperse", "lists.intersperse"},
+    {"list", "compact", "lists.compact"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},

@@ -348,6 +348,7 @@ static const Meth kMethods[] = {
     {"list", "enumerate", "lists.enumerate"},
     {"list", "concat", "lists.concat"},
     {"list", "intersperse", "lists.intersperse"},
+    {"list", "compact", "lists.compact"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
