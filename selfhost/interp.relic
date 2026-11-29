@@ -270,6 +270,8 @@ fun name_note(name)
         return "environment variables are os.env, from std/os"
     if name == "isNaN"
         return "isNaN is math.is_nan, from std/math"
+    if name == "unwrap"
+        return "unwrap is result.unwrap, from std/result"
     return ""
 
 fun edit_distance(a, b)

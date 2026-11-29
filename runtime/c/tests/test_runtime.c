@@ -770,6 +770,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "sleep", 0, NULL, NULL), "'sleep' is not defined (sleep is time.sleep, from std/time)");
     ERR(rl_fail_undefined(&cx, "getenv", 0, NULL, NULL), "'getenv' is not defined (environment variables are os.env, from std/os)");
     ERR(rl_fail_undefined(&cx, "isNaN", 0, NULL, NULL), "'isNaN' is not defined (isNaN is math.is_nan, from std/math)");
+    ERR(rl_fail_undefined(&cx, "unwrap", 0, NULL, NULL), "'unwrap' is not defined (unwrap is result.unwrap, from std/result)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
