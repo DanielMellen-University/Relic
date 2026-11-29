@@ -489,3 +489,11 @@ Program: [ends_with.relic](../../examples/ref/lists/ends_with.relic).
 `index_of_sub([1, 2, 3], [3, 4])` → `-1`
 
 Program: [index_of_sub.relic](../../examples/ref/lists/index_of_sub.relic).
+
+### symmetric_difference
+
+`symmetric_difference(a, b)` is the items in one list but not the other. Items only in `a` come first, in the order they first appear, then items only in `b`. Duplicates are kept once.
+
+`symmetric_difference([1, 2, 3], [3, 4, 5])` → `[1, 2, 4, 5]`
+
+Program: [symmetric_difference.relic](../../examples/ref/lists/symmetric_difference.relic).

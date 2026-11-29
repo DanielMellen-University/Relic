@@ -1297,3 +1297,20 @@ fun index_of_sub(xs, sub)
             return i
         i = i + 1
     return -1
+
+# Items that are in a or in b, but not in both. Items only in a come
+# first, in the order they first appear, then items only in b the same
+# way. Duplicates are kept once.
+fun symmetric_difference(a, b)
+    _seq_named("symmetric_difference", "a", a)
+    _seq_named("symmetric_difference", "b", b)
+    let as_ = _items(a)
+    let bs = _items(b)
+    let out = []
+    for x in as_
+        if not x in bs and not x in out
+            append(out, x)
+    for y in bs
+        if not y in as_ and not y in out
+            append(out, y)
+    return out
