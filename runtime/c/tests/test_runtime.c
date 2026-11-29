@@ -914,6 +914,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "snake_case", "s", &out), "cannot read a field of a string (write strings.snake_case(s))");
         ERR(rl_method(&cx, text, "kebab_case", "s", &out), "cannot read a field of a string (write strings.kebab_case(s))");
         ERR(rl_method(&cx, text, "find_all", "s, \"a\"", &out), "cannot read a field of a string (write strings.find_all(s, \"a\"))");
+        ERR(rl_method(&cx, text, "replace_last", "s, \"a\", \"x\"", &out), "cannot read a field of a string (write strings.replace_last(s, \"a\", \"x\"))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
