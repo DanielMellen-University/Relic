@@ -1,0 +1,5 @@
+{kind: "ok", value: 6}
+{kind: "err", message: "no"}
+{kind: "ok", value: none}
+result.map(): r must be a result from result.ok or result.err, got int
+result.map(): f must be a function, got int

@@ -53,3 +53,16 @@ fun try_call(f)
         return ok(f())
     catch e
         return err(e.message)
+
+fun _fn(name, what, f)
+    if type(f) != "function"
+        fail("result." + name + "(): " + what + " must be a function, got " + type(f))
+
+# ok(f(r.value)) when r is ok. An err result is returned as it is, and f is
+# not called. f must be a function of one argument.
+fun map(r, f)
+    _result("map", r)
+    _fn("map", "f", f)
+    if r.kind == "err"
+        return r
+    return ok(f(r.value))

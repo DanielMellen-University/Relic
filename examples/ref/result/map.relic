@@ -1,0 +1,5 @@
+# result.map applies a function to an ok value and leaves an err alone.
+use std/result
+fun double(x) = x * 2
+print(result.map(result.ok(3), double))
+print(result.map(result.err("no"), double))
