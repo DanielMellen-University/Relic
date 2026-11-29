@@ -315,3 +315,15 @@ fun add_hours(secs, hours)
     if out < _min_secs or out > _max_secs
         fail("time.add_hours(): the result is outside the years 1 to 9999")
     return out
+
+# secs moved by a whole number of minutes. minutes may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_minutes(secs, minutes)
+    let s = _secs("add_minutes", secs)
+    _whole("add_minutes", "minutes", minutes)
+    if minutes > 4000000000 or minutes < -4000000000
+        fail("time.add_minutes(): the result is outside the years 1 to 9999")
+    let out = s + minutes * 60
+    if out < _min_secs or out > _max_secs
+        fail("time.add_minutes(): the result is outside the years 1 to 9999")
+    return out

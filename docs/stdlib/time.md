@@ -175,3 +175,13 @@ Program: [is_same_day.relic](../../examples/ref/time/is_same_day.relic).
 `add_hours(3600, -1)` → `0`
 
 Program: [add_hours.relic](../../examples/ref/time/add_hours.relic).
+
+### add_minutes
+
+`add_minutes(secs, minutes)` is `secs` moved by a whole number of minutes, which may be negative. The result must stay in the years 1 to 9999.
+
+`add_minutes(0, 1)` → `60`
+
+`add_minutes(60, -1)` → `0`
+
+Program: [add_minutes.relic](../../examples/ref/time/add_minutes.relic).
