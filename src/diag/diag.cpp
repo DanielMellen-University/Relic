@@ -368,6 +368,7 @@ const Pair kNames[] = {
         {"hasattr", "test for a key with 'key in map'"},
         {"panic", "raise an error with fail(message)"},
         {"isFinite", "isFinite is math.is_finite, from std/math"},
+        {"raw_input", "read a line with os.prompt, from std/os"},
     {nullptr, nullptr},
 };
 

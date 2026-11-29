@@ -312,6 +312,8 @@ fun name_note(name)
         return "raise an error with fail(message)"
     if name == "isFinite"
         return "isFinite is math.is_finite, from std/math"
+    if name == "raw_input"
+        return "read a line with os.prompt, from std/os"
     return ""
 
 fun edit_distance(a, b)
