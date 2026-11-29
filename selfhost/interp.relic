@@ -280,6 +280,8 @@ fun name_note(name)
         return "padStart is strings.pad_left, from std/strings"
     if name == "startswith"
         return "startswith is strings.starts_with, from std/strings"
+    if name == "basename"
+        return "basename is paths.base, from std/paths"
     return ""
 
 fun edit_distance(a, b)

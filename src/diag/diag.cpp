@@ -352,6 +352,7 @@ const Pair kNames[] = {
         {"median", "median is lists.median, from std/lists"},
         {"padStart", "padStart is strings.pad_left, from std/strings"},
         {"startswith", "startswith is strings.starts_with, from std/strings"},
+        {"basename", "basename is paths.base, from std/paths"},
     {nullptr, nullptr},
 };
 
