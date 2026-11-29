@@ -1045,3 +1045,21 @@ fun transpose(rows)
         append(out, col)
         c = c + 1
     return out
+
+# Items from a and b in turn: a0, b0, a1, b1, ... Then any leftover from
+# the longer one, in order.
+fun interleave(a, b)
+    _seq_named("interleave", "a", a)
+    _seq_named("interleave", "b", b)
+    let xs = _items(a)
+    let ys = _items(b)
+    let out = []
+    let i = 0
+    let n = len(xs)
+    if len(ys) < n
+        n = len(ys)
+    while i < n
+        append(out, xs[i])
+        append(out, ys[i])
+        i = i + 1
+    return out + slice(xs, i, len(xs)) + slice(ys, i, len(ys))

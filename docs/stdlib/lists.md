@@ -361,3 +361,11 @@ Program: [unzip.relic](../../examples/ref/lists/unzip.relic).
 `transpose([[1, 2, 3], [4, 5, 6]])` → `[[1, 4], [2, 5], [3, 6]]`
 
 Program: [transpose.relic](../../examples/ref/lists/transpose.relic).
+
+### interleave
+
+`interleave(a, b)` is one list taking items turn and turn about from `a` and `b`, then any leftover items from the longer list, in order.
+
+`interleave([1, 2, 3], [10, 20])` → `[1, 10, 2, 20, 3]`
+
+Program: [interleave.relic](../../examples/ref/lists/interleave.relic).
