@@ -244,3 +244,17 @@ fun split_ext(p)
 fun is_rel(p)
     _chars(p, "is_rel")
     return not is_abs(p)
+
+# p with its final component replaced by name. name must be a string and
+# must not contain / or \. An empty p, or one that is only a name, becomes
+# name itself.
+fun with_name(p, name)
+    let x = _fix(p, "with_name")
+    if type(name) != "string"
+        fail("paths.with_name(): name must be a string, got " + type(name))
+    if host_find(name, "/") >= 0 or host_find(name, "\\") >= 0
+        fail("paths.with_name(): name must not hold / or \\, got \"" + name + "\"")
+    let folder = dir(x)
+    if folder == ""
+        return name
+    return join(folder, name)

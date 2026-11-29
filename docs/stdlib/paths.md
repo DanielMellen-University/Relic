@@ -119,3 +119,13 @@ Paths always use `/`. A backslash in the input is read as `/`. `use std/paths`. 
 `is_rel("")` → `true`
 
 Program: [is_rel.relic](../../examples/ref/paths/is_rel.relic).
+
+### with_name
+
+`with_name(p, name)` is `p` with its final component replaced by `name`. `name` must not contain `/` or a backslash.
+
+`with_name("a/b/c.txt", "d.md")` → `"a/b/d.md"`
+
+`with_name("c.txt", "d.md")` → `"d.md"`
+
+Program: [with_name.relic](../../examples/ref/paths/with_name.relic).
