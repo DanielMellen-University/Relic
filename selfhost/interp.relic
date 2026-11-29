@@ -859,7 +859,8 @@ let method_for_list = {
     drop_while: "lists.drop_while",
     unique_by: "lists.unique_by",
     bisect: "lists.bisect",
-    insert_sorted: "lists.insert_sorted"
+    insert_sorted: "lists.insert_sorted",
+    enumerate: "lists.enumerate"
 }
 let method_for_map = {
     keys: "keys",

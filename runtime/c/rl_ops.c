@@ -579,6 +579,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "unique_by", "lists.unique_by"},
     {"list", "bisect", "lists.bisect"},
     {"list", "insert_sorted", "lists.insert_sorted"},
+    {"list", "enumerate", "lists.enumerate"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
