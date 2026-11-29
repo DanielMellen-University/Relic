@@ -400,6 +400,7 @@ const Pair kNames[] = {
         {"getattr", "read a key with map[key], or maps.get(map, key)"},
         {"endswith", "endswith is strings.ends_with, from std/strings"},
         {"isalnum", "isalnum is strings.is_alnum, from std/strings"},
+        {"isalpha", "isalpha is strings.is_alpha, from std/strings"},
     {nullptr, nullptr},
 };
 

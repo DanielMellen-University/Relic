@@ -376,6 +376,8 @@ fun name_note(name)
         return "endswith is strings.ends_with, from std/strings"
     if name == "isalnum"
         return "isalnum is strings.is_alnum, from std/strings"
+    if name == "isalpha"
+        return "isalpha is strings.is_alpha, from std/strings"
     return ""
 
 fun edit_distance(a, b)

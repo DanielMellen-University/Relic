@@ -474,6 +474,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "getattr") == 0) return "read a key with map[key], or maps.get(map, key)";
     if (strcmp(name, "endswith") == 0) return "endswith is strings.ends_with, from std/strings";
     if (strcmp(name, "isalnum") == 0) return "isalnum is strings.is_alnum, from std/strings";
+    if (strcmp(name, "isalpha") == 0) return "isalpha is strings.is_alpha, from std/strings";
     return NULL;
 }
 

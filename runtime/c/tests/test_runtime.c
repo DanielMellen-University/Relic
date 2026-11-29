@@ -823,6 +823,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "getattr", 0, NULL, NULL), "'getattr' is not defined (read a key with map[key], or maps.get(map, key))");
     ERR(rl_fail_undefined(&cx, "endswith", 0, NULL, NULL), "'endswith' is not defined (endswith is strings.ends_with, from std/strings)");
     ERR(rl_fail_undefined(&cx, "isalnum", 0, NULL, NULL), "'isalnum' is not defined (isalnum is strings.is_alnum, from std/strings)");
+    ERR(rl_fail_undefined(&cx, "isalpha", 0, NULL, NULL), "'isalpha' is not defined (isalpha is strings.is_alpha, from std/strings)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
