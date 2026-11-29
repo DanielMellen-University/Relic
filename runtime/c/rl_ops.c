@@ -572,6 +572,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "median", "lists.median"},
     {"list", "scan", "lists.scan"},
     {"list", "union", "lists.union"},
+    {"list", "intersect", "lists.intersect"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
