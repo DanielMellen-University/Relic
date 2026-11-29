@@ -808,3 +808,9 @@ fun flat_map(xs, f)
             append(out, y)
         i = i + 1
     return out
+
+# The first item as a loop sees it. An empty list is an error, the same
+# as last(). A map gives its first key.
+fun first(xs)
+    _empty("first", xs)
+    return _first(xs)

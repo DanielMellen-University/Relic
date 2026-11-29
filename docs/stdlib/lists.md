@@ -189,3 +189,13 @@ Programs: [sum.relic](../../examples/ref/lists/sum.relic), [mean.relic](../../ex
 ### flat_map
 
 `flat_map(xs, f)` calls `f(x)` for each item and joins the lists it returns. `f` must give a list.
+
+### first
+
+`first(xs)` is the first item. An empty list is an error. A string gives its first character, and a map its first key.
+
+`first([10, 20, 30])` → `10`
+
+`first("ab")` → `"a"`
+
+Program: [first.relic](../../examples/ref/lists/first.relic).

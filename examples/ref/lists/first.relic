@@ -1,0 +1,3 @@
+# lists.first is the first item, or an error when the list is empty.
+use std/lists
+print(lists.first([10, 20, 30]))
