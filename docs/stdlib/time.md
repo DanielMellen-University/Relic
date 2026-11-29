@@ -123,3 +123,15 @@ Program: [start_of_year.relic](../../examples/ref/time/start_of_year.relic).
 `end_of_year(from_date(2020, 6, 1))` is midnight on 31 December 2020.
 
 Program: [end_of_year.relic](../../examples/ref/time/end_of_year.relic).
+
+### quarter
+
+`quarter(secs)` is the quarter of the UTC date, 1 to 4. January to March is 1, April to June is 2, and so on.
+
+`quarter(from_date(2020, 1, 1))` → `1`
+
+`quarter(from_date(2020, 4, 1))` → `2`
+
+`quarter(from_date(2020, 12, 31))` → `4`
+
+Program: [quarter.relic](../../examples/ref/time/quarter.relic).
