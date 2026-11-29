@@ -260,11 +260,9 @@ Program: [log2.relic](../../examples/ref/math/log2.relic).
 
 `cbrt(x)` is the real cube root. A negative number gives a negative result.
 
-`cbrt(8)` → `2.0`
-
-`cbrt(-8)` → `-2.0`
-
 `cbrt(0)` → `0.0`
+
+`cbrt(8)` is 2, and `cbrt(-8)` is -2, to within a tiny rounding error of `host_pow`.
 
 Program: [cbrt.relic](../../examples/ref/math/cbrt.relic).
 

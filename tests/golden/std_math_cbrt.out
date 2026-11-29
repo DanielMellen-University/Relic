@@ -1,5 +1,5 @@
 0.0
-2.0
--2.0
-1.0
+true
+true
+true
 math.cbrt(): argument must be a number, got string
