@@ -1,0 +1,3 @@
+name_joinpath.relic:1:7: error: 'joinpath' is not defined (join paths with paths.join, from std/paths)
+    print(joinpath("a", "b"))
+          ^

@@ -388,6 +388,8 @@ fun name_note(name)
         return "dirname is paths.dir, from std/paths"
     if name == "splitext"
         return "splitext is paths.split_ext, from std/paths"
+    if name == "joinpath"
+        return "join paths with paths.join, from std/paths"
     return ""
 
 fun edit_distance(a, b)
