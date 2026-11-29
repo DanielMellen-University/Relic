@@ -169,5 +169,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `subset_sum.relic` | subset sum, with one subset that hits the target |
 
+| `rod_cutting.relic` | rod cutting, with the best price and one list of cuts |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
