@@ -1,0 +1,2 @@
+let s = "abaca"
+s.replace_last("a", "x")

@@ -890,7 +890,11 @@ let method_for_map = {
     find_key: "maps.find_key",
     has_value: "maps.has_value",
     with: "maps.with",
-    without: "maps.without"
+    without: "maps.without",
+    omit: "maps.omit",
+    compact: "maps.compact",
+    map_keys: "maps.map_keys",
+    rename: "maps.rename"
 }
 let method_for_string = {
     slice: "slice",
@@ -966,7 +970,31 @@ let method_for_string = {
     wrap: "strings.wrap",
     rot13: "strings.rot13",
     is_ascii: "strings.is_ascii",
-    quote: "strings.quote"
+    quote: "strings.quote",
+    rpartition: "strings.rpartition",
+    expand_tabs: "strings.expand_tabs",
+    squeeze: "strings.squeeze",
+    slug: "strings.slug",
+    ensure_prefix: "strings.ensure_prefix",
+    ensure_suffix: "strings.ensure_suffix",
+    camel_case: "strings.camel_case",
+    snake_case: "strings.snake_case",
+    kebab_case: "strings.kebab_case",
+    find_all: "strings.find_all",
+    replace_last: "strings.replace_last",
+    between: "strings.between",
+    initials: "strings.initials",
+    reverse_words: "strings.reverse_words",
+    mask: "strings.mask",
+    edit_distance: "strings.edit_distance",
+    hamming: "strings.hamming",
+    char_counts: "strings.char_counts",
+    starts_with_any: "strings.starts_with_any",
+    ends_with_any: "strings.ends_with_any",
+    insert_at: "strings.insert_at",
+    is_int: "strings.is_int",
+    is_hex: "strings.is_hex",
+    splitn: "strings.splitn"
 }
 
 fun method_spell(t, name)

@@ -1,0 +1,2 @@
+let s = "tmp"
+s.ensure_suffix("/")

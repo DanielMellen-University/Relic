@@ -1,0 +1,3 @@
+method_string_kebab_case.relic:2:2: error: cannot read a field of a string (write strings.kebab_case(s))
+    s.kebab_case()
+     ^

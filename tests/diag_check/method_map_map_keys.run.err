@@ -1,0 +1,3 @@
+method_map_map_keys.relic:3:4: error: map has no key 'map_keys' (write maps.map_keys(row, upper))
+    row.map_keys(upper)
+       ^

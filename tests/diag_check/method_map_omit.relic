@@ -1,0 +1,2 @@
+let row = {a: 1, b: 2}
+row.omit(["a"])
