@@ -129,5 +129,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 | `rule30.relic` | rules 30 and 90, one-dimensional automata |
 | `excel_columns.relic` | spreadsheet column names and back |
 | `goldbach.relic` | Goldbach pairs up to 100 |
+| `cocktail_sort.relic` | cocktail shaker sort, bubbling both ways |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
