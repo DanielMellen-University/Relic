@@ -139,3 +139,11 @@ Program: [increment.relic](../../examples/ref/maps/increment.relic).
 `keys_sorted({c: 1, a: 2, b: 3})` → `["a", "b", "c"]`
 
 Program: [keys_sorted.relic](../../examples/ref/maps/keys_sorted.relic).
+
+### filter_keys
+
+`filter_keys(m, keep)` is a new map with the keys `keep(k)` is true for, in the original order. Values stay with their keys.
+
+With `is_a` a function that is true for the keys `"a"` and `"c"`, `filter_keys` on `{a: 1, b: 2, c: 3}` gives `{a: 1, c: 3}`.
+
+Program: [filter_keys.relic](../../examples/ref/maps/filter_keys.relic).

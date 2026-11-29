@@ -303,3 +303,14 @@ fun keys_sorted(m)
     if r == none
         fail("maps.keys_sorted(): the keys could not be sorted")
     return r
+
+# A new map with the keys keep(k) is true for, in the original order.
+# Values stay with their keys.
+fun filter_keys(m, keep)
+    _map("filter_keys", "m", m)
+    _fn("filter_keys", "keep", keep)
+    let out = {}
+    for k in m
+        if keep(k)
+            out[k] = m[k]
+    return out
