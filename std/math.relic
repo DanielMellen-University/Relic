@@ -717,3 +717,8 @@ fun is_positive(x)
 fun is_negative(x)
     _number("is_negative", x)
     return x < 0
+
+# true when x is 0 or 0.0. nan is false.
+fun is_zero(x)
+    _number("is_zero", x)
+    return x == 0

@@ -1,0 +1,6 @@
+true
+true
+false
+true
+false
+math.is_zero(): argument must be a number, got string

@@ -385,3 +385,13 @@ Program: [is_positive.relic](../../examples/ref/math/is_positive.relic).
 `is_negative(1)` → `false`
 
 Program: [is_negative.relic](../../examples/ref/math/is_negative.relic).
+
+### is_zero
+
+`is_zero(x)` is true when `x` is 0 or 0.0. `nan` is false.
+
+`is_zero(0)` → `true`
+
+`is_zero(1)` → `false`
+
+Program: [is_zero.relic](../../examples/ref/math/is_zero.relic).
