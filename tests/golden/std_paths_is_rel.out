@@ -2,4 +2,4 @@ true
 false
 true
 false
-paths.is_abs(): path must be a string, got int
+paths.is_rel(): path must be a string, got int
