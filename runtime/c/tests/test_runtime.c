@@ -888,6 +888,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, list, "dedupe", "xs", &out), "cannot read a field of a list (write lists.dedupe(xs))");
         ERR(rl_method(&cx, list, "split_at", "xs, 1", &out), "cannot read a field of a list (write lists.split_at(xs, 1))");
         ERR(rl_method(&cx, list, "take_last", "xs, 2", &out), "cannot read a field of a list (write lists.take_last(xs, 2))");
+        ERR(rl_method(&cx, list, "drop_last", "xs, 1", &out), "cannot read a field of a list (write lists.drop_last(xs, 1))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),

@@ -870,7 +870,8 @@ let method_for_list = {
     without: "lists.without",
     dedupe: "lists.dedupe",
     split_at: "lists.split_at",
-    take_last: "lists.take_last"
+    take_last: "lists.take_last",
+    drop_last: "lists.drop_last"
 }
 let method_for_map = {
     keys: "keys",

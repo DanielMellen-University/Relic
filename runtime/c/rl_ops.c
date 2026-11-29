@@ -590,6 +590,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "dedupe", "lists.dedupe"},
     {"list", "split_at", "lists.split_at"},
     {"list", "take_last", "lists.take_last"},
+    {"list", "drop_last", "lists.drop_last"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
