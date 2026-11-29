@@ -59,3 +59,11 @@ JSON in and out. `use std/json`. Objects become maps and keep key order. Arrays 
 `kind([1])` → `"array"`
 
 `kind({a: 1})` → `"object"`
+
+### merge
+
+`merge(a, b)` is a shallow merge of two JSON objects. Keys from `b` replace the same keys from `a`. Nested maps are replaced as a whole.
+
+`merge({a: 1, b: 2}, {b: 3, c: 4})` → `{a: 1, b: 3, c: 4}`
+
+Program: [merge.relic](../../examples/ref/json/merge.relic).

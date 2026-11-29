@@ -1,0 +1,3 @@
+# json.merge is a shallow merge of two objects, with b winning on ties.
+use std/json
+print(json.merge({a: 1, b: 2}, {b: 3, c: 4}))

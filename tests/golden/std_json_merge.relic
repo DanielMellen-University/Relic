@@ -1,0 +1,15 @@
+# std/json.merge: a shallow merge of two objects, with b winning on ties.
+use std/json
+
+print(json.merge({a: 1, b: 2}, {b: 3, c: 4}))
+print(json.merge({}, {a: 1}))
+print(json.merge({a: 1}, {}))
+print(json.merge({a: {x: 1}}, {a: {y: 2}}))
+try
+    json.merge(1, {})
+catch e
+    print(e.message)
+try
+    json.merge({}, 1)
+catch e
+    print(e.message)
