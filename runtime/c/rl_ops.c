@@ -443,6 +443,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "panic") == 0) return "raise an error with fail(message)";
     if (strcmp(name, "isFinite") == 0) return "isFinite is math.is_finite, from std/math";
     if (strcmp(name, "raw_input") == 0) return "read a line with os.prompt, from std/os";
+    if (strcmp(name, "capitalize") == 0) return "capitalize is strings.capitalize, from std/strings";
     return NULL;
 }
 

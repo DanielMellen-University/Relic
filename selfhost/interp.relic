@@ -314,6 +314,8 @@ fun name_note(name)
         return "isFinite is math.is_finite, from std/math"
     if name == "raw_input"
         return "read a line with os.prompt, from std/os"
+    if name == "capitalize"
+        return "capitalize is strings.capitalize, from std/strings"
     return ""
 
 fun edit_distance(a, b)

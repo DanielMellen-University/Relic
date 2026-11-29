@@ -369,6 +369,7 @@ const Pair kNames[] = {
         {"panic", "raise an error with fail(message)"},
         {"isFinite", "isFinite is math.is_finite, from std/math"},
         {"raw_input", "read a line with os.prompt, from std/os"},
+        {"capitalize", "capitalize is strings.capitalize, from std/strings"},
     {nullptr, nullptr},
 };
 
