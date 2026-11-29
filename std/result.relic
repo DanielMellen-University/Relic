@@ -66,3 +66,13 @@ fun map(r, f)
     if r.kind == "err"
         return r
     return ok(f(r.value))
+
+# err(f(r.message)) when r is err. An ok result is returned as it is, and f
+# is not called. f must be a function of one argument and must return a
+# string, the same rule err() has.
+fun map_err(r, f)
+    _result("map_err", r)
+    _fn("map_err", "f", f)
+    if r.kind == "ok"
+        return r
+    return err(f(r.message))

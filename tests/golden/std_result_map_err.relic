@@ -1,0 +1,15 @@
+# std/result.map_err: rewrite an err message, leave an ok result alone.
+use std/result
+
+fun wrap(s) = "io: " + s
+print(result.map_err(result.err("no"), wrap))
+print(result.map_err(result.ok(3), wrap))
+fun bad(s) = 1
+try
+    result.map_err(result.err("no"), bad)
+catch e
+    print(e.message)
+try
+    result.map_err(result.ok(1), 0)
+catch e
+    print(e.message)

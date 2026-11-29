@@ -1,0 +1,4 @@
+{kind: "err", message: "io: no"}
+{kind: "ok", value: 3}
+result.err(): message must be a string, got int
+result.map_err(): f must be a function, got int

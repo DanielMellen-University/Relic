@@ -56,3 +56,9 @@ A value that is either a success or a failure, so a caller can pass the failure 
 `map(r, f)` is `ok(f(r.value))` when `r` is ok. An err result is returned as it is, and `f` is not called. `f` must be a function of one argument.
 
 Program: [map.relic](../../examples/ref/result/map.relic).
+
+### map_err
+
+`map_err(r, f)` is `err(f(r.message))` when `r` is an err. An ok result is returned as it is, and `f` is not called. `f` must return a string.
+
+Program: [map_err.relic](../../examples/ref/result/map_err.relic).
