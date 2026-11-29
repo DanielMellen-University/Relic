@@ -960,7 +960,8 @@ let method_for_string = {
     is_alnum: "strings.is_alnum",
     trim_chars: "strings.trim_chars",
     indent: "strings.indent",
-    dedent: "strings.dedent"
+    dedent: "strings.dedent",
+    wrap: "strings.wrap"
 }
 
 fun method_spell(t, name)
