@@ -1,0 +1,2 @@
+let s = "hiThere"
+s.kebab_case()

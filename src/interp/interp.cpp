@@ -456,6 +456,7 @@ static const Meth kMethods[] = {
     {"string", "ensure_suffix", "strings.ensure_suffix"},
     {"string", "camel_case", "strings.camel_case"},
     {"string", "snake_case", "strings.snake_case"},
+    {"string", "kebab_case", "strings.kebab_case"},
 };
 
 static const char* method_spell(const std::string& type, const std::string& name) {
