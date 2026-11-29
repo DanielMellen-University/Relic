@@ -999,3 +999,22 @@ fun zip_with(a, b, f)
         append(out, f(x, ys[i]))
         i = i + 1
     return out
+
+# A list of [first items, second items] from a list of pairs. Each item
+# must be a list of length 2. An empty list gives [[], []].
+fun unzip(pairs)
+    if type(pairs) != "list"
+        fail("lists.unzip(): pairs must be a list, got " + type(pairs))
+    let left = []
+    let right = []
+    let i = 0
+    for p in pairs
+        if type(p) != "list" or len(p) != 2
+            let got = type(p)
+            if got == "list"
+                got = "a list of length " + str(len(p))
+            fail("lists.unzip(): item " + str(i) + " must be a pair, got " + got)
+        append(left, p[0])
+        append(right, p[1])
+        i = i + 1
+    return [left, right]

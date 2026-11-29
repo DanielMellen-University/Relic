@@ -343,3 +343,13 @@ Program: [none_match.relic](../../examples/ref/lists/none_match.relic).
 With `add` a function that returns the sum of its two arguments, `zip_with` on `[1, 2, 3]` and `[10, 20]` gives `[11, 22]`.
 
 Program: [zip_with.relic](../../examples/ref/lists/zip_with.relic).
+
+### unzip
+
+`unzip(pairs)` is `[the first items, the second items]`. Each item must be a list of length 2. An empty list gives two empty lists.
+
+`unzip([[1, 10], [2, 20], [3, 30]])` → `[[1, 2, 3], [10, 20, 30]]`
+
+`unzip([])` → `[[], []]`
+
+Program: [unzip.relic](../../examples/ref/lists/unzip.relic).

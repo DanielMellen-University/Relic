@@ -1,0 +1,5 @@
+[[1, 2, 3], [10, 20, 30]]
+[[], []]
+lists.unzip(): item 0 must be a pair, got a list of length 3
+lists.unzip(): item 0 must be a pair, got int
+lists.unzip(): pairs must be a list, got int
