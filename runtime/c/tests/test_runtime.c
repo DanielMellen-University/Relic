@@ -867,6 +867,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "trim", "s", &out),
             "cannot read a field of a string (write strings.trim(s))");
         ERR(rl_method(&cx, row, "keys", "m", &out), "map has no key 'keys' (write keys(m))");
+        ERR(rl_method(&cx, list, "median", "xs", &out), "cannot read a field of a list (write lists.median(xs))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),

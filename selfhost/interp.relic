@@ -849,7 +849,8 @@ let method_for_list = {
     sort_by: "lists.sort_by",
     sort: "lists.sort",
     join: "strings.join",
-    from_items: "maps.from_items"
+    from_items: "maps.from_items",
+    median: "lists.median"
 }
 let method_for_map = {
     keys: "keys",
