@@ -179,5 +179,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `easter.relic` | the Anonymous Gregorian computus for Easter Sunday |
 
+| `magic_square.relic` | odd-order magic squares, built with the Siamese method |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
