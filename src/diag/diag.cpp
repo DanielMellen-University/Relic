@@ -410,6 +410,7 @@ const Pair kNames[] = {
         {"exists", "exists is files.exists, from std/files"},
         {"copy", "copy is lists.copy for a list, or io.copy for a file"},
         {"today", "clocks and dates are in std/time; add 'use std/time' first"},
+        {"environ", "environment variables are os.env, from std/os"},
     {nullptr, nullptr},
 };
 
