@@ -378,6 +378,8 @@ fun name_note(name)
         return "isalnum is strings.is_alnum, from std/strings"
     if name == "isalpha"
         return "isalpha is strings.is_alpha, from std/strings"
+    if name == "isspace"
+        return "isspace is strings.is_space, from std/strings"
     return ""
 
 fun edit_distance(a, b)
