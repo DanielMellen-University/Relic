@@ -183,5 +183,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `nim.relic` | subtraction Nim, and the mex of three independent heaps |
 
+| `lychrel.relic` | reverse-and-add until a palindrome, or until the step cap |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
