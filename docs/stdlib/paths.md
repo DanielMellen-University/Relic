@@ -165,3 +165,15 @@ Program: [without_ext.relic](../../examples/ref/paths/without_ext.relic).
 `is_hidden(".")` → `false`
 
 Program: [is_hidden.relic](../../examples/ref/paths/is_hidden.relic).
+
+### depth
+
+`depth(p)` is how many components remain after `normalize`. An empty path is 0, and a path that is only `/` is 0.
+
+`depth("a/b/c")` → `3`
+
+`depth("/a/b")` → `2`
+
+`depth("a/./b/../c")` → `2`
+
+Program: [depth.relic](../../examples/ref/paths/depth.relic).

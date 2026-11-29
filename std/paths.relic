@@ -284,3 +284,22 @@ fun is_hidden(p)
     if b == "." or b == ".." or b == ""
         return false
     return slice(b, 0, 1) == "."
+
+# How many components remain after normalize. An empty path is 0. A path
+# that is only "/" is 0. "a/b/c" is 3, and "/a/b" is 2.
+fun depth(p)
+    let x = normalize(p)
+    if x == "" or x == "/"
+        return 0
+    let n = 0
+    let start = 0
+    if slice(x, 0, 1) == "/"
+        start = 1
+    let i = start
+    while i <= len(x)
+        if i == len(x) or x[i] == "/"
+            if i > start
+                n = n + 1
+            start = i + 1
+        i = i + 1
+    return n
