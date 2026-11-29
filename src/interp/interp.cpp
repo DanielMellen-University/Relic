@@ -377,6 +377,7 @@ static const Meth kMethods[] = {
     {"map", "omit", "maps.omit"},
     {"map", "compact", "maps.compact"},
     {"map", "map_keys", "maps.map_keys"},
+    {"map", "rename", "maps.rename"},
     {"string", "slice", "slice"},
     {"string", "len", "len"},
     {"string", "ord", "ord"},
