@@ -482,6 +482,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "splitext") == 0) return "splitext is paths.split_ext, from std/paths";
     if (strcmp(name, "joinpath") == 0) return "join paths with paths.join, from std/paths";
     if (strcmp(name, "exists") == 0) return "exists is files.exists, from std/files";
+    if (strcmp(name, "copy") == 0) return "copy is lists.copy for a list, or io.copy for a file";
     return NULL;
 }
 

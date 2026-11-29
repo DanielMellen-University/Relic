@@ -831,6 +831,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "splitext", 0, NULL, NULL), "'splitext' is not defined (splitext is paths.split_ext, from std/paths)");
     ERR(rl_fail_undefined(&cx, "joinpath", 0, NULL, NULL), "'joinpath' is not defined (join paths with paths.join, from std/paths)");
     ERR(rl_fail_undefined(&cx, "exists", 0, NULL, NULL), "'exists' is not defined (exists is files.exists, from std/files)");
+    ERR(rl_fail_undefined(&cx, "copy", 0, NULL, NULL), "'copy' is not defined (copy is lists.copy for a list, or io.copy for a file)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

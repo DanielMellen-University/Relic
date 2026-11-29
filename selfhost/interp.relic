@@ -392,6 +392,8 @@ fun name_note(name)
         return "join paths with paths.join, from std/paths"
     if name == "exists"
         return "exists is files.exists, from std/files"
+    if name == "copy"
+        return "copy is lists.copy for a list, or io.copy for a file"
     return ""
 
 fun edit_distance(a, b)

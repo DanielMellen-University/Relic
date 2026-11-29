@@ -408,6 +408,7 @@ const Pair kNames[] = {
         {"splitext", "splitext is paths.split_ext, from std/paths"},
         {"joinpath", "join paths with paths.join, from std/paths"},
         {"exists", "exists is files.exists, from std/files"},
+        {"copy", "copy is lists.copy for a list, or io.copy for a file"},
     {nullptr, nullptr},
 };
 
