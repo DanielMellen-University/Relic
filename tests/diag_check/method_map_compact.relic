@@ -1,0 +1,2 @@
+let row = {a: 1, b: none}
+row.compact()

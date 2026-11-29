@@ -891,7 +891,8 @@ let method_for_map = {
     has_value: "maps.has_value",
     with: "maps.with",
     without: "maps.without",
-    omit: "maps.omit"
+    omit: "maps.omit",
+    compact: "maps.compact"
 }
 let method_for_string = {
     slice: "slice",
