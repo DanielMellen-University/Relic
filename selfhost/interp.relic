@@ -302,6 +302,8 @@ fun name_note(name)
         return "path helpers are in std/paths; add 'use std/paths' first"
     if name == "graphics"
         return "drawing helpers are in std/graphics; add 'use std/graphics' first"
+    if name == "result"
+        return "ok and err helpers are in std/result; add 'use std/result' first"
     return ""
 
 fun edit_distance(a, b)

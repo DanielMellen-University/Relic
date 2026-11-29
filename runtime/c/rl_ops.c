@@ -437,6 +437,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "maps") == 0) return "map helpers are in std/maps; add 'use std/maps' first";
     if (strcmp(name, "paths") == 0) return "path helpers are in std/paths; add 'use std/paths' first";
     if (strcmp(name, "graphics") == 0) return "drawing helpers are in std/graphics; add 'use std/graphics' first";
+    if (strcmp(name, "result") == 0) return "ok and err helpers are in std/result; add 'use std/result' first";
     return NULL;
 }
 
