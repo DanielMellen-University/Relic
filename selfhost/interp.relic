@@ -326,6 +326,8 @@ fun name_note(name)
         return "concat is lists.concat, from std/lists"
     if name == "encode"
         return "encode is json.encode, from std/json"
+    if name == "decode"
+        return "decode is json.decode, from std/json"
     return ""
 
 fun edit_distance(a, b)

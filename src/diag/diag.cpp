@@ -375,6 +375,7 @@ const Pair kNames[] = {
         {"unique", "unique is lists.unique, from std/lists"},
         {"concat", "concat is lists.concat, from std/lists"},
         {"encode", "encode is json.encode, from std/json"},
+        {"decode", "decode is json.decode, from std/json"},
     {nullptr, nullptr},
 };
 
