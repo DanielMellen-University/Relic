@@ -582,3 +582,13 @@ fun cbrt(x)
 fun clamp01(x)
     _number("clamp01", x)
     return clamp(x, 0.0, 1.0)
+
+# (x - a) / (b - a): 0 when x is a, 1 when x is b. a and b must not be
+# equal, or the result is undefined.
+fun invlerp(a, b, x)
+    _number("invlerp", a)
+    _number("invlerp", b)
+    _number("invlerp", x)
+    if a == b
+        fail("math.invlerp(): a and b must not be equal")
+    return (x - a) / (b - a)

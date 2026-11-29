@@ -279,3 +279,13 @@ Program: [cbrt.relic](../../examples/ref/math/cbrt.relic).
 `clamp01(2)` → `1.0`
 
 Program: [clamp01.relic](../../examples/ref/math/clamp01.relic).
+
+### invlerp
+
+`invlerp(a, b, x)` is how far `x` is from `a` to `b`, as a fraction: 0 when `x` is `a`, and 1 when `x` is `b`. `a` and `b` must not be equal.
+
+`invlerp(0, 10, 5)` → `0.5`
+
+`invlerp(0, 10, 0)` → `0.0`
+
+Program: [invlerp.relic](../../examples/ref/math/invlerp.relic).
