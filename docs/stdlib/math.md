@@ -339,3 +339,13 @@ Program: [next_pow2.relic](../../examples/ref/math/next_pow2.relic).
 `fib(10)` → `55`
 
 Program: [fib.relic](../../examples/ref/math/fib.relic).
+
+### triangular
+
+`triangular(n)` is the nth triangular number, `n * (n + 1) / 2`. `n` must be an int, 0 or more.
+
+`triangular(0)` → `0`
+
+`triangular(7)` → `28`
+
+Program: [triangular.relic](../../examples/ref/math/triangular.relic).

@@ -666,3 +666,17 @@ fun fib(n)
             fail("math.fib(): the result is out of the int range")
         i = i + 1
     return b
+
+# n * (n + 1) / 2, as an int. n must be an int, 0 or more. A result
+# that does not fit is an error.
+fun triangular(n)
+    if type(n) != "int"
+        fail("math.triangular(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.triangular(): argument must be 0 or more, got " + str(n))
+    try
+        let prod = n * (n + 1)
+        # n*(n+1) is even; integer half so the result stays an int.
+        return int((prod - prod % 2) / 2)
+    catch e
+        fail("math.triangular(): the result is out of the int range")
