@@ -1,0 +1,19 @@
+# std/lists.pluck: one key from a list of maps, or none when it is missing.
+use std/lists
+
+let rows = [{name: "Ann", n: 1}, {name: "Bo"}, {name: "Cy", n: 3}]
+print(lists.pluck(rows, "n"))
+print(lists.pluck(rows, "name"))
+print(lists.pluck([], "n"))
+try
+    lists.pluck([{a: 1}, 2], "a")
+catch e
+    print(e.message)
+try
+    lists.pluck([{a: 1}], 0)
+catch e
+    print(e.message)
+try
+    lists.pluck(0, "a")
+catch e
+    print(e.message)

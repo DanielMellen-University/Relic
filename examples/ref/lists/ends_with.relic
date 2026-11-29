@@ -1,0 +1,3 @@
+# lists.ends_with is true when a list ends with a suffix.
+use std/lists
+print(lists.ends_with([1, 2, 3, 4], [3, 4]))

@@ -1,0 +1,6 @@
+20
+-1
+0
+b
+none
+lists.get(): xs must be a list, got int

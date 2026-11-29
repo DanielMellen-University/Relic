@@ -1,0 +1,3 @@
+# lists.is_superset is true when every item of b also appears in a.
+use std/lists
+print(lists.is_superset([1, 2, 3], [1, 2]))

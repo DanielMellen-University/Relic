@@ -1,0 +1,5 @@
+[3, 3, 4, 4, 5, 9, 9]
+[]
+[7]
+["b", "c", "c"]
+lists.running_max(): xs must be a list, got int

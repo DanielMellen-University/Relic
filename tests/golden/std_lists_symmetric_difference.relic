@@ -1,0 +1,15 @@
+# std/lists.symmetric_difference: items in one list but not the other.
+use std/lists
+
+print(lists.symmetric_difference([1, 2, 3], [3, 4, 5]))
+print(lists.symmetric_difference([1, 1, 2], [2, 3, 3]))
+print(lists.symmetric_difference([], [1, 2]))
+print(lists.symmetric_difference("abc", "cde"))
+try
+    lists.symmetric_difference(0, [1])
+catch e
+    print(e.message)
+try
+    lists.symmetric_difference([1], 0)
+catch e
+    print(e.message)
