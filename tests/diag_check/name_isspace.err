@@ -1,0 +1,3 @@
+name_isspace.relic:1:7: warning: 'isspace' is not defined (isspace is strings.is_space, from std/strings)
+    print(isspace(" "))
+          ^

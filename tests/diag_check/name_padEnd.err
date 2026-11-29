@@ -1,0 +1,3 @@
+name_padEnd.relic:1:7: warning: 'padEnd' is not defined (padEnd is strings.pad_right, from std/strings)
+    print(padEnd("1", 2, "0"))
+          ^

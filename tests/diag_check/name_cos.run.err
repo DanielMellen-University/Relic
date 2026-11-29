@@ -1,0 +1,3 @@
+name_cos.relic:1:7: error: 'cos' is not defined (cos is math.cos, from std/math)
+    print(cos(0))
+          ^

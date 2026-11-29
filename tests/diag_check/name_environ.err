@@ -1,0 +1,3 @@
+name_environ.relic:1:7: warning: 'environ' is not defined (environment variables are os.env, from std/os)
+    print(environ)
+          ^

@@ -1,0 +1,3 @@
+name_new.relic:1:7: warning: 'new' is not defined (Relic has no new; call a function to make a value)
+    print(new())
+          ^

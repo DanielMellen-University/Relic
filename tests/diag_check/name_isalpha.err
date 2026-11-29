@@ -1,0 +1,3 @@
+name_isalpha.relic:1:7: warning: 'isalpha' is not defined (isalpha is strings.is_alpha, from std/strings)
+    print(isalpha("A"))
+          ^
