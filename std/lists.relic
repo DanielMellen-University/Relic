@@ -808,3 +808,528 @@ fun flat_map(xs, f)
             append(out, y)
         i = i + 1
     return out
+
+# The first item as a loop sees it. An empty list is an error, the same
+# as last(). A map gives its first key.
+fun first(xs)
+    _empty("first", xs)
+    return _first(xs)
+
+# The second item as a loop sees it. Fewer than two items is an error.
+fun second(xs)
+    _seq("second", xs)
+    if len(xs) < 2
+        fail("lists.second(): the list has fewer than 2 items")
+    let i = 0
+    for x in xs
+        if i == 1
+            return x
+        i = i + 1
+
+# i must be a whole number in 0 .. len(xs)-1. The message names the function
+# and the value or type that was wrong.
+fun _index(name, xs, i)
+    if type(i) != "int" or i < 0 or i >= len(xs)
+        fail("lists." + name + "(): index must be a whole number from 0 to " + str(len(xs) - 1) + ", got " + _got(i))
+    return i
+
+# The item at a 0-based index. A string gives a character, a map a key.
+fun nth(xs, i)
+    _seq("nth", xs)
+    _index("nth", xs, i)
+    let n = 0
+    for x in xs
+        if n == i
+            return x
+        n = n + 1
+
+# The item at a 0-based index, or fallback when i is not an in-range whole
+# number. A non-list xs is still an error.
+fun get(xs, i, fallback)
+    _seq("get", xs)
+    if type(i) != "int" or i < 0 or i >= len(xs)
+        return fallback
+    let n = 0
+    for x in xs
+        if n == i
+            return x
+        n = n + 1
+
+# true when there are no items. A string and a map are empty when their
+# length is 0, as with the other helpers.
+fun is_empty(xs)
+    _seq("is_empty", xs)
+    return len(xs) == 0
+
+# true when each item is <= the next, using the same order as sort(). An
+# empty or single-item list is sorted.
+fun is_sorted(xs)
+    _seq("is_sorted", xs)
+    let prev = none
+    let seen = false
+    for x in xs
+        if seen and x < prev
+            return false
+        prev = x
+        seen = true
+    return true
+
+# A new list with the items in the reverse of sort() order.
+fun sort_desc(xs)
+    _seq("sort_desc", xs)
+    return reverse(sort(xs))
+
+# A new list with the items at i and j swapped. The original is not changed.
+fun swap_at(xs, i, j)
+    _seq("swap_at", xs)
+    _index("swap_at", xs, i)
+    _index("swap_at", xs, j)
+    let ys = _items(xs)
+    let out = []
+    let n = 0
+    for y in ys
+        if n == i
+            append(out, ys[j])
+        else if n == j
+            append(out, ys[i])
+        else
+            append(out, y)
+        n = n + 1
+    return out
+
+# A new list with the item at i set to value. The original is not changed.
+fun replace_at(xs, i, value)
+    _seq("replace_at", xs)
+    _index("replace_at", xs, i)
+    let out = []
+    let n = 0
+    for x in xs
+        if n == i
+            append(out, value)
+        else
+            append(out, x)
+        n = n + 1
+    return out
+
+# A new list without the item at i. The original is not changed.
+fun removed_at(xs, i)
+    _seq("removed_at", xs)
+    _index("removed_at", xs, i)
+    let out = []
+    let n = 0
+    for x in xs
+        if n != i
+            append(out, x)
+        n = n + 1
+    return out
+
+# A new list with x in front of the items of xs. The original is not changed.
+fun prepend(xs, x)
+    _seq("prepend", xs)
+    return [x] + _items(xs)
+
+# n copies of x. n must be a whole number, 0 or more.
+fun filled(n, x)
+    if type(n) != "int" or n < 0
+        fail("lists.filled(): count must be a whole number, 0 or more, got " + _got(n))
+    let out = []
+    let i = 0
+    while i < n
+        append(out, x)
+        i = i + 1
+    return out
+
+# The items of xs, end to end, n times. n must be a whole number, 0 or more.
+fun repeat(xs, n)
+    _seq("repeat", xs)
+    _count_arg("repeat", n)
+    let items = _items(xs)
+    let out = []
+    let i = 0
+    while i < n
+        for x in items
+            append(out, x)
+        i = i + 1
+    return out
+
+# The 0-based indexes, in order: indexes([a, b, c]) is [0, 1, 2].
+fun indexes(xs)
+    _seq("indexes", xs)
+    let out = []
+    let i = 0
+    while i < len(xs)
+        append(out, i)
+        i = i + 1
+    return out
+
+# The 0-based indexes of the items test(x) is true for, in order.
+fun find_indices(xs, test)
+    _seq("find_indices", xs)
+    _fn("find_indices", "test", test)
+    let out = []
+    let i = 0
+    for x in xs
+        if test(x)
+            append(out, i)
+        i = i + 1
+    return out
+
+# true when test(x) is false for every item. An empty list is true, as
+# with all(), and the opposite of any().
+fun none_match(xs, test)
+    _seq("none_match", xs)
+    _fn("none_match", "test", test)
+    for x in xs
+        if test(x)
+            return false
+    return true
+
+# f(x, y) for each pair in order, as many as the shorter of a and b has,
+# the same length rule as zip().
+fun zip_with(a, b, f)
+    _seq_named("zip_with", "a", a)
+    _seq_named("zip_with", "b", b)
+    _fn("zip_with", "f", f)
+    let ys = _items(b)
+    let out = []
+    let i = 0
+    for x in a
+        if i >= len(ys)
+            break
+        append(out, f(x, ys[i]))
+        i = i + 1
+    return out
+
+# A list of [first items, second items] from a list of pairs. Each item
+# must be a list of length 2. An empty list gives [[], []].
+fun unzip(pairs)
+    if type(pairs) != "list"
+        fail("lists.unzip(): pairs must be a list, got " + type(pairs))
+    let left = []
+    let right = []
+    let i = 0
+    for p in pairs
+        if type(p) != "list" or len(p) != 2
+            let got = type(p)
+            if got == "list"
+                got = "a list of length " + str(len(p))
+            fail("lists.unzip(): item " + str(i) + " must be a pair, got " + got)
+        append(left, p[0])
+        append(right, p[1])
+        i = i + 1
+    return [left, right]
+
+# Rows into columns. Every item must be a list, and all of them the same
+# length. An empty list gives []. A list of empty rows gives [].
+fun transpose(rows)
+    if type(rows) != "list"
+        fail("lists.transpose(): rows must be a list, got " + type(rows))
+    if len(rows) == 0
+        return []
+    let width = none
+    let i = 0
+    for row in rows
+        if type(row) != "list"
+            fail("lists.transpose(): item " + str(i) + " must be a list, got " + type(row))
+        if width == none
+            width = len(row)
+        else if len(row) != width
+            fail("lists.transpose(): item " + str(i) + " has length " + str(len(row)) + ", expected " + str(width))
+        i = i + 1
+    let out = []
+    let c = 0
+    while c < width
+        let col = []
+        for row in rows
+            append(col, row[c])
+        append(out, col)
+        c = c + 1
+    return out
+
+# Items from a and b in turn: a0, b0, a1, b1, ... Then any leftover from
+# the longer one, in order.
+fun interleave(a, b)
+    _seq_named("interleave", "a", a)
+    _seq_named("interleave", "b", b)
+    let xs = _items(a)
+    let ys = _items(b)
+    let out = []
+    let i = 0
+    let n = len(xs)
+    if len(ys) < n
+        n = len(ys)
+    while i < n
+        append(out, xs[i])
+        append(out, ys[i])
+        i = i + 1
+    return out + slice(xs, i, len(xs)) + slice(ys, i, len(ys))
+
+# Every step-th item, from start. start must be a whole number, 0 or more,
+# and step a whole number, 1 or more. start past the end gives [].
+fun stride(xs, step, start = 0)
+    _seq("stride", xs)
+    if type(step) != "int" or step < 1
+        fail("lists.stride(): step must be a whole number, 1 or more, got " + _got(step))
+    if type(start) != "int" or start < 0
+        fail("lists.stride(): start must be a whole number, 0 or more, got " + _got(start))
+    let items = _items(xs)
+    let out = []
+    let i = start
+    while i < len(items)
+        append(out, items[i])
+        i = i + step
+    return out
+
+# The values for key from a list of maps, in order. An item that is not a
+# map is an error. A missing key is none, so optional fields stay in place.
+fun pluck(xs, key)
+    _seq("pluck", xs)
+    if type(key) != "string"
+        fail("lists.pluck(): key must be a string, got " + type(key))
+    let out = []
+    let i = 0
+    for x in xs
+        if type(x) != "map"
+            fail("lists.pluck(): item " + str(i) + " must be a map, got " + type(x))
+        if key in x
+            append(out, x[key])
+        else
+            append(out, none)
+        i = i + 1
+    return out
+
+# The item that appears most often. When two items have the same count,
+# the one that appears first in xs wins. Counts use ==, so 1 and "1" stay
+# distinct. An empty list is an error.
+fun mode(xs)
+    _empty("mode", xs)
+    let items = _items(xs)
+    let seen = []
+    let counts = []
+    for x in items
+        let i = 0
+        let found = false
+        for y in seen
+            if y == x
+                counts[i] = counts[i] + 1
+                found = true
+                break
+            i = i + 1
+        if not found
+            append(seen, x)
+            append(counts, 1)
+    let best = items[0]
+    let best_n = 0
+    let i = 0
+    while i < len(seen)
+        if counts[i] > best_n
+            best = seen[i]
+            best_n = counts[i]
+        i = i + 1
+    return best
+
+# The population variance: the mean of (x - mean)^2. An empty list is an
+# error. An item that is not a number names its place, as sum does.
+fun variance(xs)
+    _empty("variance", xs)
+    let items = []
+    let i = 0
+    for x in xs
+        let t = type(x)
+        if t != "int" and t != "float"
+            fail("lists.variance(): item " + str(i) + " must be a number, got " + t)
+        append(items, x)
+        i = i + 1
+    let n = len(items)
+    let total = 0.0
+    for x in items
+        total = total + x
+    let mean = total / n
+    let acc = 0.0
+    for x in items
+        let d = x - mean
+        acc = acc + d * d
+    return acc / n
+
+# The population standard deviation: the square root of variance(). An
+# empty list is an error, and a non-number is reported the same way.
+fun stdev(xs)
+    _empty("stdev", xs)
+    # Check items here so the error names stdev, not variance.
+    let i = 0
+    for x in xs
+        let t = type(x)
+        if t != "int" and t != "float"
+            fail("lists.stdev(): item " + str(i) + " must be a number, got " + t)
+        i = i + 1
+    return host_sqrt(variance(xs))
+
+# Each item minus the one before it, in order. A list of 0 or 1 items
+# gives []. Items must be numbers, as with sum().
+fun differences(xs)
+    _seq("differences", xs)
+    let items = []
+    let i = 0
+    for x in xs
+        let t = type(x)
+        if t != "int" and t != "float"
+            fail("lists.differences(): item " + str(i) + " must be a number, got " + t)
+        append(items, x)
+        i = i + 1
+    let out = []
+    let j = 1
+    while j < len(items)
+        append(out, items[j] - items[j - 1])
+        j = j + 1
+    return out
+
+# At each position, the greatest item from the start through that item.
+# An empty list gives [].
+fun running_max(xs)
+    _seq("running_max", xs)
+    let out = []
+    let seen = false
+    let m = none
+    for x in xs
+        if not seen or x > m
+            m = x
+            seen = true
+        append(out, m)
+    return out
+
+# At each position, the least item from the start through that item.
+# An empty list gives [].
+fun running_min(xs)
+    _seq("running_min", xs)
+    let out = []
+    let seen = false
+    let m = none
+    for x in xs
+        if not seen or x < m
+            m = x
+            seen = true
+        append(out, m)
+    return out
+
+# The 0-based index of the first least item, using the same order as min().
+# An empty list is an error.
+fun argmin(xs)
+    _empty("argmin", xs)
+    let best = _first(xs)
+    let best_i = 0
+    let i = 0
+    for x in xs
+        if x < best
+            best = x
+            best_i = i
+        i = i + 1
+    return best_i
+
+# The 0-based index of the first greatest item, using the same order as
+# max(). An empty list is an error.
+fun argmax(xs)
+    _empty("argmax", xs)
+    let best = _first(xs)
+    let best_i = 0
+    let i = 0
+    for x in xs
+        if x > best
+            best = x
+            best_i = i
+        i = i + 1
+    return best_i
+
+# true when the items of xs begin with the items of prefix, compared with
+# ==. A prefix longer than xs is false. An empty prefix is true.
+fun starts_with(xs, prefix)
+    _seq_named("starts_with", "xs", xs)
+    _seq_named("starts_with", "prefix", prefix)
+    let items = _items(xs)
+    let pre = _items(prefix)
+    if len(pre) > len(items)
+        return false
+    let i = 0
+    while i < len(pre)
+        if items[i] != pre[i]
+            return false
+        i = i + 1
+    return true
+
+# true when the items of xs end with the items of suffix, compared with
+# ==. A suffix longer than xs is false. An empty suffix is true.
+fun ends_with(xs, suffix)
+    _seq_named("ends_with", "xs", xs)
+    _seq_named("ends_with", "suffix", suffix)
+    let items = _items(xs)
+    let suf = _items(suffix)
+    if len(suf) > len(items)
+        return false
+    let i = 0
+    let off = len(items) - len(suf)
+    while i < len(suf)
+        if items[off + i] != suf[i]
+            return false
+        i = i + 1
+    return true
+
+# The first 0-based index of the run sub inside xs, or -1. An empty sub
+# is at 0, the same rule as strings.find with an empty needle.
+fun index_of_sub(xs, sub)
+    _seq_named("index_of_sub", "xs", xs)
+    _seq_named("index_of_sub", "sub", sub)
+    let items = _items(xs)
+    let run = _items(sub)
+    if len(run) == 0
+        return 0
+    if len(run) > len(items)
+        return -1
+    let i = 0
+    let last = len(items) - len(run)
+    while i <= last
+        let ok = true
+        let j = 0
+        while j < len(run)
+            if items[i + j] != run[j]
+                ok = false
+                break
+            j = j + 1
+        if ok
+            return i
+        i = i + 1
+    return -1
+
+# Items that are in a or in b, but not in both. Items only in a come
+# first, in the order they first appear, then items only in b the same
+# way. Duplicates are kept once.
+fun symmetric_difference(a, b)
+    _seq_named("symmetric_difference", "a", a)
+    _seq_named("symmetric_difference", "b", b)
+    let as_ = _items(a)
+    let bs = _items(b)
+    let out = []
+    for x in as_
+        if not x in bs and not x in out
+            append(out, x)
+    for y in bs
+        if not y in as_ and not y in out
+            append(out, y)
+    return out
+
+# true when every item of a also appears in b. A duplicate in a does not
+# need a second copy in b: this is set membership, not a multiset count.
+# An empty a is true.
+fun is_subset(a, b)
+    _seq_named("is_subset", "a", a)
+    _seq_named("is_subset", "b", b)
+    let bs = _items(b)
+    for x in a
+        if not x in bs
+            return false
+    return true
+
+# true when every item of b also appears in a, the same membership rule
+# as is_subset(b, a). An empty b is true.
+fun is_superset(a, b)
+    _seq_named("is_superset", "a", a)
+    _seq_named("is_superset", "b", b)
+    return is_subset(b, a)

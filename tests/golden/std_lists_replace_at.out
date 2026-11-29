@@ -1,0 +1,5 @@
+[1, 9, 3]
+[1, 2, 3]
+["z", "b", "c"]
+lists.replace_at(): index must be a whole number from 0 to 0, got 1
+lists.replace_at(): xs must be a list, got int

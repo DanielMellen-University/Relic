@@ -1,0 +1,4 @@
+# lists.zip_with calls f on each pair, as many as the shorter list has.
+use std/lists
+fun add(a, b) = a + b
+print(lists.zip_with([1, 2, 3], [10, 20], add))

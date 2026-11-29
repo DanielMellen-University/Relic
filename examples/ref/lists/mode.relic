@@ -1,0 +1,3 @@
+# lists.mode is the item that appears most often. A tie keeps the first winner.
+use std/lists
+print(lists.mode([1, 2, 2, 3, 3, 3, 2]))

@@ -1,0 +1,6 @@
+[1, none, 3]
+["Ann", "Bo", "Cy"]
+[]
+lists.pluck(): item 1 must be a map, got int
+lists.pluck(): key must be a string, got int
+lists.pluck(): xs must be a list, got int

@@ -1,0 +1,3 @@
+# lists.repeat concatenates the items of xs, n times.
+use std/lists
+print(lists.repeat([1, 2], 3))

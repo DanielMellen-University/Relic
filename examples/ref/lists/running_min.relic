@@ -1,0 +1,3 @@
+# lists.running_min is the least item so far at each position.
+use std/lists
+print(lists.running_min([3, 1, 4, 1, 5, 9, 2]))

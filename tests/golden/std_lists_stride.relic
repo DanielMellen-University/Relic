@@ -1,0 +1,19 @@
+# std/lists.stride: every step-th item, from a starting index.
+use std/lists
+
+print(lists.stride([0, 1, 2, 3, 4, 5], 2))
+print(lists.stride([0, 1, 2, 3, 4, 5], 2, 1))
+print(lists.stride([1, 2], 3))
+print(lists.stride("abcdef", 2, 1))
+try
+    lists.stride([1], 0)
+catch e
+    print(e.message)
+try
+    lists.stride([1], 1, -1)
+catch e
+    print(e.message)
+try
+    lists.stride(0, 1)
+catch e
+    print(e.message)

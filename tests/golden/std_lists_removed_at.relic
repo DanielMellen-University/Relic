@@ -1,0 +1,16 @@
+# std/lists.removed_at: a new list with the item at an index left out.
+use std/lists
+
+let xs = [1, 2, 3, 4]
+print(lists.removed_at(xs, 0))
+print(lists.removed_at(xs, 3))
+print(xs)
+print(lists.removed_at("abcd", 1))
+try
+    lists.removed_at([], 0)
+catch e
+    print(e.message)
+try
+    lists.removed_at(0, 0)
+catch e
+    print(e.message)

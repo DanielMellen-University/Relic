@@ -1,0 +1,5 @@
+[0, 2, 4]
+[]
+[1, 3, 5]
+lists.find_indices(): test must be a function, got int
+lists.find_indices(): xs must be a list, got int
