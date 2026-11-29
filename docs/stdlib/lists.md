@@ -397,3 +397,13 @@ Program: [pluck.relic](../../examples/ref/lists/pluck.relic).
 `mode([1, 2, 1, 2])` → `1`
 
 Program: [mode.relic](../../examples/ref/lists/mode.relic).
+
+### variance
+
+`variance(xs)` is the population variance of the numbers: the mean of `(x - mean)^2`. An empty list is an error. An item that is not a number is an error, as with `sum`.
+
+`variance([1, 1, 1])` → `0.0`
+
+`variance([4])` → `0.0`
+
+Program: [variance.relic](../../examples/ref/lists/variance.relic).

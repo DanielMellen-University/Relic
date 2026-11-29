@@ -1,0 +1,18 @@
+# std/lists.variance: the population variance of the numbers.
+use std/lists
+
+print(lists.variance([1, 1, 1]))
+print(lists.variance([1, 2, 3]))
+print(lists.variance([4]))
+try
+    lists.variance([])
+catch e
+    print(e.message)
+try
+    lists.variance([1, "a"])
+catch e
+    print(e.message)
+try
+    lists.variance(0)
+catch e
+    print(e.message)

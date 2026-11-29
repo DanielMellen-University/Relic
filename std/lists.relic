@@ -1127,3 +1127,26 @@ fun mode(xs)
             best_n = counts[i]
         i = i + 1
     return best
+
+# The population variance: the mean of (x - mean)^2. An empty list is an
+# error. An item that is not a number names its place, as sum does.
+fun variance(xs)
+    _empty("variance", xs)
+    let items = []
+    let i = 0
+    for x in xs
+        let t = type(x)
+        if t != "int" and t != "float"
+            fail("lists.variance(): item " + str(i) + " must be a number, got " + t)
+        append(items, x)
+        i = i + 1
+    let n = len(items)
+    let total = 0.0
+    for x in items
+        total = total + x
+    let mean = total / n
+    let acc = 0.0
+    for x in items
+        let d = x - mean
+        acc = acc + d * d
+    return acc / n

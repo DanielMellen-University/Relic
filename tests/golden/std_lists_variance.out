@@ -1,0 +1,6 @@
+0.0
+0.666666666666667
+0.0
+lists.variance(): the list is empty
+lists.variance(): item 1 must be a number, got string
+lists.variance(): xs must be a list, got int
