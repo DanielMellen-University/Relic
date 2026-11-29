@@ -258,3 +258,16 @@ fun with_name(p, name)
     if folder == ""
         return name
     return join(folder, name)
+
+# p with e as its extension, as with_ext does, but left as it is when
+# ext(p) is already e. e must be "" or start with a dot, the same rule
+# as with_ext.
+fun ensure_ext(p, e)
+    let x = _fix(p, "ensure_ext")
+    if type(e) != "string"
+        fail("paths.ensure_ext(): ext must be a string, got " + type(e))
+    if e != "" and (slice(e, 0, 1) != "." or host_find(e, "/") >= 0 or host_find(e, "\\") >= 0)
+        fail("paths.ensure_ext(): ext must be \"\" or start with a dot and hold no /, got \"" + e + "\"")
+    if ext(x) == e
+        return x
+    return with_ext(x, e)

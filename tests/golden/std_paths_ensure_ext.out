@@ -1,0 +1,5 @@
+notes.txt
+notes.txt
+notes.txt
+paths.ensure_ext(): ext must be "" or start with a dot and hold no /, got "txt"
+paths.ensure_ext(): path must be a string, got int

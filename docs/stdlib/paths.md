@@ -129,3 +129,15 @@ Program: [is_rel.relic](../../examples/ref/paths/is_rel.relic).
 `with_name("c.txt", "d.md")` → `"d.md"`
 
 Program: [with_name.relic](../../examples/ref/paths/with_name.relic).
+
+### ensure_ext
+
+`ensure_ext(p, e)` is `p` with the extension `e`, left as it is when it already has that extension. `e` must be `""` or start with a dot, the same rule as `with_ext`.
+
+`ensure_ext("notes", ".txt")` → `"notes.txt"`
+
+`ensure_ext("notes.txt", ".txt")` → `"notes.txt"`
+
+`ensure_ext("notes.md", ".txt")` → `"notes.txt"`
+
+Program: [ensure_ext.relic](../../examples/ref/paths/ensure_ext.relic).
