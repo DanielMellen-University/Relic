@@ -420,6 +420,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "set") == 0) return "Relic has no set type; use a list, or a map of keys";
     if (strcmp(name, "sleep") == 0) return "sleep is time.sleep, from std/time";
     if (strcmp(name, "getenv") == 0) return "environment variables are os.env, from std/os";
+    if (strcmp(name, "isNaN") == 0) return "isNaN is math.is_nan, from std/math";
     return NULL;
 }
 

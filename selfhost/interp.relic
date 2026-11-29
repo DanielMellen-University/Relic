@@ -268,6 +268,8 @@ fun name_note(name)
         return "sleep is time.sleep, from std/time"
     if name == "getenv"
         return "environment variables are os.env, from std/os"
+    if name == "isNaN"
+        return "isNaN is math.is_nan, from std/math"
     return ""
 
 fun edit_distance(a, b)

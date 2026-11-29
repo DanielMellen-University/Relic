@@ -346,6 +346,7 @@ const Pair kNames[] = {
         {"set", "Relic has no set type; use a list, or a map of keys"},
         {"sleep", "sleep is time.sleep, from std/time"},
         {"getenv", "environment variables are os.env, from std/os"},
+        {"isNaN", "isNaN is math.is_nan, from std/math"},
     {nullptr, nullptr},
 };
 
