@@ -379,6 +379,7 @@ const Pair kNames[] = {
         {"now", "now is time.now, from std/time"},
         {"clock", "clock is time.clock, from std/time"},
         {"os", "process and environment helpers are in std/os; add 'use std/os' first"},
+        {"csv", "CSV helpers are in std/csv; add 'use std/csv' first"},
     {nullptr, nullptr},
 };
 

@@ -334,6 +334,8 @@ fun name_note(name)
         return "clock is time.clock, from std/time"
     if name == "os"
         return "process and environment helpers are in std/os; add 'use std/os' first"
+    if name == "csv"
+        return "CSV helpers are in std/csv; add 'use std/csv' first"
     return ""
 
 fun edit_distance(a, b)

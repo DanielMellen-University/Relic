@@ -802,6 +802,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "now", 0, NULL, NULL), "'now' is not defined (now is time.now, from std/time)");
     ERR(rl_fail_undefined(&cx, "clock", 0, NULL, NULL), "'clock' is not defined (clock is time.clock, from std/time)");
     ERR(rl_fail_undefined(&cx, "os", 0, NULL, NULL), "'os' is not defined (process and environment helpers are in std/os; add 'use std/os' first)");
+    ERR(rl_fail_undefined(&cx, "csv", 0, NULL, NULL), "'csv' is not defined (CSV helpers are in std/csv; add 'use std/csv' first)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

@@ -453,6 +453,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "now") == 0) return "now is time.now, from std/time";
     if (strcmp(name, "clock") == 0) return "clock is time.clock, from std/time";
     if (strcmp(name, "os") == 0) return "process and environment helpers are in std/os; add 'use std/os' first";
+    if (strcmp(name, "csv") == 0) return "CSV helpers are in std/csv; add 'use std/csv' first";
     return NULL;
 }
 
