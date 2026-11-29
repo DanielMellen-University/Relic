@@ -155,5 +155,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `bipartite.relic` | 2-coloring a graph, and the odd cycle that makes it fail |
 
+| `combinations.relic` | every k-element subset of a list, in lexicographic order |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
