@@ -608,6 +608,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"map", "has_value", "maps.has_value"},
     {"map", "with", "maps.with"},
     {"map", "without", "maps.without"},
+    {"map", "omit", "maps.omit"},
     {"string", "slice", "slice"},
     {"string", "len", "len"},
     {"string", "ord", "ord"},

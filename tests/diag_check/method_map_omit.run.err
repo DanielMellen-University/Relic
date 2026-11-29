@@ -1,0 +1,3 @@
+method_map_omit.relic:2:4: error: map has no key 'omit' (write maps.omit(row, ["a"]))
+    row.omit(["a"])
+       ^
