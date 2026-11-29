@@ -373,3 +373,15 @@ Program: [is_square.relic](../../examples/ref/math/is_square.relic).
 `is_positive(-1)` → `false`
 
 Program: [is_positive.relic](../../examples/ref/math/is_positive.relic).
+
+### is_negative
+
+`is_negative(x)` is true when `x` is less than 0. `nan` is false, and so is 0.
+
+`is_negative(-1)` → `true`
+
+`is_negative(0)` → `false`
+
+`is_negative(1)` → `false`
+
+Program: [is_negative.relic](../../examples/ref/math/is_negative.relic).
