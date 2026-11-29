@@ -322,6 +322,8 @@ fun name_note(name)
         return "product is lists.product, from std/lists"
     if name == "unique"
         return "unique is lists.unique, from std/lists"
+    if name == "concat"
+        return "concat is lists.concat, from std/lists"
     return ""
 
 fun edit_distance(a, b)

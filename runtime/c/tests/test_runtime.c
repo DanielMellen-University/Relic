@@ -796,6 +796,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "factorial", 0, NULL, NULL), "'factorial' is not defined (factorial is math.factorial, from std/math)");
     ERR(rl_fail_undefined(&cx, "product", 0, NULL, NULL), "'product' is not defined (product is lists.product, from std/lists)");
     ERR(rl_fail_undefined(&cx, "unique", 0, NULL, NULL), "'unique' is not defined (unique is lists.unique, from std/lists)");
+    ERR(rl_fail_undefined(&cx, "concat", 0, NULL, NULL), "'concat' is not defined (concat is lists.concat, from std/lists)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
