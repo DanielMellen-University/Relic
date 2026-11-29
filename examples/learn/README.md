@@ -159,5 +159,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `binomial.relic` | binomial coefficients from Pascal's triangle |
 
+| `bell_numbers.relic` | Bell numbers from the Bell triangle, up to 15 items |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
