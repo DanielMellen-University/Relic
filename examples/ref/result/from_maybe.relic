@@ -1,0 +1,4 @@
+# result.from_maybe is ok(v) when v is not none, or err(message) when it is.
+use std/result
+print(result.from_maybe(3, "no"))
+print(result.from_maybe(none, "no"))

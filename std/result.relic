@@ -106,3 +106,13 @@ fun unwrap_or_else(r, f)
     if r.kind == "ok"
         return r.value
     return f(r.message)
+
+# ok(v) when v is not none, or err(message) when it is. message must be a
+# string. none is the only value treated as missing; 0, false and "" are
+# ok values.
+fun from_maybe(v, message)
+    if type(message) != "string"
+        fail("result.from_maybe(): message must be a string, got " + type(message))
+    if v == none
+        return err(message)
+    return ok(v)

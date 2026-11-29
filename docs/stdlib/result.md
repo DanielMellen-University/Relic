@@ -82,3 +82,13 @@ Program: [flatten.relic](../../examples/ref/result/flatten.relic).
 `unwrap_or_else(r, f)` is the value of an ok result, or `f(r.message)` when it is an err. `f` must be a function of one argument.
 
 Program: [unwrap_or_else.relic](../../examples/ref/result/unwrap_or_else.relic).
+
+### from_maybe
+
+`from_maybe(v, message)` is `ok(v)` when `v` is not `none`, or `err(message)` when it is. `0`, `false` and `""` are ok values.
+
+`from_maybe(3, "no")` → `{kind: "ok", value: 3}`
+
+`from_maybe(none, "no")` → `{kind: "err", message: "no"}`
+
+Program: [from_maybe.relic](../../examples/ref/result/from_maybe.relic).
