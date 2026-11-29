@@ -899,6 +899,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "indent", "s, \"  \"", &out), "cannot read a field of a string (write strings.indent(s, \"  \"))");
         ERR(rl_method(&cx, text, "dedent", "s", &out), "cannot read a field of a string (write strings.dedent(s))");
         ERR(rl_method(&cx, text, "wrap", "s, 4", &out), "cannot read a field of a string (write strings.wrap(s, 4))");
+        ERR(rl_method(&cx, text, "rot13", "s", &out), "cannot read a field of a string (write strings.rot13(s))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
