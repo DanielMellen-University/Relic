@@ -399,6 +399,7 @@ const Pair kNames[] = {
         {"log10", "log10 is math.log10, from std/math"},
         {"getattr", "read a key with map[key], or maps.get(map, key)"},
         {"endswith", "endswith is strings.ends_with, from std/strings"},
+        {"isalnum", "isalnum is strings.is_alnum, from std/strings"},
     {nullptr, nullptr},
 };
 

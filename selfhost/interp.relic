@@ -374,6 +374,8 @@ fun name_note(name)
         return "read a key with map[key], or maps.get(map, key)"
     if name == "endswith"
         return "endswith is strings.ends_with, from std/strings"
+    if name == "isalnum"
+        return "isalnum is strings.is_alnum, from std/strings"
     return ""
 
 fun edit_distance(a, b)

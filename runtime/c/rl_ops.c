@@ -473,6 +473,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "log10") == 0) return "log10 is math.log10, from std/math";
     if (strcmp(name, "getattr") == 0) return "read a key with map[key], or maps.get(map, key)";
     if (strcmp(name, "endswith") == 0) return "endswith is strings.ends_with, from std/strings";
+    if (strcmp(name, "isalnum") == 0) return "isalnum is strings.is_alnum, from std/strings";
     return NULL;
 }
 
