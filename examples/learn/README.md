@@ -137,5 +137,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `radix_sort.relic` | LSD radix sort for non-negative integers, in base 10 |
 
+| `comb_sort.relic` | comb sort, shrinking the gap until the list is ordered |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
