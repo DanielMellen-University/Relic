@@ -304,6 +304,8 @@ fun name_note(name)
         return "drawing helpers are in std/graphics; add 'use std/graphics' first"
     if name == "result"
         return "ok and err helpers are in std/result; add 'use std/result' first"
+    if name == "vfs"
+        return "a virtual file tree is in std/vfs; add 'use std/vfs' first"
     return ""
 
 fun edit_distance(a, b)
