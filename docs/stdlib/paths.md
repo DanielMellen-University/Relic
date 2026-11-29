@@ -151,3 +151,17 @@ Program: [ensure_ext.relic](../../examples/ref/paths/ensure_ext.relic).
 `without_ext("a/b.tar.gz")` → `"a/b.tar"`
 
 Program: [without_ext.relic](../../examples/ref/paths/without_ext.relic).
+
+### is_hidden
+
+`is_hidden(p)` is true when the final component starts with a dot, except for `.` and `..` themselves.
+
+`is_hidden(".bashrc")` → `true`
+
+`is_hidden("a/.env")` → `true`
+
+`is_hidden("a/b")` → `false`
+
+`is_hidden(".")` → `false`
+
+Program: [is_hidden.relic](../../examples/ref/paths/is_hidden.relic).

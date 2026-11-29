@@ -275,3 +275,12 @@ fun ensure_ext(p, e)
 # p with its extension removed, the same result as with_ext(p, "").
 fun without_ext(p)
     return with_ext(p, "")
+
+# true when the final component starts with a dot, except for "." and
+# ".." themselves, which are the current and parent folder, not hidden
+# names. ".bashrc" is hidden; "a/.env" is hidden; "a/b" is not.
+fun is_hidden(p)
+    let b = base(p)
+    if b == "." or b == ".." or b == ""
+        return false
+    return slice(b, 0, 1) == "."
