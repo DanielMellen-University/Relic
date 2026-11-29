@@ -459,3 +459,13 @@ Program: [argmin.relic](../../examples/ref/lists/argmin.relic).
 `argmax([3, 1, 4, 1, 5])` → `4`
 
 Program: [argmax.relic](../../examples/ref/lists/argmax.relic).
+
+### starts_with
+
+`starts_with(xs, prefix)` is true when the items of `xs` begin with the items of `prefix`. A prefix longer than `xs` is false. An empty prefix is true.
+
+`starts_with([1, 2, 3, 4], [1, 2])` → `true`
+
+`starts_with([1, 2], [1, 2, 3])` → `false`
+
+Program: [starts_with.relic](../../examples/ref/lists/starts_with.relic).

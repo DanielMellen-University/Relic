@@ -1238,3 +1238,19 @@ fun argmax(xs)
             best_i = i
         i = i + 1
     return best_i
+
+# true when the items of xs begin with the items of prefix, compared with
+# ==. A prefix longer than xs is false. An empty prefix is true.
+fun starts_with(xs, prefix)
+    _seq_named("starts_with", "xs", xs)
+    _seq_named("starts_with", "prefix", prefix)
+    let items = _items(xs)
+    let pre = _items(prefix)
+    if len(pre) > len(items)
+        return false
+    let i = 0
+    while i < len(pre)
+        if items[i] != pre[i]
+            return false
+        i = i + 1
+    return true
