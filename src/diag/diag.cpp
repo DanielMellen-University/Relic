@@ -348,6 +348,7 @@ const Pair kNames[] = {
         {"getenv", "environment variables are os.env, from std/os"},
         {"isNaN", "isNaN is math.is_nan, from std/math"},
         {"unwrap", "unwrap is result.unwrap, from std/result"},
+        {"flatten", "flatten is lists.flatten, from std/lists"},
     {nullptr, nullptr},
 };
 

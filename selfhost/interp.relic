@@ -272,6 +272,8 @@ fun name_note(name)
         return "isNaN is math.is_nan, from std/math"
     if name == "unwrap"
         return "unwrap is result.unwrap, from std/result"
+    if name == "flatten"
+        return "flatten is lists.flatten, from std/lists"
     return ""
 
 fun edit_distance(a, b)
