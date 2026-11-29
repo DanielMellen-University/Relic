@@ -1,0 +1,10 @@
+# std/time.end_of_month: midnight UTC on the last day of the month.
+use std/time
+
+print(time.end_of_month(time.from_date(2020, 2, 1)))
+print(time.end_of_month(time.from_date(2019, 2, 10)))
+print(time.end_of_month(time.from_date(2020, 1, 1)))
+try
+    time.end_of_month("x")
+catch e
+    print(e.message)

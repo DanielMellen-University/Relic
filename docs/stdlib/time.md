@@ -99,3 +99,11 @@ Calendar dates in UTC, for years 1 to 9999, with no leap seconds. `secs` counts 
 `start_of_month(from_date(2020, 3, 15, 12, 30, 5))` → `1583020800`
 
 Program: [start_of_month.relic](../../examples/ref/time/start_of_month.relic).
+
+### end_of_month
+
+`end_of_month(secs)` is midnight UTC on the last day of the month that holds `secs`. February 2020, a leap year, ends on the 29th.
+
+`end_of_month(from_date(2020, 2, 1))` is midnight on 29 February 2020.
+
+Program: [end_of_month.relic](../../examples/ref/time/end_of_month.relic).
