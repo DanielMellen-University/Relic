@@ -1,0 +1,3 @@
+# math.is_positive is true when x is greater than 0.
+use std/math
+print(math.is_positive(1), math.is_positive(0), math.is_positive(-1))

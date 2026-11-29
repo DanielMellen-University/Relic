@@ -1,0 +1,16 @@
+# std/math.next_pow2: the smallest power of two that is n or more.
+use std/math
+
+print(math.next_pow2(1))
+print(math.next_pow2(2))
+print(math.next_pow2(3))
+print(math.next_pow2(8))
+print(math.next_pow2(9))
+try
+    math.next_pow2(0)
+catch e
+    print(e.message)
+try
+    math.next_pow2(1.0)
+catch e
+    print(e.message)

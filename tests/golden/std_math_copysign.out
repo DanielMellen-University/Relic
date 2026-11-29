@@ -1,0 +1,6 @@
+-3
+3
+-3
+3
+0
+math.copysign(): argument must be a number, got string

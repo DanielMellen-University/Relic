@@ -1,0 +1,12 @@
+# std/math.is_negative: true when x is less than 0.
+use std/math
+
+print(math.is_negative(-1))
+print(math.is_negative(-0.1))
+print(math.is_negative(0))
+print(math.is_negative(1))
+print(math.is_negative(math.sqrt(-1)))
+try
+    math.is_negative("x")
+catch e
+    print(e.message)

@@ -1,0 +1,12 @@
+# std/math.in_range: true when x is at least lo and at most hi, inclusive.
+use std/math
+
+print(math.in_range(5, 1, 10))
+print(math.in_range(1, 1, 10))
+print(math.in_range(10, 1, 10))
+print(math.in_range(0, 1, 10))
+print(math.in_range(11, 1, 10))
+try
+    math.in_range("x", 0, 1)
+catch e
+    print(e.message)

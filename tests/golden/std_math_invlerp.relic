@@ -1,0 +1,15 @@
+# std/math.invlerp: how far x is from a to b, as a fraction.
+use std/math
+
+print(math.invlerp(0, 10, 0))
+print(math.invlerp(0, 10, 10))
+print(math.invlerp(0, 10, 5))
+print(math.invlerp(2, 6, 4))
+try
+    math.invlerp(3, 3, 3)
+catch e
+    print(e.message)
+try
+    math.invlerp("x", 1, 0)
+catch e
+    print(e.message)

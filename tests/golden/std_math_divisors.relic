@@ -1,0 +1,15 @@
+# std/math.divisors: the positive divisors of n, in order, including 1 and n.
+use std/math
+
+print(math.divisors(1))
+print(math.divisors(6))
+print(math.divisors(9))
+print(math.divisors(13))
+try
+    math.divisors(0)
+catch e
+    print(e.message)
+try
+    math.divisors(6.0)
+catch e
+    print(e.message)

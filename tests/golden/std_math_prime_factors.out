@@ -1,0 +1,7 @@
+[]
+[2]
+[2, 2, 3]
+[13]
+[2, 2, 2, 3, 3, 5]
+math.prime_factors(): argument must be 1 or more, got 0
+math.prime_factors(): argument must be an int, got float
