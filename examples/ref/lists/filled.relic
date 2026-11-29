@@ -1,0 +1,3 @@
+# lists.filled is n copies of the same item.
+use std/lists
+print(lists.filled(3, "a"))

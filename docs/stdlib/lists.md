@@ -289,3 +289,13 @@ Program: [removed_at.relic](../../examples/ref/lists/removed_at.relic).
 `prepend([2, 3], 1)` → `[1, 2, 3]`
 
 Program: [prepend.relic](../../examples/ref/lists/prepend.relic).
+
+### filled
+
+`filled(n, x)` is a list of `n` copies of `x`. `n` must be a whole number, 0 or more.
+
+`filled(3, "a")` → `["a", "a", "a"]`
+
+`filled(0, 1)` → `[]`
+
+Program: [filled.relic](../../examples/ref/lists/filled.relic).
