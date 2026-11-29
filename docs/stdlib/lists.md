@@ -387,3 +387,13 @@ Program: [stride.relic](../../examples/ref/lists/stride.relic).
 `pluck([{name: "Ann", n: 1}, {name: "Bo"}], "n")` → `[1, none]`
 
 Program: [pluck.relic](../../examples/ref/lists/pluck.relic).
+
+### mode
+
+`mode(xs)` is the item that appears most often. When two items have the same count, the one that appears first wins. An empty list is an error.
+
+`mode([1, 2, 2, 3, 3, 3, 2])` → `3`
+
+`mode([1, 2, 1, 2])` → `1`
+
+Program: [mode.relic](../../examples/ref/lists/mode.relic).

@@ -1097,3 +1097,33 @@ fun pluck(xs, key)
             append(out, none)
         i = i + 1
     return out
+
+# The item that appears most often. When two items have the same count,
+# the one that appears first in xs wins. Counts use ==, so 1 and "1" stay
+# distinct. An empty list is an error.
+fun mode(xs)
+    _empty("mode", xs)
+    let items = _items(xs)
+    let seen = []
+    let counts = []
+    for x in items
+        let i = 0
+        let found = false
+        for y in seen
+            if y == x
+                counts[i] = counts[i] + 1
+                found = true
+                break
+            i = i + 1
+        if not found
+            append(seen, x)
+            append(counts, 1)
+    let best = items[0]
+    let best_n = 0
+    let i = 0
+    while i < len(seen)
+        if counts[i] > best_n
+            best = seen[i]
+            best_n = counts[i]
+        i = i + 1
+    return best
