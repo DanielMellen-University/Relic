@@ -407,3 +407,13 @@ Program: [mode.relic](../../examples/ref/lists/mode.relic).
 `variance([4])` → `0.0`
 
 Program: [variance.relic](../../examples/ref/lists/variance.relic).
+
+### stdev
+
+`stdev(xs)` is the population standard deviation: the square root of `variance(xs)`. An empty list is an error.
+
+`stdev([1, 1, 1])` → `0.0`
+
+`stdev([0, 2])` → `1.0`
+
+Program: [stdev.relic](../../examples/ref/lists/stdev.relic).

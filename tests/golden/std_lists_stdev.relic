@@ -1,0 +1,18 @@
+# std/lists.stdev: the population standard deviation of the numbers.
+use std/lists
+
+print(lists.stdev([1, 1, 1]))
+print(lists.stdev([4]))
+print(lists.stdev([0, 2]))
+try
+    lists.stdev([])
+catch e
+    print(e.message)
+try
+    lists.stdev([1, "a"])
+catch e
+    print(e.message)
+try
+    lists.stdev(0)
+catch e
+    print(e.message)

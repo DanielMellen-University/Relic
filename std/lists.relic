@@ -1150,3 +1150,16 @@ fun variance(xs)
         let d = x - mean
         acc = acc + d * d
     return acc / n
+
+# The population standard deviation: the square root of variance(). An
+# empty list is an error, and a non-number is reported the same way.
+fun stdev(xs)
+    _empty("stdev", xs)
+    # Check items here so the error names stdev, not variance.
+    let i = 0
+    for x in xs
+        let t = type(x)
+        if t != "int" and t != "float"
+            fail("lists.stdev(): item " + str(i) + " must be a number, got " + t)
+        i = i + 1
+    return host_sqrt(variance(xs))
