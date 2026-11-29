@@ -414,6 +414,7 @@ const Pair kNames[] = {
         {"padEnd", "padEnd is strings.pad_right, from std/strings"},
         {"findIndex", "findIndex is lists.find_index, from std/lists"},
         {"lastIndexOf", "lastIndexOf is strings.find_last, from std/strings"},
+        {"charAt", "a character is slice(text, i, i + 1)"},
     {nullptr, nullptr},
 };
 

@@ -488,6 +488,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "padEnd") == 0) return "padEnd is strings.pad_right, from std/strings";
     if (strcmp(name, "findIndex") == 0) return "findIndex is lists.find_index, from std/lists";
     if (strcmp(name, "lastIndexOf") == 0) return "lastIndexOf is strings.find_last, from std/strings";
+    if (strcmp(name, "charAt") == 0) return "a character is slice(text, i, i + 1)";
     return NULL;
 }
 

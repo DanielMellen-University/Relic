@@ -404,6 +404,8 @@ fun name_note(name)
         return "findIndex is lists.find_index, from std/lists"
     if name == "lastIndexOf"
         return "lastIndexOf is strings.find_last, from std/strings"
+    if name == "charAt"
+        return "a character is slice(text, i, i + 1)"
     return ""
 
 fun edit_distance(a, b)
