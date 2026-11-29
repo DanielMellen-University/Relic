@@ -1,0 +1,6 @@
+[4, 2, 3, 1]
+[1, 2, 3, 4]
+[1, 2]
+["a", "c", "b", "d"]
+lists.swap_at(): index must be a whole number from 0 to 1, got 2
+lists.swap_at(): xs must be a list, got int

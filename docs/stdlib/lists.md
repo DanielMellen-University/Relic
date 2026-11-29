@@ -257,3 +257,11 @@ Program: [is_sorted.relic](../../examples/ref/lists/is_sorted.relic).
 `sort_desc([3, 1, 2, 1])` → `[3, 2, 1, 1]`
 
 Program: [sort_desc.relic](../../examples/ref/lists/sort_desc.relic).
+
+### swap_at
+
+`swap_at(xs, i, j)` is a new list with the items at `i` and `j` swapped. The original list is left as it is. Indexes use the same rule as `nth`.
+
+`swap_at([1, 2, 3, 4], 0, 3)` → `[4, 2, 3, 1]`
+
+Program: [swap_at.relic](../../examples/ref/lists/swap_at.relic).

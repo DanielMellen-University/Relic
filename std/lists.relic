@@ -878,3 +878,21 @@ fun is_sorted(xs)
 fun sort_desc(xs)
     _seq("sort_desc", xs)
     return reverse(sort(xs))
+
+# A new list with the items at i and j swapped. The original is not changed.
+fun swap_at(xs, i, j)
+    _seq("swap_at", xs)
+    _index("swap_at", xs, i)
+    _index("swap_at", xs, j)
+    let ys = _items(xs)
+    let out = []
+    let n = 0
+    for y in ys
+        if n == i
+            append(out, ys[j])
+        else if n == j
+            append(out, ys[i])
+        else
+            append(out, y)
+        n = n + 1
+    return out

@@ -1,0 +1,3 @@
+# lists.swap_at returns a new list with two indexes swapped.
+use std/lists
+print(lists.swap_at([1, 2, 3, 4], 0, 3))
