@@ -131,5 +131,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 | `goldbach.relic` | Goldbach pairs up to 100 |
 | `cocktail_sort.relic` | cocktail shaker sort, bubbling both ways |
 
+| `gnome_sort.relic` | gnome sort, walking back after a swap |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
