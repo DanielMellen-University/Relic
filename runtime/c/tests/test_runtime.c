@@ -816,6 +816,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "lcm", 0, NULL, NULL), "'lcm' is not defined (lcm is math.lcm, from std/math)");
     ERR(rl_fail_undefined(&cx, "lerp", 0, NULL, NULL), "'lerp' is not defined (lerp is math.lerp, from std/math)");
     ERR(rl_fail_undefined(&cx, "hypot", 0, NULL, NULL), "'hypot' is not defined (hypot is math.hypot, from std/math)");
+    ERR(rl_fail_undefined(&cx, "radians", 0, NULL, NULL), "'radians' is not defined (radians is math.radians, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
