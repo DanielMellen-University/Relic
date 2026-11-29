@@ -1271,3 +1271,29 @@ fun ends_with(xs, suffix)
             return false
         i = i + 1
     return true
+
+# The first 0-based index of the run sub inside xs, or -1. An empty sub
+# is at 0, the same rule as strings.find with an empty needle.
+fun index_of_sub(xs, sub)
+    _seq_named("index_of_sub", "xs", xs)
+    _seq_named("index_of_sub", "sub", sub)
+    let items = _items(xs)
+    let run = _items(sub)
+    if len(run) == 0
+        return 0
+    if len(run) > len(items)
+        return -1
+    let i = 0
+    let last = len(items) - len(run)
+    while i <= last
+        let ok = true
+        let j = 0
+        while j < len(run)
+            if items[i + j] != run[j]
+                ok = false
+                break
+            j = j + 1
+        if ok
+            return i
+        i = i + 1
+    return -1

@@ -479,3 +479,13 @@ Program: [starts_with.relic](../../examples/ref/lists/starts_with.relic).
 `ends_with([1, 2], [1, 2, 3])` → `false`
 
 Program: [ends_with.relic](../../examples/ref/lists/ends_with.relic).
+
+### index_of_sub
+
+`index_of_sub(xs, sub)` is the first 0-based index of the run `sub` inside `xs`, or `-1` when it is not there. An empty run is at `0`, the same rule as `strings.find` with an empty needle.
+
+`index_of_sub([1, 2, 3, 2, 3, 4], [2, 3])` → `1`
+
+`index_of_sub([1, 2, 3], [3, 4])` → `-1`
+
+Program: [index_of_sub.relic](../../examples/ref/lists/index_of_sub.relic).
