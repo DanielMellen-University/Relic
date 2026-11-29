@@ -1,0 +1,6 @@
+[1]
+[1, 2, 3, 6]
+[1, 3, 9]
+[1, 13]
+math.divisors(): argument must be 1 or more, got 0
+math.divisors(): argument must be an int, got float

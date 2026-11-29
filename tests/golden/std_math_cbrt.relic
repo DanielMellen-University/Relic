@@ -1,0 +1,11 @@
+# std/math.cbrt: the real cube root, including for negative numbers.
+use std/math
+
+print(math.cbrt(0))
+print(math.approx(math.cbrt(8), 2, 0.000000000001))
+print(math.approx(math.cbrt(-8), -2, 0.000000000001))
+print(math.approx(math.cbrt(1), 1, 0.000000000001))
+try
+    math.cbrt("x")
+catch e
+    print(e.message)

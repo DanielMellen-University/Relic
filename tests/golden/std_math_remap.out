@@ -1,0 +1,5 @@
+50.0
+100.0
+200.0
+math.remap(): a and b must not be equal
+math.remap(): argument must be a number, got string

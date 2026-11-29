@@ -1,0 +1,16 @@
+# std/math.prime_factors: the prime factors of n, in rising order, with repeats.
+use std/math
+
+print(math.prime_factors(1))
+print(math.prime_factors(2))
+print(math.prime_factors(12))
+print(math.prime_factors(13))
+print(math.prime_factors(360))
+try
+    math.prime_factors(0)
+catch e
+    print(e.message)
+try
+    math.prime_factors(12.0)
+catch e
+    print(e.message)

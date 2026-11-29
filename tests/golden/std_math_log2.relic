@@ -1,0 +1,10 @@
+# std/math.log2: the logarithm base 2.
+use std/math
+
+print(math.log2(1))
+print(math.log2(8))
+print(math.log2(0.5))
+try
+    math.log2("x")
+catch e
+    print(e.message)

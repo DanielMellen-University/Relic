@@ -1,0 +1,13 @@
+# std/math.is_square: true when n is 0, 1, 4, 9, and so on.
+use std/math
+
+print(math.is_square(0))
+print(math.is_square(1))
+print(math.is_square(4))
+print(math.is_square(8))
+print(math.is_square(9))
+print(math.is_square(-4))
+try
+    math.is_square(4.0)
+catch e
+    print(e.message)

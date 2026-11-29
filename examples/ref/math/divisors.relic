@@ -1,0 +1,3 @@
+# math.divisors is the positive divisors of n, in order, including 1 and n.
+use std/math
+print(math.divisors(6))

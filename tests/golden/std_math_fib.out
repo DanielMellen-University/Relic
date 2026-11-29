@@ -1,0 +1,8 @@
+0
+1
+1
+55
+7540113804746346429
+math.fib(): argument must be 0 or more, got -1
+math.fib(): the result is out of the int range
+math.fib(): argument must be an int, got float

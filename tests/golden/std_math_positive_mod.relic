@@ -1,0 +1,19 @@
+# std/math.positive_mod: a rem b, always in 0 .. b, even when a is negative.
+use std/math
+
+print(math.positive_mod(7, 3))
+print(math.positive_mod(-7, 3))
+print(math.positive_mod(0, 5))
+print(math.positive_mod(3, 3))
+try
+    math.positive_mod(1, 0)
+catch e
+    print(e.message)
+try
+    math.positive_mod(1, -3)
+catch e
+    print(e.message)
+try
+    math.positive_mod("x", 3)
+catch e
+    print(e.message)

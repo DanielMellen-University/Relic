@@ -235,3 +235,261 @@ Rounding, roots, angles and whole-number helpers. `use std/math`.
 `fract(-1.25)` → `0.75`
 
 `fract(4)` → `0.0`
+
+### tan
+
+`tan(x)` is the tangent of an angle in radians, `sin(x) / cos(x)`.
+
+`tan(0)` → `0.0`
+
+Program: [tan.relic](../../examples/ref/math/tan.relic).
+
+### log2
+
+`log2(x)` is the logarithm base 2. Outside the domain it is nan or -inf, as `log` is, not an error.
+
+`log2(1)` → `0.0`
+
+`log2(8)` → `3.0`
+
+`log2(0.5)` → `-1.0`
+
+Program: [log2.relic](../../examples/ref/math/log2.relic).
+
+### cbrt
+
+`cbrt(x)` is the real cube root. A negative number gives a negative result.
+
+`cbrt(0)` → `0.0`
+
+`cbrt(8)` is 2, and `cbrt(-8)` is -2, to within a tiny rounding error of `host_pow`.
+
+Program: [cbrt.relic](../../examples/ref/math/cbrt.relic).
+
+### clamp01
+
+`clamp01(x)` is `x` limited to the range 0 to 1, as floats.
+
+`clamp01(-2)` → `0.0`
+
+`clamp01(0.3)` → `0.3`
+
+`clamp01(2)` → `1.0`
+
+Program: [clamp01.relic](../../examples/ref/math/clamp01.relic).
+
+### invlerp
+
+`invlerp(a, b, x)` is how far `x` is from `a` to `b`, as a fraction: 0 when `x` is `a`, and 1 when `x` is `b`. `a` and `b` must not be equal.
+
+`invlerp(0, 10, 5)` → `0.5`
+
+`invlerp(0, 10, 0)` → `0.0`
+
+Program: [invlerp.relic](../../examples/ref/math/invlerp.relic).
+
+### remap
+
+`remap(x, a, b, c, d)` maps `x` from the range `a` to `b` into the range `c` to `d`. `a` and `b` must not be equal. Values outside `a` to `b` go past `c` to `d`, as `lerp` does.
+
+`remap(5, 0, 10, 0, 100)` → `50.0`
+
+Program: [remap.relic](../../examples/ref/math/remap.relic).
+
+### smoothstep
+
+`smoothstep(edge0, edge1, x)` is 0 when `x` is at or below `edge0`, 1 when `x` is at or past `edge1`, and a smooth cubic in between. The two edges must not be equal.
+
+`smoothstep(0, 1, 0)` → `0.0`
+
+`smoothstep(0, 1, 1)` → `1.0`
+
+`smoothstep(0, 1, 0.5)` → `0.5`
+
+Program: [smoothstep.relic](../../examples/ref/math/smoothstep.relic).
+
+### is_power_of_two
+
+`is_power_of_two(n)` is true for a positive int that is a power of two: 1, 2, 4, 8, and so on. 0 and negatives are false.
+
+`is_power_of_two(8)` → `true`
+
+`is_power_of_two(3)` → `false`
+
+`is_power_of_two(0)` → `false`
+
+Program: [is_power_of_two.relic](../../examples/ref/math/is_power_of_two.relic).
+
+### next_pow2
+
+`next_pow2(n)` is the smallest power of two that is `n` or more. `n` must be an int, 1 or more.
+
+`next_pow2(3)` → `4`
+
+`next_pow2(8)` → `8`
+
+Program: [next_pow2.relic](../../examples/ref/math/next_pow2.relic).
+
+### fib
+
+`fib(n)` is the nth Fibonacci number: `fib(0)` is 0, `fib(1)` is 1, and each after that is the sum of the two before it. `n` must be an int, 0 or more, and small enough that the result fits in an int.
+
+`fib(0)` → `0`
+
+`fib(10)` → `55`
+
+Program: [fib.relic](../../examples/ref/math/fib.relic).
+
+### triangular
+
+`triangular(n)` is the nth triangular number, `n * (n + 1) / 2`. `n` must be an int, 0 or more.
+
+`triangular(0)` → `0`
+
+`triangular(7)` → `28`
+
+Program: [triangular.relic](../../examples/ref/math/triangular.relic).
+
+### is_square
+
+`is_square(n)` is true when `n` is an int 0 or more that is the square of an int. A negative int is false.
+
+`is_square(9)` → `true`
+
+`is_square(8)` → `false`
+
+`is_square(0)` → `true`
+
+Program: [is_square.relic](../../examples/ref/math/is_square.relic).
+
+### is_positive
+
+`is_positive(x)` is true when `x` is greater than 0. `nan` is false, and so is 0.
+
+`is_positive(1)` → `true`
+
+`is_positive(0)` → `false`
+
+`is_positive(-1)` → `false`
+
+Program: [is_positive.relic](../../examples/ref/math/is_positive.relic).
+
+### is_negative
+
+`is_negative(x)` is true when `x` is less than 0. `nan` is false, and so is 0.
+
+`is_negative(-1)` → `true`
+
+`is_negative(0)` → `false`
+
+`is_negative(1)` → `false`
+
+Program: [is_negative.relic](../../examples/ref/math/is_negative.relic).
+
+### is_zero
+
+`is_zero(x)` is true when `x` is 0 or 0.0. `nan` is false.
+
+`is_zero(0)` → `true`
+
+`is_zero(1)` → `false`
+
+Program: [is_zero.relic](../../examples/ref/math/is_zero.relic).
+
+### positive_mod
+
+`positive_mod(a, b)` is the remainder of `a` divided by `b`, in the range from 0 up to but not including `b`. `b` must be greater than 0. A negative `a` still gives a non-negative result, unlike the built-in `%`.
+
+`positive_mod(7, 3)` → `1`
+
+`positive_mod(-7, 3)` → `2`
+
+`positive_mod(3, 3)` → `0`
+
+Program: [positive_mod.relic](../../examples/ref/math/positive_mod.relic).
+
+### copysign
+
+`copysign(x, y)` is the magnitude of `x` with the sign of `y`. A `y` of 0 gives a non-negative result.
+
+`copysign(3, -1)` → `-3`
+
+`copysign(-3, 1)` → `3`
+
+`copysign(3, 0)` → `3`
+
+Program: [copysign.relic](../../examples/ref/math/copysign.relic).
+
+### in_range
+
+`in_range(x, lo, hi)` is true when `x` is at least `lo` and at most `hi`, inclusive.
+
+`in_range(5, 1, 10)` → `true`
+
+`in_range(0, 1, 10)` → `false`
+
+`in_range(1, 1, 10)` → `true`
+
+Program: [in_range.relic](../../examples/ref/math/in_range.relic).
+
+### manhattan
+
+`manhattan(x1, y1, x2, y2)` is `|x2 - x1| + |y2 - y1|`.
+
+`manhattan(0, 0, 3, 4)` → `7`
+
+Program: [manhattan.relic](../../examples/ref/math/manhattan.relic).
+
+### chebyshev
+
+`chebyshev(x1, y1, x2, y2)` is the larger of `|x2 - x1|` and `|y2 - y1|`.
+
+`chebyshev(0, 0, 3, 4)` → `4`
+
+Program: [chebyshev.relic](../../examples/ref/math/chebyshev.relic).
+
+### midpoint
+
+`midpoint(a, b)` is `a` plus half the difference from `a` to `b`, as a float.
+
+`midpoint(0, 10)` → `5.0`
+
+`midpoint(2, 3)` → `2.5`
+
+Program: [midpoint.relic](../../examples/ref/math/midpoint.relic).
+
+### divisors
+
+`divisors(n)` is the positive divisors of `n`, in rising order, including 1 and `n`. `n` must be an int, 1 or more.
+
+`divisors(6)` → `[1, 2, 3, 6]`
+
+`divisors(1)` → `[1]`
+
+`divisors(9)` → `[1, 3, 9]`
+
+Program: [divisors.relic](../../examples/ref/math/divisors.relic).
+
+### prime_factors
+
+`prime_factors(n)` is the prime factors of `n`, in rising order, each as many times as it divides `n`. `n` must be an int, 1 or more. 1 gives `[]`.
+
+`prime_factors(12)` → `[2, 2, 3]`
+
+`prime_factors(13)` → `[13]`
+
+`prime_factors(1)` → `[]`
+
+Program: [prime_factors.relic](../../examples/ref/math/prime_factors.relic).
+
+### next_prime
+
+`next_prime(n)` is the least prime strictly greater than `n`. `n` must be an int.
+
+`next_prime(8)` → `11`
+
+`next_prime(2)` → `3`
+
+`next_prime(1)` → `2`
+
+Program: [next_prime.relic](../../examples/ref/math/next_prime.relic).
