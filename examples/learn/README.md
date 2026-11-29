@@ -151,5 +151,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `prim.relic` | Prim's minimum spanning tree, grown from vertex 0 |
 
+| `kosaraju.relic` | Kosaraju's strongly connected components of a directed graph |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
