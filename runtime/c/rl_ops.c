@@ -451,6 +451,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "encode") == 0) return "encode is json.encode, from std/json";
     if (strcmp(name, "decode") == 0) return "decode is json.decode, from std/json";
     if (strcmp(name, "now") == 0) return "now is time.now, from std/time";
+    if (strcmp(name, "clock") == 0) return "clock is time.clock, from std/time";
     return NULL;
 }
 

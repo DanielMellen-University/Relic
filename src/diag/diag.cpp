@@ -377,6 +377,7 @@ const Pair kNames[] = {
         {"encode", "encode is json.encode, from std/json"},
         {"decode", "decode is json.decode, from std/json"},
         {"now", "now is time.now, from std/time"},
+        {"clock", "clock is time.clock, from std/time"},
     {nullptr, nullptr},
 };
 

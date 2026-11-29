@@ -330,6 +330,8 @@ fun name_note(name)
         return "decode is json.decode, from std/json"
     if name == "now"
         return "now is time.now, from std/time"
+    if name == "clock"
+        return "clock is time.clock, from std/time"
     return ""
 
 fun edit_distance(a, b)
