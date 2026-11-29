@@ -1,0 +1,3 @@
+name_findIndex.relic:1:7: error: 'findIndex' is not defined (findIndex is lists.find_index, from std/lists)
+    print(findIndex([1, 2], 2))
+          ^

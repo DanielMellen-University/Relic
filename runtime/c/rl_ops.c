@@ -486,6 +486,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "today") == 0) return "clocks and dates are in std/time; add 'use std/time' first";
     if (strcmp(name, "environ") == 0) return "environment variables are os.env, from std/os";
     if (strcmp(name, "padEnd") == 0) return "padEnd is strings.pad_right, from std/strings";
+    if (strcmp(name, "findIndex") == 0) return "findIndex is lists.find_index, from std/lists";
     return NULL;
 }
 

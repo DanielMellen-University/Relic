@@ -412,6 +412,7 @@ const Pair kNames[] = {
         {"today", "clocks and dates are in std/time; add 'use std/time' first"},
         {"environ", "environment variables are os.env, from std/os"},
         {"padEnd", "padEnd is strings.pad_right, from std/strings"},
+        {"findIndex", "findIndex is lists.find_index, from std/lists"},
     {nullptr, nullptr},
 };
 

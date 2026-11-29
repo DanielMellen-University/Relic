@@ -400,6 +400,8 @@ fun name_note(name)
         return "environment variables are os.env, from std/os"
     if name == "padEnd"
         return "padEnd is strings.pad_right, from std/strings"
+    if name == "findIndex"
+        return "findIndex is lists.find_index, from std/lists"
     return ""
 
 fun edit_distance(a, b)
