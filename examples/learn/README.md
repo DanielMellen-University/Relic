@@ -157,5 +157,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `combinations.relic` | every k-element subset of a list, in lexicographic order |
 
+| `binomial.relic` | binomial coefficients from Pascal's triangle |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
