@@ -1,0 +1,3 @@
+method_string_zfill.relic:2:2: error: cannot read a field of a string (write strings.zfill(s, 3))
+    s.zfill(3)
+     ^

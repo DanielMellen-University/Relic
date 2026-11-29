@@ -867,6 +867,43 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "trim", "s", &out),
             "cannot read a field of a string (write strings.trim(s))");
         ERR(rl_method(&cx, row, "keys", "m", &out), "map has no key 'keys' (write keys(m))");
+        ERR(rl_method(&cx, list, "median", "xs", &out), "cannot read a field of a list (write lists.median(xs))");
+        ERR(rl_method(&cx, list, "scan", "xs, add, 0", &out), "cannot read a field of a list (write lists.scan(xs, add, 0))");
+        ERR(rl_method(&cx, list, "union", "xs, [2, 3]", &out), "cannot read a field of a list (write lists.union(xs, [2, 3]))");
+        ERR(rl_method(&cx, list, "intersect", "xs, [2, 3]", &out), "cannot read a field of a list (write lists.intersect(xs, [2, 3]))");
+        ERR(rl_method(&cx, list, "difference", "xs, [2]", &out), "cannot read a field of a list (write lists.difference(xs, [2]))");
+        ERR(rl_method(&cx, list, "take_while", "xs, pos", &out), "cannot read a field of a list (write lists.take_while(xs, pos))");
+        ERR(rl_method(&cx, list, "drop_while", "xs, pos", &out), "cannot read a field of a list (write lists.drop_while(xs, pos))");
+        ERR(rl_method(&cx, list, "unique_by", "xs, ident", &out), "cannot read a field of a list (write lists.unique_by(xs, ident))");
+        ERR(rl_method(&cx, list, "bisect", "xs, 2", &out), "cannot read a field of a list (write lists.bisect(xs, 2))");
+        ERR(rl_method(&cx, list, "insert_sorted", "xs, 2", &out), "cannot read a field of a list (write lists.insert_sorted(xs, 2))");
+        ERR(rl_method(&cx, list, "enumerate", "xs", &out), "cannot read a field of a list (write lists.enumerate(xs))");
+        ERR(rl_method(&cx, list, "concat", "xs", &out), "cannot read a field of a list (write lists.concat(xs))");
+        ERR(rl_method(&cx, list, "intersperse", "xs, 0", &out), "cannot read a field of a list (write lists.intersperse(xs, 0))");
+        ERR(rl_method(&cx, list, "compact", "xs", &out), "cannot read a field of a list (write lists.compact(xs))");
+        ERR(rl_method(&cx, list, "reject", "xs, pos", &out), "cannot read a field of a list (write lists.reject(xs, pos))");
+        ERR(rl_method(&cx, list, "find_last", "xs, pos", &out), "cannot read a field of a list (write lists.find_last(xs, pos))");
+        ERR(rl_method(&cx, list, "count_if", "xs, pos", &out), "cannot read a field of a list (write lists.count_if(xs, pos))");
+        ERR(rl_method(&cx, list, "without", "xs, 1", &out), "cannot read a field of a list (write lists.without(xs, 1))");
+        ERR(rl_method(&cx, list, "dedupe", "xs", &out), "cannot read a field of a list (write lists.dedupe(xs))");
+        ERR(rl_method(&cx, list, "split_at", "xs, 1", &out), "cannot read a field of a list (write lists.split_at(xs, 1))");
+        ERR(rl_method(&cx, list, "take_last", "xs, 2", &out), "cannot read a field of a list (write lists.take_last(xs, 2))");
+        ERR(rl_method(&cx, list, "drop_last", "xs, 1", &out), "cannot read a field of a list (write lists.drop_last(xs, 1))");
+        ERR(rl_method(&cx, list, "flat_map", "xs, box", &out), "cannot read a field of a list (write lists.flat_map(xs, box))");
+        ERR(rl_method(&cx, text, "title", "s", &out), "cannot read a field of a string (write strings.title(s))");
+        ERR(rl_method(&cx, text, "zfill", "s, 3", &out), "cannot read a field of a string (write strings.zfill(s, 3))");
+        ERR(rl_method(&cx, text, "is_blank", "s", &out), "cannot read a field of a string (write strings.is_blank(s))");
+        ERR(rl_method(&cx, text, "swapcase", "s", &out), "cannot read a field of a string (write strings.swapcase(s))");
+        ERR(rl_method(&cx, text, "is_alnum", "s", &out), "cannot read a field of a string (write strings.is_alnum(s))");
+        ERR(rl_method(&cx, text, "trim_chars", "s, \"*\"", &out), "cannot read a field of a string (write strings.trim_chars(s, \"*\"))");
+        ERR(rl_method(&cx, text, "indent", "s, \"  \"", &out), "cannot read a field of a string (write strings.indent(s, \"  \"))");
+        ERR(rl_method(&cx, text, "dedent", "s", &out), "cannot read a field of a string (write strings.dedent(s))");
+        ERR(rl_method(&cx, text, "wrap", "s, 4", &out), "cannot read a field of a string (write strings.wrap(s, 4))");
+        ERR(rl_method(&cx, text, "rot13", "s", &out), "cannot read a field of a string (write strings.rot13(s))");
+        ERR(rl_method(&cx, text, "is_ascii", "s", &out), "cannot read a field of a string (write strings.is_ascii(s))");
+        ERR(rl_method(&cx, text, "quote", "s", &out), "cannot read a field of a string (write strings.quote(s))");
+        ERR(rl_method(&cx, row, "with", "row, \"b\", 2", &out), "map has no key 'with' (write maps.with(row, \"b\", 2))");
+        ERR(rl_method(&cx, row, "without", "row, \"a\"", &out), "map has no key 'without' (write maps.without(row, \"a\"))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
