@@ -1,0 +1,5 @@
+1
+0
+2
+lists.argmin(): the list is empty
+lists.argmin(): xs must be a list, got int

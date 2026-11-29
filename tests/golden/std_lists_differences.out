@@ -1,0 +1,6 @@
+[3, 2, 7]
+[]
+[]
+[-3]
+lists.differences(): item 1 must be a number, got string
+lists.differences(): xs must be a list, got int

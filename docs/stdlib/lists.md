@@ -189,3 +189,331 @@ Programs: [sum.relic](../../examples/ref/lists/sum.relic), [mean.relic](../../ex
 ### flat_map
 
 `flat_map(xs, f)` calls `f(x)` for each item and joins the lists it returns. `f` must give a list.
+
+### first
+
+`first(xs)` is the first item. An empty list is an error. A string gives its first character, and a map its first key.
+
+`first([10, 20, 30])` → `10`
+
+`first("ab")` → `"a"`
+
+Program: [first.relic](../../examples/ref/lists/first.relic).
+
+### second
+
+`second(xs)` is the second item. A list with fewer than two items is an error. A string gives its second character, and a map its second key.
+
+`second([10, 20, 30])` → `20`
+
+`second("ab")` → `"b"`
+
+Program: [second.relic](../../examples/ref/lists/second.relic).
+
+### nth
+
+`nth(xs, i)` is the item at 0-based index `i`. An index outside `0` to `len(xs) - 1` is an error. A string gives a character, and a map a key.
+
+`nth([10, 20, 30], 2)` → `30`
+
+`nth("ab", 1)` → `"b"`
+
+Program: [nth.relic](../../examples/ref/lists/nth.relic).
+
+### get
+
+`get(xs, i, fallback)` is the item at 0-based index `i`, or `fallback` when `i` is not a whole number in range. A value that is not a list, string or map is still an error.
+
+`get([10, 20, 30], 1, -1)` → `20`
+
+`get([10, 20, 30], 9, -1)` → `-1`
+
+Program: [get.relic](../../examples/ref/lists/get.relic).
+
+### is_empty
+
+`is_empty(xs)` is true when there are no items. A string and a map use the same rule as the other helpers.
+
+`is_empty([])` → `true`
+
+`is_empty([1])` → `false`
+
+Program: [is_empty.relic](../../examples/ref/lists/is_empty.relic).
+
+### is_sorted
+
+`is_sorted(xs)` is true when each item is less than or equal to the one after it, in the same order as `sort()`. An empty or single-item list is sorted.
+
+`is_sorted([1, 2, 2, 3])` → `true`
+
+`is_sorted([1, 3, 2])` → `false`
+
+Program: [is_sorted.relic](../../examples/ref/lists/is_sorted.relic).
+
+### sort_desc
+
+`sort_desc(xs)` is a new list with the items in the reverse of `sort()` order.
+
+`sort_desc([3, 1, 2, 1])` → `[3, 2, 1, 1]`
+
+Program: [sort_desc.relic](../../examples/ref/lists/sort_desc.relic).
+
+### swap_at
+
+`swap_at(xs, i, j)` is a new list with the items at `i` and `j` swapped. The original list is left as it is. Indexes use the same rule as `nth`.
+
+`swap_at([1, 2, 3, 4], 0, 3)` → `[4, 2, 3, 1]`
+
+Program: [swap_at.relic](../../examples/ref/lists/swap_at.relic).
+
+### replace_at
+
+`replace_at(xs, i, value)` is a new list with the item at `i` set to `value`. The original list is left as it is.
+
+`replace_at([1, 2, 3], 1, 9)` → `[1, 9, 3]`
+
+Program: [replace_at.relic](../../examples/ref/lists/replace_at.relic).
+
+### removed_at
+
+`removed_at(xs, i)` is a new list with the item at `i` left out. The original list is left as it is.
+
+`removed_at([1, 2, 3, 4], 1)` → `[1, 3, 4]`
+
+Program: [removed_at.relic](../../examples/ref/lists/removed_at.relic).
+
+### prepend
+
+`prepend(xs, x)` is a new list with `x` in front of the items of `xs`. The original list is left as it is.
+
+`prepend([2, 3], 1)` → `[1, 2, 3]`
+
+Program: [prepend.relic](../../examples/ref/lists/prepend.relic).
+
+### filled
+
+`filled(n, x)` is a list of `n` copies of `x`. `n` must be a whole number, 0 or more.
+
+`filled(3, "a")` → `["a", "a", "a"]`
+
+`filled(0, 1)` → `[]`
+
+Program: [filled.relic](../../examples/ref/lists/filled.relic).
+
+### repeat
+
+`repeat(xs, n)` is a new list with the items of `xs` written end to end, `n` times. `n` must be a whole number, 0 or more.
+
+`repeat([1, 2], 3)` → `[1, 2, 1, 2, 1, 2]`
+
+`repeat([1], 0)` → `[]`
+
+Program: [repeat.relic](../../examples/ref/lists/repeat.relic).
+
+### indexes
+
+`indexes(xs)` is the 0-based indexes, in order.
+
+`indexes([10, 20, 30])` → `[0, 1, 2]`
+
+`indexes([])` → `[]`
+
+Program: [indexes.relic](../../examples/ref/lists/indexes.relic).
+
+### find_indices
+
+`find_indices(xs, test)` is the 0-based indexes of the items `test(x)` is true for, in order.
+
+With `odd` a function that is true for odd numbers, `find_indices` on `[1, 2, 3, 4, 5]` gives `[0, 2, 4]`.
+
+Program: [find_indices.relic](../../examples/ref/lists/find_indices.relic).
+
+### none_match
+
+`none_match(xs, test)` is true when `test(x)` is false for every item. An empty list is true, the same vacuous rule as `all()`.
+
+With `odd` a function that is true for odd numbers, `none_match` on `[2, 4, 6]` is true, and on `[2, 3]` is false.
+
+Program: [none_match.relic](../../examples/ref/lists/none_match.relic).
+
+### zip_with
+
+`zip_with(a, b, f)` is `f(x, y)` for each pair of items, as many as the shorter of `a` and `b` has, the same length rule as `zip()`.
+
+With `add` a function that returns the sum of its two arguments, `zip_with` on `[1, 2, 3]` and `[10, 20]` gives `[11, 22]`.
+
+Program: [zip_with.relic](../../examples/ref/lists/zip_with.relic).
+
+### unzip
+
+`unzip` splits a list of pairs into two lists: the first items and the second items. Each item must be a list of length 2. An empty list gives two empty lists.
+
+`unzip([[1, 10], [2, 20], [3, 30]])` → `[[1, 2, 3], [10, 20, 30]]`
+
+`unzip([])` → `[[], []]`
+
+Program: [unzip.relic](../../examples/ref/lists/unzip.relic).
+
+### transpose
+
+`transpose(rows)` turns rows into columns. Every item must be a list, and all of them the same length. An empty list gives `[]`.
+
+`transpose([[1, 2, 3], [4, 5, 6]])` → `[[1, 4], [2, 5], [3, 6]]`
+
+Program: [transpose.relic](../../examples/ref/lists/transpose.relic).
+
+### interleave
+
+`interleave(a, b)` is one list taking items turn and turn about from `a` and `b`, then any leftover items from the longer list, in order.
+
+`interleave([1, 2, 3], [10, 20])` → `[1, 10, 2, 20, 3]`
+
+Program: [interleave.relic](../../examples/ref/lists/interleave.relic).
+
+### stride
+
+`stride(xs, step, start = 0)` is every `step`-th item, from `start`. `step` must be a whole number, 1 or more, and `start` a whole number, 0 or more.
+
+`stride([0, 1, 2, 3, 4, 5], 2)` → `[0, 2, 4]`
+
+`stride([0, 1, 2, 3, 4, 5], 2, 1)` → `[1, 3, 5]`
+
+Program: [stride.relic](../../examples/ref/lists/stride.relic).
+
+### pluck
+
+`pluck(xs, key)` is the value of `key` from each map, in order. An item that is not a map is an error. A missing key is `none`.
+
+`pluck([{name: "Ann", n: 1}, {name: "Bo"}], "n")` → `[1, none]`
+
+Program: [pluck.relic](../../examples/ref/lists/pluck.relic).
+
+### mode
+
+`mode(xs)` is the item that appears most often. When two items have the same count, the one that appears first wins. An empty list is an error.
+
+`mode([1, 2, 2, 3, 3, 3, 2])` → `2`
+
+`mode([1, 2, 1, 2])` → `1`
+
+Program: [mode.relic](../../examples/ref/lists/mode.relic).
+
+### variance
+
+`variance(xs)` is the population variance of the numbers: the mean of `(x - mean)^2`. An empty list is an error. An item that is not a number is an error, as with `sum`.
+
+`variance([1, 1, 1])` → `0.0`
+
+`variance([4])` → `0.0`
+
+Program: [variance.relic](../../examples/ref/lists/variance.relic).
+
+### stdev
+
+`stdev(xs)` is the population standard deviation: the square root of `variance(xs)`. An empty list is an error.
+
+`stdev([1, 1, 1])` → `0.0`
+
+`stdev([0, 2])` → `1.0`
+
+Program: [stdev.relic](../../examples/ref/lists/stdev.relic).
+
+### differences
+
+`differences(xs)` is each item minus the one before it, in order. A list of 0 or 1 items gives `[]`. Items must be numbers.
+
+`differences([1, 4, 6, 13])` → `[3, 2, 7]`
+
+`differences([5])` → `[]`
+
+Program: [differences.relic](../../examples/ref/lists/differences.relic).
+
+### running_max
+
+`running_max(xs)` is, at each position, the greatest item from the start through that item. An empty list gives `[]`.
+
+`running_max([3, 1, 4, 1, 5, 9, 2])` → `[3, 3, 4, 4, 5, 9, 9]`
+
+Program: [running_max.relic](../../examples/ref/lists/running_max.relic).
+
+### running_min
+
+`running_min(xs)` is, at each position, the least item from the start through that item. An empty list gives `[]`.
+
+`running_min([3, 1, 4, 1, 5, 9, 2])` → `[3, 1, 1, 1, 1, 1, 1]`
+
+Program: [running_min.relic](../../examples/ref/lists/running_min.relic).
+
+### argmin
+
+`argmin(xs)` is the 0-based index of the first least item, using the same order as `min()`. An empty list is an error.
+
+`argmin([3, 1, 4, 1, 5])` → `1`
+
+Program: [argmin.relic](../../examples/ref/lists/argmin.relic).
+
+### argmax
+
+`argmax(xs)` is the 0-based index of the first greatest item, using the same order as `max()`. An empty list is an error.
+
+`argmax([3, 1, 4, 1, 5])` → `4`
+
+Program: [argmax.relic](../../examples/ref/lists/argmax.relic).
+
+### starts_with
+
+`starts_with(xs, prefix)` is true when the items of `xs` begin with the items of `prefix`. A prefix longer than `xs` is false. An empty prefix is true.
+
+`starts_with([1, 2, 3, 4], [1, 2])` → `true`
+
+`starts_with([1, 2], [1, 2, 3])` → `false`
+
+Program: [starts_with.relic](../../examples/ref/lists/starts_with.relic).
+
+### ends_with
+
+`ends_with(xs, suffix)` is true when the items of `xs` end with the items of `suffix`. A suffix longer than `xs` is false. An empty suffix is true.
+
+`ends_with([1, 2, 3, 4], [3, 4])` → `true`
+
+`ends_with([1, 2], [1, 2, 3])` → `false`
+
+Program: [ends_with.relic](../../examples/ref/lists/ends_with.relic).
+
+### index_of_sub
+
+`index_of_sub(xs, sub)` is the first 0-based index of the run `sub` inside `xs`, or `-1` when it is not there. An empty run is at `0`, the same rule as `strings.find` with an empty needle.
+
+`index_of_sub([1, 2, 3, 2, 3, 4], [2, 3])` → `1`
+
+`index_of_sub([1, 2, 3], [3, 4])` → `-1`
+
+Program: [index_of_sub.relic](../../examples/ref/lists/index_of_sub.relic).
+
+### symmetric_difference
+
+`symmetric_difference(a, b)` is the items in one list but not the other. Items only in `a` come first, in the order they first appear, then items only in `b`. Duplicates are kept once.
+
+`symmetric_difference([1, 2, 3], [3, 4, 5])` → `[1, 2, 4, 5]`
+
+Program: [symmetric_difference.relic](../../examples/ref/lists/symmetric_difference.relic).
+
+### is_subset
+
+`is_subset(a, b)` is true when every item of `a` also appears in `b`. A duplicate in `a` does not need a second copy in `b`. An empty `a` is true.
+
+`is_subset([1, 2], [1, 2, 3])` → `true`
+
+`is_subset([1, 4], [1, 2, 3])` → `false`
+
+Program: [is_subset.relic](../../examples/ref/lists/is_subset.relic).
+
+### is_superset
+
+`is_superset(a, b)` is true when every item of `b` also appears in `a`, the same membership rule as `is_subset`. An empty `b` is true.
+
+`is_superset([1, 2, 3], [1, 2])` → `true`
+
+`is_superset([1, 2, 3], [1, 4])` → `false`
+
+Program: [is_superset.relic](../../examples/ref/lists/is_superset.relic).

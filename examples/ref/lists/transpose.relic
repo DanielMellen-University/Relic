@@ -1,0 +1,3 @@
+# lists.transpose turns rows into columns.
+use std/lists
+print(lists.transpose([[1, 2, 3], [4, 5, 6]]))

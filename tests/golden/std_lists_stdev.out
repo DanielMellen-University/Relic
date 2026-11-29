@@ -1,0 +1,6 @@
+0.0
+0.0
+1.0
+lists.stdev(): the list is empty
+lists.stdev(): item 1 must be a number, got string
+lists.stdev(): xs must be a list, got int

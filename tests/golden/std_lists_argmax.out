@@ -1,0 +1,5 @@
+4
+0
+1
+lists.argmax(): the list is empty
+lists.argmax(): xs must be a list, got int

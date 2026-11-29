@@ -1,0 +1,6 @@
+[1, 2, 4, 5]
+[1, 3]
+[1, 2]
+["a", "b", "d", "e"]
+lists.symmetric_difference(): a must be a list, got int
+lists.symmetric_difference(): b must be a list, got int

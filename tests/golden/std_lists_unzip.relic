@@ -1,0 +1,17 @@
+# std/lists.unzip: split a list of pairs into firsts and seconds.
+use std/lists
+
+print(lists.unzip([[1, 10], [2, 20], [3, 30]]))
+print(lists.unzip([]))
+try
+    lists.unzip([[1, 2, 3]])
+catch e
+    print(e.message)
+try
+    lists.unzip([1])
+catch e
+    print(e.message)
+try
+    lists.unzip(0)
+catch e
+    print(e.message)

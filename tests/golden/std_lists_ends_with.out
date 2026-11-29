@@ -1,0 +1,8 @@
+true
+true
+false
+true
+true
+false
+lists.ends_with(): xs must be a list, got int
+lists.ends_with(): suffix must be a list, got int
