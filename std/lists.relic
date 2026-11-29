@@ -983,3 +983,19 @@ fun none_match(xs, test)
         if test(x)
             return false
     return true
+
+# f(x, y) for each pair in order, as many as the shorter of a and b has,
+# the same length rule as zip().
+fun zip_with(a, b, f)
+    _seq_named("zip_with", "a", a)
+    _seq_named("zip_with", "b", b)
+    _fn("zip_with", "f", f)
+    let ys = _items(b)
+    let out = []
+    let i = 0
+    for x in a
+        if i >= len(ys)
+            break
+        append(out, f(x, ys[i]))
+        i = i + 1
+    return out

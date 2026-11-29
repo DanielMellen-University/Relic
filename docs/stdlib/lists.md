@@ -335,3 +335,11 @@ Program: [find_indices.relic](../../examples/ref/lists/find_indices.relic).
 With `odd` a function that is true for odd numbers, `none_match` on `[2, 4, 6]` is true, and on `[2, 3]` is false.
 
 Program: [none_match.relic](../../examples/ref/lists/none_match.relic).
+
+### zip_with
+
+`zip_with(a, b, f)` is `f(x, y)` for each pair of items, as many as the shorter of `a` and `b` has, the same length rule as `zip()`.
+
+With `add` a function that returns the sum of its two arguments, `zip_with` on `[1, 2, 3]` and `[10, 20]` gives `[11, 22]`.
+
+Program: [zip_with.relic](../../examples/ref/lists/zip_with.relic).

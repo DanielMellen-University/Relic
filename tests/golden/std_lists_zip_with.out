@@ -1,0 +1,5 @@
+[11, 22]
+[]
+["ax", "by"]
+lists.zip_with(): f must be a function, got int
+lists.zip_with(): a must be a list, got int
