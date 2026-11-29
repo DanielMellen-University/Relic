@@ -273,3 +273,11 @@ Program: [swap_at.relic](../../examples/ref/lists/swap_at.relic).
 `replace_at([1, 2, 3], 1, 9)` → `[1, 9, 3]`
 
 Program: [replace_at.relic](../../examples/ref/lists/replace_at.relic).
+
+### removed_at
+
+`removed_at(xs, i)` is a new list with the item at `i` left out. The original list is left as it is.
+
+`removed_at([1, 2, 3, 4], 1)` → `[1, 3, 4]`
+
+Program: [removed_at.relic](../../examples/ref/lists/removed_at.relic).

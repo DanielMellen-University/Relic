@@ -1,0 +1,6 @@
+[2, 3, 4]
+[1, 2, 3]
+[1, 2, 3, 4]
+["a", "c", "d"]
+lists.removed_at(): index must be a whole number from 0 to -1, got 0
+lists.removed_at(): xs must be a list, got int

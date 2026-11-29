@@ -910,3 +910,15 @@ fun replace_at(xs, i, value)
             append(out, x)
         n = n + 1
     return out
+
+# A new list without the item at i. The original is not changed.
+fun removed_at(xs, i)
+    _seq("removed_at", xs)
+    _index("removed_at", xs, i)
+    let out = []
+    let n = 0
+    for x in xs
+        if n != i
+            append(out, x)
+        n = n + 1
+    return out
