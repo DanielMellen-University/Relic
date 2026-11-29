@@ -768,6 +768,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "eval", 0, NULL, NULL), "'eval' is not defined (Relic has no eval)");
     ERR(rl_fail_undefined(&cx, "set", 0, NULL, NULL), "'set' is not defined (Relic has no set type; use a list, or a map of keys)");
     ERR(rl_fail_undefined(&cx, "sleep", 0, NULL, NULL), "'sleep' is not defined (sleep is time.sleep, from std/time)");
+    ERR(rl_fail_undefined(&cx, "getenv", 0, NULL, NULL), "'getenv' is not defined (environment variables are os.env, from std/os)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
