@@ -340,6 +340,8 @@ fun name_note(name)
         return "file copy and line helpers are in std/io; add 'use std/io' first"
     if name == "all"
         return "all is lists.all, from std/lists"
+    if name == "any"
+        return "any is lists.any, from std/lists"
     return ""
 
 fun edit_distance(a, b)
