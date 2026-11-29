@@ -1079,3 +1079,21 @@ fun stride(xs, step, start = 0)
         append(out, items[i])
         i = i + step
     return out
+
+# The values for key from a list of maps, in order. An item that is not a
+# map is an error. A missing key is none, so optional fields stay in place.
+fun pluck(xs, key)
+    _seq("pluck", xs)
+    if type(key) != "string"
+        fail("lists.pluck(): key must be a string, got " + type(key))
+    let out = []
+    let i = 0
+    for x in xs
+        if type(x) != "map"
+            fail("lists.pluck(): item " + str(i) + " must be a map, got " + type(x))
+        if key in x
+            append(out, x[key])
+        else
+            append(out, none)
+        i = i + 1
+    return out

@@ -379,3 +379,11 @@ Program: [interleave.relic](../../examples/ref/lists/interleave.relic).
 `stride([0, 1, 2, 3, 4, 5], 2, 1)` → `[1, 3, 5]`
 
 Program: [stride.relic](../../examples/ref/lists/stride.relic).
+
+### pluck
+
+`pluck(xs, key)` is the value of `key` from each map, in order. An item that is not a map is an error. A missing key is `none`.
+
+`pluck([{name: "Ann", n: 1}, {name: "Bo"}], "n")` → `[1, none]`
+
+Program: [pluck.relic](../../examples/ref/lists/pluck.relic).
