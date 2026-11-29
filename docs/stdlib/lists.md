@@ -281,3 +281,11 @@ Program: [replace_at.relic](../../examples/ref/lists/replace_at.relic).
 `removed_at([1, 2, 3, 4], 1)` → `[1, 3, 4]`
 
 Program: [removed_at.relic](../../examples/ref/lists/removed_at.relic).
+
+### prepend
+
+`prepend(xs, x)` is a new list with `x` in front of the items of `xs`. The original list is left as it is.
+
+`prepend([2, 3], 1)` → `[1, 2, 3]`
+
+Program: [prepend.relic](../../examples/ref/lists/prepend.relic).

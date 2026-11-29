@@ -922,3 +922,8 @@ fun removed_at(xs, i)
             append(out, x)
         n = n + 1
     return out
+
+# A new list with x in front of the items of xs. The original is not changed.
+fun prepend(xs, x)
+    _seq("prepend", xs)
+    return [x] + _items(xs)
