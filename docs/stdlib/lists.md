@@ -417,3 +417,13 @@ Program: [variance.relic](../../examples/ref/lists/variance.relic).
 `stdev([0, 2])` → `1.0`
 
 Program: [stdev.relic](../../examples/ref/lists/stdev.relic).
+
+### differences
+
+`differences(xs)` is each item minus the one before it, in order. A list of 0 or 1 items gives `[]`. Items must be numbers.
+
+`differences([1, 4, 6, 13])` → `[3, 2, 7]`
+
+`differences([5])` → `[]`
+
+Program: [differences.relic](../../examples/ref/lists/differences.relic).

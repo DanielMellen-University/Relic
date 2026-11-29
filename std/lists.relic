@@ -1163,3 +1163,22 @@ fun stdev(xs)
             fail("lists.stdev(): item " + str(i) + " must be a number, got " + t)
         i = i + 1
     return host_sqrt(variance(xs))
+
+# Each item minus the one before it, in order. A list of 0 or 1 items
+# gives []. Items must be numbers, as with sum().
+fun differences(xs)
+    _seq("differences", xs)
+    let items = []
+    let i = 0
+    for x in xs
+        let t = type(x)
+        if t != "int" and t != "float"
+            fail("lists.differences(): item " + str(i) + " must be a number, got " + t)
+        append(items, x)
+        i = i + 1
+    let out = []
+    let j = 1
+    while j < len(items)
+        append(out, items[j] - items[j - 1])
+        j = j + 1
+    return out
