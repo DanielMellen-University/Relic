@@ -811,6 +811,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "cos", 0, NULL, NULL), "'cos' is not defined (cos is math.cos, from std/math)");
     ERR(rl_fail_undefined(&cx, "exp", 0, NULL, NULL), "'exp' is not defined (exp is math.exp, from std/math)");
     ERR(rl_fail_undefined(&cx, "sys", 0, NULL, NULL), "'sys' is not defined (process and environment helpers are in std/os; add 'use std/os' first)");
+    ERR(rl_fail_undefined(&cx, "hex", 0, NULL, NULL), "'hex' is not defined (hex is math.hex, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

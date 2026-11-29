@@ -388,6 +388,7 @@ const Pair kNames[] = {
         {"cos", "cos is math.cos, from std/math"},
         {"exp", "exp is math.exp, from std/math"},
         {"sys", "process and environment helpers are in std/os; add 'use std/os' first"},
+        {"hex", "hex is math.hex, from std/math"},
     {nullptr, nullptr},
 };
 

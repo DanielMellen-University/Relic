@@ -462,6 +462,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "cos") == 0) return "cos is math.cos, from std/math";
     if (strcmp(name, "exp") == 0) return "exp is math.exp, from std/math";
     if (strcmp(name, "sys") == 0) return "process and environment helpers are in std/os; add 'use std/os' first";
+    if (strcmp(name, "hex") == 0) return "hex is math.hex, from std/math";
     return NULL;
 }
 
