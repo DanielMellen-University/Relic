@@ -344,6 +344,7 @@ const Pair kNames[] = {
     {"shift", "take the first item with remove(list, 0)"},
         {"eval", "Relic has no eval"},
         {"set", "Relic has no set type; use a list, or a map of keys"},
+        {"sleep", "sleep is time.sleep, from std/time"},
     {nullptr, nullptr},
 };
 

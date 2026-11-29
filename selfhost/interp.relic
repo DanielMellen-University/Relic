@@ -264,6 +264,8 @@ fun name_note(name)
         return "Relic has no eval"
     if name == "set"
         return "Relic has no set type; use a list, or a map of keys"
+    if name == "sleep"
+        return "sleep is time.sleep, from std/time"
     return ""
 
 fun edit_distance(a, b)

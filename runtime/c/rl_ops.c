@@ -418,6 +418,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "shift") == 0) return "take the first item with remove(list, 0)";
     if (strcmp(name, "eval") == 0) return "Relic has no eval";
     if (strcmp(name, "set") == 0) return "Relic has no set type; use a list, or a map of keys";
+    if (strcmp(name, "sleep") == 0) return "sleep is time.sleep, from std/time";
     return NULL;
 }
 
