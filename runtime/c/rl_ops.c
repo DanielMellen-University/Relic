@@ -476,6 +476,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "isalnum") == 0) return "isalnum is strings.is_alnum, from std/strings";
     if (strcmp(name, "isalpha") == 0) return "isalpha is strings.is_alpha, from std/strings";
     if (strcmp(name, "isspace") == 0) return "isspace is strings.is_space, from std/strings";
+    if (strcmp(name, "lstrip") == 0) return "lstrip is strings.trim_start, from std/strings";
     return NULL;
 }
 

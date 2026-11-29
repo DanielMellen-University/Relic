@@ -402,6 +402,7 @@ const Pair kNames[] = {
         {"isalnum", "isalnum is strings.is_alnum, from std/strings"},
         {"isalpha", "isalpha is strings.is_alpha, from std/strings"},
         {"isspace", "isspace is strings.is_space, from std/strings"},
+        {"lstrip", "lstrip is strings.trim_start, from std/strings"},
     {nullptr, nullptr},
 };
 
