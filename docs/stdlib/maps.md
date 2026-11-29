@@ -93,3 +93,13 @@ Look up, reshape and merge maps. `use std/maps`. Keys are strings. A value that 
 `has_key({a: 1}, "z")` → `false`
 
 Program: [has_key.relic](../../examples/ref/maps/has_key.relic).
+
+### is_empty
+
+`is_empty(m)` is true when `m` has no keys.
+
+`is_empty({})` → `true`
+
+`is_empty({a: 1})` → `false`
+
+Program: [is_empty.relic](../../examples/ref/maps/is_empty.relic).

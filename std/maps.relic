@@ -240,3 +240,8 @@ fun has_key(m, k)
     _map("has_key", "m", m)
     _key("has_key", "key", k)
     return k in m
+
+# true when m has no keys.
+fun is_empty(m)
+    _map("is_empty", "m", m)
+    return len(m) == 0

@@ -1,0 +1,3 @@
+# maps.is_empty is true when the map has no keys.
+use std/maps
+print(maps.is_empty({}), maps.is_empty({a: 1}))
