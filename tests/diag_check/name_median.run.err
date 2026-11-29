@@ -1,0 +1,3 @@
+name_median.relic:1:7: error: 'median' is not defined (median is lists.median, from std/lists)
+    print(median([1, 2, 3]))
+          ^

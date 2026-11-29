@@ -1,0 +1,3 @@
+name_isFinite.relic:1:7: warning: 'isFinite' is not defined (isFinite is math.is_finite, from std/math)
+    print(isFinite(1))
+          ^

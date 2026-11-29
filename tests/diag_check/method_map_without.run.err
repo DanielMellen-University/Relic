@@ -1,0 +1,3 @@
+method_map_without.relic:2:4: error: map has no key 'without' (write maps.without(row, "a"))
+    row.without("a")
+       ^

@@ -1,0 +1,3 @@
+method_string_initials.relic:2:2: error: cannot read a field of a string (write strings.initials(s))
+    s.initials()
+     ^

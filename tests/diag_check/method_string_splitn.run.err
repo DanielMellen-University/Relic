@@ -1,0 +1,3 @@
+method_string_splitn.relic:2:2: error: cannot read a field of a string (write strings.splitn(s, ",", 2))
+    s.splitn(",", 2)
+     ^

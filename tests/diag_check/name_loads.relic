@@ -1,0 +1,1 @@
+print(loads("[1]"))

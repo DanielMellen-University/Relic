@@ -1,0 +1,3 @@
+name_basename.relic:1:7: error: 'basename' is not defined (basename is paths.base, from std/paths)
+    print(basename("/a/b"))
+          ^

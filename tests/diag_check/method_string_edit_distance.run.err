@@ -1,0 +1,3 @@
+method_string_edit_distance.relic:2:2: error: cannot read a field of a string (write strings.edit_distance(s, "hat"))
+    s.edit_distance("hat")
+     ^
