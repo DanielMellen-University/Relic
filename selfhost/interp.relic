@@ -406,6 +406,8 @@ fun name_note(name)
         return "lastIndexOf is strings.find_last, from std/strings"
     if name == "charAt"
         return "a character is slice(text, i, i + 1)"
+    if name == "substr"
+        return "part of a text is slice(text, start, end)"
     return ""
 
 fun edit_distance(a, b)
