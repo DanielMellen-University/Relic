@@ -842,3 +842,15 @@ fun nth(xs, i)
         if n == i
             return x
         n = n + 1
+
+# The item at a 0-based index, or fallback when i is not an in-range whole
+# number. A non-list xs is still an error.
+fun get(xs, i, fallback)
+    _seq("get", xs)
+    if type(i) != "int" or i < 0 or i >= len(xs)
+        return fallback
+    let n = 0
+    for x in xs
+        if n == i
+            return x
+        n = n + 1

@@ -219,3 +219,13 @@ Program: [second.relic](../../examples/ref/lists/second.relic).
 `nth("ab", 1)` → `"b"`
 
 Program: [nth.relic](../../examples/ref/lists/nth.relic).
+
+### get
+
+`get(xs, i, fallback)` is the item at 0-based index `i`, or `fallback` when `i` is not a whole number in range. A value that is not a list, string or map is still an error.
+
+`get([10, 20, 30], 1, -1)` → `20`
+
+`get([10, 20, 30], 9, -1)` → `-1`
+
+Program: [get.relic](../../examples/ref/lists/get.relic).
