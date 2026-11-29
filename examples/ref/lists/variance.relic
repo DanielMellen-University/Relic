@@ -1,3 +1,3 @@
 # lists.variance is the population variance of the numbers in a list.
 use std/lists
-print(lists.variance([1, 2, 3]))
+print(lists.variance([1, 3]))
