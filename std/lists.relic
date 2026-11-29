@@ -896,3 +896,17 @@ fun swap_at(xs, i, j)
             append(out, y)
         n = n + 1
     return out
+
+# A new list with the item at i set to value. The original is not changed.
+fun replace_at(xs, i, value)
+    _seq("replace_at", xs)
+    _index("replace_at", xs, i)
+    let out = []
+    let n = 0
+    for x in xs
+        if n == i
+            append(out, value)
+        else
+            append(out, x)
+        n = n + 1
+    return out

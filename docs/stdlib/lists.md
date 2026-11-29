@@ -265,3 +265,11 @@ Program: [sort_desc.relic](../../examples/ref/lists/sort_desc.relic).
 `swap_at([1, 2, 3, 4], 0, 3)` → `[4, 2, 3, 1]`
 
 Program: [swap_at.relic](../../examples/ref/lists/swap_at.relic).
+
+### replace_at
+
+`replace_at(xs, i, value)` is a new list with the item at `i` set to `value`. The original list is left as it is.
+
+`replace_at([1, 2, 3], 1, 9)` → `[1, 9, 3]`
+
+Program: [replace_at.relic](../../examples/ref/lists/replace_at.relic).
