@@ -1,0 +1,12 @@
+# std/paths.depth: how many components a normalized path has.
+use std/paths
+
+print(paths.depth("a/b/c"))
+print(paths.depth("/a/b"))
+print(paths.depth(""))
+print(paths.depth("/"))
+print(paths.depth("a/./b/../c"))
+try
+    paths.depth(0)
+catch e
+    print(e.message)

@@ -1,0 +1,5 @@
+{a: 0, b: 0}
+{}
+{a: true}
+maps.from_keys(): item 0 must be a string, got int
+maps.from_keys(): keys must be a list, got int

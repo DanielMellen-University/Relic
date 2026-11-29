@@ -1,0 +1,11 @@
+# std/time.start_of_week: midnight UTC on the Monday of the week that holds secs.
+use std/time
+
+# 15 March 2020 was a Sunday; the week starts on the 9th, a Monday.
+print(time.iso(time.start_of_week(time.from_date(2020, 3, 15, 18))))
+print(time.iso(time.start_of_week(time.from_date(2020, 3, 9))))
+print(time.iso(time.start_of_week(time.from_date(2020, 3, 8))))
+try
+    time.start_of_week("x")
+catch e
+    print(e.message)

@@ -1,0 +1,16 @@
+# std/maps.increment: a new map with the number at a key increased, starting from 0.
+use std/maps
+
+let m = {a: 1, b: 2}
+print(maps.increment(m, "a"))
+print(maps.increment(m, "c"))
+print(maps.increment(m, "a", 5))
+print(m)
+try
+    maps.increment({a: "x"}, "a")
+catch e
+    print(e.message)
+try
+    maps.increment(0, "a")
+catch e
+    print(e.message)

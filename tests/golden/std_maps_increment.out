@@ -1,0 +1,6 @@
+{a: 2, b: 2}
+{a: 1, b: 2, c: 1}
+{a: 6, b: 2}
+{a: 1, b: 2}
+maps.increment(): the value of "a" must be a number, got string
+maps.increment(): m must be a map, got int

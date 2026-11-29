@@ -1,0 +1,11 @@
+# std/time.quarter: the quarter of the UTC date, 1 to 4.
+use std/time
+
+print(time.quarter(time.from_date(2020, 1, 1)))
+print(time.quarter(time.from_date(2020, 3, 31)))
+print(time.quarter(time.from_date(2020, 4, 1)))
+print(time.quarter(time.from_date(2020, 12, 31)))
+try
+    time.quarter("x")
+catch e
+    print(e.message)

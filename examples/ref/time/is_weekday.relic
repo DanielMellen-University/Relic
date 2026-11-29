@@ -1,0 +1,3 @@
+# time.is_weekday is true when the UTC date is Monday through Friday.
+use std/time
+print(time.is_weekday(time.from_date(1970, 1, 5)), time.is_weekday(time.from_date(1970, 1, 3)))

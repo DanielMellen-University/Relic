@@ -1,0 +1,3 @@
+# maps.from_keys builds a map with each key set to the same value.
+use std/maps
+print(maps.from_keys(["a", "b"], 0))

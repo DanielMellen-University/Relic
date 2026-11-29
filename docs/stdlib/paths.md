@@ -107,3 +107,73 @@ Paths always use `/`. A backslash in the input is read as `/`. `use std/paths`. 
 `split_ext("a/b.tar.gz")` → `["a/b.tar", ".gz"]`
 
 `split_ext(".bashrc")` → `[".bashrc", ""]`
+
+### is_rel
+
+`is_rel(p)` is true when the path is not absolute. An empty path is relative. A backslash is read as a slash, as with the other helpers.
+
+`is_rel("a/b")` → `true`
+
+`is_rel("/a/b")` → `false`
+
+`is_rel("")` → `true`
+
+Program: [is_rel.relic](../../examples/ref/paths/is_rel.relic).
+
+### with_name
+
+`with_name(p, name)` is `p` with its final component replaced by `name`. `name` must not contain `/` or a backslash.
+
+`with_name("a/b/c.txt", "d.md")` → `"a/b/d.md"`
+
+`with_name("c.txt", "d.md")` → `"d.md"`
+
+Program: [with_name.relic](../../examples/ref/paths/with_name.relic).
+
+### ensure_ext
+
+`ensure_ext(p, e)` is `p` with the extension `e`, left as it is when it already has that extension. `e` must be `""` or start with a dot, the same rule as `with_ext`.
+
+`ensure_ext("notes", ".txt")` → `"notes.txt"`
+
+`ensure_ext("notes.txt", ".txt")` → `"notes.txt"`
+
+`ensure_ext("notes.md", ".txt")` → `"notes.txt"`
+
+Program: [ensure_ext.relic](../../examples/ref/paths/ensure_ext.relic).
+
+### without_ext
+
+`without_ext(p)` is `p` with its extension removed, the same result as `with_ext(p, "")`. A leading dot in the name stays, so `.bashrc` is unchanged.
+
+`without_ext("a/b/c.txt")` → `"a/b/c"`
+
+`without_ext("a/b.tar.gz")` → `"a/b.tar"`
+
+Program: [without_ext.relic](../../examples/ref/paths/without_ext.relic).
+
+### is_hidden
+
+`is_hidden(p)` is true when the final component starts with a dot, except for `.` and `..` themselves.
+
+`is_hidden(".bashrc")` → `true`
+
+`is_hidden("a/.env")` → `true`
+
+`is_hidden("a/b")` → `false`
+
+`is_hidden(".")` → `false`
+
+Program: [is_hidden.relic](../../examples/ref/paths/is_hidden.relic).
+
+### depth
+
+`depth(p)` is how many components remain after `normalize`. An empty path is 0, and a path that is only `/` is 0.
+
+`depth("a/b/c")` → `3`
+
+`depth("/a/b")` → `2`
+
+`depth("a/./b/../c")` → `2`
+
+Program: [depth.relic](../../examples/ref/paths/depth.relic).

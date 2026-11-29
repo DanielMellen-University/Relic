@@ -1,0 +1,3 @@
+# time.start_of_year is midnight UTC on 1 January of the year.
+use std/time
+print(time.iso(time.start_of_year(time.from_date(2020, 7, 20))))

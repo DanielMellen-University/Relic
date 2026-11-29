@@ -1,0 +1,7 @@
+Ann
+Oslo
+0
+none
+{user: {name: "Ann", addr: {city: "Oslo"}}}
+maps.get_path(): item 1 must be a string, got int
+maps.get_path(): m must be a map, got int

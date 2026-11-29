@@ -1,0 +1,5 @@
+true
+false
+true
+false
+paths.is_rel(): path must be a string, got int

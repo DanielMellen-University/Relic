@@ -1,0 +1,14 @@
+# std/paths.ensure_ext: set the extension unless the path already has it.
+use std/paths
+
+print(paths.ensure_ext("notes", ".txt"))
+print(paths.ensure_ext("notes.txt", ".txt"))
+print(paths.ensure_ext("notes.md", ".txt"))
+try
+    paths.ensure_ext("notes", "txt")
+catch e
+    print(e.message)
+try
+    paths.ensure_ext(0, ".txt")
+catch e
+    print(e.message)

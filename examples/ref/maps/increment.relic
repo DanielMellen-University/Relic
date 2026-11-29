@@ -1,0 +1,4 @@
+# maps.increment returns a new map with the number at a key increased by n.
+use std/maps
+print(maps.increment({a: 1, b: 2}, "a"))
+print(maps.increment({a: 1}, "c"))

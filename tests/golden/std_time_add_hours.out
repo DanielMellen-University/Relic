@@ -1,0 +1,5 @@
+3600
+0
+1584284400
+time.add_hours(): hours must be an int, got 1.5
+time.add_hours(): secs must be a number, got string

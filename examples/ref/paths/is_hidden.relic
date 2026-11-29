@@ -1,0 +1,3 @@
+# paths.is_hidden is true when the final name starts with a dot, except . and ...
+use std/paths
+print(paths.is_hidden(".bashrc"), paths.is_hidden("a/b"))

@@ -238,3 +238,68 @@ fun split_ext(p)
     let x = _fix(p, "split_ext")
     let e = ext(x)
     return [slice(x, 0, len(x) - len(e)), e]
+
+# true when p is not absolute. "\" is read as "/", as the other helpers
+# do. An empty path is relative.
+fun is_rel(p)
+    _chars(p, "is_rel")
+    return not is_abs(p)
+
+# p with its final component replaced by name. name must be a string and
+# must not contain / or \. An empty p, or one that is only a name, becomes
+# name itself.
+fun with_name(p, name)
+    let x = _fix(p, "with_name")
+    if type(name) != "string"
+        fail("paths.with_name(): name must be a string, got " + type(name))
+    if host_find(name, "/") >= 0 or host_find(name, "\\") >= 0
+        fail("paths.with_name(): name must not hold / or \\, got \"" + name + "\"")
+    let folder = dir(x)
+    if folder == ""
+        return name
+    return join(folder, name)
+
+# p with e as its extension, as with_ext does, but left as it is when
+# ext(p) is already e. e must be "" or start with a dot, the same rule
+# as with_ext.
+fun ensure_ext(p, e)
+    let x = _fix(p, "ensure_ext")
+    if type(e) != "string"
+        fail("paths.ensure_ext(): ext must be a string, got " + type(e))
+    if e != "" and (slice(e, 0, 1) != "." or host_find(e, "/") >= 0 or host_find(e, "\\") >= 0)
+        fail("paths.ensure_ext(): ext must be \"\" or start with a dot and hold no /, got \"" + e + "\"")
+    if ext(x) == e
+        return x
+    return with_ext(x, e)
+
+# p with its extension removed, the same result as with_ext(p, "").
+fun without_ext(p)
+    return with_ext(p, "")
+
+# true when the final component starts with a dot, except for "." and
+# ".." themselves, which are the current and parent folder, not hidden
+# names. ".bashrc" is hidden; "a/.env" is hidden; "a/b" is not.
+fun is_hidden(p)
+    let b = base(p)
+    if b == "." or b == ".." or b == ""
+        return false
+    return slice(b, 0, 1) == "."
+
+# How many components remain after normalize. An empty path is 0. A path
+# that is only "/" is 0. "a/b/c" is 3, and "/a/b" is 2.
+fun depth(p)
+    let x = normalize(p)
+    if x == "" or x == "/"
+        return 0
+    let n = 0
+    let start = 0
+    if slice(x, 0, 1) == "/"
+        start = 1
+    let i = start
+    while i <= len(x)
+        if i == len(x) or x[i] == "/"
+            if i > start
+                n = n + 1
+            start = i + 1
+        i = i + 1
+    return n

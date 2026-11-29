@@ -1,0 +1,3 @@
+# maps.invert_all maps each string value to the keys that had it.
+use std/maps
+print(maps.invert_all({a: "x", b: "y", c: "x"}))
