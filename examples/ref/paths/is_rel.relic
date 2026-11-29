@@ -1,0 +1,3 @@
+# paths.is_rel is true when the path is not absolute.
+use std/paths
+print(paths.is_rel("a/b"), paths.is_rel("/a/b"))

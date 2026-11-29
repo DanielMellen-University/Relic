@@ -238,3 +238,8 @@ fun split_ext(p)
     let x = _fix(p, "split_ext")
     let e = ext(x)
     return [slice(x, 0, len(x) - len(e)), e]
+
+# true when p is not absolute. "\" is read as "/", as the other helpers
+# do. An empty path is relative.
+fun is_rel(p)
+    return not is_abs(p)

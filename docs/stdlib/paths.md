@@ -107,3 +107,15 @@ Paths always use `/`. A backslash in the input is read as `/`. `use std/paths`. 
 `split_ext("a/b.tar.gz")` → `["a/b.tar", ".gz"]`
 
 `split_ext(".bashrc")` → `[".bashrc", ""]`
+
+### is_rel
+
+`is_rel(p)` is true when the path is not absolute. An empty path is relative. A backslash is read as a slash, as with the other helpers.
+
+`is_rel("a/b")` → `true`
+
+`is_rel("/a/b")` → `false`
+
+`is_rel("")` → `true`
+
+Program: [is_rel.relic](../../examples/ref/paths/is_rel.relic).
