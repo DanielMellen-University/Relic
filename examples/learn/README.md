@@ -197,5 +197,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `common_prefix.relic` | the longest common prefix of a list of strings |
 
+| `jaccard.relic` | the Jaccard index of two lists, as a reduced fraction |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
