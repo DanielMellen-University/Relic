@@ -272,3 +272,23 @@ fun from_keys(keys, value)
         out[k] = value
         i = i + 1
     return out
+
+# A new map with the number at k increased by n (1 if n is omitted). A
+# missing key is treated as 0. The original map is not changed. The
+# current value, when present, must be a number, and n must be a number.
+fun increment(m, k, n = 1)
+    _map("increment", "m", m)
+    _key("increment", "key", k)
+    if type(n) != "int" and type(n) != "float"
+        fail("maps.increment(): n must be a number, got " + type(n))
+    let out = {}
+    for key in m
+        out[key] = m[key]
+    let cur = 0
+    if k in m
+        let t = type(m[k])
+        if t != "int" and t != "float"
+            fail("maps.increment(): the value of \"" + k + "\" must be a number, got " + t)
+        cur = m[k]
+    out[k] = cur + n
+    return out

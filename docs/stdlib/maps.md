@@ -121,3 +121,13 @@ Program: [defaults.relic](../../examples/ref/maps/defaults.relic).
 `from_keys([], 1)` → `{}`
 
 Program: [from_keys.relic](../../examples/ref/maps/from_keys.relic).
+
+### increment
+
+`increment(m, k, n = 1)` is a new map with the number at `k` increased by `n`. A missing key starts at 0. The original map is left as it is.
+
+`increment({a: 1, b: 2}, "a")` → `{a: 2, b: 2}`
+
+`increment({a: 1}, "c")` → `{a: 1, c: 1}`
+
+Program: [increment.relic](../../examples/ref/maps/increment.relic).
