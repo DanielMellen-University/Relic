@@ -722,3 +722,16 @@ fun is_negative(x)
 fun is_zero(x)
     _number("is_zero", x)
     return x == 0
+
+# a rem b, but the result is in 0 .. b, not including b. b must be a
+# number greater than 0. A negative a still gives a non-negative result,
+# unlike the built-in %.
+fun positive_mod(a, b)
+    _number("positive_mod", a)
+    _number("positive_mod", b)
+    if not (b > 0)
+        fail("math.positive_mod(): b must be greater than 0, got " + str(b))
+    let r = a % b
+    if r < 0
+        r = r + b
+    return r

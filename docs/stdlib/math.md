@@ -395,3 +395,15 @@ Program: [is_negative.relic](../../examples/ref/math/is_negative.relic).
 `is_zero(1)` → `false`
 
 Program: [is_zero.relic](../../examples/ref/math/is_zero.relic).
+
+### positive_mod
+
+`positive_mod(a, b)` is the remainder of `a` divided by `b`, in the range from 0 up to but not including `b`. `b` must be greater than 0. A negative `a` still gives a non-negative result, unlike the built-in `%`.
+
+`positive_mod(7, 3)` → `1`
+
+`positive_mod(-7, 3)` → `2`
+
+`positive_mod(3, 3)` → `0`
+
+Program: [positive_mod.relic](../../examples/ref/math/positive_mod.relic).
