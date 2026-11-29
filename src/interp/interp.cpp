@@ -357,6 +357,7 @@ static const Meth kMethods[] = {
     {"list", "split_at", "lists.split_at"},
     {"list", "take_last", "lists.take_last"},
     {"list", "drop_last", "lists.drop_last"},
+    {"list", "flat_map", "lists.flat_map"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
