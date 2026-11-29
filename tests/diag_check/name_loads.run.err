@@ -1,0 +1,3 @@
+name_loads.relic:1:7: error: 'loads' is not defined (parse JSON with json.decode, from std/json)
+    print(loads("[1]"))
+          ^

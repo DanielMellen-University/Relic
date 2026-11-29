@@ -1,0 +1,3 @@
+method_string_ensure_prefix.relic:2:2: error: cannot read a field of a string (write strings.ensure_prefix(s, "/"))
+    s.ensure_prefix("/")
+     ^

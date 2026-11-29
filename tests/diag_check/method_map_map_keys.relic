@@ -1,0 +1,3 @@
+fun upper(s) = s
+let row = {a: 1}
+row.map_keys(upper)

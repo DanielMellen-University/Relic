@@ -1,0 +1,3 @@
+method_map_compact.relic:2:4: error: map has no key 'compact' (write maps.compact(row))
+    row.compact()
+       ^

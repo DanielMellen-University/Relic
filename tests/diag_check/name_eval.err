@@ -1,0 +1,3 @@
+name_eval.relic:1:7: warning: 'eval' is not defined (Relic has no eval)
+    print(eval("1"))
+          ^

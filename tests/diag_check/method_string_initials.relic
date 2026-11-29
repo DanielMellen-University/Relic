@@ -1,0 +1,2 @@
+let s = "Ada Lovelace"
+s.initials()

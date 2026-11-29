@@ -1,0 +1,3 @@
+name_flatten.relic:1:7: warning: 'flatten' is not defined (flatten is lists.flatten, from std/lists)
+    print(flatten([[1]]))
+          ^

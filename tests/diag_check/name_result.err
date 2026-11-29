@@ -1,0 +1,3 @@
+name_result.relic:1:7: warning: 'result' is not defined (ok and err helpers are in std/result; add 'use std/result' first)
+    print(result)
+          ^

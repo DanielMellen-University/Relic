@@ -1,0 +1,3 @@
+name_listdir.relic:1:7: warning: 'listdir' is not defined (list a folder with files.list, from std/files)
+    print(listdir("."))
+          ^

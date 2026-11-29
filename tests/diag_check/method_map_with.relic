@@ -1,0 +1,2 @@
+let row = {a: 1}
+row.with("b", 2)

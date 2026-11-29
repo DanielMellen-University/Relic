@@ -1,0 +1,3 @@
+name_paths.relic:1:7: error: 'paths' is not defined (path helpers are in std/paths; add 'use std/paths' first)
+    print(paths)
+          ^

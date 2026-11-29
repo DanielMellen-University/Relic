@@ -1,0 +1,2 @@
+let s = "A1"
+s.is_alnum()

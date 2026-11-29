@@ -1,0 +1,3 @@
+name_sleep.relic:1:7: error: 'sleep' is not defined (sleep is time.sleep, from std/time)
+    print(sleep(1))
+          ^
