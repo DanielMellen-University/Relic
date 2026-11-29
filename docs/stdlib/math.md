@@ -469,3 +469,15 @@ Program: [midpoint.relic](../../examples/ref/math/midpoint.relic).
 `divisors(9)` → `[1, 3, 9]`
 
 Program: [divisors.relic](../../examples/ref/math/divisors.relic).
+
+### prime_factors
+
+`prime_factors(n)` is the prime factors of `n`, in rising order, each as many times as it divides `n`. `n` must be an int, 1 or more. 1 gives `[]`.
+
+`prime_factors(12)` → `[2, 2, 3]`
+
+`prime_factors(13)` → `[13]`
+
+`prime_factors(1)` → `[]`
+
+Program: [prime_factors.relic](../../examples/ref/math/prime_factors.relic).

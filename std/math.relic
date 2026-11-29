@@ -798,3 +798,21 @@ fun divisors(n)
                 insert(big, 0, q)
         i = i + 1
     return small + big
+
+# The prime factors of n, in rising order, each repeated as many times
+# as it divides n. n must be an int, 1 or more. 1 gives [].
+fun prime_factors(n)
+    if type(n) != "int"
+        fail("math.prime_factors(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.prime_factors(): argument must be 1 or more, got " + str(n))
+    let out = []
+    let d = 2
+    while d * d <= n
+        while n % d == 0
+            append(out, d)
+            n = int((n - n % d) / d)
+        d = d + 1
+    if n > 1
+        append(out, n)
+    return out
