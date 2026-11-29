@@ -485,6 +485,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "copy") == 0) return "copy is lists.copy for a list, or io.copy for a file";
     if (strcmp(name, "today") == 0) return "clocks and dates are in std/time; add 'use std/time' first";
     if (strcmp(name, "environ") == 0) return "environment variables are os.env, from std/os";
+    if (strcmp(name, "padEnd") == 0) return "padEnd is strings.pad_right, from std/strings";
     return NULL;
 }
 

@@ -398,6 +398,8 @@ fun name_note(name)
         return "clocks and dates are in std/time; add 'use std/time' first"
     if name == "environ"
         return "environment variables are os.env, from std/os"
+    if name == "padEnd"
+        return "padEnd is strings.pad_right, from std/strings"
     return ""
 
 fun edit_distance(a, b)

@@ -834,6 +834,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "copy", 0, NULL, NULL), "'copy' is not defined (copy is lists.copy for a list, or io.copy for a file)");
     ERR(rl_fail_undefined(&cx, "today", 0, NULL, NULL), "'today' is not defined (clocks and dates are in std/time; add 'use std/time' first)");
     ERR(rl_fail_undefined(&cx, "environ", 0, NULL, NULL), "'environ' is not defined (environment variables are os.env, from std/os)");
+    ERR(rl_fail_undefined(&cx, "padEnd", 0, NULL, NULL), "'padEnd' is not defined (padEnd is strings.pad_right, from std/strings)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
