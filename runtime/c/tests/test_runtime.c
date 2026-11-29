@@ -916,6 +916,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "find_all", "s, \"a\"", &out), "cannot read a field of a string (write strings.find_all(s, \"a\"))");
         ERR(rl_method(&cx, text, "replace_last", "s, \"a\", \"x\"", &out), "cannot read a field of a string (write strings.replace_last(s, \"a\", \"x\"))");
         ERR(rl_method(&cx, text, "between", "s, \"[\", \"]\"", &out), "cannot read a field of a string (write strings.between(s, \"[\", \"]\"))");
+        ERR(rl_method(&cx, text, "initials", "s", &out), "cannot read a field of a string (write strings.initials(s))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
