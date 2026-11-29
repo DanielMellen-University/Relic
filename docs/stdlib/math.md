@@ -481,3 +481,15 @@ Program: [divisors.relic](../../examples/ref/math/divisors.relic).
 `prime_factors(1)` → `[]`
 
 Program: [prime_factors.relic](../../examples/ref/math/prime_factors.relic).
+
+### next_prime
+
+`next_prime(n)` is the least prime strictly greater than `n`. `n` must be an int.
+
+`next_prime(8)` → `11`
+
+`next_prime(2)` → `3`
+
+`next_prime(1)` → `2`
+
+Program: [next_prime.relic](../../examples/ref/math/next_prime.relic).

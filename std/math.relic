@@ -816,3 +816,18 @@ fun prime_factors(n)
     if n > 1
         append(out, n)
     return out
+
+# The least prime strictly greater than n. n must be an int. The search
+# uses is_prime.
+fun next_prime(n)
+    if type(n) != "int"
+        fail("math.next_prime(): argument must be an int, got " + type(n))
+    if n < 1
+        return 2
+    let p = n + 1
+    while not is_prime(p)
+        try
+            p = p + 1
+        catch e
+            fail("math.next_prime(): the result is out of the int range")
+    return p
