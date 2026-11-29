@@ -1,0 +1,3 @@
+name_sys.relic:1:7: warning: 'sys' is not defined (process and environment helpers are in std/os; add 'use std/os' first)
+    print(sys)
+          ^

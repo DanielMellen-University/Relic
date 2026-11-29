@@ -1,0 +1,3 @@
+name_hex.relic:1:7: warning: 'hex' is not defined (hex is math.hex, from std/math)
+    print(hex(255))
+          ^

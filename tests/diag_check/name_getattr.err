@@ -1,0 +1,3 @@
+name_getattr.relic:1:7: warning: 'getattr' is not defined (read a key with map[key], or maps.get(map, key))
+    print(getattr({}, "x"))
+          ^

@@ -1,0 +1,3 @@
+name_yield.relic:1:7: error: 'yield' is not defined (Relic has no generators)
+    print(yield)
+          ^

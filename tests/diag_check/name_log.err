@@ -1,0 +1,3 @@
+name_log.relic:1:7: warning: 'log' is not defined (log is math.log, from std/math)
+    print(log(2))
+          ^

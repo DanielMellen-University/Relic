@@ -1,0 +1,3 @@
+name_os.relic:1:7: error: 'os' is not defined (process and environment helpers are in std/os; add 'use std/os' first)
+    print(os)
+          ^

@@ -1,0 +1,3 @@
+name_sin.relic:1:7: error: 'sin' is not defined (sin is math.sin, from std/math)
+    print(sin(0))
+          ^

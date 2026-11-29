@@ -1,0 +1,3 @@
+name_all.relic:1:7: warning: 'all' is not defined (all is lists.all, from std/lists)
+    print(all([true, false]))
+          ^

@@ -1,0 +1,3 @@
+name_dirname.relic:1:7: error: 'dirname' is not defined (dirname is paths.dir, from std/paths)
+    print(dirname("/a/b"))
+          ^

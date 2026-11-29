@@ -1,0 +1,3 @@
+name_exists.relic:1:7: error: 'exists' is not defined (exists is files.exists, from std/files)
+    print(exists("a.txt"))
+          ^
