@@ -930,6 +930,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "splitn", "s, \",\", 2", &out), "cannot read a field of a string (write strings.splitn(s, \",\", 2))");
         ERR(rl_method(&cx, row, "omit", "row, [\"a\"]", &out), "map has no key 'omit' (write maps.omit(row, [\"a\"]))");
         ERR(rl_method(&cx, row, "compact", "row", &out), "map has no key 'compact' (write maps.compact(row))");
+        ERR(rl_method(&cx, row, "map_keys", "row, upper", &out), "map has no key 'map_keys' (write maps.map_keys(row, upper))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
