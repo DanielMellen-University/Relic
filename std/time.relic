@@ -296,3 +296,10 @@ fun is_weekday(secs)
     let s = _secs("is_weekday", secs)
     let d = date(s)
     return d.weekday <= 5
+
+# true when a and b fall on the same UTC calendar day. The time of day
+# does not count.
+fun is_same_day(a, b)
+    let sa = _secs("is_same_day", a)
+    let sb = _secs("is_same_day", b)
+    return start_of_day(sa) == start_of_day(sb)

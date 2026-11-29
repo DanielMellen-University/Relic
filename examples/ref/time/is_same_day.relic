@@ -1,0 +1,4 @@
+# time.is_same_day is true when two timestamps fall on the same UTC day.
+use std/time
+print(time.is_same_day(time.from_date(2020, 3, 15, 1), time.from_date(2020, 3, 15, 23)))
+print(time.is_same_day(time.from_date(2020, 3, 15), time.from_date(2020, 3, 16)))

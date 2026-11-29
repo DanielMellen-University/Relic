@@ -155,3 +155,13 @@ Program: [is_weekend.relic](../../examples/ref/time/is_weekend.relic).
 `is_weekday(from_date(1970, 1, 3))` → `false`
 
 Program: [is_weekday.relic](../../examples/ref/time/is_weekday.relic).
+
+### is_same_day
+
+`is_same_day(a, b)` is true when `a` and `b` fall on the same UTC calendar day. The time of day does not count.
+
+`is_same_day(from_date(2020, 3, 15, 0, 0, 0), from_date(2020, 3, 15, 23, 59, 59))` → `true`
+
+`is_same_day(from_date(2020, 3, 15, 23, 59, 59), from_date(2020, 3, 16, 0, 0, 0))` → `false`
+
+Program: [is_same_day.relic](../../examples/ref/time/is_same_day.relic).
