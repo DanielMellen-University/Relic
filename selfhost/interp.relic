@@ -332,6 +332,8 @@ fun name_note(name)
         return "now is time.now, from std/time"
     if name == "clock"
         return "clock is time.clock, from std/time"
+    if name == "os"
+        return "process and environment helpers are in std/os; add 'use std/os' first"
     return ""
 
 fun edit_distance(a, b)

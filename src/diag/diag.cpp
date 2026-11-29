@@ -378,6 +378,7 @@ const Pair kNames[] = {
         {"decode", "decode is json.decode, from std/json"},
         {"now", "now is time.now, from std/time"},
         {"clock", "clock is time.clock, from std/time"},
+        {"os", "process and environment helpers are in std/os; add 'use std/os' first"},
     {nullptr, nullptr},
 };
 

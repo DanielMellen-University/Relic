@@ -452,6 +452,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "decode") == 0) return "decode is json.decode, from std/json";
     if (strcmp(name, "now") == 0) return "now is time.now, from std/time";
     if (strcmp(name, "clock") == 0) return "clock is time.clock, from std/time";
+    if (strcmp(name, "os") == 0) return "process and environment helpers are in std/os; add 'use std/os' first";
     return NULL;
 }
 
