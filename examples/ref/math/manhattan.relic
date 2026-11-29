@@ -1,0 +1,3 @@
+# math.manhattan is the Manhattan distance between two points in the plane.
+use std/math
+print(math.manhattan(0, 0, 3, 4))

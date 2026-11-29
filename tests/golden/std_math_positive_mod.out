@@ -1,0 +1,7 @@
+1
+2
+0
+0
+math.positive_mod(): b must be greater than 0, got 0
+math.positive_mod(): b must be greater than 0, got -3
+math.positive_mod(): argument must be a number, got string

@@ -1,0 +1,14 @@
+# std/math.remap: map x from the range a..b into the range c..d.
+use std/math
+
+print(math.remap(5, 0, 10, 0, 100))
+print(math.remap(0, 0, 10, 100, 200))
+print(math.remap(10, 0, 10, 100, 200))
+try
+    math.remap(1, 3, 3, 0, 1)
+catch e
+    print(e.message)
+try
+    math.remap("x", 0, 1, 0, 1)
+catch e
+    print(e.message)

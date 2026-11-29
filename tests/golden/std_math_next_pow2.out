@@ -1,0 +1,7 @@
+1
+2
+4
+8
+16
+math.next_pow2(): argument must be 1 or more, got 0
+math.next_pow2(): argument must be an int, got float

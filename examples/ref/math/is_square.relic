@@ -1,0 +1,3 @@
+# math.is_square is true when n is the square of an int, 0 or more.
+use std/math
+print(math.is_square(9), math.is_square(8))

@@ -1,0 +1,3 @@
+# math.prime_factors is the prime factors of n, in rising order, with repeats.
+use std/math
+print(math.prime_factors(12))

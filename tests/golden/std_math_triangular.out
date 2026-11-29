@@ -1,0 +1,6 @@
+0
+1
+28
+36
+math.triangular(): argument must be 0 or more, got -1
+math.triangular(): argument must be an int, got float

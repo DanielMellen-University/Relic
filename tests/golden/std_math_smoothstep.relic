@@ -1,0 +1,16 @@
+# std/math.smoothstep: a smooth Hermite ramp from 0 to 1 between two edges.
+use std/math
+
+print(math.smoothstep(0, 1, 0))
+print(math.smoothstep(0, 1, 1))
+print(math.smoothstep(0, 1, -1))
+print(math.smoothstep(0, 1, 2))
+print(math.smoothstep(0, 1, 0.5))
+try
+    math.smoothstep(2, 2, 2)
+catch e
+    print(e.message)
+try
+    math.smoothstep("x", 1, 0)
+catch e
+    print(e.message)

@@ -1,0 +1,3 @@
+# math.log2 is the logarithm base 2.
+use std/math
+print(math.log2(8))

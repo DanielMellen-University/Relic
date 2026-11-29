@@ -1,0 +1,13 @@
+# std/math.is_power_of_two: true for 1, 2, 4, 8, and other positive powers of two.
+use std/math
+
+print(math.is_power_of_two(1))
+print(math.is_power_of_two(2))
+print(math.is_power_of_two(8))
+print(math.is_power_of_two(3))
+print(math.is_power_of_two(0))
+print(math.is_power_of_two(-8))
+try
+    math.is_power_of_two(2.0)
+catch e
+    print(e.message)
