@@ -794,6 +794,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "raw_input", 0, NULL, NULL), "'raw_input' is not defined (read a line with os.prompt, from std/os)");
     ERR(rl_fail_undefined(&cx, "capitalize", 0, NULL, NULL), "'capitalize' is not defined (capitalize is strings.capitalize, from std/strings)");
     ERR(rl_fail_undefined(&cx, "factorial", 0, NULL, NULL), "'factorial' is not defined (factorial is math.factorial, from std/math)");
+    ERR(rl_fail_undefined(&cx, "product", 0, NULL, NULL), "'product' is not defined (product is lists.product, from std/lists)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

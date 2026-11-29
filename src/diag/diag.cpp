@@ -371,6 +371,7 @@ const Pair kNames[] = {
         {"raw_input", "read a line with os.prompt, from std/os"},
         {"capitalize", "capitalize is strings.capitalize, from std/strings"},
         {"factorial", "factorial is math.factorial, from std/math"},
+        {"product", "product is lists.product, from std/lists"},
     {nullptr, nullptr},
 };
 

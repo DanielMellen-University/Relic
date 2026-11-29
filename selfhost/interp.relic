@@ -318,6 +318,8 @@ fun name_note(name)
         return "capitalize is strings.capitalize, from std/strings"
     if name == "factorial"
         return "factorial is math.factorial, from std/math"
+    if name == "product"
+        return "product is lists.product, from std/lists"
     return ""
 
 fun edit_distance(a, b)
