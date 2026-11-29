@@ -850,7 +850,8 @@ let method_for_list = {
     sort: "lists.sort",
     join: "strings.join",
     from_items: "maps.from_items",
-    median: "lists.median"
+    median: "lists.median",
+    scan: "lists.scan"
 }
 let method_for_map = {
     keys: "keys",
