@@ -349,6 +349,7 @@ const Pair kNames[] = {
         {"isNaN", "isNaN is math.is_nan, from std/math"},
         {"unwrap", "unwrap is result.unwrap, from std/result"},
         {"flatten", "flatten is lists.flatten, from std/lists"},
+        {"median", "median is lists.median, from std/lists"},
     {nullptr, nullptr},
 };
 

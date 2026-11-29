@@ -274,6 +274,8 @@ fun name_note(name)
         return "unwrap is result.unwrap, from std/result"
     if name == "flatten"
         return "flatten is lists.flatten, from std/lists"
+    if name == "median"
+        return "median is lists.median, from std/lists"
     return ""
 
 fun edit_distance(a, b)
