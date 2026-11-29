@@ -972,7 +972,8 @@ let method_for_string = {
     squeeze: "strings.squeeze",
     slug: "strings.slug",
     ensure_prefix: "strings.ensure_prefix",
-    ensure_suffix: "strings.ensure_suffix"
+    ensure_suffix: "strings.ensure_suffix",
+    camel_case: "strings.camel_case"
 }
 
 fun method_spell(t, name)

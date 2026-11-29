@@ -1,0 +1,3 @@
+method_string_camel_case.relic:2:2: error: cannot read a field of a string (write strings.camel_case(s))
+    s.camel_case()
+     ^

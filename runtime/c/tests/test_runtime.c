@@ -910,6 +910,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "slug", "s", &out), "cannot read a field of a string (write strings.slug(s))");
         ERR(rl_method(&cx, text, "ensure_prefix", "s, \"/\"", &out), "cannot read a field of a string (write strings.ensure_prefix(s, \"/\"))");
         ERR(rl_method(&cx, text, "ensure_suffix", "s, \"/\"", &out), "cannot read a field of a string (write strings.ensure_suffix(s, \"/\"))");
+        ERR(rl_method(&cx, text, "camel_case", "s", &out), "cannot read a field of a string (write strings.camel_case(s))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
