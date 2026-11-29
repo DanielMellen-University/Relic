@@ -906,6 +906,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, row, "without", "row, \"a\"", &out), "map has no key 'without' (write maps.without(row, \"a\"))");
         ERR(rl_method(&cx, text, "rpartition", "s, \"-\"", &out), "cannot read a field of a string (write strings.rpartition(s, \"-\"))");
         ERR(rl_method(&cx, text, "expand_tabs", "s, 4", &out), "cannot read a field of a string (write strings.expand_tabs(s, 4))");
+        ERR(rl_method(&cx, text, "squeeze", "s, \" \"", &out), "cannot read a field of a string (write strings.squeeze(s, \" \"))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
