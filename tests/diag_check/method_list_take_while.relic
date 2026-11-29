@@ -1,0 +1,3 @@
+fun pos(n) = n > 0
+let xs = [1, 2]
+xs.take_while(pos)

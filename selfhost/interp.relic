@@ -849,7 +849,30 @@ let method_for_list = {
     sort_by: "lists.sort_by",
     sort: "lists.sort",
     join: "strings.join",
-    from_items: "maps.from_items"
+    from_items: "maps.from_items",
+    median: "lists.median",
+    scan: "lists.scan",
+    union: "lists.union",
+    intersect: "lists.intersect",
+    difference: "lists.difference",
+    take_while: "lists.take_while",
+    drop_while: "lists.drop_while",
+    unique_by: "lists.unique_by",
+    bisect: "lists.bisect",
+    insert_sorted: "lists.insert_sorted",
+    enumerate: "lists.enumerate",
+    concat: "lists.concat",
+    intersperse: "lists.intersperse",
+    compact: "lists.compact",
+    reject: "lists.reject",
+    find_last: "lists.find_last",
+    count_if: "lists.count_if",
+    without: "lists.without",
+    dedupe: "lists.dedupe",
+    split_at: "lists.split_at",
+    take_last: "lists.take_last",
+    drop_last: "lists.drop_last",
+    flat_map: "lists.flat_map"
 }
 let method_for_map = {
     keys: "keys",
@@ -865,7 +888,9 @@ let method_for_map = {
     filter: "maps.filter",
     pick: "maps.pick",
     find_key: "maps.find_key",
-    has_value: "maps.has_value"
+    has_value: "maps.has_value",
+    with: "maps.with",
+    without: "maps.without"
 }
 let method_for_string = {
     slice: "slice",
@@ -929,7 +954,19 @@ let method_for_string = {
     sum_by: "lists.sum_by",
     copy: "lists.copy",
     sort_by: "lists.sort_by",
-    sort: "lists.sort"
+    sort: "lists.sort",
+    title: "strings.title",
+    zfill: "strings.zfill",
+    is_blank: "strings.is_blank",
+    swapcase: "strings.swapcase",
+    is_alnum: "strings.is_alnum",
+    trim_chars: "strings.trim_chars",
+    indent: "strings.indent",
+    dedent: "strings.dedent",
+    wrap: "strings.wrap",
+    rot13: "strings.rot13",
+    is_ascii: "strings.is_ascii",
+    quote: "strings.quote"
 }
 
 fun method_spell(t, name)

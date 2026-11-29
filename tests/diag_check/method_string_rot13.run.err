@@ -1,0 +1,3 @@
+method_string_rot13.relic:2:2: error: cannot read a field of a string (write strings.rot13(s))
+    s.rot13()
+     ^

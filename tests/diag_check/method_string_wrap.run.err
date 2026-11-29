@@ -1,0 +1,3 @@
+method_string_wrap.relic:2:2: error: cannot read a field of a string (write strings.wrap(s, 4))
+    s.wrap(4)
+     ^

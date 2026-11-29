@@ -1,0 +1,3 @@
+method_map_with.relic:2:4: error: map has no key 'with' (write maps.with(row, "b", 2))
+    row.with("b", 2)
+       ^
