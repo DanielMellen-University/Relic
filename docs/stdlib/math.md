@@ -361,3 +361,15 @@ Program: [triangular.relic](../../examples/ref/math/triangular.relic).
 `is_square(0)` → `true`
 
 Program: [is_square.relic](../../examples/ref/math/is_square.relic).
+
+### is_positive
+
+`is_positive(x)` is true when `x` is greater than 0. `nan` is false, and so is 0.
+
+`is_positive(1)` → `true`
+
+`is_positive(0)` → `false`
+
+`is_positive(-1)` → `false`
+
+Program: [is_positive.relic](../../examples/ref/math/is_positive.relic).

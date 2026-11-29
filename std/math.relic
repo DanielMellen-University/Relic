@@ -707,3 +707,8 @@ fun is_square(n)
         else
             hi = mid - 1
     return false
+
+# true when x is greater than 0. nan is false, and so is 0.
+fun is_positive(x)
+    _number("is_positive", x)
+    return x > 0
