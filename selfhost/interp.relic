@@ -368,6 +368,8 @@ fun name_note(name)
         return "degrees is math.degrees, from std/math"
     if name == "is_prime"
         return "is_prime is math.is_prime, from std/math"
+    if name == "log10"
+        return "log10 is math.log10, from std/math"
     return ""
 
 fun edit_distance(a, b)
