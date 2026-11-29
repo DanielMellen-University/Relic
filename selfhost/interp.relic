@@ -354,6 +354,8 @@ fun name_note(name)
         return "process and environment helpers are in std/os; add 'use std/os' first"
     if name == "hex"
         return "hex is math.hex, from std/math"
+    if name == "clamp"
+        return "clamp is math.clamp, from std/math"
     return ""
 
 fun edit_distance(a, b)
