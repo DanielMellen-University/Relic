@@ -895,6 +895,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "is_blank", "s", &out), "cannot read a field of a string (write strings.is_blank(s))");
         ERR(rl_method(&cx, text, "swapcase", "s", &out), "cannot read a field of a string (write strings.swapcase(s))");
         ERR(rl_method(&cx, text, "is_alnum", "s", &out), "cannot read a field of a string (write strings.is_alnum(s))");
+        ERR(rl_method(&cx, text, "trim_chars", "s, \"*\"", &out), "cannot read a field of a string (write strings.trim_chars(s, \"*\"))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),

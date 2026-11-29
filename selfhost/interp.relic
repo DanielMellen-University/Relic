@@ -957,7 +957,8 @@ let method_for_string = {
     zfill: "strings.zfill",
     is_blank: "strings.is_blank",
     swapcase: "strings.swapcase",
-    is_alnum: "strings.is_alnum"
+    is_alnum: "strings.is_alnum",
+    trim_chars: "strings.trim_chars"
 }
 
 fun method_spell(t, name)
