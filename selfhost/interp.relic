@@ -889,7 +889,8 @@ let method_for_map = {
     pick: "maps.pick",
     find_key: "maps.find_key",
     has_value: "maps.has_value",
-    with: "maps.with"
+    with: "maps.with",
+    without: "maps.without"
 }
 let method_for_string = {
     slice: "slice",

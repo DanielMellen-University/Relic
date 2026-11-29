@@ -903,6 +903,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "is_ascii", "s", &out), "cannot read a field of a string (write strings.is_ascii(s))");
         ERR(rl_method(&cx, text, "quote", "s", &out), "cannot read a field of a string (write strings.quote(s))");
         ERR(rl_method(&cx, row, "with", "row, \"b\", 2", &out), "map has no key 'with' (write maps.with(row, \"b\", 2))");
+        ERR(rl_method(&cx, row, "without", "row, \"a\"", &out), "map has no key 'without' (write maps.without(row, \"a\"))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
