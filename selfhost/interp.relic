@@ -370,6 +370,8 @@ fun name_note(name)
         return "is_prime is math.is_prime, from std/math"
     if name == "log10"
         return "log10 is math.log10, from std/math"
+    if name == "getattr"
+        return "read a key with map[key], or maps.get(map, key)"
     return ""
 
 fun edit_distance(a, b)

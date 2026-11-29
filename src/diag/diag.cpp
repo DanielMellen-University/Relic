@@ -397,6 +397,7 @@ const Pair kNames[] = {
         {"degrees", "degrees is math.degrees, from std/math"},
         {"is_prime", "is_prime is math.is_prime, from std/math"},
         {"log10", "log10 is math.log10, from std/math"},
+        {"getattr", "read a key with map[key], or maps.get(map, key)"},
     {nullptr, nullptr},
 };
 
