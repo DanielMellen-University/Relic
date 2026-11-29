@@ -588,6 +588,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "count_if", "lists.count_if"},
     {"list", "without", "lists.without"},
     {"list", "dedupe", "lists.dedupe"},
+    {"list", "split_at", "lists.split_at"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
