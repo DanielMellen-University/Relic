@@ -408,6 +408,8 @@ fun name_note(name)
         return "a character is slice(text, i, i + 1)"
     if name == "substr"
         return "part of a text is slice(text, start, end)"
+    if name == "Exception"
+        return "raise an error with fail(message)"
     return ""
 
 fun edit_distance(a, b)

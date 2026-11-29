@@ -490,6 +490,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "lastIndexOf") == 0) return "lastIndexOf is strings.find_last, from std/strings";
     if (strcmp(name, "charAt") == 0) return "a character is slice(text, i, i + 1)";
     if (strcmp(name, "substr") == 0) return "part of a text is slice(text, start, end)";
+    if (strcmp(name, "Exception") == 0) return "raise an error with fail(message)";
     return NULL;
 }
 

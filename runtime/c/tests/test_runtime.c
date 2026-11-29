@@ -839,6 +839,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "lastIndexOf", 0, NULL, NULL), "'lastIndexOf' is not defined (lastIndexOf is strings.find_last, from std/strings)");
     ERR(rl_fail_undefined(&cx, "charAt", 0, NULL, NULL), "'charAt' is not defined (a character is slice(text, i, i + 1))");
     ERR(rl_fail_undefined(&cx, "substr", 0, NULL, NULL), "'substr' is not defined (part of a text is slice(text, start, end))");
+    ERR(rl_fail_undefined(&cx, "Exception", 0, NULL, NULL), "'Exception' is not defined (raise an error with fail(message))");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

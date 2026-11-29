@@ -416,6 +416,7 @@ const Pair kNames[] = {
         {"lastIndexOf", "lastIndexOf is strings.find_last, from std/strings"},
         {"charAt", "a character is slice(text, i, i + 1)"},
         {"substr", "part of a text is slice(text, start, end)"},
+        {"Exception", "raise an error with fail(message)"},
     {nullptr, nullptr},
 };
 
