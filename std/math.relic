@@ -680,3 +680,30 @@ fun triangular(n)
         return int((prod - prod % 2) / 2)
     catch e
         fail("math.triangular(): the result is out of the int range")
+
+# true when n is 0, 1, 4, 9, and so on. A negative int is false. A
+# non-int is an error.
+fun is_square(n)
+    if type(n) != "int"
+        fail("math.is_square(): argument must be an int, got " + type(n))
+    if n < 0
+        return false
+    if n <= 1
+        return true
+    let lo = 0
+    let hi = n
+    while lo <= hi
+        let mid = lo + int((hi - lo) / 2)
+        let q = 0
+        try
+            q = mid * mid
+        catch e
+            hi = mid - 1
+            next
+        if q == n
+            return true
+        if q < n
+            lo = mid + 1
+        else
+            hi = mid - 1
+    return false

@@ -349,3 +349,15 @@ Program: [fib.relic](../../examples/ref/math/fib.relic).
 `triangular(7)` → `28`
 
 Program: [triangular.relic](../../examples/ref/math/triangular.relic).
+
+### is_square
+
+`is_square(n)` is true when `n` is an int 0 or more that is the square of an int. A negative int is false.
+
+`is_square(9)` → `true`
+
+`is_square(8)` → `false`
+
+`is_square(0)` → `true`
+
+Program: [is_square.relic](../../examples/ref/math/is_square.relic).
