@@ -356,6 +356,7 @@ const Pair kNames[] = {
         {"loads", "parse JSON with json.decode, from std/json"},
         {"dumps", "write JSON with json.encode, from std/json"},
         {"read_file", "read a file with files.read, from std/files"},
+        {"listdir", "list a folder with files.list, from std/files"},
     {nullptr, nullptr},
 };
 
