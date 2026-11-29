@@ -153,5 +153,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `kosaraju.relic` | Kosaraju's strongly connected components of a directed graph |
 
+| `bipartite.relic` | 2-coloring a graph, and the odd cycle that makes it fail |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
