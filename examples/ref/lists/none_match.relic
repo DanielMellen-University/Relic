@@ -1,0 +1,4 @@
+# lists.none_match is true when a test is false for every item.
+use std/lists
+fun odd(x) = x % 2 == 1
+print(lists.none_match([2, 4, 6], odd))

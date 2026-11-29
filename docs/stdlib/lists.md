@@ -327,3 +327,13 @@ Program: [indexes.relic](../../examples/ref/lists/indexes.relic).
 For `fun odd(x) = x % 2 == 1`, `find_indices([1, 2, 3, 4, 5], odd)` → `[0, 2, 4]`
 
 Program: [find_indices.relic](../../examples/ref/lists/find_indices.relic).
+
+### none_match
+
+`none_match(xs, test)` is true when `test(x)` is false for every item. An empty list is true, the same vacuous rule as `all()`.
+
+For `fun odd(x) = x % 2 == 1`, `none_match([2, 4, 6], odd)` → `true`
+
+For the same `odd`, `none_match([2, 3], odd)` → `false`
+
+Program: [none_match.relic](../../examples/ref/lists/none_match.relic).

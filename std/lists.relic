@@ -973,3 +973,13 @@ fun find_indices(xs, test)
             append(out, i)
         i = i + 1
     return out
+
+# true when test(x) is false for every item. An empty list is true, as
+# with all(), and the opposite of any().
+fun none_match(xs, test)
+    _seq("none_match", xs)
+    _fn("none_match", "test", test)
+    for x in xs
+        if test(x)
+            return false
+    return true
