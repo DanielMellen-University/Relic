@@ -611,3 +611,14 @@ fun smoothstep(edge0, edge1, x)
     _number("smoothstep", x)
     let t = clamp01(invlerp(edge0, edge1, x))
     return t * t * (3.0 - 2.0 * t)
+
+# true for a positive int that is a power of two. 0, negatives and any
+# non-int are not. Halving uses integer division, so past 2^53 is still exact.
+fun is_power_of_two(n)
+    if type(n) != "int"
+        fail("math.is_power_of_two(): argument must be an int, got " + type(n))
+    if n <= 0
+        return false
+    while n % 2 == 0
+        n = int((n - n % 2) / 2)
+    return n == 1

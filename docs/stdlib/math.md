@@ -307,3 +307,15 @@ Program: [remap.relic](../../examples/ref/math/remap.relic).
 `smoothstep(0, 1, 0.5)` → `0.5`
 
 Program: [smoothstep.relic](../../examples/ref/math/smoothstep.relic).
+
+### is_power_of_two
+
+`is_power_of_two(n)` is true for a positive int that is a power of two: 1, 2, 4, 8, and so on. 0 and negatives are false.
+
+`is_power_of_two(8)` → `true`
+
+`is_power_of_two(3)` → `false`
+
+`is_power_of_two(0)` → `false`
+
+Program: [is_power_of_two.relic](../../examples/ref/math/is_power_of_two.relic).
