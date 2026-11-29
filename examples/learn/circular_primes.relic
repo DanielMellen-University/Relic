@@ -1,0 +1,71 @@
+# A circular prime stays prime under every rotation of its decimal
+# digits. 197, for example, rotates to 971 and 719, and all three are
+# prime. The list below 200 is printed in order.
+#   relic examples/learn/circular_primes.relic
+
+fun sieve(limit)
+    let is_prime = [false, false]
+    for i in 2..(limit + 1)
+        append(is_prime, true)
+    let p = 2
+    while p * p <= limit
+        if is_prime[p]
+            let k = p * p
+            while k <= limit
+                is_prime[k] = false
+                k = k + p
+        p = p + 1
+    return is_prime
+
+fun digits(n)
+    if n == 0
+        return [0]
+    let out = []
+    let x = n
+    while x > 0
+        append(out, x % 10)
+        x = int(x / 10)
+    # least significant first; reverse to most significant first
+    let i = 0
+    let j = len(out) - 1
+    while i < j
+        let t = out[i]
+        out[i] = out[j]
+        out[j] = t
+        i = i + 1
+        j = j - 1
+    return out
+
+fun from_digits(ds)
+    let n = 0
+    for d in ds
+        n = n * 10 + d
+    return n
+
+fun rotations(n)
+    let ds = digits(n)
+    let out = []
+    for s in 0..len(ds)
+        let rot = []
+        for i in 0..len(ds)
+            append(rot, ds[(s + i) % len(ds)])
+        append(out, from_digits(rot))
+    return out
+
+fun circular_below(limit)
+    let is_prime = sieve(limit)
+    let out = []
+    let n = 2
+    while n < limit
+        if is_prime[n]
+            let ok = true
+            for r in rotations(n)
+                if r >= limit or not is_prime[r]
+                    ok = false
+                    break
+            if ok
+                append(out, n)
+        n = n + 1
+    return out
+
+print(circular_below(200))
