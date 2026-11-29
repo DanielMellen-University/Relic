@@ -435,3 +435,11 @@ Program: [differences.relic](../../examples/ref/lists/differences.relic).
 `running_max([3, 1, 4, 1, 5, 9, 2])` → `[3, 3, 4, 4, 5, 9, 9]`
 
 Program: [running_max.relic](../../examples/ref/lists/running_max.relic).
+
+### running_min
+
+`running_min(xs)` is, at each position, the least item from the start through that item. An empty list gives `[]`.
+
+`running_min([3, 1, 4, 1, 5, 9, 2])` → `[3, 1, 1, 1, 1, 1, 1]`
+
+Program: [running_min.relic](../../examples/ref/lists/running_min.relic).

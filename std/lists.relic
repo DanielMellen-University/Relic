@@ -1196,3 +1196,17 @@ fun running_max(xs)
             seen = true
         append(out, m)
     return out
+
+# At each position, the least item from the start through that item.
+# An empty list gives [].
+fun running_min(xs)
+    _seq("running_min", xs)
+    let out = []
+    let seen = false
+    let m = none
+    for x in xs
+        if not seen or x < m
+            m = x
+            seen = true
+        append(out, m)
+    return out
