@@ -417,6 +417,7 @@ const Pair kNames[] = {
         {"charAt", "a character is slice(text, i, i + 1)"},
         {"substr", "part of a text is slice(text, start, end)"},
         {"Exception", "raise an error with fail(message)"},
+        {"new", "Relic has no new; call a function to make a value"},
     {nullptr, nullptr},
 };
 

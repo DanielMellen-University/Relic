@@ -410,6 +410,8 @@ fun name_note(name)
         return "part of a text is slice(text, start, end)"
     if name == "Exception"
         return "raise an error with fail(message)"
+    if name == "new"
+        return "Relic has no new; call a function to make a value"
     return ""
 
 fun edit_distance(a, b)
