@@ -165,3 +165,13 @@ Program: [is_weekday.relic](../../examples/ref/time/is_weekday.relic).
 `is_same_day(from_date(2020, 3, 15, 23, 59, 59), from_date(2020, 3, 16, 0, 0, 0))` → `false`
 
 Program: [is_same_day.relic](../../examples/ref/time/is_same_day.relic).
+
+### add_hours
+
+`add_hours(secs, hours)` is `secs` moved by a whole number of hours, which may be negative. The result must stay in the years 1 to 9999.
+
+`add_hours(0, 1)` → `3600`
+
+`add_hours(3600, -1)` → `0`
+
+Program: [add_hours.relic](../../examples/ref/time/add_hours.relic).

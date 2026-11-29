@@ -303,3 +303,15 @@ fun is_same_day(a, b)
     let sa = _secs("is_same_day", a)
     let sb = _secs("is_same_day", b)
     return start_of_day(sa) == start_of_day(sb)
+
+# secs moved by a whole number of hours. hours may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_hours(secs, hours)
+    let s = _secs("add_hours", secs)
+    _whole("add_hours", "hours", hours)
+    if hours > 100000000 or hours < -100000000
+        fail("time.add_hours(): the result is outside the years 1 to 9999")
+    let out = s + hours * 3600
+    if out < _min_secs or out > _max_secs
+        fail("time.add_hours(): the result is outside the years 1 to 9999")
+    return out
