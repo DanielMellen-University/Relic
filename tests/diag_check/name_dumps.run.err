@@ -1,0 +1,3 @@
+name_dumps.relic:1:7: error: 'dumps' is not defined (write JSON with json.encode, from std/json)
+    print(dumps({width: 4}))
+          ^

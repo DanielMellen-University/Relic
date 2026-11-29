@@ -1,0 +1,3 @@
+name_mkdir.relic:1:7: error: 'mkdir' is not defined (mkdir is files.make_dir, from std/files)
+    print(mkdir("d"))
+          ^

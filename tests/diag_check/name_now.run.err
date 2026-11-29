@@ -1,0 +1,3 @@
+name_now.relic:1:7: error: 'now' is not defined (now is time.now, from std/time)
+    print(now())
+          ^

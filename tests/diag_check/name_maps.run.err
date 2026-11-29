@@ -1,0 +1,3 @@
+name_maps.relic:1:7: error: 'maps' is not defined (map helpers are in std/maps; add 'use std/maps' first)
+    print(maps)
+          ^

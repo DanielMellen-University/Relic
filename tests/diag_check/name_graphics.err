@@ -1,0 +1,3 @@
+name_graphics.relic:1:7: warning: 'graphics' is not defined (drawing helpers are in std/graphics; add 'use std/graphics' first)
+    print(graphics)
+          ^

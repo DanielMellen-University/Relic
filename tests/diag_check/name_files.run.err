@@ -1,0 +1,3 @@
+name_files.relic:1:7: error: 'files' is not defined (file helpers are in std/files; add 'use std/files' first)
+    print(files)
+          ^

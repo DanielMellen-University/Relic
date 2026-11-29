@@ -1,0 +1,3 @@
+name_encode.relic:1:7: error: 'encode' is not defined (encode is json.encode, from std/json)
+    print(encode({a: 1}))
+          ^
