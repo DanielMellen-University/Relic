@@ -1,0 +1,4 @@
+[3, 2, 1, 1]
+[]
+["c", "b", "a"]
+lists.sort_desc(): xs must be a list, got int

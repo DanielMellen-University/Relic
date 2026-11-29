@@ -1,0 +1,14 @@
+# std/lists.filled: n copies of the same item.
+use std/lists
+
+print(lists.filled(3, "a"))
+print(lists.filled(0, 1))
+print(lists.filled(1, [1, 2]))
+try
+    lists.filled(-1, 0)
+catch e
+    print(e.message)
+try
+    lists.filled(1.5, 0)
+catch e
+    print(e.message)

@@ -1,0 +1,12 @@
+# std/lists.prepend: a new list with an item in front of the others.
+use std/lists
+
+let xs = [2, 3]
+print(lists.prepend(xs, 1))
+print(xs)
+print(lists.prepend([], "a"))
+print(lists.prepend("bc", "a"))
+try
+    lists.prepend(0, 1)
+catch e
+    print(e.message)

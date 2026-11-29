@@ -1,0 +1,17 @@
+# std/lists.starts_with: true when xs begins with the items of a prefix.
+use std/lists
+
+print(lists.starts_with([1, 2, 3, 4], [1, 2]))
+print(lists.starts_with([1, 2, 3], [1, 2, 3]))
+print(lists.starts_with([1, 2], [1, 2, 3]))
+print(lists.starts_with([1, 2], []))
+print(lists.starts_with("hello", "he"))
+print(lists.starts_with("hello", "lo"))
+try
+    lists.starts_with(0, [1])
+catch e
+    print(e.message)
+try
+    lists.starts_with([1], 0)
+catch e
+    print(e.message)

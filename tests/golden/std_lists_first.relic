@@ -1,0 +1,18 @@
+# std/lists.first: the first item, or an error when the list is empty.
+use std/lists
+
+print(lists.first([10, 20, 30]))
+print(lists.first("ab"))
+print(lists.first(["only"]))
+try
+    lists.first([])
+catch e
+    print(e.message)
+try
+    lists.first("")
+catch e
+    print(e.message)
+try
+    lists.first(0)
+catch e
+    print(e.message)

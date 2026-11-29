@@ -1,0 +1,15 @@
+# std/lists.zip_with: f(a, b) for each pair, as many as the shorter has.
+use std/lists
+
+fun add(a, b) = a + b
+print(lists.zip_with([1, 2, 3], [10, 20], add))
+print(lists.zip_with([], [1], add))
+print(lists.zip_with("ab", "xy", add))
+try
+    lists.zip_with([1], [2], 0)
+catch e
+    print(e.message)
+try
+    lists.zip_with(0, [1], add)
+catch e
+    print(e.message)

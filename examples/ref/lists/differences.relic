@@ -1,0 +1,3 @@
+# lists.differences is each item minus the one before it.
+use std/lists
+print(lists.differences([1, 4, 6, 13]))

@@ -1,0 +1,4 @@
+# lists.find_indices is the indexes of the items a test is true for.
+use std/lists
+fun odd(x) = x % 2 == 1
+print(lists.find_indices([1, 2, 3, 4, 5], odd))
