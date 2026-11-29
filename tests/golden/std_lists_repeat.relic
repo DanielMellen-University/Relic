@@ -1,0 +1,14 @@
+# std/lists.repeat: the items of xs, end to end, n times.
+use std/lists
+
+print(lists.repeat([1, 2], 3))
+print(lists.repeat([1], 0))
+print(lists.repeat("ab", 2))
+try
+    lists.repeat([1], -1)
+catch e
+    print(e.message)
+try
+    lists.repeat(0, 1)
+catch e
+    print(e.message)

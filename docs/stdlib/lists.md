@@ -299,3 +299,13 @@ Program: [prepend.relic](../../examples/ref/lists/prepend.relic).
 `filled(0, 1)` → `[]`
 
 Program: [filled.relic](../../examples/ref/lists/filled.relic).
+
+### repeat
+
+`repeat(xs, n)` is a new list with the items of `xs` written end to end, `n` times. `n` must be a whole number, 0 or more.
+
+`repeat([1, 2], 3)` → `[1, 2, 1, 2, 1, 2]`
+
+`repeat([1], 0)` → `[]`
+
+Program: [repeat.relic](../../examples/ref/lists/repeat.relic).
