@@ -282,6 +282,8 @@ fun name_note(name)
         return "startswith is strings.starts_with, from std/strings"
     if name == "basename"
         return "basename is paths.base, from std/paths"
+    if name == "loads"
+        return "parse JSON with json.decode, from std/json"
     return ""
 
 fun edit_distance(a, b)

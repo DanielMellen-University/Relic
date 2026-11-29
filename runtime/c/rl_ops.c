@@ -427,6 +427,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "padStart") == 0) return "padStart is strings.pad_left, from std/strings";
     if (strcmp(name, "startswith") == 0) return "startswith is strings.starts_with, from std/strings";
     if (strcmp(name, "basename") == 0) return "basename is paths.base, from std/paths";
+    if (strcmp(name, "loads") == 0) return "parse JSON with json.decode, from std/json";
     return NULL;
 }
 

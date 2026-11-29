@@ -353,6 +353,7 @@ const Pair kNames[] = {
         {"padStart", "padStart is strings.pad_left, from std/strings"},
         {"startswith", "startswith is strings.starts_with, from std/strings"},
         {"basename", "basename is paths.base, from std/paths"},
+        {"loads", "parse JSON with json.decode, from std/json"},
     {nullptr, nullptr},
 };
 
