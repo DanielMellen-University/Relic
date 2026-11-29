@@ -1,0 +1,12 @@
+name,age
+Ada,36
+Bob,41
+
+name,age
+
+y,x
+2,1
+
+csv.write_records(): row 1 has no "age"
+csv.write_records(): rows must be a list, got int
+csv.write_records(): names must be a non-empty list, got list

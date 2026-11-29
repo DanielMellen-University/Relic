@@ -1,0 +1,3 @@
+# csv.write_records writes a list of maps as CSV, in header order.
+use std/csv
+print(csv.write_records([{name: "Ada", age: "36"}], ["name", "age"]))

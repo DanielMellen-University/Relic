@@ -26,7 +26,7 @@ fun parse(text, sep = ",")
     let rows = []
     let row = []
     let value = ""
-    let mode = "start"   # start, plain, quoted or closed
+    let mode = "start"  # start, plain, quoted or closed
     let line = 1
     let column = 1
     let start_line = 1
@@ -218,3 +218,34 @@ fun headers(text, sep = ",")
     if len(rows) == 0
         fail("csv.headers(): the text has no row")
     return rows[0]
+
+# The text of a list of maps, as csv.write would print them, with names as
+# the header and column order. Every record must be a map and must hold
+# each name. A missing name is an error. Extra keys are skipped. names
+# must be a list of strings, and must not be empty.
+fun write_records(rows, names, sep = ",")
+    if type(rows) != "list"
+        fail("csv.write_records(): rows must be a list, got " + type(rows))
+    if type(names) != "list" or len(names) == 0
+        fail("csv.write_records(): names must be a non-empty list, got " + type(names))
+    _sep("write_records", sep)
+    let seen = {}
+    for k in names
+        if type(k) != "string"
+            fail("csv.write_records(): names must be strings, got " + type(k))
+        if k in seen
+            fail("csv.write_records(): the header has \"" + k + "\" twice")
+        seen[k] = true
+    let table = [names]
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.write_records(): row " + str(r + 1) + " must be a map, got " + type(row))
+        let fields = []
+        for k in names
+            if not k in row
+                fail("csv.write_records(): row " + str(r + 1) + " has no \"" + k + "\"")
+            append(fields, row[k])
+        append(table, fields)
+        r = r + 1
+    return write(table, sep)
