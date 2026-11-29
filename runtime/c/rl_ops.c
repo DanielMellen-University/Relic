@@ -574,6 +574,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "union", "lists.union"},
     {"list", "intersect", "lists.intersect"},
     {"list", "difference", "lists.difference"},
+    {"list", "take_while", "lists.take_while"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},

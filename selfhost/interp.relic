@@ -854,7 +854,8 @@ let method_for_list = {
     scan: "lists.scan",
     union: "lists.union",
     intersect: "lists.intersect",
-    difference: "lists.difference"
+    difference: "lists.difference",
+    take_while: "lists.take_while"
 }
 let method_for_map = {
     keys: "keys",
