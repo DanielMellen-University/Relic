@@ -362,6 +362,7 @@ const Pair kNames[] = {
         {"files", "file helpers are in std/files; add 'use std/files' first"},
         {"maps", "map helpers are in std/maps; add 'use std/maps' first"},
         {"paths", "path helpers are in std/paths; add 'use std/paths' first"},
+        {"graphics", "drawing helpers are in std/graphics; add 'use std/graphics' first"},
     {nullptr, nullptr},
 };
 

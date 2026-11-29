@@ -785,6 +785,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "files", 0, NULL, NULL), "'files' is not defined (file helpers are in std/files; add 'use std/files' first)");
     ERR(rl_fail_undefined(&cx, "maps", 0, NULL, NULL), "'maps' is not defined (map helpers are in std/maps; add 'use std/maps' first)");
     ERR(rl_fail_undefined(&cx, "paths", 0, NULL, NULL), "'paths' is not defined (path helpers are in std/paths; add 'use std/paths' first)");
+    ERR(rl_fail_undefined(&cx, "graphics", 0, NULL, NULL), "'graphics' is not defined (drawing helpers are in std/graphics; add 'use std/graphics' first)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
