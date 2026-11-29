@@ -1,0 +1,31 @@
+# Every k-element subset of a list, in lexicographic order. The items
+# keep the order they had in the input. An empty k, or k equal to the
+# length, each have one result.
+#   relic examples/learn/combinations.relic
+
+fun combinations(xs, k)
+    let out = []
+    if k < 0 or k > len(xs)
+        return out
+    fun walk(start, chosen)
+        if len(chosen) == k
+            let copy = []
+            for x in chosen
+                append(copy, x)
+            append(out, copy)
+            return
+        let i = start
+        while i < len(xs)
+            append(chosen, xs[i])
+            walk(i + 1, chosen)
+            pop(chosen)
+            i = i + 1
+    walk(0, [])
+    return out
+
+print(combinations([1, 2, 3, 4], 2))
+print(combinations(["a", "b", "c"], 1))
+print(combinations([1, 2, 3], 0))
+print(combinations([1, 2, 3], 3))
+print(combinations([1, 2, 3], 4))
+print(combinations([], 0))

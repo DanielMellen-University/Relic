@@ -1,0 +1,56 @@
+# Kruskal's algorithm. Sort the edges by weight and add one when it joins
+# two components. The forest is tracked with union-find, path compression,
+# and union by rank.
+#   relic examples/learn/kruskal.relic
+
+fun find(parent, x)
+    if parent[x] != x
+        parent[x] = find(parent, parent[x])
+    return parent[x]
+
+fun union(parent, rank, a, b)
+    let ra = find(parent, a)
+    let rb = find(parent, b)
+    if ra == rb
+        return false
+    if rank[ra] < rank[rb]
+        parent[ra] = rb
+    else if rank[rb] < rank[ra]
+        parent[rb] = ra
+    else
+        parent[rb] = ra
+        rank[ra] = rank[ra] + 1
+    return true
+
+fun sort_edges(edges)
+    let a = []
+    for e in edges
+        append(a, e)
+    for i in 1..len(a)
+        let key = a[i]
+        let j = i
+        while j > 0 and a[j - 1][2] > key[2]
+            a[j] = a[j - 1]
+            j = j - 1
+        a[j] = key
+    return a
+
+fun kruskal(n, edges)
+    let parent = []
+    let rank = []
+    for i in 0..n
+        append(parent, i)
+        append(rank, 0)
+    let tree = []
+    let weight = 0
+    for e in sort_edges(edges)
+        if union(parent, rank, e[0], e[1])
+            append(tree, e)
+            weight = weight + e[2]
+    return [weight, tree]
+
+# An undirected graph on 4 vertices.
+let result = kruskal(4, [[0, 1, 4], [0, 2, 1], [0, 3, 5], [1, 2, 2], [1, 3, 3], [2, 3, 6]])
+print(result[0])
+for e in result[1]
+    print(e[0], e[1], e[2])

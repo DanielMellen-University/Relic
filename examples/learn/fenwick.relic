@@ -1,0 +1,54 @@
+# A Fenwick tree (binary indexed tree). The tree is 1-based. A point
+# add updates the indexes reached by adding the lowest set bit, and a
+# prefix sum walks the indexes reached by clearing that bit. Relic has
+# no bitwise operators, so the lowest set bit of i is i - (i with that
+# bit cleared), found by subtracting the highest power of two that
+# still fits.
+#   relic examples/learn/fenwick.relic
+
+fun lowest_bit(i)
+    let p = 1
+    while p * 2 <= i
+        p = p * 2
+    # p is the highest power of two <= i. Walk down to the lowest set bit.
+    let x = i
+    while p > 0
+        if x >= p
+            x = x - p
+        if x == 0
+            return p
+        p = int(p / 2)
+    return 1
+
+fun make(n)
+    let tree = [0]
+    for i in 0..n
+        append(tree, 0)
+    return tree
+
+fun add(tree, i, delta)
+    let n = len(tree) - 1
+    while i <= n
+        tree[i] = tree[i] + delta
+        i = i + lowest_bit(i)
+
+fun prefix(tree, i)
+    let s = 0
+    while i > 0
+        s = s + tree[i]
+        i = i - lowest_bit(i)
+    return s
+
+fun range_sum(tree, lo, hi)
+    return prefix(tree, hi) - prefix(tree, lo - 1)
+
+# Values 3, 2, -1, 6, 5, 4, -3 in 1-based positions 1..7.
+let tree = make(7)
+let vals = [3, 2, -1, 6, 5, 4, -3]
+for i in 0..len(vals)
+    add(tree, i + 1, vals[i])
+
+print(prefix(tree, 1), prefix(tree, 4), prefix(tree, 7))
+print(range_sum(tree, 1, 7), range_sum(tree, 3, 5), range_sum(tree, 2, 2))
+add(tree, 3, 4)
+print(range_sum(tree, 3, 5), prefix(tree, 7))

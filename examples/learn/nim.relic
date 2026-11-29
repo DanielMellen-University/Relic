@@ -1,0 +1,36 @@
+# Subtraction Nim with moves of 1, 2, or 3. A heap of size n is losing
+# when every move leaves a winning heap, which is exactly when n is a
+# multiple of 4. The same idea, with mex and xor of three grundy
+# numbers, decides a sum of three heaps. Relic has no bitwise xor, so
+# the xor of two non-negative integers is done with their binary digits.
+#   relic examples/learn/nim.relic
+
+fun xor2(a, b)
+    let out = 0
+    let place = 1
+    while a > 0 or b > 0
+        let da = a % 2
+        let db = b % 2
+        if da != db
+            out = out + place
+        a = int(a / 2)
+        b = int(b / 2)
+        place = place * 2
+    return out
+
+fun winning(n)
+    return n % 4 != 0
+
+fun nim3(a, b, c)
+    return xor2(xor2(a, b), c) != 0
+
+for n in 0..16
+    let label = "lose"
+    if winning(n)
+        label = "win"
+    print(n, label)
+
+print(nim3(1, 2, 3))
+print(nim3(1, 2, 2))
+print(nim3(0, 0, 0))
+print(nim3(5, 4, 1))

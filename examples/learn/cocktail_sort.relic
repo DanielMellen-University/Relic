@@ -1,0 +1,38 @@
+# Cocktail shaker sort. Each pass bubbles the next largest value to the
+# end, then the next smallest value to the front.
+#   relic examples/learn/cocktail_sort.relic
+
+fun cocktail(xs)
+    let a = []
+    for x in xs
+        append(a, x)
+    let lo = 0
+    let hi = len(a) - 1
+    while lo < hi
+        let last = lo
+        for i in lo..hi
+            if a[i] > a[i + 1]
+                let t = a[i]
+                a[i] = a[i + 1]
+                a[i + 1] = t
+                last = i
+        hi = last
+        if lo >= hi
+            return a
+        last = hi
+        let i = hi
+        while i > lo
+            if a[i - 1] > a[i]
+                let t = a[i - 1]
+                a[i - 1] = a[i]
+                a[i] = t
+                last = i
+            i = i - 1
+        lo = last
+    return a
+
+print(cocktail([3, 1, 4, 1, 5, 9, 2, 6]))
+print(cocktail([]))
+print(cocktail([1]))
+print(cocktail([2, 1]))
+print(cocktail(["pear", "apple", "plum", "fig"]))

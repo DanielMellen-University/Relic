@@ -1,0 +1,23 @@
+# Euler's totient. phi(n) is how many values in 1..n are coprime to n.
+# A linear sieve sets phi(p) = p - 1 at each prime, and then
+# phi(p * m) = phi(m) * p when p already divides m, or phi(m) * (p - 1)
+# when it does not.
+#   relic examples/learn/totient.relic
+
+fun totients(limit)
+    let phi = [0]
+    for i in 1..(limit + 1)
+        append(phi, i)
+    let p = 2
+    while p <= limit
+        if phi[p] == p
+            let k = p
+            while k <= limit
+                phi[k] = int(phi[k] / p) * (p - 1)
+                k = k + p
+        p = p + 1
+    return phi
+
+let phi = totients(30)
+for n in 1..31
+    print(n, phi[n])

@@ -1,0 +1,71 @@
+# Base64, as in RFC 4648, for ASCII text. Three bytes become four
+# characters from the standard alphabet, with = used to pad a short
+# final block. Decoding reverses the same grouping.
+#   relic examples/learn/base64.relic
+
+let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+fun index_of(s, c)
+    for i in 0..len(s)
+        if s[i] == c
+            return i
+    return -1
+
+fun encode(text)
+    let out = ""
+    let i = 0
+    let n = len(text)
+    while i < n
+        let b0 = ord(text[i])
+        let b1 = 0
+        let b2 = 0
+        let used = 1
+        if i + 1 < n
+            b1 = ord(text[i + 1])
+            used = 2
+        if i + 2 < n
+            b2 = ord(text[i + 2])
+            used = 3
+        let n24 = b0 * 65536 + b1 * 256 + b2
+        let c0 = int(n24 / 262144) % 64
+        let c1 = int(n24 / 4096) % 64
+        let c2 = int(n24 / 64) % 64
+        let c3 = n24 % 64
+        out = out + alphabet[c0] + alphabet[c1]
+        if used == 1
+            out = out + "=="
+        else if used == 2
+            out = out + alphabet[c2] + "="
+        else
+            out = out + alphabet[c2] + alphabet[c3]
+        i = i + 3
+    return out
+
+fun decode(text)
+    let out = ""
+    let i = 0
+    while i < len(text)
+        let v0 = index_of(alphabet, text[i])
+        let v1 = index_of(alphabet, text[i + 1])
+        let v2 = -1
+        let v3 = -1
+        if text[i + 2] != "="
+            v2 = index_of(alphabet, text[i + 2])
+        if text[i + 3] != "="
+            v3 = index_of(alphabet, text[i + 3])
+        let n24 = v0 * 262144 + v1 * 4096
+        if v2 >= 0
+            n24 = n24 + v2 * 64
+        if v3 >= 0
+            n24 = n24 + v3
+        out = out + chr(int(n24 / 65536) % 256)
+        if v2 >= 0
+            out = out + chr(int(n24 / 256) % 256)
+        if v3 >= 0
+            out = out + chr(n24 % 256)
+        i = i + 4
+    return out
+
+for s in ["", "M", "Ma", "Man", "hello", "Relic base64"]
+    let e = encode(s)
+    print(s, e, decode(e))

@@ -1,0 +1,28 @@
+# Binomial coefficients C(n, k), built from Pascal's triangle so each
+# entry is the sum of the two above it. The table is printed through
+# n = 8, and a few later values are printed on their own.
+#   relic examples/learn/binomial.relic
+
+fun choose(n, k)
+    if k < 0 or k > n
+        return 0
+    let row = [1]
+    for i in 1..(n + 1)
+        let ahead = [1]
+        for j in 1..i
+            append(ahead, row[j - 1] + row[j])
+        append(ahead, 1)
+        row = ahead
+    return row[k]
+
+for n in 0..9
+    let row = []
+    for k in 0..(n + 1)
+        append(row, choose(n, k))
+    print(row)
+
+print(choose(16, 8))
+print(choose(16, 0))
+print(choose(16, 16))
+print(choose(10, 3))
+print(choose(5, 6))

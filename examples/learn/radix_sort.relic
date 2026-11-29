@@ -1,0 +1,32 @@
+# Least-significant-digit radix sort in base 10, for non-negative integers.
+#   relic examples/learn/radix_sort.relic
+
+fun radix(xs)
+    let a = []
+    for x in xs
+        append(a, x)
+    if len(a) == 0
+        return a
+    let biggest = a[0]
+    for x in a
+        if x > biggest
+            biggest = x
+    let place = 1
+    while place <= biggest
+        let buckets = []
+        for d in 0..10
+            append(buckets, [])
+        for x in a
+            let d = int(x / place) % 10
+            append(buckets[d], x)
+        a = []
+        for d in 0..10
+            for x in buckets[d]
+                append(a, x)
+        place = place * 10
+    return a
+
+print(radix([3, 1, 4, 1, 5, 9, 2, 6, 170, 45, 75, 90, 802, 24, 2, 66]))
+print(radix([]))
+print(radix([0, 0, 1]))
+print(radix([100, 1, 10, 1000]))
