@@ -967,7 +967,8 @@ let method_for_string = {
     rot13: "strings.rot13",
     is_ascii: "strings.is_ascii",
     quote: "strings.quote",
-    rpartition: "strings.rpartition"
+    rpartition: "strings.rpartition",
+    expand_tabs: "strings.expand_tabs"
 }
 
 fun method_spell(t, name)
