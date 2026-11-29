@@ -249,3 +249,11 @@ Program: [is_empty.relic](../../examples/ref/lists/is_empty.relic).
 `is_sorted([1, 3, 2])` → `false`
 
 Program: [is_sorted.relic](../../examples/ref/lists/is_sorted.relic).
+
+### sort_desc
+
+`sort_desc(xs)` is a new list with the items in the reverse of `sort()` order.
+
+`sort_desc([3, 1, 2, 1])` → `[3, 2, 1, 1]`
+
+Program: [sort_desc.relic](../../examples/ref/lists/sort_desc.relic).

@@ -873,3 +873,8 @@ fun is_sorted(xs)
         prev = x
         seen = true
     return true
+
+# A new list with the items in the reverse of sort() order.
+fun sort_desc(xs)
+    _seq("sort_desc", xs)
+    return reverse(sort(xs))
