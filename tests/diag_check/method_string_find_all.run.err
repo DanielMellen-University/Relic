@@ -1,0 +1,3 @@
+method_string_find_all.relic:2:2: error: cannot read a field of a string (write strings.find_all(s, "a"))
+    s.find_all("a")
+     ^

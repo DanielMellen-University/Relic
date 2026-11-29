@@ -1,0 +1,3 @@
+method_string_starts_with_any.relic:2:2: error: cannot read a field of a string (write strings.starts_with_any(s, ["a", "b"]))
+    s.starts_with_any(["a", "b"])
+     ^

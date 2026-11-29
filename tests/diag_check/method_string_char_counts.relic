@@ -1,0 +1,2 @@
+let s = "aba"
+s.char_counts()

@@ -904,6 +904,34 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "quote", "s", &out), "cannot read a field of a string (write strings.quote(s))");
         ERR(rl_method(&cx, row, "with", "row, \"b\", 2", &out), "map has no key 'with' (write maps.with(row, \"b\", 2))");
         ERR(rl_method(&cx, row, "without", "row, \"a\"", &out), "map has no key 'without' (write maps.without(row, \"a\"))");
+        ERR(rl_method(&cx, text, "rpartition", "s, \"-\"", &out), "cannot read a field of a string (write strings.rpartition(s, \"-\"))");
+        ERR(rl_method(&cx, text, "expand_tabs", "s, 4", &out), "cannot read a field of a string (write strings.expand_tabs(s, 4))");
+        ERR(rl_method(&cx, text, "squeeze", "s, \" \"", &out), "cannot read a field of a string (write strings.squeeze(s, \" \"))");
+        ERR(rl_method(&cx, text, "slug", "s", &out), "cannot read a field of a string (write strings.slug(s))");
+        ERR(rl_method(&cx, text, "ensure_prefix", "s, \"/\"", &out), "cannot read a field of a string (write strings.ensure_prefix(s, \"/\"))");
+        ERR(rl_method(&cx, text, "ensure_suffix", "s, \"/\"", &out), "cannot read a field of a string (write strings.ensure_suffix(s, \"/\"))");
+        ERR(rl_method(&cx, text, "camel_case", "s", &out), "cannot read a field of a string (write strings.camel_case(s))");
+        ERR(rl_method(&cx, text, "snake_case", "s", &out), "cannot read a field of a string (write strings.snake_case(s))");
+        ERR(rl_method(&cx, text, "kebab_case", "s", &out), "cannot read a field of a string (write strings.kebab_case(s))");
+        ERR(rl_method(&cx, text, "find_all", "s, \"a\"", &out), "cannot read a field of a string (write strings.find_all(s, \"a\"))");
+        ERR(rl_method(&cx, text, "replace_last", "s, \"a\", \"x\"", &out), "cannot read a field of a string (write strings.replace_last(s, \"a\", \"x\"))");
+        ERR(rl_method(&cx, text, "between", "s, \"[\", \"]\"", &out), "cannot read a field of a string (write strings.between(s, \"[\", \"]\"))");
+        ERR(rl_method(&cx, text, "initials", "s", &out), "cannot read a field of a string (write strings.initials(s))");
+        ERR(rl_method(&cx, text, "reverse_words", "s", &out), "cannot read a field of a string (write strings.reverse_words(s))");
+        ERR(rl_method(&cx, text, "mask", "s, 2, \"*\"", &out), "cannot read a field of a string (write strings.mask(s, 2, \"*\"))");
+        ERR(rl_method(&cx, text, "edit_distance", "s, \"hat\"", &out), "cannot read a field of a string (write strings.edit_distance(s, \"hat\"))");
+        ERR(rl_method(&cx, text, "hamming", "s, \"hat\"", &out), "cannot read a field of a string (write strings.hamming(s, \"hat\"))");
+        ERR(rl_method(&cx, text, "char_counts", "s", &out), "cannot read a field of a string (write strings.char_counts(s))");
+        ERR(rl_method(&cx, text, "starts_with_any", "s, [\"a\", \"b\"]", &out), "cannot read a field of a string (write strings.starts_with_any(s, [\"a\", \"b\"]))");
+        ERR(rl_method(&cx, text, "ends_with_any", "s, [\"b\", \"c\"]", &out), "cannot read a field of a string (write strings.ends_with_any(s, [\"b\", \"c\"]))");
+        ERR(rl_method(&cx, text, "insert_at", "s, 1, \"-\"", &out), "cannot read a field of a string (write strings.insert_at(s, 1, \"-\"))");
+        ERR(rl_method(&cx, text, "is_int", "s", &out), "cannot read a field of a string (write strings.is_int(s))");
+        ERR(rl_method(&cx, text, "is_hex", "s", &out), "cannot read a field of a string (write strings.is_hex(s))");
+        ERR(rl_method(&cx, text, "splitn", "s, \",\", 2", &out), "cannot read a field of a string (write strings.splitn(s, \",\", 2))");
+        ERR(rl_method(&cx, row, "omit", "row, [\"a\"]", &out), "map has no key 'omit' (write maps.omit(row, [\"a\"]))");
+        ERR(rl_method(&cx, row, "compact", "row", &out), "map has no key 'compact' (write maps.compact(row))");
+        ERR(rl_method(&cx, row, "map_keys", "row, upper", &out), "map has no key 'map_keys' (write maps.map_keys(row, upper))");
+        ERR(rl_method(&cx, row, "rename", "row, \"a\", \"b\"", &out), "map has no key 'rename' (write maps.rename(row, \"a\", \"b\"))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
