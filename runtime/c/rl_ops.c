@@ -691,6 +691,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"string", "camel_case", "strings.camel_case"},
     {"string", "snake_case", "strings.snake_case"},
     {"string", "kebab_case", "strings.kebab_case"},
+    {"string", "find_all", "strings.find_all"},
 };
 static const char *method_spell(const char *type, const char *name) {
     size_t i, n = sizeof kMethods / sizeof kMethods[0];
