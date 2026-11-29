@@ -606,6 +606,7 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"map", "pick", "maps.pick"},
     {"map", "find_key", "maps.find_key"},
     {"map", "has_value", "maps.has_value"},
+    {"map", "with", "maps.with"},
     {"string", "slice", "slice"},
     {"string", "len", "len"},
     {"string", "ord", "ord"},
