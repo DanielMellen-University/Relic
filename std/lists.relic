@@ -854,3 +854,9 @@ fun get(xs, i, fallback)
         if n == i
             return x
         n = n + 1
+
+# true when there are no items. A string and a map are empty when their
+# length is 0, as with the other helpers.
+fun is_empty(xs)
+    _seq("is_empty", xs)
+    return len(xs) == 0

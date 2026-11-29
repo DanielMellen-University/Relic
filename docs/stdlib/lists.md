@@ -229,3 +229,13 @@ Program: [nth.relic](../../examples/ref/lists/nth.relic).
 `get([10, 20, 30], 9, -1)` → `-1`
 
 Program: [get.relic](../../examples/ref/lists/get.relic).
+
+### is_empty
+
+`is_empty(xs)` is true when there are no items. A string and a map use the same rule as the other helpers.
+
+`is_empty([])` → `true`
+
+`is_empty([1])` → `false`
+
+Program: [is_empty.relic](../../examples/ref/lists/is_empty.relic).
