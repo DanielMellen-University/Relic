@@ -851,7 +851,8 @@ let method_for_list = {
     join: "strings.join",
     from_items: "maps.from_items",
     median: "lists.median",
-    scan: "lists.scan"
+    scan: "lists.scan",
+    union: "lists.union"
 }
 let method_for_map = {
     keys: "keys",
