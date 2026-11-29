@@ -777,6 +777,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "startswith", 0, NULL, NULL), "'startswith' is not defined (startswith is strings.starts_with, from std/strings)");
     ERR(rl_fail_undefined(&cx, "basename", 0, NULL, NULL), "'basename' is not defined (basename is paths.base, from std/paths)");
     ERR(rl_fail_undefined(&cx, "loads", 0, NULL, NULL), "'loads' is not defined (parse JSON with json.decode, from std/json)");
+    ERR(rl_fail_undefined(&cx, "dumps", 0, NULL, NULL), "'dumps' is not defined (write JSON with json.encode, from std/json)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
