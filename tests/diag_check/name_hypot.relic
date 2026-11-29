@@ -1,0 +1,1 @@
+print(hypot(3, 4))

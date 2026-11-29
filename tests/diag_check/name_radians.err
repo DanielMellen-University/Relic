@@ -1,0 +1,3 @@
+name_radians.relic:1:7: warning: 'radians' is not defined (radians is math.radians, from std/math)
+    print(radians(180))
+          ^

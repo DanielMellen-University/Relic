@@ -1,0 +1,3 @@
+name_splitext.relic:1:7: error: 'splitext' is not defined (splitext is paths.split_ext, from std/paths)
+    print(splitext("a.txt"))
+          ^

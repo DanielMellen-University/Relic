@@ -1,0 +1,3 @@
+name_delete.relic:1:7: error: 'delete' is not defined (remove a list item with remove(list, index), or a map key with remove(map, key))
+    print(delete([1], 0))
+          ^

@@ -1,0 +1,3 @@
+name_hypot.relic:1:7: error: 'hypot' is not defined (hypot is math.hypot, from std/math)
+    print(hypot(3, 4))
+          ^
