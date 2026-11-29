@@ -1,0 +1,3 @@
+name_any.relic:1:7: warning: 'any' is not defined (any is lists.any, from std/lists)
+    print(any([false, true]))
+          ^

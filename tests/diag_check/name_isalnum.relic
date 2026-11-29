@@ -1,0 +1,1 @@
+print(isalnum("A1"))
