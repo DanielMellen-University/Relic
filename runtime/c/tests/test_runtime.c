@@ -799,6 +799,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "concat", 0, NULL, NULL), "'concat' is not defined (concat is lists.concat, from std/lists)");
     ERR(rl_fail_undefined(&cx, "encode", 0, NULL, NULL), "'encode' is not defined (encode is json.encode, from std/json)");
     ERR(rl_fail_undefined(&cx, "decode", 0, NULL, NULL), "'decode' is not defined (decode is json.decode, from std/json)");
+    ERR(rl_fail_undefined(&cx, "now", 0, NULL, NULL), "'now' is not defined (now is time.now, from std/time)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
