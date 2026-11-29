@@ -853,7 +853,8 @@ let method_for_list = {
     median: "lists.median",
     scan: "lists.scan",
     union: "lists.union",
-    intersect: "lists.intersect"
+    intersect: "lists.intersect",
+    difference: "lists.difference"
 }
 let method_for_map = {
     keys: "keys",

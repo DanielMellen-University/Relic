@@ -871,6 +871,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, list, "scan", "xs, add, 0", &out), "cannot read a field of a list (write lists.scan(xs, add, 0))");
         ERR(rl_method(&cx, list, "union", "xs, [2, 3]", &out), "cannot read a field of a list (write lists.union(xs, [2, 3]))");
         ERR(rl_method(&cx, list, "intersect", "xs, [2, 3]", &out), "cannot read a field of a list (write lists.intersect(xs, [2, 3]))");
+        ERR(rl_method(&cx, list, "difference", "xs, [2]", &out), "cannot read a field of a list (write lists.difference(xs, [2]))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
