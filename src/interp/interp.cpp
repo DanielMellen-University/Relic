@@ -352,6 +352,7 @@ static const Meth kMethods[] = {
     {"list", "reject", "lists.reject"},
     {"list", "find_last", "lists.find_last"},
     {"list", "count_if", "lists.count_if"},
+    {"list", "without", "lists.without"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
