@@ -774,6 +774,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "flatten", 0, NULL, NULL), "'flatten' is not defined (flatten is lists.flatten, from std/lists)");
     ERR(rl_fail_undefined(&cx, "median", 0, NULL, NULL), "'median' is not defined (median is lists.median, from std/lists)");
     ERR(rl_fail_undefined(&cx, "padStart", 0, NULL, NULL), "'padStart' is not defined (padStart is strings.pad_left, from std/strings)");
+    ERR(rl_fail_undefined(&cx, "startswith", 0, NULL, NULL), "'startswith' is not defined (startswith is strings.starts_with, from std/strings)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

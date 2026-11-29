@@ -278,6 +278,8 @@ fun name_note(name)
         return "median is lists.median, from std/lists"
     if name == "padStart"
         return "padStart is strings.pad_left, from std/strings"
+    if name == "startswith"
+        return "startswith is strings.starts_with, from std/strings"
     return ""
 
 fun edit_distance(a, b)

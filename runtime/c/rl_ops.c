@@ -425,6 +425,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "flatten") == 0) return "flatten is lists.flatten, from std/lists";
     if (strcmp(name, "median") == 0) return "median is lists.median, from std/lists";
     if (strcmp(name, "padStart") == 0) return "padStart is strings.pad_left, from std/strings";
+    if (strcmp(name, "startswith") == 0) return "startswith is strings.starts_with, from std/strings";
     return NULL;
 }
 
