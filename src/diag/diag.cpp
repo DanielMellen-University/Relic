@@ -419,6 +419,7 @@ const Pair kNames[] = {
         {"Exception", "raise an error with fail(message)"},
         {"new", "Relic has no new; call a function to make a value"},
         {"delete", "remove a list item with remove(list, index), or a map key with remove(map, key)"},
+        {"yield", "Relic has no generators"},
     {nullptr, nullptr},
 };
 
