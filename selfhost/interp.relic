@@ -356,6 +356,8 @@ fun name_note(name)
         return "hex is math.hex, from std/math"
     if name == "clamp"
         return "clamp is math.clamp, from std/math"
+    if name == "lcm"
+        return "lcm is math.lcm, from std/math"
     return ""
 
 fun edit_distance(a, b)

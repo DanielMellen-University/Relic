@@ -390,6 +390,7 @@ const Pair kNames[] = {
         {"sys", "process and environment helpers are in std/os; add 'use std/os' first"},
         {"hex", "hex is math.hex, from std/math"},
         {"clamp", "clamp is math.clamp, from std/math"},
+        {"lcm", "lcm is math.lcm, from std/math"},
     {nullptr, nullptr},
 };
 

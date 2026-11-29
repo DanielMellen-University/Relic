@@ -813,6 +813,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "sys", 0, NULL, NULL), "'sys' is not defined (process and environment helpers are in std/os; add 'use std/os' first)");
     ERR(rl_fail_undefined(&cx, "hex", 0, NULL, NULL), "'hex' is not defined (hex is math.hex, from std/math)");
     ERR(rl_fail_undefined(&cx, "clamp", 0, NULL, NULL), "'clamp' is not defined (clamp is math.clamp, from std/math)");
+    ERR(rl_fail_undefined(&cx, "lcm", 0, NULL, NULL), "'lcm' is not defined (lcm is math.lcm, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

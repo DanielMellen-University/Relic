@@ -464,6 +464,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "sys") == 0) return "process and environment helpers are in std/os; add 'use std/os' first";
     if (strcmp(name, "hex") == 0) return "hex is math.hex, from std/math";
     if (strcmp(name, "clamp") == 0) return "clamp is math.clamp, from std/math";
+    if (strcmp(name, "lcm") == 0) return "lcm is math.lcm, from std/math";
     return NULL;
 }
 
