@@ -328,3 +328,21 @@ fun invert_all(m)
             out[v] = []
         append(out[v], k)
     return out
+
+# Walk path, a list of string keys, through nested maps. When a key is
+# missing or a value on the way is not a map, the result is fallback.
+# An empty path returns m itself.
+fun get_path(m, path, fallback)
+    _map("get_path", "m", m)
+    if type(path) != "list"
+        fail("maps.get_path(): path must be a list, got " + type(path))
+    let cur = m
+    let i = 0
+    for k in path
+        if type(k) != "string"
+            fail("maps.get_path(): item " + str(i) + " must be a string, got " + type(k))
+        if type(cur) != "map" or not k in cur
+            return fallback
+        cur = cur[k]
+        i = i + 1
+    return cur

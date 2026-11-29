@@ -155,3 +155,13 @@ Program: [filter_keys.relic](../../examples/ref/maps/filter_keys.relic).
 `invert_all({a: "x", b: "y", c: "x"})` → `{x: ["a", "c"], y: ["b"]}`
 
 Program: [invert_all.relic](../../examples/ref/maps/invert_all.relic).
+
+### get_path
+
+`get_path(m, path, fallback)` walks a list of string keys through nested maps. A missing key, or a value on the way that is not a map, gives `fallback`. An empty path returns `m` itself.
+
+`get_path({user: {name: "Ann"}}, ["user", "name"], none)` → `"Ann"`
+
+`get_path({user: {name: "Ann"}}, ["user", "age"], 0)` → `0`
+
+Program: [get_path.relic](../../examples/ref/maps/get_path.relic).

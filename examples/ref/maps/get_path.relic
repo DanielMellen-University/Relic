@@ -1,0 +1,5 @@
+# maps.get_path walks a list of keys through nested maps, or returns a fallback.
+use std/maps
+let m = {user: {name: "Ann", addr: {city: "Oslo"}}}
+print(maps.get_path(m, ["user", "addr", "city"], none))
+print(maps.get_path(m, ["user", "age"], 0))
