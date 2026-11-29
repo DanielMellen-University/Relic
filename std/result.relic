@@ -76,3 +76,14 @@ fun map_err(r, f)
     if r.kind == "ok"
         return r
     return err(f(r.message))
+
+# f(r.value) when r is ok. f must be a function of one argument and must
+# return a result. An err input is returned as it is, and f is not called.
+fun and_then(r, f)
+    _result("and_then", r)
+    _fn("and_then", "f", f)
+    if r.kind == "err"
+        return r
+    let out = f(r.value)
+    _result("and_then", out)
+    return out

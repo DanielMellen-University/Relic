@@ -1,0 +1,5 @@
+{kind: "ok", value: 4}
+{kind: "err", message: "odd"}
+{kind: "err", message: "no"}
+result.and_then(): r must be a result from result.ok or result.err, got int
+result.and_then(): r must be a result from result.ok or result.err, got int

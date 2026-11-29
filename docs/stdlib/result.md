@@ -62,3 +62,9 @@ Program: [map.relic](../../examples/ref/result/map.relic).
 `map_err(r, f)` is `err(f(r.message))` when `r` is an err. An ok result is returned as it is, and `f` is not called. `f` must return a string.
 
 Program: [map_err.relic](../../examples/ref/result/map_err.relic).
+
+### and_then
+
+`and_then(r, f)` is `f(r.value)` when `r` is ok. `f` must return a result. An err input is returned as it is, and `f` is not called.
+
+Program: [and_then.relic](../../examples/ref/result/and_then.relic).
