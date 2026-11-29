@@ -1,0 +1,10 @@
+# std/math.chebyshev: the larger of |x2 - x1| and |y2 - y1|.
+use std/math
+
+print(math.chebyshev(0, 0, 3, 4))
+print(math.chebyshev(1, 1, 1, 1))
+print(math.chebyshev(-1, 2, 2, -1))
+try
+    math.chebyshev("x", 0, 1, 1)
+catch e
+    print(e.message)

@@ -439,3 +439,11 @@ Program: [in_range.relic](../../examples/ref/math/in_range.relic).
 `manhattan(0, 0, 3, 4)` → `7`
 
 Program: [manhattan.relic](../../examples/ref/math/manhattan.relic).
+
+### chebyshev
+
+`chebyshev(x1, y1, x2, y2)` is the larger of `|x2 - x1|` and `|y2 - y1|`.
+
+`chebyshev(0, 0, 3, 4)` → `4`
+
+Program: [chebyshev.relic](../../examples/ref/math/chebyshev.relic).
