@@ -167,5 +167,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `mobius.relic` | the Möbius function for 1 through 30 |
 
+| `subset_sum.relic` | subset sum, with one subset that hits the target |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
