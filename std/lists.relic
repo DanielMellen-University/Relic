@@ -1182,3 +1182,17 @@ fun differences(xs)
         append(out, items[j] - items[j - 1])
         j = j + 1
     return out
+
+# At each position, the greatest item from the start through that item.
+# An empty list gives [].
+fun running_max(xs)
+    _seq("running_max", xs)
+    let out = []
+    let seen = false
+    let m = none
+    for x in xs
+        if not seen or x > m
+            m = x
+            seen = true
+        append(out, m)
+    return out

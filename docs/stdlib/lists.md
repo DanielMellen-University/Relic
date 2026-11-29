@@ -427,3 +427,11 @@ Program: [stdev.relic](../../examples/ref/lists/stdev.relic).
 `differences([5])` → `[]`
 
 Program: [differences.relic](../../examples/ref/lists/differences.relic).
+
+### running_max
+
+`running_max(xs)` is, at each position, the greatest item from the start through that item. An empty list gives `[]`.
+
+`running_max([3, 1, 4, 1, 5, 9, 2])` → `[3, 3, 4, 4, 5, 9, 9]`
+
+Program: [running_max.relic](../../examples/ref/lists/running_max.relic).
