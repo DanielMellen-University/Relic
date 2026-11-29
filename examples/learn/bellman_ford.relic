@@ -1,0 +1,36 @@
+# Bellman-Ford from a single source. Relax every edge n-1 times, then
+# report a negative cycle if one more pass still improves a reachable
+# distance. Unreachable vertices are printed as -1.
+#   relic examples/learn/bellman_ford.relic
+
+fun bellman(n, edges, src)
+    let inf = 1000000
+    let dist = []
+    for i in 0..n
+        append(dist, inf)
+    dist[src] = 0
+    for pass in 1..n
+        for e in edges
+            let a = e[0]
+            let b = e[1]
+            let w = e[2]
+            if dist[a] < inf and dist[a] + w < dist[b]
+                if pass == n
+                    return "negative cycle"
+                dist[b] = dist[a] + w
+    let out = []
+    for d in dist
+        if d >= inf
+            append(out, -1)
+        else
+            append(out, d)
+    return out
+
+# Same directed graph as floyd_warshall.relic, plus a cheaper 0->3 edge.
+print(bellman(4, [[0, 1, 3], [0, 2, 8], [1, 2, 2], [1, 3, 5], [2, 3, 1], [0, 3, 4]], 0))
+# A negative edge that is still fine (no cycle).
+print(bellman(3, [[0, 1, 4], [0, 2, 5], [1, 2, -2]], 0))
+# A reachable negative cycle.
+print(bellman(3, [[0, 1, 1], [1, 2, -3], [2, 1, 1]], 0))
+# Vertex 3 is unreachable from 0.
+print(bellman(4, [[0, 1, 2], [1, 2, 2]], 0))

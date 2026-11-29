@@ -145,5 +145,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `floyd_warshall.relic` | Floyd-Warshall shortest paths between every pair of vertices |
 
+| `bellman_ford.relic` | Bellman-Ford distances, including one negative edge |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
