@@ -451,3 +451,11 @@ Program: [running_min.relic](../../examples/ref/lists/running_min.relic).
 `argmin([3, 1, 4, 1, 5])` → `1`
 
 Program: [argmin.relic](../../examples/ref/lists/argmin.relic).
+
+### argmax
+
+`argmax(xs)` is the 0-based index of the first greatest item, using the same order as `max()`. An empty list is an error.
+
+`argmax([3, 1, 4, 1, 5])` → `4`
+
+Program: [argmax.relic](../../examples/ref/lists/argmax.relic).

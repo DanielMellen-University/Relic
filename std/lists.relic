@@ -1224,3 +1224,17 @@ fun argmin(xs)
             best_i = i
         i = i + 1
     return best_i
+
+# The 0-based index of the first greatest item, using the same order as
+# max(). An empty list is an error.
+fun argmax(xs)
+    _empty("argmax", xs)
+    let best = _first(xs)
+    let best_i = 0
+    let i = 0
+    for x in xs
+        if x > best
+            best = x
+            best_i = i
+        i = i + 1
+    return best_i
