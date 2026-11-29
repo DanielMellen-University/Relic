@@ -1,0 +1,3 @@
+method_map_rename.relic:2:4: error: map has no key 'rename' (write maps.rename(row, "a", "b"))
+    row.rename("a", "b")
+       ^

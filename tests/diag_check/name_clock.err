@@ -1,0 +1,3 @@
+name_clock.relic:1:7: warning: 'clock' is not defined (clock is time.clock, from std/time)
+    print(clock())
+          ^

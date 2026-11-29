@@ -1,0 +1,3 @@
+method_string_reverse_words.relic:2:2: error: cannot read a field of a string (write strings.reverse_words(s))
+    s.reverse_words()
+     ^

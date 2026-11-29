@@ -416,6 +416,42 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "isdigit") == 0) return "isdigit is strings.is_digits, from std/strings";
     if (strcmp(name, "hasOwnProperty") == 0) return "test for a key with 'key in map'";
     if (strcmp(name, "shift") == 0) return "take the first item with remove(list, 0)";
+    if (strcmp(name, "eval") == 0) return "Relic has no eval";
+    if (strcmp(name, "set") == 0) return "Relic has no set type; use a list, or a map of keys";
+    if (strcmp(name, "sleep") == 0) return "sleep is time.sleep, from std/time";
+    if (strcmp(name, "getenv") == 0) return "environment variables are os.env, from std/os";
+    if (strcmp(name, "isNaN") == 0) return "isNaN is math.is_nan, from std/math";
+    if (strcmp(name, "unwrap") == 0) return "unwrap is result.unwrap, from std/result";
+    if (strcmp(name, "flatten") == 0) return "flatten is lists.flatten, from std/lists";
+    if (strcmp(name, "median") == 0) return "median is lists.median, from std/lists";
+    if (strcmp(name, "padStart") == 0) return "padStart is strings.pad_left, from std/strings";
+    if (strcmp(name, "startswith") == 0) return "startswith is strings.starts_with, from std/strings";
+    if (strcmp(name, "basename") == 0) return "basename is paths.base, from std/paths";
+    if (strcmp(name, "loads") == 0) return "parse JSON with json.decode, from std/json";
+    if (strcmp(name, "dumps") == 0) return "write JSON with json.encode, from std/json";
+    if (strcmp(name, "read_file") == 0) return "read a file with files.read, from std/files";
+    if (strcmp(name, "listdir") == 0) return "list a folder with files.list, from std/files";
+    if (strcmp(name, "mkdir") == 0) return "mkdir is files.make_dir, from std/files";
+    if (strcmp(name, "getcwd") == 0) return "getcwd is os.cwd, from std/os";
+    if (strcmp(name, "files") == 0) return "file helpers are in std/files; add 'use std/files' first";
+    if (strcmp(name, "maps") == 0) return "map helpers are in std/maps; add 'use std/maps' first";
+    if (strcmp(name, "paths") == 0) return "path helpers are in std/paths; add 'use std/paths' first";
+    if (strcmp(name, "graphics") == 0) return "drawing helpers are in std/graphics; add 'use std/graphics' first";
+    if (strcmp(name, "result") == 0) return "ok and err helpers are in std/result; add 'use std/result' first";
+    if (strcmp(name, "vfs") == 0) return "a virtual file tree is in std/vfs; add 'use std/vfs' first";
+    if (strcmp(name, "hasattr") == 0) return "test for a key with 'key in map'";
+    if (strcmp(name, "panic") == 0) return "raise an error with fail(message)";
+    if (strcmp(name, "isFinite") == 0) return "isFinite is math.is_finite, from std/math";
+    if (strcmp(name, "raw_input") == 0) return "read a line with os.prompt, from std/os";
+    if (strcmp(name, "capitalize") == 0) return "capitalize is strings.capitalize, from std/strings";
+    if (strcmp(name, "factorial") == 0) return "factorial is math.factorial, from std/math";
+    if (strcmp(name, "product") == 0) return "product is lists.product, from std/lists";
+    if (strcmp(name, "unique") == 0) return "unique is lists.unique, from std/lists";
+    if (strcmp(name, "concat") == 0) return "concat is lists.concat, from std/lists";
+    if (strcmp(name, "encode") == 0) return "encode is json.encode, from std/json";
+    if (strcmp(name, "decode") == 0) return "decode is json.decode, from std/json";
+    if (strcmp(name, "now") == 0) return "now is time.now, from std/time";
+    if (strcmp(name, "clock") == 0) return "clock is time.clock, from std/time";
     return NULL;
 }
 
@@ -533,6 +569,29 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"list", "sort", "lists.sort"},
     {"list", "join", "strings.join"},
     {"list", "from_items", "maps.from_items"},
+    {"list", "median", "lists.median"},
+    {"list", "scan", "lists.scan"},
+    {"list", "union", "lists.union"},
+    {"list", "intersect", "lists.intersect"},
+    {"list", "difference", "lists.difference"},
+    {"list", "take_while", "lists.take_while"},
+    {"list", "drop_while", "lists.drop_while"},
+    {"list", "unique_by", "lists.unique_by"},
+    {"list", "bisect", "lists.bisect"},
+    {"list", "insert_sorted", "lists.insert_sorted"},
+    {"list", "enumerate", "lists.enumerate"},
+    {"list", "concat", "lists.concat"},
+    {"list", "intersperse", "lists.intersperse"},
+    {"list", "compact", "lists.compact"},
+    {"list", "reject", "lists.reject"},
+    {"list", "find_last", "lists.find_last"},
+    {"list", "count_if", "lists.count_if"},
+    {"list", "without", "lists.without"},
+    {"list", "dedupe", "lists.dedupe"},
+    {"list", "split_at", "lists.split_at"},
+    {"list", "take_last", "lists.take_last"},
+    {"list", "drop_last", "lists.drop_last"},
+    {"list", "flat_map", "lists.flat_map"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},
@@ -547,6 +606,12 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"map", "pick", "maps.pick"},
     {"map", "find_key", "maps.find_key"},
     {"map", "has_value", "maps.has_value"},
+    {"map", "with", "maps.with"},
+    {"map", "without", "maps.without"},
+    {"map", "omit", "maps.omit"},
+    {"map", "compact", "maps.compact"},
+    {"map", "map_keys", "maps.map_keys"},
+    {"map", "rename", "maps.rename"},
     {"string", "slice", "slice"},
     {"string", "len", "len"},
     {"string", "ord", "ord"},
@@ -609,6 +674,42 @@ static const struct { const char *type; const char *name; const char *spell; } k
     {"string", "copy", "lists.copy"},
     {"string", "sort_by", "lists.sort_by"},
     {"string", "sort", "lists.sort"},
+    {"string", "title", "strings.title"},
+    {"string", "zfill", "strings.zfill"},
+    {"string", "is_blank", "strings.is_blank"},
+    {"string", "swapcase", "strings.swapcase"},
+    {"string", "is_alnum", "strings.is_alnum"},
+    {"string", "trim_chars", "strings.trim_chars"},
+    {"string", "indent", "strings.indent"},
+    {"string", "dedent", "strings.dedent"},
+    {"string", "wrap", "strings.wrap"},
+    {"string", "rot13", "strings.rot13"},
+    {"string", "is_ascii", "strings.is_ascii"},
+    {"string", "quote", "strings.quote"},
+    {"string", "rpartition", "strings.rpartition"},
+    {"string", "expand_tabs", "strings.expand_tabs"},
+    {"string", "squeeze", "strings.squeeze"},
+    {"string", "slug", "strings.slug"},
+    {"string", "ensure_prefix", "strings.ensure_prefix"},
+    {"string", "ensure_suffix", "strings.ensure_suffix"},
+    {"string", "camel_case", "strings.camel_case"},
+    {"string", "snake_case", "strings.snake_case"},
+    {"string", "kebab_case", "strings.kebab_case"},
+    {"string", "find_all", "strings.find_all"},
+    {"string", "replace_last", "strings.replace_last"},
+    {"string", "between", "strings.between"},
+    {"string", "initials", "strings.initials"},
+    {"string", "reverse_words", "strings.reverse_words"},
+    {"string", "mask", "strings.mask"},
+    {"string", "edit_distance", "strings.edit_distance"},
+    {"string", "hamming", "strings.hamming"},
+    {"string", "char_counts", "strings.char_counts"},
+    {"string", "starts_with_any", "strings.starts_with_any"},
+    {"string", "ends_with_any", "strings.ends_with_any"},
+    {"string", "insert_at", "strings.insert_at"},
+    {"string", "is_int", "strings.is_int"},
+    {"string", "is_hex", "strings.is_hex"},
+    {"string", "splitn", "strings.splitn"},
 };
 static const char *method_spell(const char *type, const char *name) {
     size_t i, n = sizeof kMethods / sizeof kMethods[0];

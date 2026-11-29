@@ -1,0 +1,3 @@
+method_string_between.relic:2:2: error: cannot read a field of a string (write strings.between(s, "[", "]"))
+    s.between("[", "]")
+     ^

@@ -1,0 +1,2 @@
+let xs = [1, none, 2]
+xs.compact()

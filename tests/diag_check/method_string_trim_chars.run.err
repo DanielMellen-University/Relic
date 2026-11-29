@@ -1,0 +1,3 @@
+method_string_trim_chars.relic:2:2: error: cannot read a field of a string (write strings.trim_chars(s, "*"))
+    s.trim_chars("*")
+     ^

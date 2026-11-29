@@ -1,0 +1,3 @@
+name_getcwd.relic:1:7: warning: 'getcwd' is not defined (getcwd is os.cwd, from std/os)
+    print(getcwd())
+          ^

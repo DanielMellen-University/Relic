@@ -260,6 +260,78 @@ fun name_note(name)
         return "test for a key with 'key in map'"
     if name == "shift"
         return "take the first item with remove(list, 0)"
+    if name == "eval"
+        return "Relic has no eval"
+    if name == "set"
+        return "Relic has no set type; use a list, or a map of keys"
+    if name == "sleep"
+        return "sleep is time.sleep, from std/time"
+    if name == "getenv"
+        return "environment variables are os.env, from std/os"
+    if name == "isNaN"
+        return "isNaN is math.is_nan, from std/math"
+    if name == "unwrap"
+        return "unwrap is result.unwrap, from std/result"
+    if name == "flatten"
+        return "flatten is lists.flatten, from std/lists"
+    if name == "median"
+        return "median is lists.median, from std/lists"
+    if name == "padStart"
+        return "padStart is strings.pad_left, from std/strings"
+    if name == "startswith"
+        return "startswith is strings.starts_with, from std/strings"
+    if name == "basename"
+        return "basename is paths.base, from std/paths"
+    if name == "loads"
+        return "parse JSON with json.decode, from std/json"
+    if name == "dumps"
+        return "write JSON with json.encode, from std/json"
+    if name == "read_file"
+        return "read a file with files.read, from std/files"
+    if name == "listdir"
+        return "list a folder with files.list, from std/files"
+    if name == "mkdir"
+        return "mkdir is files.make_dir, from std/files"
+    if name == "getcwd"
+        return "getcwd is os.cwd, from std/os"
+    if name == "files"
+        return "file helpers are in std/files; add 'use std/files' first"
+    if name == "maps"
+        return "map helpers are in std/maps; add 'use std/maps' first"
+    if name == "paths"
+        return "path helpers are in std/paths; add 'use std/paths' first"
+    if name == "graphics"
+        return "drawing helpers are in std/graphics; add 'use std/graphics' first"
+    if name == "result"
+        return "ok and err helpers are in std/result; add 'use std/result' first"
+    if name == "vfs"
+        return "a virtual file tree is in std/vfs; add 'use std/vfs' first"
+    if name == "hasattr"
+        return "test for a key with 'key in map'"
+    if name == "panic"
+        return "raise an error with fail(message)"
+    if name == "isFinite"
+        return "isFinite is math.is_finite, from std/math"
+    if name == "raw_input"
+        return "read a line with os.prompt, from std/os"
+    if name == "capitalize"
+        return "capitalize is strings.capitalize, from std/strings"
+    if name == "factorial"
+        return "factorial is math.factorial, from std/math"
+    if name == "product"
+        return "product is lists.product, from std/lists"
+    if name == "unique"
+        return "unique is lists.unique, from std/lists"
+    if name == "concat"
+        return "concat is lists.concat, from std/lists"
+    if name == "encode"
+        return "encode is json.encode, from std/json"
+    if name == "decode"
+        return "decode is json.decode, from std/json"
+    if name == "now"
+        return "now is time.now, from std/time"
+    if name == "clock"
+        return "clock is time.clock, from std/time"
     return ""
 
 fun edit_distance(a, b)
@@ -777,7 +849,30 @@ let method_for_list = {
     sort_by: "lists.sort_by",
     sort: "lists.sort",
     join: "strings.join",
-    from_items: "maps.from_items"
+    from_items: "maps.from_items",
+    median: "lists.median",
+    scan: "lists.scan",
+    union: "lists.union",
+    intersect: "lists.intersect",
+    difference: "lists.difference",
+    take_while: "lists.take_while",
+    drop_while: "lists.drop_while",
+    unique_by: "lists.unique_by",
+    bisect: "lists.bisect",
+    insert_sorted: "lists.insert_sorted",
+    enumerate: "lists.enumerate",
+    concat: "lists.concat",
+    intersperse: "lists.intersperse",
+    compact: "lists.compact",
+    reject: "lists.reject",
+    find_last: "lists.find_last",
+    count_if: "lists.count_if",
+    without: "lists.without",
+    dedupe: "lists.dedupe",
+    split_at: "lists.split_at",
+    take_last: "lists.take_last",
+    drop_last: "lists.drop_last",
+    flat_map: "lists.flat_map"
 }
 let method_for_map = {
     keys: "keys",
@@ -793,7 +888,13 @@ let method_for_map = {
     filter: "maps.filter",
     pick: "maps.pick",
     find_key: "maps.find_key",
-    has_value: "maps.has_value"
+    has_value: "maps.has_value",
+    with: "maps.with",
+    without: "maps.without",
+    omit: "maps.omit",
+    compact: "maps.compact",
+    map_keys: "maps.map_keys",
+    rename: "maps.rename"
 }
 let method_for_string = {
     slice: "slice",
@@ -857,7 +958,43 @@ let method_for_string = {
     sum_by: "lists.sum_by",
     copy: "lists.copy",
     sort_by: "lists.sort_by",
-    sort: "lists.sort"
+    sort: "lists.sort",
+    title: "strings.title",
+    zfill: "strings.zfill",
+    is_blank: "strings.is_blank",
+    swapcase: "strings.swapcase",
+    is_alnum: "strings.is_alnum",
+    trim_chars: "strings.trim_chars",
+    indent: "strings.indent",
+    dedent: "strings.dedent",
+    wrap: "strings.wrap",
+    rot13: "strings.rot13",
+    is_ascii: "strings.is_ascii",
+    quote: "strings.quote",
+    rpartition: "strings.rpartition",
+    expand_tabs: "strings.expand_tabs",
+    squeeze: "strings.squeeze",
+    slug: "strings.slug",
+    ensure_prefix: "strings.ensure_prefix",
+    ensure_suffix: "strings.ensure_suffix",
+    camel_case: "strings.camel_case",
+    snake_case: "strings.snake_case",
+    kebab_case: "strings.kebab_case",
+    find_all: "strings.find_all",
+    replace_last: "strings.replace_last",
+    between: "strings.between",
+    initials: "strings.initials",
+    reverse_words: "strings.reverse_words",
+    mask: "strings.mask",
+    edit_distance: "strings.edit_distance",
+    hamming: "strings.hamming",
+    char_counts: "strings.char_counts",
+    starts_with_any: "strings.starts_with_any",
+    ends_with_any: "strings.ends_with_any",
+    insert_at: "strings.insert_at",
+    is_int: "strings.is_int",
+    is_hex: "strings.is_hex",
+    splitn: "strings.splitn"
 }
 
 fun method_spell(t, name)

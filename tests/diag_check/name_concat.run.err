@@ -1,0 +1,3 @@
+name_concat.relic:1:7: error: 'concat' is not defined (concat is lists.concat, from std/lists)
+    print(concat([1], [2]))
+          ^
