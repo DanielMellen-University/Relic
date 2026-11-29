@@ -825,3 +825,20 @@ fun second(xs)
         if i == 1
             return x
         i = i + 1
+
+# i must be a whole number in 0 .. len(xs)-1. The message names the function
+# and the value or type that was wrong.
+fun _index(name, xs, i)
+    if type(i) != "int" or i < 0 or i >= len(xs)
+        fail("lists." + name + "(): index must be a whole number from 0 to " + str(len(xs) - 1) + ", got " + _got(i))
+    return i
+
+# The item at a 0-based index. A string gives a character, a map a key.
+fun nth(xs, i)
+    _seq("nth", xs)
+    _index("nth", xs, i)
+    let n = 0
+    for x in xs
+        if n == i
+            return x
+        n = n + 1

@@ -209,3 +209,13 @@ Program: [first.relic](../../examples/ref/lists/first.relic).
 `second("ab")` → `"b"`
 
 Program: [second.relic](../../examples/ref/lists/second.relic).
+
+### nth
+
+`nth(xs, i)` is the item at 0-based index `i`. An index outside `0` to `len(xs) - 1` is an error. A string gives a character, and a map a key.
+
+`nth([10, 20, 30], 2)` → `30`
+
+`nth("ab", 1)` → `"b"`
+
+Program: [nth.relic](../../examples/ref/lists/nth.relic).
