@@ -357,6 +357,7 @@ const Pair kNames[] = {
         {"dumps", "write JSON with json.encode, from std/json"},
         {"read_file", "read a file with files.read, from std/files"},
         {"listdir", "list a folder with files.list, from std/files"},
+        {"mkdir", "mkdir is files.make_dir, from std/files"},
     {nullptr, nullptr},
 };
 
