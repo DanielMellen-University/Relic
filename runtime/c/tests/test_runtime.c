@@ -883,6 +883,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, list, "compact", "xs", &out), "cannot read a field of a list (write lists.compact(xs))");
         ERR(rl_method(&cx, list, "reject", "xs, pos", &out), "cannot read a field of a list (write lists.reject(xs, pos))");
         ERR(rl_method(&cx, list, "find_last", "xs, pos", &out), "cannot read a field of a list (write lists.find_last(xs, pos))");
+        ERR(rl_method(&cx, list, "count_if", "xs, pos", &out), "cannot read a field of a list (write lists.count_if(xs, pos))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
