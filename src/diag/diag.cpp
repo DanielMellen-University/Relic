@@ -342,6 +342,7 @@ const Pair kNames[] = {
     {"isdigit", "isdigit is strings.is_digits, from std/strings"},
     {"hasOwnProperty", "test for a key with 'key in map'"},
     {"shift", "take the first item with remove(list, 0)"},
+        {"eval", "Relic has no eval"},
     {nullptr, nullptr},
 };
 
