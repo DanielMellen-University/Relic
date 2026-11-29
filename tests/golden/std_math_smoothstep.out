@@ -3,5 +3,5 @@
 0.0
 1.0
 0.5
-math.invlerp(): a and b must not be equal
+math.smoothstep(): edge0 and edge1 must not be equal
 math.smoothstep(): argument must be a number, got string

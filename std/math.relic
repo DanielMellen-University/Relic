@@ -601,6 +601,8 @@ fun remap(x, a, b, c, d)
     _number("remap", b)
     _number("remap", c)
     _number("remap", d)
+    if a == b
+        fail("math.remap(): a and b must not be equal")
     return lerp(c, d, invlerp(a, b, x))
 
 # 0 when x is at or below edge0, 1 when x is at or past edge1, and a
@@ -609,6 +611,8 @@ fun smoothstep(edge0, edge1, x)
     _number("smoothstep", edge0)
     _number("smoothstep", edge1)
     _number("smoothstep", x)
+    if edge0 == edge1
+        fail("math.smoothstep(): edge0 and edge1 must not be equal")
     let t = clamp01(invlerp(edge0, edge1, x))
     return t * t * (3.0 - 2.0 * t)
 
