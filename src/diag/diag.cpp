@@ -385,6 +385,7 @@ const Pair kNames[] = {
         {"any", "any is lists.any, from std/lists"},
         {"log", "log is math.log, from std/math"},
         {"sin", "sin is math.sin, from std/math"},
+        {"cos", "cos is math.cos, from std/math"},
     {nullptr, nullptr},
 };
 

@@ -346,6 +346,8 @@ fun name_note(name)
         return "log is math.log, from std/math"
     if name == "sin"
         return "sin is math.sin, from std/math"
+    if name == "cos"
+        return "cos is math.cos, from std/math"
     return ""
 
 fun edit_distance(a, b)
