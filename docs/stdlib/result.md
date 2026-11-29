@@ -110,3 +110,11 @@ Program: [to_maybe.relic](../../examples/ref/result/to_maybe.relic).
 `collect([result.ok(1), result.ok(2)])` → `{kind: "ok", value: [1, 2]}`
 
 Program: [collect.relic](../../examples/ref/result/collect.relic).
+
+### first_ok
+
+`first_ok(rs)` is the first ok result in the list, or the last err if every item is an err. An empty list is an err whose message is `result.first_ok(): empty`.
+
+`first_ok([result.err("a"), result.ok(2)])` → `{kind: "ok", value: 2}`
+
+Program: [first_ok.relic](../../examples/ref/result/first_ok.relic).

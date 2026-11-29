@@ -1,0 +1,4 @@
+# result.first_ok is the first ok result in a list, or the last err.
+use std/result
+print(result.first_ok([result.err("a"), result.ok(2)]))
+print(result.first_ok([result.err("a"), result.err("b")]))

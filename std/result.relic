@@ -138,3 +138,18 @@ fun collect(rs)
             return r
         append(out, r.value)
     return ok(out)
+
+# The first ok result in rs, or the last err if every item is an err. rs
+# must be a list of results. An empty list is err("result.first_ok(): empty").
+fun first_ok(rs)
+    if type(rs) != "list"
+        fail("result.first_ok(): rs must be a list, got " + type(rs))
+    let last = none
+    for r in rs
+        _result("first_ok", r)
+        if r.kind == "ok"
+            return r
+        last = r
+    if last == none
+        return err("result.first_ok(): empty")
+    return last
