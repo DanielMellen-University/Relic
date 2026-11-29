@@ -296,6 +296,8 @@ fun name_note(name)
         return "getcwd is os.cwd, from std/os"
     if name == "files"
         return "file helpers are in std/files; add 'use std/files' first"
+    if name == "maps"
+        return "map helpers are in std/maps; add 'use std/maps' first"
     return ""
 
 fun edit_distance(a, b)

@@ -434,6 +434,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "mkdir") == 0) return "mkdir is files.make_dir, from std/files";
     if (strcmp(name, "getcwd") == 0) return "getcwd is os.cwd, from std/os";
     if (strcmp(name, "files") == 0) return "file helpers are in std/files; add 'use std/files' first";
+    if (strcmp(name, "maps") == 0) return "map helpers are in std/maps; add 'use std/maps' first";
     return NULL;
 }
 
