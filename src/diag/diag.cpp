@@ -358,6 +358,7 @@ const Pair kNames[] = {
         {"read_file", "read a file with files.read, from std/files"},
         {"listdir", "list a folder with files.list, from std/files"},
         {"mkdir", "mkdir is files.make_dir, from std/files"},
+        {"getcwd", "getcwd is os.cwd, from std/os"},
     {nullptr, nullptr},
 };
 

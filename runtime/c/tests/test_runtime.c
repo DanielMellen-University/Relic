@@ -781,6 +781,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "read_file", 0, NULL, NULL), "'read_file' is not defined (read a file with files.read, from std/files)");
     ERR(rl_fail_undefined(&cx, "listdir", 0, NULL, NULL), "'listdir' is not defined (list a folder with files.list, from std/files)");
     ERR(rl_fail_undefined(&cx, "mkdir", 0, NULL, NULL), "'mkdir' is not defined (mkdir is files.make_dir, from std/files)");
+    ERR(rl_fail_undefined(&cx, "getcwd", 0, NULL, NULL), "'getcwd' is not defined (getcwd is os.cwd, from std/os)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

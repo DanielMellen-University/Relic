@@ -432,6 +432,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "read_file") == 0) return "read a file with files.read, from std/files";
     if (strcmp(name, "listdir") == 0) return "list a folder with files.list, from std/files";
     if (strcmp(name, "mkdir") == 0) return "mkdir is files.make_dir, from std/files";
+    if (strcmp(name, "getcwd") == 0) return "getcwd is os.cwd, from std/os";
     return NULL;
 }
 
