@@ -147,5 +147,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `bellman_ford.relic` | Bellman-Ford distances, including one negative edge |
 
+| `kruskal.relic` | Kruskal's minimum spanning tree, with union-find |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
