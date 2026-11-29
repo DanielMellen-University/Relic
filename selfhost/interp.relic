@@ -338,6 +338,8 @@ fun name_note(name)
         return "CSV helpers are in std/csv; add 'use std/csv' first"
     if name == "io"
         return "file copy and line helpers are in std/io; add 'use std/io' first"
+    if name == "all"
+        return "all is lists.all, from std/lists"
     return ""
 
 fun edit_distance(a, b)

@@ -381,6 +381,7 @@ const Pair kNames[] = {
         {"os", "process and environment helpers are in std/os; add 'use std/os' first"},
         {"csv", "CSV helpers are in std/csv; add 'use std/csv' first"},
         {"io", "file copy and line helpers are in std/io; add 'use std/io' first"},
+        {"all", "all is lists.all, from std/lists"},
     {nullptr, nullptr},
 };
 
