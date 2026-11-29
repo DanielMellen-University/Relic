@@ -969,7 +969,8 @@ let method_for_string = {
     quote: "strings.quote",
     rpartition: "strings.rpartition",
     expand_tabs: "strings.expand_tabs",
-    squeeze: "strings.squeeze"
+    squeeze: "strings.squeeze",
+    slug: "strings.slug"
 }
 
 fun method_spell(t, name)
