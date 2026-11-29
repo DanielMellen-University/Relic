@@ -987,7 +987,8 @@ let method_for_string = {
     char_counts: "strings.char_counts",
     starts_with_any: "strings.starts_with_any",
     ends_with_any: "strings.ends_with_any",
-    insert_at: "strings.insert_at"
+    insert_at: "strings.insert_at",
+    is_int: "strings.is_int"
 }
 
 fun method_spell(t, name)
