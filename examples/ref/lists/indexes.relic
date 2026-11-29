@@ -1,0 +1,3 @@
+# lists.indexes is the 0-based indexes of a list, in order.
+use std/lists
+print(lists.indexes([10, 20, 30]))

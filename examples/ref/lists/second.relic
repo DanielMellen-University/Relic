@@ -1,0 +1,3 @@
+# lists.second is the second item, or an error when the list is too short.
+use std/lists
+print(lists.second([10, 20, 30]))

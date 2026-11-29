@@ -1,0 +1,5 @@
+20
+b
+lists.second(): the list has fewer than 2 items
+lists.second(): the list has fewer than 2 items
+lists.second(): xs must be a list, got int

@@ -1,0 +1,10 @@
+# std/lists.sort_desc: a new list in the reverse of natural order.
+use std/lists
+
+print(lists.sort_desc([3, 1, 2, 1]))
+print(lists.sort_desc([]))
+print(lists.sort_desc("cab"))
+try
+    lists.sort_desc(0)
+catch e
+    print(e.message)

@@ -1,0 +1,3 @@
+# lists.symmetric_difference is the items in one list but not the other.
+use std/lists
+print(lists.symmetric_difference([1, 2, 3], [3, 4, 5]))

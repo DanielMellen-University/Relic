@@ -1,0 +1,7 @@
+1
+0
+-1
+0
+2
+lists.index_of_sub(): xs must be a list, got int
+lists.index_of_sub(): sub must be a list, got int

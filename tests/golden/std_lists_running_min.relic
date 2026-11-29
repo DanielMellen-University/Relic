@@ -1,0 +1,11 @@
+# std/lists.running_min: the least item so far at each position.
+use std/lists
+
+print(lists.running_min([3, 1, 4, 1, 5, 9, 2]))
+print(lists.running_min([]))
+print(lists.running_min([7]))
+print(lists.running_min("bca"))
+try
+    lists.running_min(0)
+catch e
+    print(e.message)

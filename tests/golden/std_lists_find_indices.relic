@@ -1,0 +1,16 @@
+# std/lists.find_indices: indexes of the items a test is true for.
+use std/lists
+
+fun odd(x) = x % 2 == 1
+fun is_a(c) = c == "a"
+print(lists.find_indices([1, 2, 3, 4, 5], odd))
+print(lists.find_indices([2, 4], odd))
+print(lists.find_indices("banana", is_a))
+try
+    lists.find_indices([1], 0)
+catch e
+    print(e.message)
+try
+    lists.find_indices(0, odd)
+catch e
+    print(e.message)

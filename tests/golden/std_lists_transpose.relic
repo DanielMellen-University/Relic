@@ -1,0 +1,18 @@
+# std/lists.transpose: rows into columns, all rows the same length.
+use std/lists
+
+print(lists.transpose([[1, 2, 3], [4, 5, 6]]))
+print(lists.transpose([]))
+print(lists.transpose([[], []]))
+try
+    lists.transpose([[1, 2], [3]])
+catch e
+    print(e.message)
+try
+    lists.transpose([1])
+catch e
+    print(e.message)
+try
+    lists.transpose(0)
+catch e
+    print(e.message)

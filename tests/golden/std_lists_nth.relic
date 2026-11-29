@@ -1,0 +1,22 @@
+# std/lists.nth: the item at a 0-based index, or an error when it is out of range.
+use std/lists
+
+print(lists.nth([10, 20, 30], 0))
+print(lists.nth([10, 20, 30], 2))
+print(lists.nth("ab", 1))
+try
+    lists.nth([1, 2], 2)
+catch e
+    print(e.message)
+try
+    lists.nth([1, 2], -1)
+catch e
+    print(e.message)
+try
+    lists.nth([1], 1.5)
+catch e
+    print(e.message)
+try
+    lists.nth(0, 0)
+catch e
+    print(e.message)

@@ -1,0 +1,15 @@
+# std/lists.differences: each item minus the one before it.
+use std/lists
+
+print(lists.differences([1, 4, 6, 13]))
+print(lists.differences([5]))
+print(lists.differences([]))
+print(lists.differences([10, 7]))
+try
+    lists.differences([1, "a"])
+catch e
+    print(e.message)
+try
+    lists.differences(0)
+catch e
+    print(e.message)

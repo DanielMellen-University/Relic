@@ -1,0 +1,16 @@
+# std/lists.swap_at: a new list with two indexes swapped.
+use std/lists
+
+let xs = [1, 2, 3, 4]
+print(lists.swap_at(xs, 0, 3))
+print(xs)
+print(lists.swap_at([1, 2], 0, 0))
+print(lists.swap_at("abcd", 1, 2))
+try
+    lists.swap_at([1, 2], 0, 2)
+catch e
+    print(e.message)
+try
+    lists.swap_at(0, 0, 0)
+catch e
+    print(e.message)

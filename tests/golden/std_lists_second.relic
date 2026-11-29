@@ -1,0 +1,17 @@
+# std/lists.second: the second item, or an error when fewer than two items.
+use std/lists
+
+print(lists.second([10, 20, 30]))
+print(lists.second("ab"))
+try
+    lists.second([1])
+catch e
+    print(e.message)
+try
+    lists.second([])
+catch e
+    print(e.message)
+try
+    lists.second(0)
+catch e
+    print(e.message)

@@ -1,0 +1,15 @@
+# std/lists.replace_at: a new list with the item at an index replaced.
+use std/lists
+
+let xs = [1, 2, 3]
+print(lists.replace_at(xs, 1, 9))
+print(xs)
+print(lists.replace_at("abc", 0, "z"))
+try
+    lists.replace_at([1], 1, 0)
+catch e
+    print(e.message)
+try
+    lists.replace_at(0, 0, 1)
+catch e
+    print(e.message)

@@ -1,0 +1,6 @@
+true
+false
+true
+true
+lists.none_match(): test must be a function, got int
+lists.none_match(): xs must be a list, got int
