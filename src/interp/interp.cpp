@@ -436,6 +436,7 @@ static const Meth kMethods[] = {
     {"string", "sort", "lists.sort"},
     {"string", "title", "strings.title"},
     {"string", "zfill", "strings.zfill"},
+    {"string", "is_blank", "strings.is_blank"},
 };
 
 static const char* method_spell(const std::string& type, const std::string& name) {

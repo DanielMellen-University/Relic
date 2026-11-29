@@ -1,0 +1,2 @@
+let s = "  "
+s.is_blank()
