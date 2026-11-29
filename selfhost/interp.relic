@@ -979,7 +979,8 @@ let method_for_string = {
     find_all: "strings.find_all",
     replace_last: "strings.replace_last",
     between: "strings.between",
-    initials: "strings.initials"
+    initials: "strings.initials",
+    reverse_words: "strings.reverse_words"
 }
 
 fun method_spell(t, name)

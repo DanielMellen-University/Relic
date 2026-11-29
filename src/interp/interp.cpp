@@ -461,6 +461,7 @@ static const Meth kMethods[] = {
     {"string", "replace_last", "strings.replace_last"},
     {"string", "between", "strings.between"},
     {"string", "initials", "strings.initials"},
+    {"string", "reverse_words", "strings.reverse_words"},
 };
 
 static const char* method_spell(const std::string& type, const std::string& name) {
