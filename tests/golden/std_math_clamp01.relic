@@ -1,0 +1,12 @@
+# std/math.clamp01: x limited to 0.0 through 1.0.
+use std/math
+
+print(math.clamp01(0.3))
+print(math.clamp01(-2))
+print(math.clamp01(2))
+print(math.clamp01(0))
+print(math.clamp01(1))
+try
+    math.clamp01("x")
+catch e
+    print(e.message)

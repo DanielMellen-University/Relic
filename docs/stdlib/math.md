@@ -267,3 +267,15 @@ Program: [log2.relic](../../examples/ref/math/log2.relic).
 `cbrt(0)` → `0.0`
 
 Program: [cbrt.relic](../../examples/ref/math/cbrt.relic).
+
+### clamp01
+
+`clamp01(x)` is `x` limited to the range 0 to 1, as floats.
+
+`clamp01(-2)` → `0.0`
+
+`clamp01(0.3)` → `0.3`
+
+`clamp01(2)` → `1.0`
+
+Program: [clamp01.relic](../../examples/ref/math/clamp01.relic).

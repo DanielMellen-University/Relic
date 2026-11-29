@@ -577,3 +577,8 @@ fun cbrt(x)
     if x < 0
         return 0.0 - host_pow(0.0 - x, 1.0 / 3.0)
     return host_pow(x, 1.0 / 3.0)
+
+# x limited to 0.0 through 1.0, inclusive.
+fun clamp01(x)
+    _number("clamp01", x)
+    return clamp(x, 0.0, 1.0)
