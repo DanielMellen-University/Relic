@@ -175,5 +175,7 @@ Every program has a sibling `.out` file. `stdlib_examples` runs the program and 
 
 | `house_robber.relic` | the house-robber recurrence, skipping adjacent houses |
 
+| `isbn13.relic` | ISBN-13 check digits, with alternating weights 1 and 3 |
+
 
 One call at a time, with the same kind of expected output, is under `examples/ref/`. The pages in [docs/stdlib](../../docs/stdlib/README.md) point at those files.
