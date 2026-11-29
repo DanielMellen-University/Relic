@@ -927,6 +927,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, text, "insert_at", "s, 1, \"-\"", &out), "cannot read a field of a string (write strings.insert_at(s, 1, \"-\"))");
         ERR(rl_method(&cx, text, "is_int", "s", &out), "cannot read a field of a string (write strings.is_int(s))");
         ERR(rl_method(&cx, text, "is_hex", "s", &out), "cannot read a field of a string (write strings.is_hex(s))");
+        ERR(rl_method(&cx, text, "splitn", "s, \",\", 2", &out), "cannot read a field of a string (write strings.splitn(s, \",\", 2))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
