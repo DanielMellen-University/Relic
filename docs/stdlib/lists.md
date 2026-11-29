@@ -469,3 +469,13 @@ Program: [argmax.relic](../../examples/ref/lists/argmax.relic).
 `starts_with([1, 2], [1, 2, 3])` → `false`
 
 Program: [starts_with.relic](../../examples/ref/lists/starts_with.relic).
+
+### ends_with
+
+`ends_with(xs, suffix)` is true when the items of `xs` end with the items of `suffix`. A suffix longer than `xs` is false. An empty suffix is true.
+
+`ends_with([1, 2, 3, 4], [3, 4])` → `true`
+
+`ends_with([1, 2], [1, 2, 3])` → `false`
+
+Program: [ends_with.relic](../../examples/ref/lists/ends_with.relic).

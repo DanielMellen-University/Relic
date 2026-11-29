@@ -1254,3 +1254,20 @@ fun starts_with(xs, prefix)
             return false
         i = i + 1
     return true
+
+# true when the items of xs end with the items of suffix, compared with
+# ==. A suffix longer than xs is false. An empty suffix is true.
+fun ends_with(xs, suffix)
+    _seq_named("ends_with", "xs", xs)
+    _seq_named("ends_with", "suffix", suffix)
+    let items = _items(xs)
+    let suf = _items(suffix)
+    if len(suf) > len(items)
+        return false
+    let i = 0
+    let off = len(items) - len(suf)
+    while i < len(suf)
+        if items[off + i] != suf[i]
+            return false
+        i = i + 1
+    return true
