@@ -828,6 +828,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "lstrip", 0, NULL, NULL), "'lstrip' is not defined (lstrip is strings.trim_start, from std/strings)");
     ERR(rl_fail_undefined(&cx, "rstrip", 0, NULL, NULL), "'rstrip' is not defined (rstrip is strings.trim_end, from std/strings)");
     ERR(rl_fail_undefined(&cx, "dirname", 0, NULL, NULL), "'dirname' is not defined (dirname is paths.dir, from std/paths)");
+    ERR(rl_fail_undefined(&cx, "splitext", 0, NULL, NULL), "'splitext' is not defined (splitext is paths.split_ext, from std/paths)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

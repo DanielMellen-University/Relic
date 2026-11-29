@@ -405,6 +405,7 @@ const Pair kNames[] = {
         {"lstrip", "lstrip is strings.trim_start, from std/strings"},
         {"rstrip", "rstrip is strings.trim_end, from std/strings"},
         {"dirname", "dirname is paths.dir, from std/paths"},
+        {"splitext", "splitext is paths.split_ext, from std/paths"},
     {nullptr, nullptr},
 };
 

@@ -479,6 +479,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "lstrip") == 0) return "lstrip is strings.trim_start, from std/strings";
     if (strcmp(name, "rstrip") == 0) return "rstrip is strings.trim_end, from std/strings";
     if (strcmp(name, "dirname") == 0) return "dirname is paths.dir, from std/paths";
+    if (strcmp(name, "splitext") == 0) return "splitext is paths.split_ext, from std/paths";
     return NULL;
 }
 

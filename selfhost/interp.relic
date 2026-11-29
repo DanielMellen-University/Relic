@@ -386,6 +386,8 @@ fun name_note(name)
         return "rstrip is strings.trim_end, from std/strings"
     if name == "dirname"
         return "dirname is paths.dir, from std/paths"
+    if name == "splitext"
+        return "splitext is paths.split_ext, from std/paths"
     return ""
 
 fun edit_distance(a, b)
