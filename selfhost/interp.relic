@@ -988,7 +988,8 @@ let method_for_string = {
     starts_with_any: "strings.starts_with_any",
     ends_with_any: "strings.ends_with_any",
     insert_at: "strings.insert_at",
-    is_int: "strings.is_int"
+    is_int: "strings.is_int",
+    is_hex: "strings.is_hex"
 }
 
 fun method_spell(t, name)
