@@ -344,6 +344,7 @@ static const Meth kMethods[] = {
     {"list", "drop_while", "lists.drop_while"},
     {"list", "unique_by", "lists.unique_by"},
     {"list", "bisect", "lists.bisect"},
+    {"list", "insert_sorted", "lists.insert_sorted"},
     {"map", "keys", "keys"},
     {"map", "remove", "remove"},
     {"map", "len", "len"},

@@ -876,6 +876,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, list, "drop_while", "xs, pos", &out), "cannot read a field of a list (write lists.drop_while(xs, pos))");
         ERR(rl_method(&cx, list, "unique_by", "xs, ident", &out), "cannot read a field of a list (write lists.unique_by(xs, ident))");
         ERR(rl_method(&cx, list, "bisect", "xs, 2", &out), "cannot read a field of a list (write lists.bisect(xs, 2))");
+        ERR(rl_method(&cx, list, "insert_sorted", "xs, 2", &out), "cannot read a field of a list (write lists.insert_sorted(xs, 2))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),

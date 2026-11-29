@@ -1,0 +1,2 @@
+let xs = [1, 3]
+xs.insert_sorted(2)
