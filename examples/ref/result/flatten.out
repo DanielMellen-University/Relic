@@ -1,0 +1,2 @@
+{kind: "ok", value: 3}
+{kind: "err", message: "no"}

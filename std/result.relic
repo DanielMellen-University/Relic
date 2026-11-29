@@ -87,3 +87,13 @@ fun and_then(r, f)
     let out = f(r.value)
     _result("and_then", out)
     return out
+
+# When r is ok and r.value is itself a result, that inner result is
+# returned. An err input is returned as it is. An ok value that is not a
+# result is an error.
+fun flatten(r)
+    _result("flatten", r)
+    if r.kind == "err"
+        return r
+    _result("flatten", r.value)
+    return r.value

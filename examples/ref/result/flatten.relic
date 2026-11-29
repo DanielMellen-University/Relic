@@ -1,0 +1,4 @@
+# result.flatten unwraps one layer when an ok result holds a result.
+use std/result
+print(result.flatten(result.ok(result.ok(3))))
+print(result.flatten(result.ok(result.err("no"))))

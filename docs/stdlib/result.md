@@ -68,3 +68,11 @@ Program: [map_err.relic](../../examples/ref/result/map_err.relic).
 `and_then(r, f)` is `f(r.value)` when `r` is ok. `f` must return a result. An err input is returned as it is, and `f` is not called.
 
 Program: [and_then.relic](../../examples/ref/result/and_then.relic).
+
+### flatten
+
+`flatten(r)` is the inner result when `r` is `ok` and `r.value` is itself a result. An err input is returned as it is. An ok value that is not a result is an error.
+
+`flatten(result.ok(result.ok(3)))` → `{kind: "ok", value: 3}`
+
+Program: [flatten.relic](../../examples/ref/result/flatten.relic).
