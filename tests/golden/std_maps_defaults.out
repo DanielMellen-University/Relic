@@ -1,0 +1,6 @@
+{a: 1, b: 2}
+{a: none, b: 2}
+{a: 1}
+{a: 1}
+maps.defaults(): m must be a map, got int
+maps.defaults(): d must be a map, got int

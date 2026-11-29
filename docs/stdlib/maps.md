@@ -103,3 +103,11 @@ Program: [has_key.relic](../../examples/ref/maps/has_key.relic).
 `is_empty({a: 1})` → `false`
 
 Program: [is_empty.relic](../../examples/ref/maps/is_empty.relic).
+
+### defaults
+
+`defaults(m, d)` is a new map with the keys of `m`, plus keys from `d` that `m` does not already have. A key already in `m` keeps `m`'s value, including when that value is `none`.
+
+`defaults({a: 1}, {a: 9, b: 2})` → `{a: 1, b: 2}`
+
+Program: [defaults.relic](../../examples/ref/maps/defaults.relic).

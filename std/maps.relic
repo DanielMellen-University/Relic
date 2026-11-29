@@ -245,3 +245,16 @@ fun has_key(m, k)
 fun is_empty(m)
     _map("is_empty", "m", m)
     return len(m) == 0
+
+# A new map: everything in m, then each key of d that m does not have.
+# Keys already in m keep m's value, including when that value is none.
+fun defaults(m, d)
+    _map("defaults", "m", m)
+    _map("defaults", "d", d)
+    let out = {}
+    for k in m
+        out[k] = m[k]
+    for k in d
+        if not k in out
+            out[k] = d[k]
+    return out
