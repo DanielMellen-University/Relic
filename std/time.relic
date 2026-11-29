@@ -327,3 +327,10 @@ fun add_minutes(secs, minutes)
     if out < _min_secs or out > _max_secs
         fail("time.add_minutes(): the result is outside the years 1 to 9999")
     return out
+
+# Midnight UTC on the Monday of the week that holds secs. Weeks start
+# on Monday, the same weekday numbering as date().
+fun start_of_week(secs)
+    let s = _secs("start_of_week", secs)
+    let d = date(s)
+    return add_days(start_of_day(s), 1 - d.weekday)

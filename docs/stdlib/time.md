@@ -185,3 +185,11 @@ Program: [add_hours.relic](../../examples/ref/time/add_hours.relic).
 `add_minutes(60, -1)` → `0`
 
 Program: [add_minutes.relic](../../examples/ref/time/add_minutes.relic).
+
+### start_of_week
+
+`start_of_week(secs)` is midnight UTC on the Monday of the week that holds `secs`. Weeks start on Monday, the same weekday numbering as `date()`.
+
+15 March 2020 was a Sunday, so `start_of_week` of that day is midnight on 9 March 2020.
+
+Program: [start_of_week.relic](../../examples/ref/time/start_of_week.relic).
