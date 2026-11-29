@@ -1,0 +1,3 @@
+# lists.stdev is the population standard deviation of the numbers in a list.
+use std/lists
+print(lists.stdev([0, 2]))

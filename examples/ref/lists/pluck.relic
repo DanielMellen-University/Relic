@@ -1,0 +1,3 @@
+# lists.pluck takes one key from a list of maps.
+use std/lists
+print(lists.pluck([{name: "Ann", n: 1}, {name: "Bo"}], "n"))

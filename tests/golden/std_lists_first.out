@@ -1,0 +1,6 @@
+10
+a
+only
+lists.first(): the list is empty
+lists.first(): the list is empty
+lists.first(): xs must be a list, got int

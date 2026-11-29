@@ -1,0 +1,11 @@
+# std/lists.indexes: the 0-based indexes, in order.
+use std/lists
+
+print(lists.indexes([10, 20, 30]))
+print(lists.indexes([]))
+print(lists.indexes("ab"))
+print(lists.indexes({a: 1}))
+try
+    lists.indexes(0)
+catch e
+    print(e.message)

@@ -1,0 +1,7 @@
+true
+true
+true
+false
+true
+false
+lists.is_sorted(): xs must be a list, got int

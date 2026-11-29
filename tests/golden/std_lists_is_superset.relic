@@ -1,0 +1,16 @@
+# std/lists.is_superset: true when every item of b also appears in a.
+use std/lists
+
+print(lists.is_superset([1, 2, 3], [1, 2]))
+print(lists.is_superset([1, 2], [1, 1]))
+print(lists.is_superset([1, 2, 3], [1, 4]))
+print(lists.is_superset([1], []))
+print(lists.is_superset("abc", "ab"))
+try
+    lists.is_superset(0, [1])
+catch e
+    print(e.message)
+try
+    lists.is_superset([1], 0)
+catch e
+    print(e.message)

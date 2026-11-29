@@ -1,0 +1,6 @@
+[[1, 4], [2, 5], [3, 6]]
+[]
+[]
+lists.transpose(): item 1 has length 1, expected 2
+lists.transpose(): item 0 must be a list, got int
+lists.transpose(): rows must be a list, got int

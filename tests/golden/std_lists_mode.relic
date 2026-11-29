@@ -1,0 +1,14 @@
+# std/lists.mode: the item that appears most often; ties keep the first winner.
+use std/lists
+
+print(lists.mode([1, 2, 2, 3, 3, 3, 2]))
+print(lists.mode([1, 2, 1, 2]))
+print(lists.mode("abbcccb"))
+try
+    lists.mode([])
+catch e
+    print(e.message)
+try
+    lists.mode(0)
+catch e
+    print(e.message)

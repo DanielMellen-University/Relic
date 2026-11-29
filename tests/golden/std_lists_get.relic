@@ -1,0 +1,12 @@
+# std/lists.get: the item at a 0-based index, or a fallback when it is out of range.
+use std/lists
+
+print(lists.get([10, 20, 30], 1, -1))
+print(lists.get([10, 20, 30], 9, -1))
+print(lists.get([10], -1, 0))
+print(lists.get("ab", 1, ""))
+print(lists.get([], 0, none))
+try
+    lists.get(0, 0, 1)
+catch e
+    print(e.message)

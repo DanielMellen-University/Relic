@@ -1,0 +1,17 @@
+# std/lists.none_match: true when a test is false for every item.
+use std/lists
+
+fun odd(x) = x % 2 == 1
+fun is_z(c) = c == "z"
+print(lists.none_match([2, 4, 6], odd))
+print(lists.none_match([2, 3], odd))
+print(lists.none_match([], odd))
+print(lists.none_match("abc", is_z))
+try
+    lists.none_match([1], 0)
+catch e
+    print(e.message)
+try
+    lists.none_match(0, odd)
+catch e
+    print(e.message)

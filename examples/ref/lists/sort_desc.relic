@@ -1,0 +1,3 @@
+# lists.sort_desc returns a new list in reverse of natural order.
+use std/lists
+print(lists.sort_desc([3, 1, 2, 1]))
