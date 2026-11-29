@@ -255,3 +255,15 @@ Program: [tan.relic](../../examples/ref/math/tan.relic).
 `log2(0.5)` → `-1.0`
 
 Program: [log2.relic](../../examples/ref/math/log2.relic).
+
+### cbrt
+
+`cbrt(x)` is the real cube root. A negative number gives a negative result.
+
+`cbrt(8)` → `2.0`
+
+`cbrt(-8)` → `-2.0`
+
+`cbrt(0)` → `0.0`
+
+Program: [cbrt.relic](../../examples/ref/math/cbrt.relic).
