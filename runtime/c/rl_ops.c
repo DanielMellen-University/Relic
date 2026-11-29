@@ -492,6 +492,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "substr") == 0) return "part of a text is slice(text, start, end)";
     if (strcmp(name, "Exception") == 0) return "raise an error with fail(message)";
     if (strcmp(name, "new") == 0) return "Relic has no new; call a function to make a value";
+    if (strcmp(name, "delete") == 0) return "remove a list item with remove(list, index), or a map key with remove(map, key)";
     return NULL;
 }
 

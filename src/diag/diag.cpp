@@ -418,6 +418,7 @@ const Pair kNames[] = {
         {"substr", "part of a text is slice(text, start, end)"},
         {"Exception", "raise an error with fail(message)"},
         {"new", "Relic has no new; call a function to make a value"},
+        {"delete", "remove a list item with remove(list, index), or a map key with remove(map, key)"},
     {nullptr, nullptr},
 };
 

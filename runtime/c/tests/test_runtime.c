@@ -841,6 +841,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "substr", 0, NULL, NULL), "'substr' is not defined (part of a text is slice(text, start, end))");
     ERR(rl_fail_undefined(&cx, "Exception", 0, NULL, NULL), "'Exception' is not defined (raise an error with fail(message))");
     ERR(rl_fail_undefined(&cx, "new", 0, NULL, NULL), "'new' is not defined (Relic has no new; call a function to make a value)");
+    ERR(rl_fail_undefined(&cx, "delete", 0, NULL, NULL), "'delete' is not defined (remove a list item with remove(list, index), or a map key with remove(map, key))");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

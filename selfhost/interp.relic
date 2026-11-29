@@ -412,6 +412,8 @@ fun name_note(name)
         return "raise an error with fail(message)"
     if name == "new"
         return "Relic has no new; call a function to make a value"
+    if name == "delete"
+        return "remove a list item with remove(list, index), or a map key with remove(map, key)"
     return ""
 
 fun edit_distance(a, b)
