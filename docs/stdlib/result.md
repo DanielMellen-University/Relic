@@ -76,3 +76,9 @@ Program: [and_then.relic](../../examples/ref/result/and_then.relic).
 `flatten(result.ok(result.ok(3)))` → `{kind: "ok", value: 3}`
 
 Program: [flatten.relic](../../examples/ref/result/flatten.relic).
+
+### unwrap_or_else
+
+`unwrap_or_else(r, f)` is the value of an ok result, or `f(r.message)` when it is an err. `f` must be a function of one argument.
+
+Program: [unwrap_or_else.relic](../../examples/ref/result/unwrap_or_else.relic).
