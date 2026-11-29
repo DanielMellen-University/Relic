@@ -53,14 +53,16 @@ fun rotations(n)
     return out
 
 fun circular_below(limit)
-    let is_prime = sieve(limit)
+    # Rotations of a 3-digit value can be as large as 997, so the sieve
+    # has to run past the printed limit.
+    let is_prime = sieve(1000)
     let out = []
     let n = 2
     while n < limit
         if is_prime[n]
             let ok = true
             for r in rotations(n)
-                if r >= limit or not is_prime[r]
+                if r >= len(is_prime) or not is_prime[r]
                     ok = false
                     break
             if ok
