@@ -977,7 +977,8 @@ let method_for_string = {
     snake_case: "strings.snake_case",
     kebab_case: "strings.kebab_case",
     find_all: "strings.find_all",
-    replace_last: "strings.replace_last"
+    replace_last: "strings.replace_last",
+    between: "strings.between"
 }
 
 fun method_spell(t, name)
