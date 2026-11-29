@@ -407,6 +407,7 @@ const Pair kNames[] = {
         {"dirname", "dirname is paths.dir, from std/paths"},
         {"splitext", "splitext is paths.split_ext, from std/paths"},
         {"joinpath", "join paths with paths.join, from std/paths"},
+        {"exists", "exists is files.exists, from std/files"},
     {nullptr, nullptr},
 };
 
