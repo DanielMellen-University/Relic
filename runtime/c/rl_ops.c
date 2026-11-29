@@ -494,6 +494,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "new") == 0) return "Relic has no new; call a function to make a value";
     if (strcmp(name, "delete") == 0) return "remove a list item with remove(list, index), or a map key with remove(map, key)";
     if (strcmp(name, "yield") == 0) return "Relic has no generators";
+    if (strcmp(name, "async") == 0) return "Relic has no async";
     return NULL;
 }
 

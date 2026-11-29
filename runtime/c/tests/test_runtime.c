@@ -843,6 +843,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "new", 0, NULL, NULL), "'new' is not defined (Relic has no new; call a function to make a value)");
     ERR(rl_fail_undefined(&cx, "delete", 0, NULL, NULL), "'delete' is not defined (remove a list item with remove(list, index), or a map key with remove(map, key))");
     ERR(rl_fail_undefined(&cx, "yield", 0, NULL, NULL), "'yield' is not defined (Relic has no generators)");
+    ERR(rl_fail_undefined(&cx, "async", 0, NULL, NULL), "'async' is not defined (Relic has no async)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

@@ -416,6 +416,8 @@ fun name_note(name)
         return "remove a list item with remove(list, index), or a map key with remove(map, key)"
     if name == "yield"
         return "Relic has no generators"
+    if name == "async"
+        return "Relic has no async"
     return ""
 
 fun edit_distance(a, b)
