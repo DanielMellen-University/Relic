@@ -364,6 +364,8 @@ fun name_note(name)
         return "hypot is math.hypot, from std/math"
     if name == "radians"
         return "radians is math.radians, from std/math"
+    if name == "degrees"
+        return "degrees is math.degrees, from std/math"
     return ""
 
 fun edit_distance(a, b)
