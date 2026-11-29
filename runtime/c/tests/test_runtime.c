@@ -788,6 +788,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "graphics", 0, NULL, NULL), "'graphics' is not defined (drawing helpers are in std/graphics; add 'use std/graphics' first)");
     ERR(rl_fail_undefined(&cx, "result", 0, NULL, NULL), "'result' is not defined (ok and err helpers are in std/result; add 'use std/result' first)");
     ERR(rl_fail_undefined(&cx, "vfs", 0, NULL, NULL), "'vfs' is not defined (a virtual file tree is in std/vfs; add 'use std/vfs' first)");
+    ERR(rl_fail_undefined(&cx, "hasattr", 0, NULL, NULL), "'hasattr' is not defined (test for a key with 'key in map')");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

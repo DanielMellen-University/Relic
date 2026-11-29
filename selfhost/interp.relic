@@ -306,6 +306,8 @@ fun name_note(name)
         return "ok and err helpers are in std/result; add 'use std/result' first"
     if name == "vfs"
         return "a virtual file tree is in std/vfs; add 'use std/vfs' first"
+    if name == "hasattr"
+        return "test for a key with 'key in map'"
     return ""
 
 fun edit_distance(a, b)
