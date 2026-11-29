@@ -1,0 +1,45 @@
+# Damerau-Levenshtein distance. Insertions, deletions, substitutions, and
+# a swap of two adjacent characters each count as one edit.
+#   relic examples/learn/damerau.relic
+
+fun damerau(a, b)
+    let n = len(a)
+    let m = len(b)
+    let d = []
+    for i in 0..(n + 1)
+        let row = []
+        for j in 0..(m + 1)
+            append(row, 0)
+        append(d, row)
+    for i in 0..(n + 1)
+        d[i][0] = i
+    for j in 0..(m + 1)
+        d[0][j] = j
+    for i in 1..(n + 1)
+        for j in 1..(m + 1)
+            let cost = 1
+            if a[i - 1] == b[j - 1]
+                cost = 0
+            let del = d[i - 1][j] + 1
+            let ins = d[i][j - 1] + 1
+            let sub = d[i - 1][j - 1] + cost
+            let best = del
+            if ins < best
+                best = ins
+            if sub < best
+                best = sub
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]
+                let trans = d[i - 2][j - 2] + 1
+                if trans < best
+                    best = trans
+            d[i][j] = best
+    return d[n][m]
+
+print(damerau("ca", "abc"))
+print(damerau("abc", "acb"))
+print(damerau("kitten", "sitting"))
+print(damerau("karolin", "kathrin"))
+print(damerau("", "abc"))
+print(damerau("abc", ""))
+print(damerau("", ""))
+print(damerau("same", "same"))
