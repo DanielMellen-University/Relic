@@ -424,6 +424,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "unwrap") == 0) return "unwrap is result.unwrap, from std/result";
     if (strcmp(name, "flatten") == 0) return "flatten is lists.flatten, from std/lists";
     if (strcmp(name, "median") == 0) return "median is lists.median, from std/lists";
+    if (strcmp(name, "padStart") == 0) return "padStart is strings.pad_left, from std/strings";
     return NULL;
 }
 

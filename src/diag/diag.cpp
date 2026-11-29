@@ -350,6 +350,7 @@ const Pair kNames[] = {
         {"unwrap", "unwrap is result.unwrap, from std/result"},
         {"flatten", "flatten is lists.flatten, from std/lists"},
         {"median", "median is lists.median, from std/lists"},
+        {"padStart", "padStart is strings.pad_left, from std/strings"},
     {nullptr, nullptr},
 };
 

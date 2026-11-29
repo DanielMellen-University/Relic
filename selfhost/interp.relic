@@ -276,6 +276,8 @@ fun name_note(name)
         return "flatten is lists.flatten, from std/lists"
     if name == "median"
         return "median is lists.median, from std/lists"
+    if name == "padStart"
+        return "padStart is strings.pad_left, from std/strings"
     return ""
 
 fun edit_distance(a, b)
