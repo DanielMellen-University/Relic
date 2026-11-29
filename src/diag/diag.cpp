@@ -409,6 +409,7 @@ const Pair kNames[] = {
         {"joinpath", "join paths with paths.join, from std/paths"},
         {"exists", "exists is files.exists, from std/files"},
         {"copy", "copy is lists.copy for a list, or io.copy for a file"},
+        {"today", "clocks and dates are in std/time; add 'use std/time' first"},
     {nullptr, nullptr},
 };
 

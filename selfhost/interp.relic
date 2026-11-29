@@ -394,6 +394,8 @@ fun name_note(name)
         return "exists is files.exists, from std/files"
     if name == "copy"
         return "copy is lists.copy for a list, or io.copy for a file"
+    if name == "today"
+        return "clocks and dates are in std/time; add 'use std/time' first"
     return ""
 
 fun edit_distance(a, b)

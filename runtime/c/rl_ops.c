@@ -483,6 +483,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "joinpath") == 0) return "join paths with paths.join, from std/paths";
     if (strcmp(name, "exists") == 0) return "exists is files.exists, from std/files";
     if (strcmp(name, "copy") == 0) return "copy is lists.copy for a list, or io.copy for a file";
+    if (strcmp(name, "today") == 0) return "clocks and dates are in std/time; add 'use std/time' first";
     return NULL;
 }
 
