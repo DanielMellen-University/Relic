@@ -1326,3 +1326,10 @@ fun is_subset(a, b)
         if not x in bs
             return false
     return true
+
+# true when every item of b also appears in a, the same membership rule
+# as is_subset(b, a). An empty b is true.
+fun is_superset(a, b)
+    _seq_named("is_superset", "a", a)
+    _seq_named("is_superset", "b", b)
+    return is_subset(b, a)

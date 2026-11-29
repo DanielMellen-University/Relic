@@ -507,3 +507,13 @@ Program: [symmetric_difference.relic](../../examples/ref/lists/symmetric_differe
 `is_subset([1, 4], [1, 2, 3])` → `false`
 
 Program: [is_subset.relic](../../examples/ref/lists/is_subset.relic).
+
+### is_superset
+
+`is_superset(a, b)` is true when every item of `b` also appears in `a`, the same membership rule as `is_subset`. An empty `b` is true.
+
+`is_superset([1, 2, 3], [1, 2])` → `true`
+
+`is_superset([1, 2, 3], [1, 4])` → `false`
+
+Program: [is_superset.relic](../../examples/ref/lists/is_superset.relic).
