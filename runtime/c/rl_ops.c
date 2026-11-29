@@ -441,6 +441,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "vfs") == 0) return "a virtual file tree is in std/vfs; add 'use std/vfs' first";
     if (strcmp(name, "hasattr") == 0) return "test for a key with 'key in map'";
     if (strcmp(name, "panic") == 0) return "raise an error with fail(message)";
+    if (strcmp(name, "isFinite") == 0) return "isFinite is math.is_finite, from std/math";
     return NULL;
 }
 

@@ -310,6 +310,8 @@ fun name_note(name)
         return "test for a key with 'key in map'"
     if name == "panic"
         return "raise an error with fail(message)"
+    if name == "isFinite"
+        return "isFinite is math.is_finite, from std/math"
     return ""
 
 fun edit_distance(a, b)

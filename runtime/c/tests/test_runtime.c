@@ -790,6 +790,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "vfs", 0, NULL, NULL), "'vfs' is not defined (a virtual file tree is in std/vfs; add 'use std/vfs' first)");
     ERR(rl_fail_undefined(&cx, "hasattr", 0, NULL, NULL), "'hasattr' is not defined (test for a key with 'key in map')");
     ERR(rl_fail_undefined(&cx, "panic", 0, NULL, NULL), "'panic' is not defined (raise an error with fail(message))");
+    ERR(rl_fail_undefined(&cx, "isFinite", 0, NULL, NULL), "'isFinite' is not defined (isFinite is math.is_finite, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

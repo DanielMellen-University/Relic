@@ -367,6 +367,7 @@ const Pair kNames[] = {
         {"vfs", "a virtual file tree is in std/vfs; add 'use std/vfs' first"},
         {"hasattr", "test for a key with 'key in map'"},
         {"panic", "raise an error with fail(message)"},
+        {"isFinite", "isFinite is math.is_finite, from std/math"},
     {nullptr, nullptr},
 };
 
