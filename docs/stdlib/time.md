@@ -96,7 +96,7 @@ Calendar dates in UTC, for years 1 to 9999, with no leap seconds. `secs` counts 
 
 `start_of_month(secs)` is midnight UTC on the first day of the month that holds `secs`.
 
-`start_of_month(from_date(2020, 3, 15, 12, 30, 5))` → `1583020800`
+`start_of_month(time.from_date(2020, 3, 15, 12, 30, 5))` → `1583020800`
 
 Program: [start_of_month.relic](../../examples/ref/time/start_of_month.relic).
 
@@ -112,7 +112,7 @@ Program: [end_of_month.relic](../../examples/ref/time/end_of_month.relic).
 
 `start_of_year(secs)` is midnight UTC on 1 January of the year that holds `secs`.
 
-`start_of_year(from_date(2020, 7, 20))` → `1577836800`
+`start_of_year(time.from_date(2020, 7, 20))` → `1577836800`
 
 Program: [start_of_year.relic](../../examples/ref/time/start_of_year.relic).
 
@@ -128,11 +128,11 @@ Program: [end_of_year.relic](../../examples/ref/time/end_of_year.relic).
 
 `quarter(secs)` is the quarter of the UTC date, 1 to 4. January to March is 1, April to June is 2, and so on.
 
-`quarter(from_date(2020, 1, 1))` → `1`
+`quarter(time.from_date(2020, 1, 1))` → `1`
 
-`quarter(from_date(2020, 4, 1))` → `2`
+`quarter(time.from_date(2020, 4, 1))` → `2`
 
-`quarter(from_date(2020, 12, 31))` → `4`
+`quarter(time.from_date(2020, 12, 31))` → `4`
 
 Program: [quarter.relic](../../examples/ref/time/quarter.relic).
 
@@ -140,9 +140,9 @@ Program: [quarter.relic](../../examples/ref/time/quarter.relic).
 
 `is_weekend(secs)` is true when the UTC date is a Saturday or a Sunday. 1 January 1970 was a Thursday.
 
-`is_weekend(from_date(1970, 1, 3))` → `true`
+`is_weekend(time.from_date(1970, 1, 3))` → `true`
 
-`is_weekend(from_date(1970, 1, 5))` → `false`
+`is_weekend(time.from_date(1970, 1, 5))` → `false`
 
 Program: [is_weekend.relic](../../examples/ref/time/is_weekend.relic).
 
@@ -150,9 +150,9 @@ Program: [is_weekend.relic](../../examples/ref/time/is_weekend.relic).
 
 `is_weekday(secs)` is true when the UTC date is Monday through Friday.
 
-`is_weekday(from_date(1970, 1, 5))` → `true`
+`is_weekday(time.from_date(1970, 1, 5))` → `true`
 
-`is_weekday(from_date(1970, 1, 3))` → `false`
+`is_weekday(time.from_date(1970, 1, 3))` → `false`
 
 Program: [is_weekday.relic](../../examples/ref/time/is_weekday.relic).
 
@@ -160,9 +160,9 @@ Program: [is_weekday.relic](../../examples/ref/time/is_weekday.relic).
 
 `is_same_day(a, b)` is true when `a` and `b` fall on the same UTC calendar day. The time of day does not count.
 
-`is_same_day(from_date(2020, 3, 15, 0, 0, 0), from_date(2020, 3, 15, 23, 59, 59))` → `true`
+`is_same_day(time.from_date(2020, 3, 15, 0, 0, 0), time.from_date(2020, 3, 15, 23, 59, 59))` → `true`
 
-`is_same_day(from_date(2020, 3, 15, 23, 59, 59), from_date(2020, 3, 16, 0, 0, 0))` → `false`
+`is_same_day(time.from_date(2020, 3, 15, 23, 59, 59), time.from_date(2020, 3, 16, 0, 0, 0))` → `false`
 
 Program: [is_same_day.relic](../../examples/ref/time/is_same_day.relic).
 
