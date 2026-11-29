@@ -602,3 +602,12 @@ fun remap(x, a, b, c, d)
     _number("remap", c)
     _number("remap", d)
     return lerp(c, d, invlerp(a, b, x))
+
+# 0 when x is at or below edge0, 1 when x is at or past edge1, and a
+# smooth cubic in between. edge0 and edge1 must not be equal.
+fun smoothstep(edge0, edge1, x)
+    _number("smoothstep", edge0)
+    _number("smoothstep", edge1)
+    _number("smoothstep", x)
+    let t = clamp01(invlerp(edge0, edge1, x))
+    return t * t * (3.0 - 2.0 * t)

@@ -295,3 +295,15 @@ Program: [invlerp.relic](../../examples/ref/math/invlerp.relic).
 `remap(5, 0, 10, 0, 100)` → `50.0`
 
 Program: [remap.relic](../../examples/ref/math/remap.relic).
+
+### smoothstep
+
+`smoothstep(edge0, edge1, x)` is 0 when `x` is at or below `edge0`, 1 when `x` is at or past `edge1`, and a smooth cubic in between. The two edges must not be equal.
+
+`smoothstep(0, 1, 0)` → `0.0`
+
+`smoothstep(0, 1, 1)` → `1.0`
+
+`smoothstep(0, 1, 0.5)` → `0.5`
+
+Program: [smoothstep.relic](../../examples/ref/math/smoothstep.relic).
