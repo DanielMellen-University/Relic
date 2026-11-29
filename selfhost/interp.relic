@@ -308,6 +308,8 @@ fun name_note(name)
         return "a virtual file tree is in std/vfs; add 'use std/vfs' first"
     if name == "hasattr"
         return "test for a key with 'key in map'"
+    if name == "panic"
+        return "raise an error with fail(message)"
     return ""
 
 fun edit_distance(a, b)

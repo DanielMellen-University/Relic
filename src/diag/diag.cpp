@@ -366,6 +366,7 @@ const Pair kNames[] = {
         {"result", "ok and err helpers are in std/result; add 'use std/result' first"},
         {"vfs", "a virtual file tree is in std/vfs; add 'use std/vfs' first"},
         {"hasattr", "test for a key with 'key in map'"},
+        {"panic", "raise an error with fail(message)"},
     {nullptr, nullptr},
 };
 
