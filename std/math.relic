@@ -746,3 +746,11 @@ fun copysign(x, y)
     if y < 0
         return 0 - a
     return a
+
+# true when lo <= x and x <= hi. The bounds can be in either order;
+# they are not swapped. nan is never in range.
+fun in_range(x, lo, hi)
+    _number("in_range", x)
+    _number("in_range", lo)
+    _number("in_range", hi)
+    return x >= lo and x <= hi

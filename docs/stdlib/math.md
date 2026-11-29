@@ -419,3 +419,15 @@ Program: [positive_mod.relic](../../examples/ref/math/positive_mod.relic).
 `copysign(3, 0)` → `3`
 
 Program: [copysign.relic](../../examples/ref/math/copysign.relic).
+
+### in_range
+
+`in_range(x, lo, hi)` is true when `x` is at least `lo` and at most `hi`, inclusive.
+
+`in_range(5, 1, 10)` → `true`
+
+`in_range(0, 1, 10)` → `false`
+
+`in_range(1, 1, 10)` → `true`
+
+Program: [in_range.relic](../../examples/ref/math/in_range.relic).
