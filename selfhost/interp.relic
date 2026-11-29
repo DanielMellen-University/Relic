@@ -985,7 +985,8 @@ let method_for_string = {
     edit_distance: "strings.edit_distance",
     hamming: "strings.hamming",
     char_counts: "strings.char_counts",
-    starts_with_any: "strings.starts_with_any"
+    starts_with_any: "strings.starts_with_any",
+    ends_with_any: "strings.ends_with_any"
 }
 
 fun method_spell(t, name)

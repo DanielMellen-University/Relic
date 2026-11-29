@@ -1,0 +1,3 @@
+method_string_ends_with_any.relic:2:2: error: cannot read a field of a string (write strings.ends_with_any(s, ["b", "c"]))
+    s.ends_with_any(["b", "c"])
+     ^
