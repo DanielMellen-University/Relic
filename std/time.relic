@@ -290,3 +290,9 @@ fun is_weekend(secs)
     let s = _secs("is_weekend", secs)
     let d = date(s)
     return d.weekday >= 6
+
+# true when the UTC date is Monday through Friday (weekday 1 to 5).
+fun is_weekday(secs)
+    let s = _secs("is_weekday", secs)
+    let d = date(s)
+    return d.weekday <= 5

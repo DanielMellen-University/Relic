@@ -145,3 +145,13 @@ Program: [quarter.relic](../../examples/ref/time/quarter.relic).
 `is_weekend(from_date(1970, 1, 5))` → `false`
 
 Program: [is_weekend.relic](../../examples/ref/time/is_weekend.relic).
+
+### is_weekday
+
+`is_weekday(secs)` is true when the UTC date is Monday through Friday.
+
+`is_weekday(from_date(1970, 1, 5))` → `true`
+
+`is_weekday(from_date(1970, 1, 3))` → `false`
+
+Program: [is_weekday.relic](../../examples/ref/time/is_weekday.relic).
