@@ -448,6 +448,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "product") == 0) return "product is lists.product, from std/lists";
     if (strcmp(name, "unique") == 0) return "unique is lists.unique, from std/lists";
     if (strcmp(name, "concat") == 0) return "concat is lists.concat, from std/lists";
+    if (strcmp(name, "encode") == 0) return "encode is json.encode, from std/json";
     return NULL;
 }
 
