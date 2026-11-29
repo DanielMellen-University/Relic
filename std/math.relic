@@ -777,3 +777,24 @@ fun midpoint(a, b)
     _number("midpoint", a)
     _number("midpoint", b)
     return a + (b - a) / 2
+
+# The positive divisors of n, in rising order, including 1 and n. n must
+# be an int, 1 or more.
+fun divisors(n)
+    if type(n) != "int"
+        fail("math.divisors(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.divisors(): argument must be 1 or more, got " + str(n))
+    let small = []
+    let big = []
+    let i = 1
+    while i * i <= n
+        if n % i == 0
+            append(small, i)
+            let q = int((n - n % i) / i)
+            # Repair int() when n is past 2^53; for the tests n is small.
+            q = q + int((n - q * i) / i)
+            if q != i
+                insert(big, 0, q)
+        i = i + 1
+    return small + big

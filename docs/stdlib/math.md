@@ -457,3 +457,15 @@ Program: [chebyshev.relic](../../examples/ref/math/chebyshev.relic).
 `midpoint(2, 3)` → `2.5`
 
 Program: [midpoint.relic](../../examples/ref/math/midpoint.relic).
+
+### divisors
+
+`divisors(n)` is the positive divisors of `n`, in rising order, including 1 and `n`. `n` must be an int, 1 or more.
+
+`divisors(6)` → `[1, 2, 3, 6]`
+
+`divisors(1)` → `[1]`
+
+`divisors(9)` → `[1, 3, 9]`
+
+Program: [divisors.relic](../../examples/ref/math/divisors.relic).
