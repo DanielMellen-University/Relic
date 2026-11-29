@@ -981,7 +981,8 @@ let method_for_string = {
     between: "strings.between",
     initials: "strings.initials",
     reverse_words: "strings.reverse_words",
-    mask: "strings.mask"
+    mask: "strings.mask",
+    edit_distance: "strings.edit_distance"
 }
 
 fun method_spell(t, name)
