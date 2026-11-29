@@ -102,3 +102,11 @@ Program: [from_maybe.relic](../../examples/ref/result/from_maybe.relic).
 `to_maybe(result.err("no"))` → `none`
 
 Program: [to_maybe.relic](../../examples/ref/result/to_maybe.relic).
+
+### collect
+
+`collect(rs)` is `ok` of the values when every item is an ok result, or the first err. An empty list is `ok` of an empty list.
+
+`collect([result.ok(1), result.ok(2)])` → `{kind: "ok", value: [1, 2]}`
+
+Program: [collect.relic](../../examples/ref/result/collect.relic).

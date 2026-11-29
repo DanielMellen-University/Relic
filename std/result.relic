@@ -124,3 +124,17 @@ fun to_maybe(r)
     if r.kind == "err"
         return none
     return r.value
+
+# ok of the values when every item of rs is an ok result, in the same
+# order, or the first err. rs must be a list, and every item must be a
+# result. An empty list is ok([]).
+fun collect(rs)
+    if type(rs) != "list"
+        fail("result.collect(): rs must be a list, got " + type(rs))
+    let out = []
+    for r in rs
+        _result("collect", r)
+        if r.kind == "err"
+            return r
+        append(out, r.value)
+    return ok(out)

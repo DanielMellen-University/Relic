@@ -1,0 +1,4 @@
+# result.collect is ok of every value, or the first err in the list.
+use std/result
+print(result.collect([result.ok(1), result.ok(2)]))
+print(result.collect([result.ok(1), result.err("no")]))
