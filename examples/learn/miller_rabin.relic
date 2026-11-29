@@ -1,0 +1,57 @@
+# Miller-Rabin primality. For n below 1,373,653, the witnesses 2, 3 and
+# 5 are enough to decide the question. Modular powers are done by
+# repeated squaring, with a running product that stays below n * n.
+#   relic examples/learn/miller_rabin.relic
+
+fun mulmod(a, b, n)
+    a = a % n
+    b = b % n
+    let r = 0
+    while b > 0
+        if b % 2 == 1
+            r = (r + a) % n
+        a = (a + a) % n
+        b = int(b / 2)
+    return r
+
+fun powmod(a, e, n)
+    let r = 1
+    a = a % n
+    while e > 0
+        if e % 2 == 1
+            r = mulmod(r, a, n)
+        a = mulmod(a, a, n)
+        e = int(e / 2)
+    return r
+
+fun is_prime(n)
+    if n < 2
+        return false
+    for p in [2, 3, 5]
+        if n == p
+            return true
+        if n % p == 0
+            return false
+    let d = n - 1
+    let s = 0
+    while d % 2 == 0
+        d = int(d / 2)
+        s = s + 1
+    for a in [2, 3, 5]
+        let x = powmod(a, d, n)
+        if x == 1 or x == n - 1
+            next
+        let i = 1
+        let ok = false
+        while i < s
+            x = mulmod(x, x, n)
+            if x == n - 1
+                ok = true
+                break
+            i = i + 1
+        if not ok
+            return false
+    return true
+
+for n in [1, 2, 3, 4, 17, 87, 97, 561, 1105, 2047, 1373653 - 2, 1000003, 1000001]
+    print(n, is_prime(n))
