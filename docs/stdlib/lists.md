@@ -346,7 +346,7 @@ Program: [zip_with.relic](../../examples/ref/lists/zip_with.relic).
 
 ### unzip
 
-`unzip(pairs)` is `[the first items, the second items]`. Each item must be a list of length 2. An empty list gives two empty lists.
+`unzip` splits a list of pairs into two lists: the first items and the second items. Each item must be a list of length 2. An empty list gives two empty lists.
 
 `unzip([[1, 10], [2, 20], [3, 30]])` → `[[1, 2, 3], [10, 20, 30]]`
 
