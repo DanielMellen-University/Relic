@@ -770,3 +770,10 @@ fun chebyshev(x1, y1, x2, y2)
     _number("chebyshev", x2)
     _number("chebyshev", y2)
     return max(abs(x2 - x1), abs(y2 - y1))
+
+# a plus half of (b - a), a float. Adding the half-difference avoids
+# overflowing a + b when both are large ints of the same sign.
+fun midpoint(a, b)
+    _number("midpoint", a)
+    _number("midpoint", b)
+    return a + (b - a) / 2

@@ -447,3 +447,13 @@ Program: [manhattan.relic](../../examples/ref/math/manhattan.relic).
 `chebyshev(0, 0, 3, 4)` → `4`
 
 Program: [chebyshev.relic](../../examples/ref/math/chebyshev.relic).
+
+### midpoint
+
+`midpoint(a, b)` is `a` plus half the difference from `a` to `b`, as a float.
+
+`midpoint(0, 10)` → `5.0`
+
+`midpoint(2, 3)` → `2.5`
+
+Program: [midpoint.relic](../../examples/ref/math/midpoint.relic).

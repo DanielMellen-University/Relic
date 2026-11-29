@@ -1,0 +1,11 @@
+# std/math.midpoint: a plus half the difference from a to b, as a float.
+use std/math
+
+print(math.midpoint(0, 10))
+print(math.midpoint(1, 1))
+print(math.midpoint(-2, 2))
+print(math.midpoint(2, 3))
+try
+    math.midpoint("x", 1)
+catch e
+    print(e.message)
