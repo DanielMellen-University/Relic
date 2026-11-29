@@ -955,7 +955,8 @@ let method_for_string = {
     sort: "lists.sort",
     title: "strings.title",
     zfill: "strings.zfill",
-    is_blank: "strings.is_blank"
+    is_blank: "strings.is_blank",
+    swapcase: "strings.swapcase"
 }
 
 fun method_spell(t, name)
