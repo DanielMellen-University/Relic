@@ -1,0 +1,3 @@
+name_degrees.relic:1:7: error: 'degrees' is not defined (degrees is math.degrees, from std/math)
+    print(degrees(3.14))
+          ^

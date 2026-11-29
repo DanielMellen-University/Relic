@@ -1,0 +1,3 @@
+name_charAt.relic:1:7: error: 'charAt' is not defined (a character is slice(text, i, i + 1))
+    print(charAt("hi", 0))
+          ^

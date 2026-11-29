@@ -1,0 +1,3 @@
+name_lstrip.relic:1:7: warning: 'lstrip' is not defined (lstrip is strings.trim_start, from std/strings)
+    print(lstrip("  hi"))
+          ^

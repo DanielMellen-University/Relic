@@ -1,0 +1,3 @@
+name_copy.relic:1:7: warning: 'copy' is not defined (copy is lists.copy for a list, or io.copy for a file)
+    print(copy([1, 2]))
+          ^

@@ -1,0 +1,3 @@
+name_io.relic:1:7: warning: 'io' is not defined (file copy and line helpers are in std/io; add 'use std/io' first)
+    print(io)
+          ^

@@ -1,0 +1,3 @@
+name_lcm.relic:1:7: error: 'lcm' is not defined (lcm is math.lcm, from std/math)
+    print(lcm(4, 6))
+          ^

@@ -1,0 +1,3 @@
+name_Exception.relic:1:7: warning: 'Exception' is not defined (raise an error with fail(message))
+    print(Exception("x"))
+          ^

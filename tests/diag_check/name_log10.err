@@ -1,0 +1,3 @@
+name_log10.relic:1:7: warning: 'log10' is not defined (log10 is math.log10, from std/math)
+    print(log10(100))
+          ^

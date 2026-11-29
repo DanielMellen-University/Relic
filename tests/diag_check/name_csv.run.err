@@ -1,0 +1,3 @@
+name_csv.relic:1:7: error: 'csv' is not defined (CSV helpers are in std/csv; add 'use std/csv' first)
+    print(csv)
+          ^

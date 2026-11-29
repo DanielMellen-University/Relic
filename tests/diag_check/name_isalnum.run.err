@@ -1,0 +1,3 @@
+name_isalnum.relic:1:7: error: 'isalnum' is not defined (isalnum is strings.is_alnum, from std/strings)
+    print(isalnum("A1"))
+          ^

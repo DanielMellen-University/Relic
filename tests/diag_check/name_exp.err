@@ -1,0 +1,3 @@
+name_exp.relic:1:7: warning: 'exp' is not defined (exp is math.exp, from std/math)
+    print(exp(1))
+          ^
