@@ -360,6 +360,8 @@ fun name_note(name)
         return "lcm is math.lcm, from std/math"
     if name == "lerp"
         return "lerp is math.lerp, from std/math"
+    if name == "hypot"
+        return "hypot is math.hypot, from std/math"
     return ""
 
 fun edit_distance(a, b)

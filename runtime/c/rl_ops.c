@@ -466,6 +466,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "clamp") == 0) return "clamp is math.clamp, from std/math";
     if (strcmp(name, "lcm") == 0) return "lcm is math.lcm, from std/math";
     if (strcmp(name, "lerp") == 0) return "lerp is math.lerp, from std/math";
+    if (strcmp(name, "hypot") == 0) return "hypot is math.hypot, from std/math";
     return NULL;
 }
 
