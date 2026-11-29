@@ -639,3 +639,26 @@ fun next_pow2(n)
         catch e
             fail("math.next_pow2(): the result is out of the int range")
     return p
+
+# The nth Fibonacci number: fib(0) is 0, fib(1) is 1, then each is the
+# sum of the two before it. n must be an int, 0 or more. fib(93) and up
+# do not fit in an int.
+fun fib(n)
+    if type(n) != "int"
+        fail("math.fib(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.fib(): argument must be 0 or more, got " + str(n))
+    if n == 0
+        return 0
+    let a = 0
+    let b = 1
+    let i = 1
+    while i < n
+        try
+            let c = a + b
+            a = b
+            b = c
+        catch e
+            fail("math.fib(): the result is out of the int range")
+        i = i + 1
+    return b

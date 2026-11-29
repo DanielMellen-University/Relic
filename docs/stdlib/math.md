@@ -329,3 +329,13 @@ Program: [is_power_of_two.relic](../../examples/ref/math/is_power_of_two.relic).
 `next_pow2(8)` → `8`
 
 Program: [next_pow2.relic](../../examples/ref/math/next_pow2.relic).
+
+### fib
+
+`fib(n)` is the nth Fibonacci number: `fib(0)` is 0, `fib(1)` is 1, and each after that is the sum of the two before it. `n` must be an int, 0 or more, and small enough that the result fits in an int.
+
+`fib(0)` → `0`
+
+`fib(10)` → `55`
+
+Program: [fib.relic](../../examples/ref/math/fib.relic).
