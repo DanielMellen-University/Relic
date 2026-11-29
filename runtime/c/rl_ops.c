@@ -435,6 +435,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "getcwd") == 0) return "getcwd is os.cwd, from std/os";
     if (strcmp(name, "files") == 0) return "file helpers are in std/files; add 'use std/files' first";
     if (strcmp(name, "maps") == 0) return "map helpers are in std/maps; add 'use std/maps' first";
+    if (strcmp(name, "paths") == 0) return "path helpers are in std/paths; add 'use std/paths' first";
     return NULL;
 }
 

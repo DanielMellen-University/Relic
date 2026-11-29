@@ -361,6 +361,7 @@ const Pair kNames[] = {
         {"getcwd", "getcwd is os.cwd, from std/os"},
         {"files", "file helpers are in std/files; add 'use std/files' first"},
         {"maps", "map helpers are in std/maps; add 'use std/maps' first"},
+        {"paths", "path helpers are in std/paths; add 'use std/paths' first"},
     {nullptr, nullptr},
 };
 

@@ -298,6 +298,8 @@ fun name_note(name)
         return "file helpers are in std/files; add 'use std/files' first"
     if name == "maps"
         return "map helpers are in std/maps; add 'use std/maps' first"
+    if name == "paths"
+        return "path helpers are in std/paths; add 'use std/paths' first"
     return ""
 
 fun edit_distance(a, b)
