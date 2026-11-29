@@ -1063,3 +1063,19 @@ fun interleave(a, b)
         append(out, ys[i])
         i = i + 1
     return out + slice(xs, i, len(xs)) + slice(ys, i, len(ys))
+
+# Every step-th item, from start. start must be a whole number, 0 or more,
+# and step a whole number, 1 or more. start past the end gives [].
+fun stride(xs, step, start = 0)
+    _seq("stride", xs)
+    if type(step) != "int" or step < 1
+        fail("lists.stride(): step must be a whole number, 1 or more, got " + _got(step))
+    if type(start) != "int" or start < 0
+        fail("lists.stride(): start must be a whole number, 0 or more, got " + _got(start))
+    let items = _items(xs)
+    let out = []
+    let i = start
+    while i < len(items)
+        append(out, items[i])
+        i = i + step
+    return out

@@ -1,0 +1,7 @@
+[0, 2, 4]
+[1, 3, 5]
+[1]
+["b", "d", "f"]
+lists.stride(): step must be a whole number, 1 or more, got 0
+lists.stride(): start must be a whole number, 0 or more, got -1
+lists.stride(): xs must be a list, got int

@@ -369,3 +369,13 @@ Program: [transpose.relic](../../examples/ref/lists/transpose.relic).
 `interleave([1, 2, 3], [10, 20])` → `[1, 10, 2, 20, 3]`
 
 Program: [interleave.relic](../../examples/ref/lists/interleave.relic).
+
+### stride
+
+`stride(xs, step, start = 0)` is every `step`-th item, from `start`. `step` must be a whole number, 1 or more, and `start` a whole number, 0 or more.
+
+`stride([0, 1, 2, 3, 4, 5], 2)` → `[0, 2, 4]`
+
+`stride([0, 1, 2, 3, 4, 5], 2, 1)` → `[1, 3, 5]`
+
+Program: [stride.relic](../../examples/ref/lists/stride.relic).
