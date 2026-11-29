@@ -460,6 +460,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "log") == 0) return "log is math.log, from std/math";
     if (strcmp(name, "sin") == 0) return "sin is math.sin, from std/math";
     if (strcmp(name, "cos") == 0) return "cos is math.cos, from std/math";
+    if (strcmp(name, "exp") == 0) return "exp is math.exp, from std/math";
     return NULL;
 }
 

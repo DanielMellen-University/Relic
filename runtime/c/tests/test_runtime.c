@@ -809,6 +809,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "log", 0, NULL, NULL), "'log' is not defined (log is math.log, from std/math)");
     ERR(rl_fail_undefined(&cx, "sin", 0, NULL, NULL), "'sin' is not defined (sin is math.sin, from std/math)");
     ERR(rl_fail_undefined(&cx, "cos", 0, NULL, NULL), "'cos' is not defined (cos is math.cos, from std/math)");
+    ERR(rl_fail_undefined(&cx, "exp", 0, NULL, NULL), "'exp' is not defined (exp is math.exp, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);
