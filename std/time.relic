@@ -271,3 +271,9 @@ fun start_of_year(secs)
     let s = _secs("start_of_year", secs)
     let d = date(s)
     return from_date(d.year, 1, 1)
+
+# Midnight UTC on 31 December of the year that holds secs.
+fun end_of_year(secs)
+    let s = _secs("end_of_year", secs)
+    let d = date(s)
+    return from_date(d.year, 12, 31)

@@ -1,0 +1,11 @@
+# std/time.end_of_year: midnight UTC on 31 December of the year.
+use std/time
+
+print(time.end_of_year(time.from_date(2020, 1, 2)))
+print(time.end_of_year(time.from_date(2020, 12, 31)))
+print(time.date(time.end_of_year(time.from_date(2020, 6, 1))).month)
+print(time.date(time.end_of_year(time.from_date(2020, 6, 1))).day)
+try
+    time.end_of_year("x")
+catch e
+    print(e.message)

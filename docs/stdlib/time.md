@@ -115,3 +115,11 @@ Program: [end_of_month.relic](../../examples/ref/time/end_of_month.relic).
 `start_of_year(from_date(2020, 7, 20))` → `1577836800`
 
 Program: [start_of_year.relic](../../examples/ref/time/start_of_year.relic).
+
+### end_of_year
+
+`end_of_year(secs)` is midnight UTC on 31 December of the year that holds `secs`.
+
+`end_of_year(from_date(2020, 6, 1))` is midnight on 31 December 2020.
+
+Program: [end_of_year.relic](../../examples/ref/time/end_of_year.relic).
