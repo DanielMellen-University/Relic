@@ -1,0 +1,2 @@
+let s = "ac"
+s.insert_at(1, "-")

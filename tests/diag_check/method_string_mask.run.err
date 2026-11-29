@@ -1,0 +1,3 @@
+method_string_mask.relic:2:2: error: cannot read a field of a string (write strings.mask(s, 2, "*"))
+    s.mask(2, "*")
+     ^

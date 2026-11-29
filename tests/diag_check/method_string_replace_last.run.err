@@ -1,0 +1,3 @@
+method_string_replace_last.relic:2:2: error: cannot read a field of a string (write strings.replace_last(s, "a", "x"))
+    s.replace_last("a", "x")
+     ^

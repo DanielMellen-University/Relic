@@ -1,0 +1,3 @@
+name_raw_input.relic:1:7: warning: 'raw_input' is not defined (read a line with os.prompt, from std/os)
+    print(raw_input())
+          ^

@@ -1,0 +1,3 @@
+method_string_expand_tabs.relic:2:2: error: cannot read a field of a string (write strings.expand_tabs(s, 4))
+    s.expand_tabs(4)
+     ^
