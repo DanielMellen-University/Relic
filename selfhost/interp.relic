@@ -320,6 +320,8 @@ fun name_note(name)
         return "factorial is math.factorial, from std/math"
     if name == "product"
         return "product is lists.product, from std/lists"
+    if name == "unique"
+        return "unique is lists.unique, from std/lists"
     return ""
 
 fun edit_distance(a, b)

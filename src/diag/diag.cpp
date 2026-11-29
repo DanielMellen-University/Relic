@@ -372,6 +372,7 @@ const Pair kNames[] = {
         {"capitalize", "capitalize is strings.capitalize, from std/strings"},
         {"factorial", "factorial is math.factorial, from std/math"},
         {"product", "product is lists.product, from std/lists"},
+        {"unique", "unique is lists.unique, from std/lists"},
     {nullptr, nullptr},
 };
 

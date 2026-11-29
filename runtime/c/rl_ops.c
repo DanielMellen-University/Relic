@@ -446,6 +446,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "capitalize") == 0) return "capitalize is strings.capitalize, from std/strings";
     if (strcmp(name, "factorial") == 0) return "factorial is math.factorial, from std/math";
     if (strcmp(name, "product") == 0) return "product is lists.product, from std/lists";
+    if (strcmp(name, "unique") == 0) return "unique is lists.unique, from std/lists";
     return NULL;
 }
 
