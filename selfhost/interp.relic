@@ -861,7 +861,8 @@ let method_for_list = {
     bisect: "lists.bisect",
     insert_sorted: "lists.insert_sorted",
     enumerate: "lists.enumerate",
-    concat: "lists.concat"
+    concat: "lists.concat",
+    intersperse: "lists.intersperse"
 }
 let method_for_map = {
     keys: "keys",

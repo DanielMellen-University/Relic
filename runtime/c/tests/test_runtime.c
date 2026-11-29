@@ -879,6 +879,7 @@ static void test_codegen_support(void) {
         ERR(rl_method(&cx, list, "insert_sorted", "xs, 2", &out), "cannot read a field of a list (write lists.insert_sorted(xs, 2))");
         ERR(rl_method(&cx, list, "enumerate", "xs", &out), "cannot read a field of a list (write lists.enumerate(xs))");
         ERR(rl_method(&cx, list, "concat", "xs", &out), "cannot read a field of a list (write lists.concat(xs))");
+        ERR(rl_method(&cx, list, "intersperse", "xs, 0", &out), "cannot read a field of a list (write lists.intersperse(xs, 0))");
         /* 80 characters of call text stay whole. One past that, and a cut on a
          * non-ASCII character, keep 80 and add "...". */
         ERR(rl_method(&cx, list, "append", "xs, \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", &out),
