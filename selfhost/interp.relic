@@ -336,6 +336,8 @@ fun name_note(name)
         return "process and environment helpers are in std/os; add 'use std/os' first"
     if name == "csv"
         return "CSV helpers are in std/csv; add 'use std/csv' first"
+    if name == "io"
+        return "file copy and line helpers are in std/io; add 'use std/io' first"
     return ""
 
 fun edit_distance(a, b)
