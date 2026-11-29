@@ -407,3 +407,15 @@ Program: [is_zero.relic](../../examples/ref/math/is_zero.relic).
 `positive_mod(3, 3)` → `0`
 
 Program: [positive_mod.relic](../../examples/ref/math/positive_mod.relic).
+
+### copysign
+
+`copysign(x, y)` is the magnitude of `x` with the sign of `y`. A `y` of 0 gives a non-negative result.
+
+`copysign(3, -1)` → `-3`
+
+`copysign(-3, 1)` → `3`
+
+`copysign(3, 0)` → `3`
+
+Program: [copysign.relic](../../examples/ref/math/copysign.relic).

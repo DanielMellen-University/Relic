@@ -735,3 +735,14 @@ fun positive_mod(a, b)
     if r < 0
         r = r + b
     return r
+
+# The magnitude of x with the sign of y. A y of 0 or nan gives a
+# non-negative result, as sign(0) is 0 and sign(nan) is nan, and we
+# treat those as positive here so the result is abs(x).
+fun copysign(x, y)
+    _number("copysign", x)
+    _number("copysign", y)
+    let a = abs(x)
+    if y < 0
+        return 0 - a
+    return a
