@@ -287,3 +287,11 @@ Program: [clamp01.relic](../../examples/ref/math/clamp01.relic).
 `invlerp(0, 10, 0)` → `0.0`
 
 Program: [invlerp.relic](../../examples/ref/math/invlerp.relic).
+
+### remap
+
+`remap(x, a, b, c, d)` maps `x` from the range `a` to `b` into the range `c` to `d`. `a` and `b` must not be equal. Values outside `a` to `b` go past `c` to `d`, as `lerp` does.
+
+`remap(5, 0, 10, 0, 100)` → `50.0`
+
+Program: [remap.relic](../../examples/ref/math/remap.relic).

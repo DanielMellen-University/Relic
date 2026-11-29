@@ -592,3 +592,13 @@ fun invlerp(a, b, x)
     if a == b
         fail("math.invlerp(): a and b must not be equal")
     return (x - a) / (b - a)
+
+# x in the range a to b, sent to the range c to d. a and b must not be
+# equal. Values outside a to b go past c to d, as lerp does.
+fun remap(x, a, b, c, d)
+    _number("remap", x)
+    _number("remap", a)
+    _number("remap", b)
+    _number("remap", c)
+    _number("remap", d)
+    return lerp(c, d, invlerp(a, b, x))

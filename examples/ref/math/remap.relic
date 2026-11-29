@@ -1,0 +1,3 @@
+# math.remap sends x from one range into another.
+use std/math
+print(math.remap(5, 0, 10, 0, 100))
