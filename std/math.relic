@@ -622,3 +622,20 @@ fun is_power_of_two(n)
     while n % 2 == 0
         n = int((n - n % 2) / 2)
     return n == 1
+
+# The smallest power of two that is at least n. n must be an int, 1 or
+# more. A result past the int range is an error.
+fun next_pow2(n)
+    if type(n) != "int"
+        fail("math.next_pow2(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.next_pow2(): argument must be 1 or more, got " + str(n))
+    if is_power_of_two(n)
+        return n
+    let p = 1
+    while p < n
+        try
+            p = p * 2
+        catch e
+            fail("math.next_pow2(): the result is out of the int range")
+    return p

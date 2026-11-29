@@ -319,3 +319,13 @@ Program: [smoothstep.relic](../../examples/ref/math/smoothstep.relic).
 `is_power_of_two(0)` → `false`
 
 Program: [is_power_of_two.relic](../../examples/ref/math/is_power_of_two.relic).
+
+### next_pow2
+
+`next_pow2(n)` is the smallest power of two that is `n` or more. `n` must be an int, 1 or more.
+
+`next_pow2(3)` → `4`
+
+`next_pow2(8)` → `8`
+
+Program: [next_pow2.relic](../../examples/ref/math/next_pow2.relic).
