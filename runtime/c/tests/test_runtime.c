@@ -818,6 +818,7 @@ static void test_codegen_support(void) {
     ERR(rl_fail_undefined(&cx, "hypot", 0, NULL, NULL), "'hypot' is not defined (hypot is math.hypot, from std/math)");
     ERR(rl_fail_undefined(&cx, "radians", 0, NULL, NULL), "'radians' is not defined (radians is math.radians, from std/math)");
     ERR(rl_fail_undefined(&cx, "degrees", 0, NULL, NULL), "'degrees' is not defined (degrees is math.degrees, from std/math)");
+    ERR(rl_fail_undefined(&cx, "is_prime", 0, NULL, NULL), "'is_prime' is not defined (is_prime is math.is_prime, from std/math)");
     /* string interpolation joins shown values */
     parts[0] = T("n=");
     parts[1] = rl_int(3);

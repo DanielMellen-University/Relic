@@ -469,6 +469,7 @@ static const char *name_note(const char *name) {
     if (strcmp(name, "hypot") == 0) return "hypot is math.hypot, from std/math";
     if (strcmp(name, "radians") == 0) return "radians is math.radians, from std/math";
     if (strcmp(name, "degrees") == 0) return "degrees is math.degrees, from std/math";
+    if (strcmp(name, "is_prime") == 0) return "is_prime is math.is_prime, from std/math";
     return NULL;
 }
 

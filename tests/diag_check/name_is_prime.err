@@ -1,0 +1,3 @@
+name_is_prime.relic:1:7: warning: 'is_prime' is not defined (is_prime is math.is_prime, from std/math)
+    print(is_prime(7))
+          ^

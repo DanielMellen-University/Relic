@@ -395,6 +395,7 @@ const Pair kNames[] = {
         {"hypot", "hypot is math.hypot, from std/math"},
         {"radians", "radians is math.radians, from std/math"},
         {"degrees", "degrees is math.degrees, from std/math"},
+        {"is_prime", "is_prime is math.is_prime, from std/math"},
     {nullptr, nullptr},
 };
 
