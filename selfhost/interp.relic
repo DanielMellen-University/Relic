@@ -983,7 +983,8 @@ let method_for_string = {
     reverse_words: "strings.reverse_words",
     mask: "strings.mask",
     edit_distance: "strings.edit_distance",
-    hamming: "strings.hamming"
+    hamming: "strings.hamming",
+    char_counts: "strings.char_counts"
 }
 
 fun method_spell(t, name)
