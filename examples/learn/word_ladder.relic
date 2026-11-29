@@ -1,0 +1,56 @@
+# A word ladder. Each step changes one letter, and every step must be a
+# word in the dictionary. A breadth-first search from the start word
+# finds a shortest path, and ties take the neighbor that comes first
+# in the dictionary.
+#   relic examples/learn/word_ladder.relic
+
+fun differs_by_one(a, b)
+    if len(a) != len(b)
+        return false
+    let n = 0
+    for i in 0..len(a)
+        if a[i] != b[i]
+            n = n + 1
+            if n > 1
+                return false
+    return n == 1
+
+fun ladder(start, goal, words)
+    let dict = []
+    for w in words
+        append(dict, w)
+    if not (goal in dict)
+        append(dict, goal)
+    let prev = {}
+    prev[start] = start
+    let queue = [start]
+    let q = 0
+    let found = false
+    while q < len(queue)
+        let cur = queue[q]
+        q = q + 1
+        if cur == goal
+            found = true
+            break
+        for w in dict
+            if not (w in prev) and differs_by_one(cur, w)
+                prev[w] = cur
+                append(queue, w)
+    if not found
+        return none
+    let path = [goal]
+    let w = goal
+    while w != start
+        w = prev[w]
+        append(path, w)
+    let out = []
+    let i = len(path) - 1
+    while i >= 0
+        append(out, path[i])
+        i = i - 1
+    return out
+
+let words = ["hot", "dot", "dog", "lot", "log", "cog"]
+print(ladder("hit", "cog", words))
+print(ladder("hit", "hit", words))
+print(ladder("hit", "xyz", words))
