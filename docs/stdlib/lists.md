@@ -199,3 +199,13 @@ Programs: [sum.relic](../../examples/ref/lists/sum.relic), [mean.relic](../../ex
 `first("ab")` → `"a"`
 
 Program: [first.relic](../../examples/ref/lists/first.relic).
+
+### second
+
+`second(xs)` is the second item. A list with fewer than two items is an error. A string gives its second character, and a map its second key.
+
+`second([10, 20, 30])` → `20`
+
+`second("ab")` → `"b"`
+
+Program: [second.relic](../../examples/ref/lists/second.relic).

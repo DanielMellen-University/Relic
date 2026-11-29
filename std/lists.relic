@@ -814,3 +814,14 @@ fun flat_map(xs, f)
 fun first(xs)
     _empty("first", xs)
     return _first(xs)
+
+# The second item as a loop sees it. Fewer than two items is an error.
+fun second(xs)
+    _seq("second", xs)
+    if len(xs) < 2
+        fail("lists.second(): the list has fewer than 2 items")
+    let i = 0
+    for x in xs
+        if i == 1
+            return x
+        i = i + 1
