@@ -695,3 +695,13 @@ Program: [all_equal.relic](../../examples/ref/lists/all_equal.relic).
 `run_lengths([])` → `[]`
 
 Program: [run_lengths.relic](../../examples/ref/lists/run_lengths.relic).
+
+### take_until
+
+`take_until(xs, stop)` is the items of `xs` before the first item that is `==` `stop`, not including that item. If `stop` is not in `xs`, a copy of `xs` is returned. `xs` must be a list.
+
+`take_until([1, 2, 3, 4], 3)` → `[1, 2]`
+
+`take_until([1, 2], 9)` → `[1, 2]`
+
+Program: [take_until.relic](../../examples/ref/lists/take_until.relic).

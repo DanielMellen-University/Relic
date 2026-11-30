@@ -1,0 +1,4 @@
+[1, 2]
+[1, 2]
+[]
+lists.take_until(): xs must be a list, got int

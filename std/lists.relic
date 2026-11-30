@@ -1652,3 +1652,16 @@ fun run_lengths(xs)
         i = i + 1
     append(out, [cur, n])
     return out
+
+# The items of xs before the first item that is == stop, not including
+# that item. If stop is not in xs, a copy of xs is returned. xs must be
+# a list.
+fun take_until(xs, stop)
+    if type(xs) != "list"
+        fail("lists.take_until(): xs must be a list, got " + type(xs))
+    let out = []
+    for x in xs
+        if x == stop
+            return out
+        append(out, x)
+    return out

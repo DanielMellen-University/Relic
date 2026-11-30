@@ -1,0 +1,10 @@
+# std/lists.take_until: items before the first stop value.
+use std/lists
+
+print(lists.take_until([1, 2, 3, 4], 3))
+print(lists.take_until([1, 2], 9))
+print(lists.take_until([], 1))
+try
+    lists.take_until(1, 1)
+catch e
+    print(e.message)
