@@ -1,0 +1,4 @@
+1 2 false
+csv.rename_column(): old and new must be different, got "id"
+csv.rename_column(): row 1 already has "b"
+csv.rename_column(): row 1 has no "z"
