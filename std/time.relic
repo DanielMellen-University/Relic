@@ -424,3 +424,12 @@ fun days_in_year(year)
     if is_leap(year)
         return 366
     return 365
+
+# true when a and b fall in the same UTC calendar month. The day and
+# the time of day do not count.
+fun is_same_month(a, b)
+    let sa = _secs("is_same_month", a)
+    let sb = _secs("is_same_month", b)
+    let da = date(sa)
+    let db = date(sb)
+    return da.year == db.year and da.month == db.month

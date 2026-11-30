@@ -1,0 +1,10 @@
+# std/time.is_same_month: same UTC calendar month, ignoring the day and time.
+use std/time
+
+print(time.is_same_month(time.from_date(2020, 3, 1), time.from_date(2020, 3, 31, 23)))
+print(time.is_same_month(time.from_date(2020, 3, 31, 23), time.from_date(2020, 4, 1)))
+print(time.is_same_month(time.from_date(2019, 3, 15), time.from_date(2020, 3, 15)))
+try
+    time.is_same_month("x", 0)
+catch e
+    print(e.message)

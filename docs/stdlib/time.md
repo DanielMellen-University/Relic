@@ -271,3 +271,13 @@ Program: [day_of_year.relic](../../examples/ref/time/day_of_year.relic).
 `days_in_year(1900)` → `365`
 
 Program: [days_in_year.relic](../../examples/ref/time/days_in_year.relic).
+
+### is_same_month
+
+`is_same_month(a, b)` is true when `a` and `b` fall in the same UTC calendar month. The day and the time of day do not count.
+
+`is_same_month(time.from_date(2020, 3, 1), time.from_date(2020, 3, 31))` → `true`
+
+`is_same_month(time.from_date(2020, 3, 31), time.from_date(2020, 4, 1))` → `false`
+
+Program: [is_same_month.relic](../../examples/ref/time/is_same_month.relic).
