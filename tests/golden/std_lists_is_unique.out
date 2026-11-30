@@ -1,0 +1,4 @@
+true
+false
+true
+lists.is_unique(): xs must be a list, got int

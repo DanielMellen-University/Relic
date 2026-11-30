@@ -1602,3 +1602,18 @@ fun last_index_of(xs, value)
             found = i
         i = i + 1
     return found
+
+# true when no two items of xs compare equal with ==. xs must be a list.
+# An empty list is unique.
+fun is_unique(xs)
+    if type(xs) != "list"
+        fail("lists.is_unique(): xs must be a list, got " + type(xs))
+    let i = 0
+    while i < len(xs)
+        let j = i + 1
+        while j < len(xs)
+            if xs[i] == xs[j]
+                return false
+            j = j + 1
+        i = i + 1
+    return true

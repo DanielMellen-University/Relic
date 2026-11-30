@@ -1,0 +1,10 @@
+# std/lists.is_unique: true when no two items compare equal.
+use std/lists
+
+print(lists.is_unique([1, 2, 3]))
+print(lists.is_unique([1, 2, 1]))
+print(lists.is_unique([]))
+try
+    lists.is_unique(1)
+catch e
+    print(e.message)

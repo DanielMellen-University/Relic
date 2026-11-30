@@ -665,3 +665,13 @@ Program: [frequencies.relic](../../examples/ref/lists/frequencies.relic).
 `last_index_of([1, 2], 9)` → `-1`
 
 Program: [last_index_of.relic](../../examples/ref/lists/last_index_of.relic).
+
+### is_unique
+
+`is_unique(xs)` is true when no two items of `xs` compare equal with `==`. `xs` must be a list. An empty list is unique.
+
+`is_unique([1, 2, 3])` → `true`
+
+`is_unique([1, 2, 1])` → `false`
+
+Program: [is_unique.relic](../../examples/ref/lists/is_unique.relic).
