@@ -1,0 +1,5 @@
+{a: 2, b: 3}
+{}
+{a: 1}
+maps.merge_all(): argument must be a list, got map
+maps.merge_all(): item 0 must be a map, got int

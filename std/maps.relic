@@ -380,3 +380,19 @@ fun _set_path(m, path, i, value)
         child = m[k]
     out[k] = _set_path(child, path, i + 1, value)
     return out
+
+# A new map with the keys of every map in ms, in order. A later map
+# replaces an earlier key. ms must be a list of maps. An empty list is {}.
+# None of the input maps is changed.
+fun merge_all(ms)
+    if type(ms) != "list"
+        fail("maps.merge_all(): argument must be a list, got " + type(ms))
+    let out = {}
+    let i = 0
+    for m in ms
+        if type(m) != "map"
+            fail("maps.merge_all(): item " + str(i) + " must be a map, got " + type(m))
+        for k in m
+            out[k] = m[k]
+        i = i + 1
+    return out
