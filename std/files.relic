@@ -104,3 +104,26 @@ fun list_dirs(path)
         if is_dir(child)
             append(out, name)
     return out
+
+# Create the folder that holds path, including any missing parents.
+# A path with no folder part is a no-op.
+fun ensure_parent(path)
+    if type(path) != "string"
+        fail("files.ensure_parent(): path must be a string, got " + type(path))
+    let cut = -1
+    let i = 0
+    while i < len(path)
+        let c = path[i]
+        if c == "/" or c == "\\"
+            cut = i
+        i = i + 1
+    if cut < 0
+        return
+    let d = slice(path, 0, cut)
+    while len(d) > 0 and (d[len(d) - 1] == "/" or d[len(d) - 1] == "\\")
+        if len(d) == 1
+            break
+        d = slice(d, 0, len(d) - 1)
+    if d == "" or d == "."
+        return
+    make_dir(d)

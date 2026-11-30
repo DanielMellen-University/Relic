@@ -1,0 +1,14 @@
+# std/files.ensure_parent: create the folder that holds a path.
+use std/files
+
+let d = "std_files_ensure_parent.tmpdir"
+files.ensure_parent(d + "/sub/a.txt")
+files.write(d + "/sub/a.txt", "ok")
+print(files.read(d + "/sub/a.txt"))
+files.ensure_parent("just-a-name-ensure-parent.txt")
+print(files.exists(d + "/sub"))
+try
+    files.ensure_parent(1)
+catch e
+    print(e.message)
+files.remove_tree(d)

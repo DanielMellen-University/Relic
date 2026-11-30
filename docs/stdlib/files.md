@@ -62,3 +62,9 @@ Program: [list_files.relic](../../examples/ref/files/list_files.relic).
 `list_dirs(path)` is the names in the folder at `path` that are folders, in the same order `list` gives. `path` must be a folder.
 
 Program: [list_dirs.relic](../../examples/ref/files/list_dirs.relic).
+
+### ensure_parent
+
+`ensure_parent(path)` creates the folder that holds `path`, including any missing parents. A path with no folder part is a no-op.
+
+Program: [ensure_parent.relic](../../examples/ref/files/ensure_parent.relic).
