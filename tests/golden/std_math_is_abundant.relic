@@ -1,0 +1,11 @@
+# std/math.is_abundant: divisor sum greater than 2n.
+use std/math
+
+print(math.is_abundant(12))
+print(math.is_abundant(18))
+print(math.is_abundant(6))
+print(math.is_abundant(1))
+try
+    math.is_abundant(0)
+catch e
+    print(e.message)

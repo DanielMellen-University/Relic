@@ -559,3 +559,13 @@ Program: [divisor_sum.relic](../../examples/ref/math/divisor_sum.relic).
 `is_perfect(12)` → `false`
 
 Program: [is_perfect.relic](../../examples/ref/math/is_perfect.relic).
+
+### is_abundant
+
+`is_abundant(n)` is true when the sum of the positive divisors of `n`, including `n`, is greater than `2n`. `n` must be an int, 1 or more.
+
+`is_abundant(12)` → `true`
+
+`is_abundant(6)` → `false`
+
+Program: [is_abundant.relic](../../examples/ref/math/is_abundant.relic).

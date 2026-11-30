@@ -900,3 +900,8 @@ fun divisor_sum(n)
 # n itself). n must be an int, 1 or more. 1 is not perfect.
 fun is_perfect(n)
     return divisor_sum(n) == n + n
+
+# true when the sum of the positive divisors of n, including n, is
+# greater than 2 n. n must be an int, 1 or more.
+fun is_abundant(n)
+    return divisor_sum(n) > n + n
