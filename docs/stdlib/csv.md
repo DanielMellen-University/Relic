@@ -95,3 +95,9 @@ Program: [select_columns.relic](../../examples/ref/csv/select_columns.relic).
 `has_column([], "a")` → `true`
 
 Program: [has_column.relic](../../examples/ref/csv/has_column.relic).
+
+### sort_by
+
+`sort_by(rows, key)` is a new list of records sorted by the field named `key`, stably, rising with `<`. `rows` must be a list of maps, and `key` a string. Every row must hold `key`.
+
+Program: [sort_by.relic](../../examples/ref/csv/sort_by.relic).
