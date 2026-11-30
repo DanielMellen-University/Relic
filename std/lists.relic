@@ -1372,3 +1372,27 @@ fun _flatten_all(xs, out)
             _flatten_all(x, out)
         else
             append(out, x)
+
+# Every tuple that takes one item from each list in xss, in order. xss
+# must be a list of lists. An empty xss is [[]]. A list in xss that is
+# empty makes the result empty.
+fun cartesian(xss)
+    if type(xss) != "list"
+        fail("lists.cartesian(): argument must be a list, got " + type(xss))
+    let i = 0
+    for xs in xss
+        if type(xs) != "list"
+            fail("lists.cartesian(): item " + str(i) + " must be a list, got " + type(xs))
+        i = i + 1
+    let out = [[]]
+    for xs in xss
+        let nxt = []
+        for pref in out
+            for x in xs
+                let row = []
+                for y in pref
+                    append(row, y)
+                append(row, x)
+                append(next, row)
+        out = nxt
+    return out

@@ -537,3 +537,13 @@ Program: [zip_longest.relic](../../examples/ref/lists/zip_longest.relic).
 `flatten_all([])` → `[]`
 
 Program: [flatten_all.relic](../../examples/ref/lists/flatten_all.relic).
+
+### cartesian
+
+`cartesian(xss)` is every tuple that takes one item from each list in `xss`, in order. `xss` must be a list of lists. An empty `xss` is `[[]]`. A list in `xss` that is empty makes the result empty.
+
+`cartesian([[1, 2], ["a"]])` → `[[1, "a"], [2, "a"]]`
+
+`cartesian([])` → `[[]]`
+
+Program: [cartesian.relic](../../examples/ref/lists/cartesian.relic).
