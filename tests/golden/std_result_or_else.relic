@@ -1,0 +1,21 @@
+# std/result.or_else: keep an ok, or call f on an err message for another result.
+use std/result
+
+fun fallback(msg)
+    return result.ok("fb:" + msg)
+
+print(result.unwrap(result.or_else(result.ok(3), fallback)))
+print(result.unwrap(result.or_else(result.err("x"), fallback)))
+fun again(msg)
+    return result.err("again:" + msg)
+print(result.unwrap_err(result.or_else(result.err("x"), again)))
+try
+    result.or_else(result.err("x"), 1)
+catch e
+    print(e.message)
+fun not_a_result(m)
+    return m
+try
+    result.or_else(result.err("x"), not_a_result)
+catch e
+    print(e.message)

@@ -126,3 +126,9 @@ Program: [first_ok.relic](../../examples/ref/result/first_ok.relic).
 `unwrap_err(err("nope"))` → `"nope"`
 
 Program: [unwrap_err.relic](../../examples/ref/result/unwrap_err.relic).
+
+### or_else
+
+`or_else(r, f)` is `r` when `r` is ok. When `r` is err, `f(r.message)` is returned. `f` must be a function of one argument and must return a result.
+
+Program: [or_else.relic](../../examples/ref/result/or_else.relic).

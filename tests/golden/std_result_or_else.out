@@ -1,0 +1,5 @@
+3
+fb:x
+again:x
+result.or_else(): f must be a function, got int
+result.or_else(): r must be a result from result.ok or result.err, got string

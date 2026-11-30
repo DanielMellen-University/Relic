@@ -161,3 +161,14 @@ fun unwrap_err(r)
     if r.kind == "ok"
         fail("result.unwrap_err(): ok result")
     return r.message
+
+# r when r is ok. When r is err, f(r.message) is returned. f must be a
+# function of one argument and must return a result.
+fun or_else(r, f)
+    _result("or_else", r)
+    _fn("or_else", "f", f)
+    if r.kind == "ok"
+        return r
+    let out = f(r.message)
+    _result("or_else", out)
+    return out
