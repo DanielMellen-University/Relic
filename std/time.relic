@@ -447,3 +447,14 @@ fun is_same_week(a, b)
     let sa = _secs("is_same_week", a)
     let sb = _secs("is_same_week", b)
     return start_of_week(sa) == start_of_week(sb)
+
+# The ISO 8601 week number of secs, 1 to 53. Weeks start on Monday.
+# Week 1 is the week that holds 4 January (the first Thursday of the
+# year). A date near 1 January can belong to week 52 or 53 of the
+# previous year; iso_week_year gives that year.
+fun iso_week(secs)
+    let s = _secs("iso_week", secs)
+    let thu = add_days(start_of_week(s), 3)
+    let y = date(thu).year
+    let week1 = start_of_week(from_date(y, 1, 4))
+    return _fdiv(days_between(week1, start_of_week(s)), 7) + 1

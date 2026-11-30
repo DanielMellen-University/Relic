@@ -301,3 +301,13 @@ Program: [is_same_year.relic](../../examples/ref/time/is_same_year.relic).
 `is_same_week(time.from_date(2020, 3, 15), time.from_date(2020, 3, 16))` → `false`
 
 Program: [is_same_week.relic](../../examples/ref/time/is_same_week.relic).
+
+### iso_week
+
+`iso_week(secs)` is the ISO 8601 week number of `secs`, 1 to 53. Weeks start on Monday. Week 1 is the week that holds 4 January. A date near 1 January can belong to week 52 or 53 of the previous year; `iso_week_year` gives that year.
+
+`iso_week(0)` → `1`
+
+`iso_week(time.from_date(2021, 1, 1))` → `53`
+
+Program: [iso_week.relic](../../examples/ref/time/iso_week.relic).
