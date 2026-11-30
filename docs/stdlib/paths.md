@@ -185,3 +185,13 @@ Program: [depth.relic](../../examples/ref/paths/depth.relic).
 `with_dir("a/b.txt", "out")` → `"out/b.txt"`
 
 Program: [with_dir.relic](../../examples/ref/paths/with_dir.relic).
+
+### suffixes
+
+`suffixes(p)` is every trailing extension of the final component of `p`, last one last, each including the dot. `a.tar.gz` is `[".tar", ".gz"]`. A name with no extension, or a dotfile such as `.bashrc`, is `[]`.
+
+`suffixes("a.tar.gz")` → `[".tar", ".gz"]`
+
+`suffixes(".bashrc")` → `[]`
+
+Program: [suffixes.relic](../../examples/ref/paths/suffixes.relic).

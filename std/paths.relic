@@ -310,3 +310,17 @@ fun with_dir(p, d)
     _fix(p, "with_dir")
     _fix(d, "with_dir")
     return join(d, base(p))
+
+# Every trailing extension of the final component of p, last one last, each
+# including the dot. "a.tar.gz" is [".tar", ".gz"]. A name with no ext, or
+# a dotfile such as ".bashrc", is [].
+fun suffixes(p)
+    _chars(p, "suffixes")
+    let out = []
+    let cur = base(p)
+    let e = ext(cur)
+    while e != ""
+        insert(out, 0, e)
+        cur = slice(cur, 0, len(cur) - len(e))
+        e = ext(cur)
+    return out

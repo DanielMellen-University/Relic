@@ -1,0 +1,6 @@
+[".tar", ".gz"]
+[".txt"]
+[]
+[]
+[".b", ".c"]
+paths.suffixes(): path must be a string, got int
