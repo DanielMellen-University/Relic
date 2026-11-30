@@ -1,0 +1,6 @@
+[1, 2, 0, 0]
+[1, 2, 3]
+[none, none]
+[1]
+lists.pad(): xs must be a list, got int
+lists.pad(): n must be 0 or more, got -1

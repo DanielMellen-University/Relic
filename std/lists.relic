@@ -1490,3 +1490,20 @@ fun intersect_all(xss)
         out = intersect(out, xss[j])
         j = j + 1
     return out
+
+# A new list of length n: the items of xs, then fill as needed. If xs is
+# already n long or longer, a copy of xs is returned and fill is unused.
+# xs must be a list, and n an int, 0 or more.
+fun pad(xs, n, fill = none)
+    if type(xs) != "list"
+        fail("lists.pad(): xs must be a list, got " + type(xs))
+    if type(n) != "int"
+        fail("lists.pad(): n must be an int, got " + type(n))
+    if n < 0
+        fail("lists.pad(): n must be 0 or more, got " + str(n))
+    let out = []
+    for x in xs
+        append(out, x)
+    while len(out) < n
+        append(out, fill)
+    return out

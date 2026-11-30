@@ -1,0 +1,15 @@
+# std/lists.pad: extend a list to length n with a fill value.
+use std/lists
+
+print(lists.pad([1, 2], 4, 0))
+print(lists.pad([1, 2, 3], 2, 0))
+print(lists.pad([], 2))
+print(lists.pad([1], 0))
+try
+    lists.pad(1, 1)
+catch e
+    print(e.message)
+try
+    lists.pad([1], -1)
+catch e
+    print(e.message)

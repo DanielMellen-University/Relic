@@ -595,3 +595,13 @@ Program: [union_all.relic](../../examples/ref/lists/union_all.relic).
 `intersect_all([[1, 2, 3], [2, 3, 4]])` → `[2, 3]`
 
 Program: [intersect_all.relic](../../examples/ref/lists/intersect_all.relic).
+
+### pad
+
+`pad(xs, n, fill)` is a new list of length `n`: the items of `xs`, then `fill` as needed. If `xs` is already `n` long or longer, a copy of `xs` is returned. `fill` defaults to `none`. `xs` must be a list, and `n` an int, 0 or more.
+
+`pad([1, 2], 4, 0)` → `[1, 2, 0, 0]`
+
+`pad([1, 2, 3], 2, 0)` → `[1, 2, 3]`
+
+Program: [pad.relic](../../examples/ref/lists/pad.relic).
