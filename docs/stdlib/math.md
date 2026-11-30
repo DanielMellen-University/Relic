@@ -505,3 +505,13 @@ Program: [next_prime.relic](../../examples/ref/math/next_prime.relic).
 `is_coprime(1, 8)` → `true`
 
 Program: [is_coprime.relic](../../examples/ref/math/is_coprime.relic).
+
+### digits
+
+`digits(n)` is the decimal digits of `n`, from the left. `n` must be an int, 0 or more. `0` is `[0]`.
+
+`digits(0)` → `[0]`
+
+`digits(2048)` → `[2, 0, 4, 8]`
+
+Program: [digits.relic](../../examples/ref/math/digits.relic).

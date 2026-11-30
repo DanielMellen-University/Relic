@@ -835,3 +835,18 @@ fun next_prime(n)
 # true when gcd(a, b) is 1. a and b must be ints.
 fun is_coprime(a, b)
     return gcd(a, b) == 1
+
+# The decimal digits of n, from the left. n must be an int, 0 or more.
+# 0 is [0].
+fun digits(n)
+    if type(n) != "int"
+        fail("math.digits(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.digits(): argument must be 0 or more, got " + str(n))
+    if n == 0
+        return [0]
+    let out = []
+    while n > 0
+        insert(out, 0, n % 10)
+        n = div_floor(n, 10)
+    return out

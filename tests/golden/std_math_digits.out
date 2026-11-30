@@ -1,0 +1,5 @@
+[0]
+[7]
+[2, 0, 4, 8]
+math.digits(): argument must be 0 or more, got -1
+math.digits(): argument must be an int, got float
