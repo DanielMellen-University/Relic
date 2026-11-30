@@ -587,3 +587,11 @@ Program: [split_by.relic](../../examples/ref/lists/split_by.relic).
 `union_all([])` → `[]`
 
 Program: [union_all.relic](../../examples/ref/lists/union_all.relic).
+
+### intersect_all
+
+`intersect_all(xss)` is the items of the first list that appear in every later list, first-seen order, compared with `==`. `xss` must be a non-empty list of lists.
+
+`intersect_all([[1, 2, 3], [2, 3, 4]])` → `[2, 3]`
+
+Program: [intersect_all.relic](../../examples/ref/lists/intersect_all.relic).

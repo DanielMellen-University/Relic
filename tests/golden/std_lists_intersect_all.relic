@@ -1,0 +1,13 @@
+# std/lists.intersect_all: items in every list, first-seen order.
+use std/lists
+
+print(lists.intersect_all([[1, 2, 3], [2, 3, 4], [3, 2]]))
+print(lists.intersect_all([[1, 2]]))
+try
+    lists.intersect_all([])
+catch e
+    print(e.message)
+try
+    lists.intersect_all(1)
+catch e
+    print(e.message)

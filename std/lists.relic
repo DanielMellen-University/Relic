@@ -1471,3 +1471,22 @@ fun union_all(xss)
         out = union(out, xs)
         i = i + 1
     return out
+
+# The items of the first list that appear in every later list, first-seen
+# order, compared with ==. xss must be a non-empty list of lists.
+fun intersect_all(xss)
+    if type(xss) != "list"
+        fail("lists.intersect_all(): argument must be a list, got " + type(xss))
+    if len(xss) == 0
+        fail("lists.intersect_all(): the list is empty")
+    let i = 0
+    for xs in xss
+        if type(xs) != "list"
+            fail("lists.intersect_all(): item " + str(i) + " must be a list, got " + type(xs))
+        i = i + 1
+    let out = xss[0]
+    let j = 1
+    while j < len(xss)
+        out = intersect(out, xss[j])
+        j = j + 1
+    return out
