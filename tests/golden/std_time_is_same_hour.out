@@ -1,0 +1,4 @@
+true
+false
+true
+time.start_of_hour(): secs must be a number, got string

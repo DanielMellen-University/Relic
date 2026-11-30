@@ -343,3 +343,13 @@ Program: [start_of_hour.relic](../../examples/ref/time/start_of_hour.relic).
 `end_of_hour(0)` → `3599`
 
 Program: [end_of_hour.relic](../../examples/ref/time/end_of_hour.relic).
+
+### is_same_hour
+
+`is_same_hour(a, b)` is true when `a` and `b` fall in the same UTC hour.
+
+`is_same_hour(3600, 7199)` → `true`
+
+`is_same_hour(3599, 3600)` → `false`
+
+Program: [is_same_hour.relic](../../examples/ref/time/is_same_hour.relic).

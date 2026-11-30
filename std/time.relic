@@ -477,3 +477,7 @@ fun start_of_hour(secs)
 fun end_of_hour(secs)
     let s = _secs("end_of_hour", secs)
     return start_of_hour(s) + 3599
+
+# true when a and b fall in the same UTC hour.
+fun is_same_hour(a, b)
+    return start_of_hour(a) == start_of_hour(b)
