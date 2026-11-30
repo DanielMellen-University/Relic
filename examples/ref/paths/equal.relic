@@ -1,0 +1,3 @@
+# paths.equal compares two paths after normalize.
+use std/paths
+print(paths.equal("a/b/../c", "a/c"))

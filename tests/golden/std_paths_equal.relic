@@ -1,0 +1,11 @@
+# std/paths.equal: true when two paths match after normalize.
+use std/paths
+
+print(paths.equal("a/b/../c", "a/c"))
+print(paths.equal("/a/./b", "/a/b"))
+print(paths.equal("a", "/a"))
+print(paths.equal("", "."))
+try
+    paths.equal(1, "a")
+catch e
+    print(e.message)

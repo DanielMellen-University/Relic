@@ -383,3 +383,7 @@ fun ancestors(p)
             x = "."
         append(out, x)
     return out
+
+# true when a and b are the same path after normalize.
+fun equal(a, b)
+    return normalize(a) == normalize(b)

@@ -229,3 +229,15 @@ Program: [common.relic](../../examples/ref/paths/common.relic).
 `ancestors("a")` → `["."]`
 
 Program: [ancestors.relic](../../examples/ref/paths/ancestors.relic).
+
+### equal
+
+`equal(a, b)` is true when `a` and `b` are the same path after normalize. An empty path and `"."` are equal.
+
+`equal("a/b/../c", "a/c")` → `true`
+
+`equal("a", "/a")` → `false`
+
+`equal("", ".")` → `true`
+
+Program: [equal.relic](../../examples/ref/paths/equal.relic).
