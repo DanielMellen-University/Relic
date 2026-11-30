@@ -1,0 +1,4 @@
+# csv.fill_column sets a missing field to a fallback, and leaves existing values.
+use std/csv
+let rows = csv.fill_column([{n: "1"}, {}], "n", "0")
+print(rows[0].n, rows[1].n)

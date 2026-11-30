@@ -445,3 +445,25 @@ fun _sort_rows(xs, key)
         append(out, b[j])
         j = j + 1
     return out
+
+# A new list of maps, each a copy of a row with key set to fallback when
+# the row has no such field. An existing field is left as it is. rows
+# must be a list of maps, and key a string.
+fun fill_column(rows, key, fallback)
+    if type(rows) != "list"
+        fail("csv.fill_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.fill_column(): key must be a string, got " + type(key))
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.fill_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        let copy = {}
+        for k in row
+            copy[k] = row[k]
+        if not key in copy
+            copy[key] = fallback
+        append(out, copy)
+        r = r + 1
+    return out
