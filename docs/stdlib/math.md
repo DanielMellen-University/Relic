@@ -589,3 +589,13 @@ Program: [is_deficient.relic](../../examples/ref/math/is_deficient.relic).
 `perm(5, 0)` → `1`
 
 Program: [perm.relic](../../examples/ref/math/perm.relic).
+
+### gcd_all
+
+`gcd_all(ns)` is the greatest common divisor of every int in `ns`, never negative. `ns` must be a non-empty list of ints.
+
+`gcd_all([12, 18, 30])` → `6`
+
+`gcd_all([7])` → `7`
+
+Program: [gcd_all.relic](../../examples/ref/math/gcd_all.relic).

@@ -1,0 +1,3 @@
+# math.gcd_all is the greatest common divisor of every int in a list.
+use std/math
+print(math.gcd_all([12, 18, 30]))

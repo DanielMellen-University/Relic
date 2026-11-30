@@ -1,0 +1,5 @@
+6
+7
+4
+math.gcd_all(): the list is empty
+math.gcd_all(): argument must be a list, got int

@@ -931,3 +931,22 @@ fun perm(n, k)
             fail("math.perm(): the result is out of the int range")
         i = i + 1
     return r
+
+# The greatest common divisor of every int in ns, never negative. ns must
+# be a non-empty list of ints.
+fun gcd_all(ns)
+    if type(ns) != "list"
+        fail("math.gcd_all(): argument must be a list, got " + type(ns))
+    if len(ns) == 0
+        fail("math.gcd_all(): the list is empty")
+    let i = 0
+    for n in ns
+        if type(n) != "int"
+            fail("math.gcd_all(): item " + str(i) + " must be an int, got " + type(n))
+        i = i + 1
+    let g = ns[0]
+    let j = 1
+    while j < len(ns)
+        g = gcd(g, ns[j])
+        j = j + 1
+    return g
