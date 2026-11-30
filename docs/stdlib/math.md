@@ -547,3 +547,15 @@ Program: [mod_pow.relic](../../examples/ref/math/mod_pow.relic).
 `divisor_sum(28)` → `56`
 
 Program: [divisor_sum.relic](../../examples/ref/math/divisor_sum.relic).
+
+### is_perfect
+
+`is_perfect(n)` is true when `n` equals the sum of its proper divisors (every divisor but `n` itself). `n` must be an int, 1 or more. `1` is not perfect.
+
+`is_perfect(6)` → `true`
+
+`is_perfect(28)` → `true`
+
+`is_perfect(12)` → `false`
+
+Program: [is_perfect.relic](../../examples/ref/math/is_perfect.relic).

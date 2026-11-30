@@ -895,3 +895,8 @@ fun divisor_sum(n)
     for d in divisors(n)
         s = s + d
     return s
+
+# true when n equals the sum of its proper divisors (every divisor but
+# n itself). n must be an int, 1 or more. 1 is not perfect.
+fun is_perfect(n)
+    return divisor_sum(n) == n + n
