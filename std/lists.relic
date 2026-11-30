@@ -1736,3 +1736,31 @@ fun cycle_take(xs, n)
         append(out, xs[i % len(xs)])
         i = i + 1
     return out
+
+# Every ordering of xs, as a list of lists. Items are told apart by
+# index, so a repeated value still appears in more than one place.
+# xs must be a list. An empty xs is [[]].
+fun permutations(xs)
+    if type(xs) != "list"
+        fail("lists.permutations(): xs must be a list, got " + type(xs))
+    return _permutations(xs)
+
+fun _permutations(xs)
+    if len(xs) == 0
+        return [[]]
+    let out = []
+    let i = 0
+    while i < len(xs)
+        let rest = []
+        let j = 0
+        while j < len(xs)
+            if j != i
+                append(rest, xs[j])
+            j = j + 1
+        for p in _permutations(rest)
+            let row = [xs[i]]
+            for y in p
+                append(row, y)
+            append(out, row)
+        i = i + 1
+    return out

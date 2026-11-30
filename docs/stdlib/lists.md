@@ -745,3 +745,13 @@ Program: [remove_first.relic](../../examples/ref/lists/remove_first.relic).
 `cycle_take([1, 2], 0)` → `[]`
 
 Program: [cycle_take.relic](../../examples/ref/lists/cycle_take.relic).
+
+### permutations
+
+`permutations(xs)` is every ordering of `xs`, as a list of lists. Items are told apart by index, so a repeated value still appears in more than one place. `xs` must be a list. An empty `xs` is a list holding one empty list.
+
+`permutations([1, 2])` → `[[1, 2], [2, 1]]`
+
+`permutations([])` → `[[]]`
+
+Program: [permutations.relic](../../examples/ref/lists/permutations.relic).
