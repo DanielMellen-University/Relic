@@ -481,3 +481,8 @@ fun end_of_hour(secs)
 # true when a and b fall in the same UTC hour.
 fun is_same_hour(a, b)
     return start_of_hour(a) == start_of_hour(b)
+
+# The Unix time of the start of the minute that holds secs, UTC.
+fun start_of_minute(secs)
+    let s = _secs("start_of_minute", secs)
+    return _fdiv(s, 60) * 60

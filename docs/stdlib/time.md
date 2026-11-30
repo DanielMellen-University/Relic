@@ -353,3 +353,13 @@ Program: [end_of_hour.relic](../../examples/ref/time/end_of_hour.relic).
 `is_same_hour(3599, 3600)` → `false`
 
 Program: [is_same_hour.relic](../../examples/ref/time/is_same_hour.relic).
+
+### start_of_minute
+
+`start_of_minute(secs)` is the Unix time of the start of the minute that holds `secs`, UTC.
+
+`start_of_minute(61)` → `60`
+
+`start_of_minute(59)` → `0`
+
+Program: [start_of_minute.relic](../../examples/ref/time/start_of_minute.relic).

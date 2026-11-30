@@ -1,0 +1,3 @@
+# time.start_of_minute is the Unix time of the start of that minute, UTC.
+use std/time
+print(time.start_of_minute(61))
