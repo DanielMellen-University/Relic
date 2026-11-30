@@ -16,3 +16,9 @@ Small file helpers on top of `std/files`. Paths are relative to where the progra
 ### write_lines
 
 `write_lines(path, lines)` writes each string as its own line, with a newline after every one, including the last. An empty list writes an empty file. A line that is not a string is an error.
+
+### write_if_changed
+
+`write_if_changed(path, text)` writes `text` to `path` when the file is missing or its contents differ. It returns true when a write happened, false when the file already held `text`. `path` and `text` must be strings.
+
+Program: [write_if_changed.relic](../../examples/ref/io/write_if_changed.relic).

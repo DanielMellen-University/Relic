@@ -37,3 +37,17 @@ fun write_lines(path, lines)
         files.write(path, "")
         return
     files.write(path, strings.join(lines, "\n") + "\n")
+
+# Write text to path when the file is missing or its contents differ.
+# Returns true when a write happened, false when the file already held
+# text. path and text must be strings. A folder at path fails as
+# files.read would.
+fun write_if_changed(path, text)
+    _path("write_if_changed", "path", path)
+    if type(text) != "string"
+        fail("io.write_if_changed(): text must be a string, got " + type(text))
+    if files.exists(path) and not files.is_dir(path)
+        if files.read(path) == text
+            return false
+    files.write(path, text)
+    return true

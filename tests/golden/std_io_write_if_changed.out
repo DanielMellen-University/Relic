@@ -1,0 +1,7 @@
+true
+a
+false
+true
+b
+io.write_if_changed(): text must be a string, got int
+io.write_if_changed(): path must be a string, got int
