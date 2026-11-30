@@ -1630,3 +1630,25 @@ fun all_equal(xs)
         if not (x == first)
             return false
     return true
+
+# A list of [item, length] pairs for each run of equal items in xs, in
+# order, compared with ==. xs must be a list.
+fun run_lengths(xs)
+    if type(xs) != "list"
+        fail("lists.run_lengths(): xs must be a list, got " + type(xs))
+    let out = []
+    if len(xs) == 0
+        return out
+    let cur = xs[0]
+    let n = 1
+    let i = 1
+    while i < len(xs)
+        if xs[i] == cur
+            n = n + 1
+        else
+            append(out, [cur, n])
+            cur = xs[i]
+            n = 1
+        i = i + 1
+    append(out, [cur, n])
+    return out

@@ -1,0 +1,10 @@
+# std/lists.run_lengths: consecutive equal runs as [item, length] pairs.
+use std/lists
+
+print(lists.run_lengths([1, 1, 2, 2, 2, 1]))
+print(lists.run_lengths([9]))
+print(lists.run_lengths([]))
+try
+    lists.run_lengths(1)
+catch e
+    print(e.message)

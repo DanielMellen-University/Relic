@@ -685,3 +685,13 @@ Program: [is_unique.relic](../../examples/ref/lists/is_unique.relic).
 `all_equal([1, 2])` → `false`
 
 Program: [all_equal.relic](../../examples/ref/lists/all_equal.relic).
+
+### run_lengths
+
+`run_lengths(xs)` is a list of `[item, length]` pairs for each run of equal items in `xs`, in order, compared with `==`. `xs` must be a list.
+
+`run_lengths([1, 1, 2, 2, 2, 1])` → `[[1, 2], [2, 3], [1, 1]]`
+
+`run_lengths([])` → `[]`
+
+Program: [run_lengths.relic](../../examples/ref/lists/run_lengths.relic).
