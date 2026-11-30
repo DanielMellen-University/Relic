@@ -44,3 +44,13 @@ More text helpers on top of `std/strings`. Case that looks at words, splitting o
 `indent(s, prefix)` puts `prefix` at the start of every line. A final newline is kept, and a blank line in the middle gets the prefix too. An empty text stays empty. `indent("a\nb\n", "  ")` is two lines, each starting with two spaces.
 
 `indent("", ">")` → `""`
+
+### normalize_newlines
+
+`normalize_newlines(s)` is `s` with CR LF and bare CR turned into LF. LF already in `s` stays LF.
+
+`normalize_newlines("ab")` → `"ab"`
+
+`normalize_newlines("")` → `""`
+
+Program: [normalize_newlines.relic](../../examples/ref/text/normalize_newlines.relic).

@@ -1,0 +1,8 @@
+a\n
+b
+c\nd
+ab
+
+\n
+
+text.normalize_newlines(): argument must be a string, got int

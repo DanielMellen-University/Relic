@@ -75,3 +75,11 @@ fun indent(s, prefix)
     if ended
         out = out + "\n"
     return out
+
+# s with CR LF and bare CR turned into LF. LF already in s stays LF.
+# A lone CR at the end becomes a newline.
+fun normalize_newlines(s)
+    _text("normalize_newlines", "argument", s)
+    let cr = chr(13)
+    let out = strings.replace(s, cr + "\\n", "\\n")
+    return strings.replace(out, cr, "\\n")
