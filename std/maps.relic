@@ -424,3 +424,19 @@ fun from_lists(keys, values)
         out[k] = values[i]
         i = i + 1
     return out
+
+# A new map with the keys of a and b. When both sides have a map at the
+# same key, those maps are merged the same way. Any other value in b
+# replaces the value in a. a and b must be maps and are not changed.
+fun deep_merge(a, b)
+    _map("deep_merge", "a", a)
+    _map("deep_merge", "b", b)
+    let out = {}
+    for k in a
+        out[k] = a[k]
+    for k in b
+        if k in out and type(out[k]) == "map" and type(b[k]) == "map"
+            out[k] = deep_merge(out[k], b[k])
+        else
+            out[k] = b[k]
+    return out

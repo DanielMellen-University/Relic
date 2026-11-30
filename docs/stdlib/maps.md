@@ -199,3 +199,11 @@ Program: [update.relic](../../examples/ref/maps/update.relic).
 `from_lists([], [])` → `{}`
 
 Program: [from_lists.relic](../../examples/ref/maps/from_lists.relic).
+
+### deep_merge
+
+`deep_merge(a, b)` is a new map with the keys of `a` and `b`. When both sides have a map at the same key, those maps are merged the same way. Any other value in `b` replaces the value in `a`. `a` and `b` must be maps and are not changed.
+
+`deep_merge({a: {x: 1}}, {a: {y: 2}})` → `{a: {x: 1, y: 2}}`
+
+Program: [deep_merge.relic](../../examples/ref/maps/deep_merge.relic).
