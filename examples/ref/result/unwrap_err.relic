@@ -1,0 +1,3 @@
+# result.unwrap_err is the message of an err result.
+use std/result
+print(result.unwrap_err(result.err("nope")))

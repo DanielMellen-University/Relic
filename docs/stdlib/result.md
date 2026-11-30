@@ -118,3 +118,11 @@ Program: [collect.relic](../../examples/ref/result/collect.relic).
 `first_ok([result.err("a"), result.ok(2)])` → `{kind: "ok", value: 2}`
 
 Program: [first_ok.relic](../../examples/ref/result/first_ok.relic).
+
+### unwrap_err
+
+`unwrap_err(r)` is the message of an err result. An ok result fails as `result.unwrap_err(): ok result`.
+
+`unwrap_err(err("nope"))` → `"nope"`
+
+Program: [unwrap_err.relic](../../examples/ref/result/unwrap_err.relic).

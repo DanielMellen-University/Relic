@@ -153,3 +153,11 @@ fun first_ok(rs)
     if last == none
         return err("result.first_ok(): empty")
     return last
+
+# The message of an err result. An ok result fails as
+# "result.unwrap_err(): ok result".
+fun unwrap_err(r)
+    _result("unwrap_err", r)
+    if r.kind == "ok"
+        fail("result.unwrap_err(): ok result")
+    return r.message
