@@ -496,3 +496,11 @@ fun end_of_minute(secs)
 # true when a and b fall in the same UTC minute.
 fun is_same_minute(a, b)
     return start_of_minute(a) == start_of_minute(b)
+
+# Midnight UTC on the first day of the quarter that holds secs
+# (1 January, 1 April, 1 July, or 1 October).
+fun start_of_quarter(secs)
+    let s = _secs("start_of_quarter", secs)
+    let d = date(s)
+    let m = (quarter(s) - 1) * 3 + 1
+    return from_date(d.year, m, 1)

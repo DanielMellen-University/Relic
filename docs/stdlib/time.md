@@ -383,3 +383,11 @@ Program: [end_of_minute.relic](../../examples/ref/time/end_of_minute.relic).
 `is_same_minute(59, 60)` → `false`
 
 Program: [is_same_minute.relic](../../examples/ref/time/is_same_minute.relic).
+
+### start_of_quarter
+
+`start_of_quarter(secs)` is midnight UTC on the first day of the quarter that holds `secs` (1 January, 1 April, 1 July, or 1 October).
+
+`start_of_quarter(time.from_date(2020, 5, 15))` → `time.from_date(2020, 4, 1)`
+
+Program: [start_of_quarter.relic](../../examples/ref/time/start_of_quarter.relic).
