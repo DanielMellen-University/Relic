@@ -1,0 +1,4 @@
+out/b.txt
+/tmp/b.txt
+y
+paths.with_dir(): path must be a string, got int

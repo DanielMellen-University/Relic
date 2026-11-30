@@ -177,3 +177,11 @@ Program: [is_hidden.relic](../../examples/ref/paths/is_hidden.relic).
 `depth("a/./b/../c")` → `2`
 
 Program: [depth.relic](../../examples/ref/paths/depth.relic).
+
+### with_dir
+
+`with_dir(p, d)` is the final component of `p` under folder `d`, the same as `join(d, base(p))`.
+
+`with_dir("a/b.txt", "out")` → `"out/b.txt"`
+
+Program: [with_dir.relic](../../examples/ref/paths/with_dir.relic).

@@ -303,3 +303,10 @@ fun depth(p)
             start = i + 1
         i = i + 1
     return n
+
+# The final component of p under folder d, as join(d, base(p)). d and p
+# must be strings.
+fun with_dir(p, d)
+    _fix(p, "with_dir")
+    _fix(d, "with_dir")
+    return join(d, base(p))
