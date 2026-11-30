@@ -1102,3 +1102,14 @@ fun ceil_div(a, b)
     if a % b == 0
         return q
     return q + 1
+
+# true when n is a multiple of d. n and d must be ints, and d must not
+# be 0.
+fun is_divisible(n, d)
+    if type(n) != "int"
+        fail("math.is_divisible(): n must be an int, got " + type(n))
+    if type(d) != "int"
+        fail("math.is_divisible(): d must be an int, got " + type(d))
+    if d == 0
+        fail("math.is_divisible(): d must not be 0")
+    return n % d == 0

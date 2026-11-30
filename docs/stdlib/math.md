@@ -695,3 +695,13 @@ Program: [is_harshad.relic](../../examples/ref/math/is_harshad.relic).
 `ceil_div(4, 2)` → `2`
 
 Program: [ceil_div.relic](../../examples/ref/math/ceil_div.relic).
+
+### is_divisible
+
+`is_divisible(n, d)` is true when `n` is a multiple of `d`. `n` and `d` must be ints, and `d` must not be 0.
+
+`is_divisible(10, 5)` → `true`
+
+`is_divisible(10, 3)` → `false`
+
+Program: [is_divisible.relic](../../examples/ref/math/is_divisible.relic).

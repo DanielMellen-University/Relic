@@ -1,0 +1,10 @@
+# std/math.is_divisible: true when n is a multiple of d.
+use std/math
+
+print(math.is_divisible(10, 5))
+print(math.is_divisible(10, 3))
+print(math.is_divisible(-10, 5))
+try
+    math.is_divisible(1, 0)
+catch e
+    print(e.message)
