@@ -347,3 +347,15 @@ fun end_of_day(secs)
 fun end_of_week(secs)
     let s = _secs("end_of_week", secs)
     return add_days(start_of_week(s), 6)
+
+# secs moved by a whole number of weeks. weeks may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_weeks(secs, weeks)
+    let s = _secs("add_weeks", secs)
+    _whole("add_weeks", "weeks", weeks)
+    if weeks > 500000 or weeks < -500000
+        fail("time.add_weeks(): the result is outside the years 1 to 9999")
+    let out = s + weeks * 604800
+    if out < _min_secs or out > _max_secs
+        fail("time.add_weeks(): the result is outside the years 1 to 9999")
+    return out

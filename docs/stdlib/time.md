@@ -209,3 +209,13 @@ Program: [end_of_day.relic](../../examples/ref/time/end_of_day.relic).
 15 March 2020 was a Sunday, so `end_of_week` of that day is midnight on 15 March 2020.
 
 Program: [end_of_week.relic](../../examples/ref/time/end_of_week.relic).
+
+### add_weeks
+
+`add_weeks(secs, weeks)` is `secs` moved by a whole number of weeks, which may be negative. The result must stay in the years 1 to 9999.
+
+`add_weeks(0, 1)` → `604800`
+
+`add_weeks(604800, -1)` → `0`
+
+Program: [add_weeks.relic](../../examples/ref/time/add_weeks.relic).

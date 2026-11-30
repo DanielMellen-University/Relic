@@ -1,0 +1,3 @@
+# time.add_weeks moves secs by a whole number of weeks.
+use std/time
+print(time.add_weeks(0, 1))
