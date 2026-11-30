@@ -1,0 +1,4 @@
+2
+-1
+-1
+lists.last_index_of(): xs must be a list, got int

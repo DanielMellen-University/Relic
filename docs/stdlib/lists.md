@@ -655,3 +655,13 @@ Program: [repeat_each.relic](../../examples/ref/lists/repeat_each.relic).
 `frequencies([])` → `[]`
 
 Program: [frequencies.relic](../../examples/ref/lists/frequencies.relic).
+
+### last_index_of
+
+`last_index_of(xs, value)` is the last index where `xs` has an item `==` `value`, or `-1` when there is none. `xs` must be a list.
+
+`last_index_of([1, 2, 1, 3], 1)` → `2`
+
+`last_index_of([1, 2], 9)` → `-1`
+
+Program: [last_index_of.relic](../../examples/ref/lists/last_index_of.relic).

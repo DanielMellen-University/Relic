@@ -1589,3 +1589,16 @@ fun frequencies(xs)
         if not found
             append(out, [x, 1])
     return out
+
+# The last index where xs has an item == value, or -1 when there is
+# none. xs must be a list.
+fun last_index_of(xs, value)
+    if type(xs) != "list"
+        fail("lists.last_index_of(): xs must be a list, got " + type(xs))
+    let found = -1
+    let i = 0
+    for x in xs
+        if x == value
+            found = i
+        i = i + 1
+    return found
