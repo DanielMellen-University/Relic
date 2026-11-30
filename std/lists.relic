@@ -1393,6 +1393,6 @@ fun cartesian(xss)
                 for y in pref
                     append(row, y)
                 append(row, x)
-                append(next, row)
+                append(nxt, row)
         out = nxt
     return out

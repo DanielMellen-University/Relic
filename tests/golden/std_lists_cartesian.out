@@ -1,0 +1,6 @@
+[[1, "a"], [2, "a"]]
+[[]]
+[]
+[[1]]
+lists.cartesian(): argument must be a list, got int
+lists.cartesian(): item 0 must be a list, got int
