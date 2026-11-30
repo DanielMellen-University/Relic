@@ -1,0 +1,9 @@
+# std/json.values: values of an object, in key order.
+use std/json
+
+print(json.values({a: 1, b: 2}))
+print(json.values({}))
+try
+    json.values([1])
+catch e
+    print(e.message)

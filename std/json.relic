@@ -595,3 +595,12 @@ fun write(path, v)
 # Write pretty(v) to the file at path, replacing the file if it exists.
 fun write_pretty(path, v)
     host_write_file(path, pretty(v), false)
+
+# The values of a JSON object, in the order of its keys. v must be a map.
+fun values(v)
+    if type(v) != "map"
+        fail("json.values(): argument must be a map, got " + type(v))
+    let out = []
+    for k in v
+        append(out, v[k])
+    return out
