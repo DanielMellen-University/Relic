@@ -69,3 +69,10 @@ fun touch(path)
     if host_file_exists(path)
         return
     host_write_file(path, "", false)
+
+# Append line and a newline to the file at path. A missing file is created.
+# line must be a string.
+fun append_line(path, line)
+    if type(line) != "string"
+        fail("files.append_line(): line must be a string, got " + type(line))
+    append_text(path, line + "\n")

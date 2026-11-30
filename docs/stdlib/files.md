@@ -44,3 +44,9 @@ Program: [is_empty.relic](../../examples/ref/files/is_empty.relic).
 `touch(path)` creates an empty file when `path` is missing. An existing file is left as it is, including its bytes. A folder at `path` is an error. Relic has no host call to update a file's modification time.
 
 Program: [touch.relic](../../examples/ref/files/touch.relic).
+
+### append_line
+
+`append_line(path, line)` appends `line` and a newline to the file at `path`. A missing file is created. `line` must be a string.
+
+Program: [append_line.relic](../../examples/ref/files/append_line.relic).

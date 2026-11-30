@@ -1,0 +1,4 @@
+one
+two
+
+files.append_line(): line must be a string, got int
