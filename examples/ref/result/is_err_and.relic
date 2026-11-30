@@ -1,0 +1,5 @@
+# result.is_err_and is true when r is err and f(message) is true.
+use std/result
+fun is_x(m)
+    return m == "x"
+print(result.is_err_and(result.err("x"), is_x))

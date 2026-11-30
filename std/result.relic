@@ -182,3 +182,13 @@ fun is_ok_and(r, f)
     if r.kind == "err"
         return false
     return f(r.value) == true
+
+# true when r is err and f(r.message) is true. An ok result is false, and
+# f is not called. f must be a function of one argument. Only a true
+# return from f counts; any other value is false.
+fun is_err_and(r, f)
+    _result("is_err_and", r)
+    _fn("is_err_and", "f", f)
+    if r.kind == "ok"
+        return false
+    return f(r.message) == true

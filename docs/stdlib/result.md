@@ -140,3 +140,9 @@ Program: [or_else.relic](../../examples/ref/result/or_else.relic).
 `is_ok_and(ok(2), fun (n) = n > 0)` is true.
 
 Program: [is_ok_and.relic](../../examples/ref/result/is_ok_and.relic).
+
+### is_err_and
+
+`is_err_and(r, f)` is true when `r` is err and `f(r.message)` is true. An ok result is false, and `f` is not called. `f` must be a function of one argument. Only a true return from `f` counts.
+
+Program: [is_err_and.relic](../../examples/ref/result/is_err_and.relic).
