@@ -417,3 +417,10 @@ fun add_years(secs, years)
 fun day_of_year(secs)
     let s = _secs("day_of_year", secs)
     return date(s).yday
+
+# 365, or 366 when year is a Gregorian leap year, the same rule is_leap uses.
+fun days_in_year(year)
+    _whole("days_in_year", "year", year)
+    if is_leap(year)
+        return 366
+    return 365

@@ -1,0 +1,4 @@
+# time.days_in_year is 365, or 366 in a Gregorian leap year.
+use std/time
+print(time.days_in_year(2020))
+print(time.days_in_year(2021))

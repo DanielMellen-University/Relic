@@ -259,3 +259,15 @@ Program: [add_years.relic](../../examples/ref/time/add_years.relic).
 `day_of_year(time.from_date(2020, 12, 31))` → `366`
 
 Program: [day_of_year.relic](../../examples/ref/time/day_of_year.relic).
+
+### days_in_year
+
+`days_in_year(year)` is 365, or 366 when `year` is a Gregorian leap year, the same rule `is_leap` uses.
+
+`days_in_year(2020)` → `366`
+
+`days_in_year(2021)` → `365`
+
+`days_in_year(1900)` → `365`
+
+Program: [days_in_year.relic](../../examples/ref/time/days_in_year.relic).

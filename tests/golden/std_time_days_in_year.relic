@@ -1,0 +1,11 @@
+# std/time.days_in_year: 365, or 366 in a Gregorian leap year.
+use std/time
+
+print(time.days_in_year(2020))
+print(time.days_in_year(2021))
+print(time.days_in_year(1900))
+print(time.days_in_year(2000))
+try
+    time.days_in_year(2020.0)
+catch e
+    print(e.message)
