@@ -1,0 +1,13 @@
+# std/os.arg_or: argument at i, or a fallback when it is missing.
+use std/os
+
+print(os.arg_or(0, "missing"))
+print(os.arg_or(99, "none"))
+try
+    os.arg_or(-1, "x")
+catch e
+    print(e.message)
+try
+    os.arg_or("0", "x")
+catch e
+    print(e.message)

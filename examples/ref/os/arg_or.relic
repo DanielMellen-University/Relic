@@ -1,0 +1,3 @@
+# os.arg_or is the argument at i, or a fallback when it is missing.
+use std/os
+print(os.arg_or(99, "none"))
