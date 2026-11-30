@@ -56,3 +56,9 @@ Program: [append_line.relic](../../examples/ref/files/append_line.relic).
 `list_files(path)` is the names in the folder at `path` that are not folders, in the same order `list` gives. `path` must be a folder.
 
 Program: [list_files.relic](../../examples/ref/files/list_files.relic).
+
+### list_dirs
+
+`list_dirs(path)` is the names in the folder at `path` that are folders, in the same order `list` gives. `path` must be a folder.
+
+Program: [list_dirs.relic](../../examples/ref/files/list_dirs.relic).

@@ -90,3 +90,17 @@ fun list_files(path)
         if not is_dir(child)
             append(out, name)
     return out
+
+# The names in the folder at path that are folders, in the same order
+# list() gives. path must be a folder.
+fun list_dirs(path)
+    let out = []
+    for name in list(path)
+        let child = path + "/" + name
+        if path == "" or path == "."
+            child = name
+        else if strings.ends_with(path, "/") or strings.ends_with(path, "\\")
+            child = path + name
+        if is_dir(child)
+            append(out, name)
+    return out
