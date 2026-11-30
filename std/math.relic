@@ -1079,3 +1079,12 @@ fun digit_count(n)
     if n < 0
         fail("math.digit_count(): argument must be 0 or more, got " + str(n))
     return len(digits(n))
+
+# true when n is divisible by the sum of its decimal digits. n must be
+# an int, 1 or more.
+fun is_harshad(n)
+    if type(n) != "int"
+        fail("math.is_harshad(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.is_harshad(): argument must be 1 or more, got " + str(n))
+    return n % digit_sum(n) == 0

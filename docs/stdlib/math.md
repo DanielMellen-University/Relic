@@ -673,3 +673,13 @@ Program: [reverse_digits.relic](../../examples/ref/math/reverse_digits.relic).
 `digit_count(0)` → `1`
 
 Program: [digit_count.relic](../../examples/ref/math/digit_count.relic).
+
+### is_harshad
+
+`is_harshad(n)` is true when `n` is divisible by the sum of its decimal digits. `n` must be an int, 1 or more.
+
+`is_harshad(18)` → `true`
+
+`is_harshad(19)` → `false`
+
+Program: [is_harshad.relic](../../examples/ref/math/is_harshad.relic).
