@@ -969,3 +969,20 @@ fun lcm_all(ns)
         m = lcm(m, ns[j])
         j = j + 1
     return m
+
+# How many ints from 1 to n are coprime to n (Euler's totient). n must be
+# an int, 1 or more. totient(1) is 1.
+fun totient(n)
+    if type(n) != "int"
+        fail("math.totient(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.totient(): argument must be 1 or more, got " + str(n))
+    if n == 1
+        return 1
+    let out = n
+    let last = 0
+    for p in prime_factors(n)
+        if p != last
+            out = out - div_floor(out, p)
+            last = p
+    return out

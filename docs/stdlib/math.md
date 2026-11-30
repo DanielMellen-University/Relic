@@ -609,3 +609,15 @@ Program: [gcd_all.relic](../../examples/ref/math/gcd_all.relic).
 `lcm_all([3, 0])` → `0`
 
 Program: [lcm_all.relic](../../examples/ref/math/lcm_all.relic).
+
+### totient
+
+`totient(n)` is how many ints from 1 to `n` are coprime to `n` (Euler's totient). `n` must be an int, 1 or more. `totient(1)` is 1.
+
+`totient(1)` → `1`
+
+`totient(9)` → `6`
+
+`totient(10)` → `4`
+
+Program: [totient.relic](../../examples/ref/math/totient.relic).

@@ -1,0 +1,11 @@
+# std/math.totient: Euler's totient function.
+use std/math
+
+print(math.totient(1))
+print(math.totient(9))
+print(math.totient(10))
+print(math.totient(7))
+try
+    math.totient(0)
+catch e
+    print(e.message)
