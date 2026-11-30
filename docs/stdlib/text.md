@@ -64,3 +64,13 @@ Program: [normalize_newlines.relic](../../examples/ref/text/normalize_newlines.r
 `paragraphs("")` → `[]`
 
 Program: [paragraphs.relic](../../examples/ref/text/paragraphs.relic).
+
+### unwrap_lines
+
+`unwrap_lines(s)` joins the lines of each paragraph with a space, and keeps a blank line between paragraphs. A paragraph is a run of non-blank lines, the same split `paragraphs` uses.
+
+`unwrap_lines("hello\nthere\n\nworld")` → `"hello there\n\nworld"`
+
+`unwrap_lines("")` → `""`
+
+Program: [unwrap_lines.relic](../../examples/ref/text/unwrap_lines.relic).

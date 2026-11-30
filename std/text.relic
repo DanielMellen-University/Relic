@@ -105,3 +105,16 @@ fun paragraphs(s)
     if cur != none
         append(out, cur)
     return out
+
+# Lines of each paragraph joined with a space, and paragraphs separated
+# by a blank line. A paragraph is a run of non-blank lines, the same
+# split paragraphs() uses. An empty text stays empty.
+fun unwrap_lines(s)
+    _text("unwrap_lines", "argument", s)
+    let ps = paragraphs(s)
+    if len(ps) == 0
+        return ""
+    let parts = []
+    for p in ps
+        append(parts, strings.join(strings.split(p, "\n"), " "))
+    return strings.join(parts, "\n\n")

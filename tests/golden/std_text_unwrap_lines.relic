@@ -1,0 +1,11 @@
+# std/text.unwrap_lines: join lines in a paragraph, keep blank lines between them.
+use std/text
+
+print(text.unwrap_lines("a\nb\n\nc\nd"))
+print(text.unwrap_lines("only"))
+print(text.unwrap_lines(""))
+print(text.unwrap_lines("a\n\n\nb"))
+try
+    text.unwrap_lines(1)
+catch e
+    print(e.message)
