@@ -1,0 +1,5 @@
+[1, 2, 3]
+[]
+[1]
+lists.union_all(): argument must be a list, got int
+lists.union_all(): item 0 must be a list, got int

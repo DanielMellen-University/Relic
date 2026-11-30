@@ -1,0 +1,3 @@
+# lists.union_all is the first-seen union of many lists.
+use std/lists
+print(lists.union_all([[1, 2], [2, 3]]))

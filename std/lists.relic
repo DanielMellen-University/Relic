@@ -1457,3 +1457,17 @@ fun split_by(xs, sep)
             append(cur, x)
     append(out, cur)
     return out
+
+# The items that appear in any list in xss, first-seen order, compared
+# with ==. xss must be a list of lists. An empty xss is [].
+fun union_all(xss)
+    if type(xss) != "list"
+        fail("lists.union_all(): argument must be a list, got " + type(xss))
+    let out = []
+    let i = 0
+    for xs in xss
+        if type(xs) != "list"
+            fail("lists.union_all(): item " + str(i) + " must be a list, got " + type(xs))
+        out = union(out, xs)
+        i = i + 1
+    return out

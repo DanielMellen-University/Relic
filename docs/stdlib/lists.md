@@ -577,3 +577,13 @@ Program: [is_disjoint.relic](../../examples/ref/lists/is_disjoint.relic).
 `split_by([0], 0)` → `[[], []]`
 
 Program: [split_by.relic](../../examples/ref/lists/split_by.relic).
+
+### union_all
+
+`union_all(xss)` is the items that appear in any list in `xss`, first-seen order, compared with `==`. `xss` must be a list of lists. An empty `xss` is `[]`.
+
+`union_all([[1, 2], [2, 3]])` → `[1, 2, 3]`
+
+`union_all([])` → `[]`
+
+Program: [union_all.relic](../../examples/ref/lists/union_all.relic).
