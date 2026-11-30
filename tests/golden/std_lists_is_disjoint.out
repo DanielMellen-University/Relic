@@ -1,0 +1,5 @@
+true
+false
+true
+false
+lists.is_disjoint(): a must be a list, got int

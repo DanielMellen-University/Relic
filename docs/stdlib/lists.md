@@ -557,3 +557,13 @@ Program: [cartesian.relic](../../examples/ref/lists/cartesian.relic).
 `combinations([1, 2], 5)` → `[]`
 
 Program: [combinations.relic](../../examples/ref/lists/combinations.relic).
+
+### is_disjoint
+
+`is_disjoint(a, b)` is true when no item of `a` is `==` an item of `b`. `a` and `b` must be lists.
+
+`is_disjoint([1, 2], [3, 4])` → `true`
+
+`is_disjoint([1, 2], [2, 3])` → `false`
+
+Program: [is_disjoint.relic](../../examples/ref/lists/is_disjoint.relic).

@@ -1426,3 +1426,15 @@ fun _combos(xs, start, k)
             append(out, row)
         i = i + 1
     return out
+
+# true when no item of a is == an item of b. a and b must be lists.
+fun is_disjoint(a, b)
+    if type(a) != "list"
+        fail("lists.is_disjoint(): a must be a list, got " + type(a))
+    if type(b) != "list"
+        fail("lists.is_disjoint(): b must be a list, got " + type(b))
+    for x in a
+        for y in b
+            if x == y
+                return false
+    return true
