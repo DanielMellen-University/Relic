@@ -433,3 +433,10 @@ fun is_same_month(a, b)
     let da = date(sa)
     let db = date(sb)
     return da.year == db.year and da.month == db.month
+
+# true when a and b fall in the same UTC calendar year. The month, day
+# and time of day do not count.
+fun is_same_year(a, b)
+    let sa = _secs("is_same_year", a)
+    let sb = _secs("is_same_year", b)
+    return date(sa).year == date(sb).year
