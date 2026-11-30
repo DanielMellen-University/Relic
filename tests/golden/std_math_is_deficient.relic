@@ -1,0 +1,11 @@
+# std/math.is_deficient: divisor sum less than 2n.
+use std/math
+
+print(math.is_deficient(1))
+print(math.is_deficient(8))
+print(math.is_deficient(6))
+print(math.is_deficient(12))
+try
+    math.is_deficient(0)
+catch e
+    print(e.message)

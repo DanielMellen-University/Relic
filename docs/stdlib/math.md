@@ -569,3 +569,13 @@ Program: [is_perfect.relic](../../examples/ref/math/is_perfect.relic).
 `is_abundant(6)` → `false`
 
 Program: [is_abundant.relic](../../examples/ref/math/is_abundant.relic).
+
+### is_deficient
+
+`is_deficient(n)` is true when the sum of the positive divisors of `n`, including `n`, is less than `2n`. `n` must be an int, 1 or more. `1` is deficient.
+
+`is_deficient(8)` → `true`
+
+`is_deficient(6)` → `false`
+
+Program: [is_deficient.relic](../../examples/ref/math/is_deficient.relic).
