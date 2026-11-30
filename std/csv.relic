@@ -275,3 +275,24 @@ fun index_by(rows, key)
         out[str(row[key])] = row
         r = r + 1
     return out
+
+# A new list of maps, each a copy of a row with the field named key
+# removed when it is present. rows must be a list of maps, and key
+# must be a string. Rows that do not hold key are copied as they are.
+fun drop_column(rows, key)
+    if type(rows) != "list"
+        fail("csv.drop_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.drop_column(): key must be a string, got " + type(key))
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.drop_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        let copy = {}
+        for k in row
+            if k != key
+                copy[k] = row[k]
+        append(out, copy)
+        r = r + 1
+    return out

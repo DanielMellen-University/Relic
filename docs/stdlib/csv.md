@@ -59,3 +59,9 @@ Program: [row_count.relic](../../examples/ref/csv/row_count.relic).
 `index_by(rows, key)` is a map from the field named `key` in each record to that record. `rows` must be a list of maps, and `key` must be a string. Each record must hold `key`. The value is turned into a string with `str` so it can be a map key. When two rows share a key, the later row is kept.
 
 Program: [index_by.relic](../../examples/ref/csv/index_by.relic).
+
+### drop_column
+
+`drop_column(rows, key)` is a new list of maps, each a copy of a row with the field named `key` removed when it is present. `rows` must be a list of maps. Rows that do not hold `key` are copied as they are.
+
+Program: [drop_column.relic](../../examples/ref/csv/drop_column.relic).
