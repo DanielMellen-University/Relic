@@ -653,3 +653,13 @@ Program: [is_cube.relic](../../examples/ref/math/is_cube.relic).
 `integer_sqrt(9)` → `3`
 
 Program: [integer_sqrt.relic](../../examples/ref/math/integer_sqrt.relic).
+
+### reverse_digits
+
+`reverse_digits(n)` is the integer formed by reversing the decimal digits of `n`. `n` must be an int, 0 or more. Leading zeros after the reverse are dropped, so 120 is 21, and 0 is 0.
+
+`reverse_digits(1234)` → `4321`
+
+`reverse_digits(120)` → `21`
+
+Program: [reverse_digits.relic](../../examples/ref/math/reverse_digits.relic).

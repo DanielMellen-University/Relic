@@ -1056,3 +1056,18 @@ fun integer_sqrt(n)
         else
             hi = mid - 1
     return ans
+
+# The integer formed by reversing the decimal digits of n. n must be an
+# int, 0 or more. Leading zeros after the reverse are dropped, so 120
+# is 21, and 0 is 0.
+fun reverse_digits(n)
+    if type(n) != "int"
+        fail("math.reverse_digits(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.reverse_digits(): argument must be 0 or more, got " + str(n))
+    let r = 0
+    let x = n
+    while x > 0
+        r = r * 10 + x % 10
+        x = div_floor(x, 10)
+    return r
