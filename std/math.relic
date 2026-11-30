@@ -1113,3 +1113,8 @@ fun is_divisible(n, d)
     if d == 0
         fail("math.is_divisible(): d must not be 0")
     return n % d == 0
+
+# The sum of every positive divisor of n except n itself. n must be an
+# int, 1 or more. 1 is 0.
+fun proper_divisor_sum(n)
+    return divisor_sum(n) - n

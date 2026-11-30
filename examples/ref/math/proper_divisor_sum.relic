@@ -1,0 +1,3 @@
+# math.proper_divisor_sum is the sum of the positive divisors except n itself.
+use std/math
+print(math.proper_divisor_sum(6), math.proper_divisor_sum(1))

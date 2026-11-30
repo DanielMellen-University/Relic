@@ -705,3 +705,15 @@ Program: [ceil_div.relic](../../examples/ref/math/ceil_div.relic).
 `is_divisible(10, 3)` → `false`
 
 Program: [is_divisible.relic](../../examples/ref/math/is_divisible.relic).
+
+### proper_divisor_sum
+
+`proper_divisor_sum(n)` is the sum of every positive divisor of `n` except `n` itself. `n` must be an int, 1 or more. 1 is 0.
+
+`proper_divisor_sum(6)` → `6`
+
+`proper_divisor_sum(12)` → `16`
+
+`proper_divisor_sum(1)` → `0`
+
+Program: [proper_divisor_sum.relic](../../examples/ref/math/proper_divisor_sum.relic).
