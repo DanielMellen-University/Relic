@@ -683,3 +683,15 @@ Program: [digit_count.relic](../../examples/ref/math/digit_count.relic).
 `is_harshad(19)` → `false`
 
 Program: [is_harshad.relic](../../examples/ref/math/is_harshad.relic).
+
+### ceil_div
+
+`ceil_div(a, b)` is integer division of `a` by `b`, rounded toward positive infinity. `a` and `b` must be ints, and `b` must not be 0.
+
+`ceil_div(5, 2)` → `3`
+
+`ceil_div(-5, 2)` → `-2`
+
+`ceil_div(4, 2)` → `2`
+
+Program: [ceil_div.relic](../../examples/ref/math/ceil_div.relic).

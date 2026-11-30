@@ -1088,3 +1088,17 @@ fun is_harshad(n)
     if n < 1
         fail("math.is_harshad(): argument must be 1 or more, got " + str(n))
     return n % digit_sum(n) == 0
+
+# Integer division of a by b, rounded toward positive infinity. a and b
+# must be ints, and b must not be 0.
+fun ceil_div(a, b)
+    if type(a) != "int"
+        fail("math.ceil_div(): a must be an int, got " + type(a))
+    if type(b) != "int"
+        fail("math.ceil_div(): b must be an int, got " + type(b))
+    if b == 0
+        fail("math.ceil_div(): b must not be 0")
+    let q = div_floor(a, b)
+    if a % b == 0
+        return q
+    return q + 1

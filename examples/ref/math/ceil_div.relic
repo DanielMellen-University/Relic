@@ -1,0 +1,3 @@
+# math.ceil_div is integer division rounded toward positive infinity.
+use std/math
+print(math.ceil_div(5, 2), math.ceil_div(-5, 2))
