@@ -38,3 +38,9 @@ Program: [read_or.relic](../../examples/ref/files/read_or.relic).
 `is_empty(path)` is true when `path` is a file with no bytes. A missing path or a folder fails, the same way `size()` does.
 
 Program: [is_empty.relic](../../examples/ref/files/is_empty.relic).
+
+### touch
+
+`touch(path)` creates an empty file when `path` is missing. An existing file is left as it is, including its bytes. A folder at `path` is an error. Relic has no host call to update a file's modification time.
+
+Program: [touch.relic](../../examples/ref/files/touch.relic).

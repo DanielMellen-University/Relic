@@ -57,3 +57,15 @@ fun read_or(path, fallback)
 # fails, the same way size() does.
 fun is_empty(path)
     return host_file_size(path) == 0
+
+# Create an empty file when path is missing. An existing file is left
+# as it is, including its bytes. A folder at path is an error.
+# Relic has no host call to update a file's modification time.
+fun touch(path)
+    if type(path) != "string"
+        fail("files.touch(): path must be a string, got " + type(path))
+    if host_is_dir(path)
+        fail("files.touch(): cannot touch a folder, got " + path)
+    if host_file_exists(path)
+        return
+    host_write_file(path, "", false)
