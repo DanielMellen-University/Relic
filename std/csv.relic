@@ -383,3 +383,19 @@ fun select_columns(rows, keys)
         append(out, copy)
         r = r + 1
     return out
+
+# true when every row holds the field named key. rows must be a list of
+# maps, and key a string. An empty list is true.
+fun has_column(rows, key)
+    if type(rows) != "list"
+        fail("csv.has_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.has_column(): key must be a string, got " + type(key))
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.has_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        if not key in row
+            return false
+        r = r + 1
+    return true

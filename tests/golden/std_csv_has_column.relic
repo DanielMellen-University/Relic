@@ -1,0 +1,14 @@
+# std/csv.has_column: true when every record holds the named field.
+use std/csv
+
+print(csv.has_column(csv.records("a,b\n1,2\n"), "a"))
+print(csv.has_column(csv.records("a,b\n1,2\n"), "z"))
+print(csv.has_column([], "a"))
+try
+    csv.has_column("x", "a")
+catch e
+    print(e.message)
+try
+    csv.has_column([{a: 1}, 2], "a")
+catch e
+    print(e.message)
