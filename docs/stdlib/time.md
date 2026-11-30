@@ -201,3 +201,11 @@ Program: [start_of_week.relic](../../examples/ref/time/start_of_week.relic).
 `end_of_day(0)` → `86399`
 
 Program: [end_of_day.relic](../../examples/ref/time/end_of_day.relic).
+
+### end_of_week
+
+`end_of_week(secs)` is midnight UTC on the Sunday of the week that holds `secs`. Weeks start on Monday, the same weekday numbering as `start_of_week`.
+
+15 March 2020 was a Sunday, so `end_of_week` of that day is midnight on 15 March 2020.
+
+Program: [end_of_week.relic](../../examples/ref/time/end_of_week.relic).

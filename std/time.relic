@@ -341,3 +341,9 @@ fun start_of_week(secs)
 fun end_of_day(secs)
     let s = _secs("end_of_day", secs)
     return start_of_day(s) + 86399
+
+# Midnight UTC on the Sunday of the week that holds secs. Weeks start
+# on Monday, the same rule start_of_week uses, so this is six days later.
+fun end_of_week(secs)
+    let s = _secs("end_of_week", secs)
+    return add_days(start_of_week(s), 6)
