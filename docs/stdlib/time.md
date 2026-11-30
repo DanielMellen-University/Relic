@@ -229,3 +229,13 @@ Program: [add_weeks.relic](../../examples/ref/time/add_weeks.relic).
 `add_seconds(1, -1)` → `0`
 
 Program: [add_seconds.relic](../../examples/ref/time/add_seconds.relic).
+
+### add_months
+
+`add_months(secs, months)` is `secs` moved by a whole number of calendar months, which may be negative. The time of day is kept. If the starting day does not exist in the target month, the last day of that month is used. The result must stay in the years 1 to 9999.
+
+`add_months(time.from_date(2020, 1, 15), 1)` is 15 February 2020.
+
+`add_months(time.from_date(2020, 1, 31), 1)` is 29 February 2020, because 2020 is a leap year.
+
+Program: [add_months.relic](../../examples/ref/time/add_months.relic).

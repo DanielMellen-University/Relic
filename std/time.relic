@@ -371,3 +371,24 @@ fun add_seconds(secs, seconds)
     if out < _min_secs or out > _max_secs
         fail("time.add_seconds(): the result is outside the years 1 to 9999")
     return out
+
+# secs moved by a whole number of calendar months. months may be negative.
+# The time of day is kept. If the starting day does not exist in the target
+# month (31 January plus one month), the last day of that month is used.
+# A result whose year is outside 1 to 9999 is an error.
+fun add_months(secs, months)
+    let s = _secs("add_months", secs)
+    _whole("add_months", "months", months)
+    if months > 120000 or months < -120000
+        fail("time.add_months(): the result is outside the years 1 to 9999")
+    let d = date(s)
+    let total = d.year * 12 + (d.month - 1) + months
+    if total < 12 or total > 9999 * 12 + 11
+        fail("time.add_months(): the result is outside the years 1 to 9999")
+    let y = _fdiv(total, 12)
+    let m = total - y * 12 + 1
+    let last = days_in_month(y, m)
+    let day = d.day
+    if day > last
+        day = last
+    return from_date(y, m, day, d.hour, d.minute, d.second)
