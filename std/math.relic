@@ -950,3 +950,22 @@ fun gcd_all(ns)
         g = gcd(g, ns[j])
         j = j + 1
     return g
+
+# The least common multiple of every int in ns, never negative, or 0 if
+# any item is 0. ns must be a non-empty list of ints.
+fun lcm_all(ns)
+    if type(ns) != "list"
+        fail("math.lcm_all(): argument must be a list, got " + type(ns))
+    if len(ns) == 0
+        fail("math.lcm_all(): the list is empty")
+    let i = 0
+    for n in ns
+        if type(n) != "int"
+            fail("math.lcm_all(): item " + str(i) + " must be an int, got " + type(n))
+        i = i + 1
+    let m = ns[0]
+    let j = 1
+    while j < len(ns)
+        m = lcm(m, ns[j])
+        j = j + 1
+    return m

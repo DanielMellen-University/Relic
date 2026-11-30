@@ -599,3 +599,13 @@ Program: [perm.relic](../../examples/ref/math/perm.relic).
 `gcd_all([7])` → `7`
 
 Program: [gcd_all.relic](../../examples/ref/math/gcd_all.relic).
+
+### lcm_all
+
+`lcm_all(ns)` is the least common multiple of every int in `ns`, never negative, or 0 if any item is 0. `ns` must be a non-empty list of ints.
+
+`lcm_all([4, 6, 8])` → `24`
+
+`lcm_all([3, 0])` → `0`
+
+Program: [lcm_all.relic](../../examples/ref/math/lcm_all.relic).

@@ -1,0 +1,3 @@
+# math.lcm_all is the least common multiple of every int in a list.
+use std/math
+print(math.lcm_all([4, 6, 8]))
