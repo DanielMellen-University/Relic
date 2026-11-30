@@ -645,3 +645,13 @@ Program: [pairwise.relic](../../examples/ref/lists/pairwise.relic).
 `repeat_each([1, 2], 0)` → `[]`
 
 Program: [repeat_each.relic](../../examples/ref/lists/repeat_each.relic).
+
+### frequencies
+
+`frequencies(xs)` is a list of `[item, count]` pairs for the distinct items of `xs`, in the order each item first appears, compared with `==`. `xs` must be a list.
+
+`frequencies([1, 2, 1, 3, 2, 1])` → `[[1, 3], [2, 2], [3, 1]]`
+
+`frequencies([])` → `[]`
+
+Program: [frequencies.relic](../../examples/ref/lists/frequencies.relic).

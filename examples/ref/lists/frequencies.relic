@@ -1,0 +1,3 @@
+# lists.frequencies is each distinct item paired with its count.
+use std/lists
+print(lists.frequencies([1, 2, 1, 3, 2, 1]))

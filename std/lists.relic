@@ -1570,3 +1570,22 @@ fun repeat_each(xs, n)
             append(out, x)
             i = i + 1
     return out
+
+# A list of [item, count] pairs for the distinct items of xs, in the
+# order each item first appears, compared with ==. xs must be a list.
+fun frequencies(xs)
+    if type(xs) != "list"
+        fail("lists.frequencies(): xs must be a list, got " + type(xs))
+    let out = []
+    for x in xs
+        let found = false
+        let i = 0
+        while i < len(out)
+            if out[i][0] == x
+                out[i][1] = out[i][1] + 1
+                found = true
+                break
+            i = i + 1
+        if not found
+            append(out, [x, 1])
+    return out
