@@ -249,3 +249,13 @@ Program: [add_months.relic](../../examples/ref/time/add_months.relic).
 `add_years(time.from_date(2020, 2, 29), 4)` is 29 February 2024.
 
 Program: [add_years.relic](../../examples/ref/time/add_years.relic).
+
+### day_of_year
+
+`day_of_year(secs)` is the day of the year of `secs`, 1 on 1 January through 365 or 366. It is the same number `date()` stores in `yday`.
+
+`day_of_year(time.from_date(2020, 1, 1))` → `1`
+
+`day_of_year(time.from_date(2020, 12, 31))` → `366`
+
+Program: [day_of_year.relic](../../examples/ref/time/day_of_year.relic).

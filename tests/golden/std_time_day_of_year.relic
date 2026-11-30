@@ -1,0 +1,12 @@
+# std/time.day_of_year: 1 on 1 January through 365 or 366.
+use std/time
+
+print(time.day_of_year(time.from_date(2020, 1, 1)))
+print(time.day_of_year(time.from_date(2020, 12, 31)))
+print(time.day_of_year(time.from_date(2021, 12, 31)))
+print(time.day_of_year(time.from_date(2020, 2, 29)))
+print(time.day_of_year(0) == time.date(0).yday)
+try
+    time.day_of_year("x")
+catch e
+    print(e.message)

@@ -1,0 +1,3 @@
+# time.day_of_year is 1 on 1 January through 365 or 366.
+use std/time
+print(time.day_of_year(time.from_date(2020, 2, 29)))

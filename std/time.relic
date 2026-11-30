@@ -411,3 +411,9 @@ fun add_years(secs, years)
     if day > last
         day = last
     return from_date(y, d.month, day, d.hour, d.minute, d.second)
+
+# The day of the year of secs, 1 on 1 January through 365 or 366.
+# This is the same number date() stores in yday.
+fun day_of_year(secs)
+    let s = _secs("day_of_year", secs)
+    return date(s).yday

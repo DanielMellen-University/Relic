@@ -1,0 +1,6 @@
+1
+366
+365
+60
+true
+time.day_of_year(): secs must be a number, got string
