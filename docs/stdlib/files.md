@@ -50,3 +50,9 @@ Program: [touch.relic](../../examples/ref/files/touch.relic).
 `append_line(path, line)` appends `line` and a newline to the file at `path`. A missing file is created. `line` must be a string.
 
 Program: [append_line.relic](../../examples/ref/files/append_line.relic).
+
+### list_files
+
+`list_files(path)` is the names in the folder at `path` that are not folders, in the same order `list` gives. `path` must be a folder.
+
+Program: [list_files.relic](../../examples/ref/files/list_files.relic).

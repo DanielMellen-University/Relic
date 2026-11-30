@@ -1,0 +1,8 @@
+# files.list_files lists the file names in a folder, not subfolders.
+use std/files
+let d = "std_files_list_files_ref.tmpdir"
+files.make_dir(d)
+files.write(d + "/a.txt", "a")
+files.make_dir(d + "/sub")
+print(files.list_files(d))
+files.remove_tree(d)

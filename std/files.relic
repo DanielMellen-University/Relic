@@ -76,3 +76,17 @@ fun append_line(path, line)
     if type(line) != "string"
         fail("files.append_line(): line must be a string, got " + type(line))
     append_text(path, line + "\n")
+
+# The names in the folder at path that are not folders, in the same order
+# list() gives. path must be a folder.
+fun list_files(path)
+    let out = []
+    for name in list(path)
+        let child = path + "/" + name
+        if path == "" or path == "."
+            child = name
+        else if strings.ends_with(path, "/") or strings.ends_with(path, "\\")
+            child = path + name
+        if not is_dir(child)
+            append(out, name)
+    return out

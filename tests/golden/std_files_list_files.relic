@@ -1,0 +1,14 @@
+# std/files.list_files: names in a folder that are not folders.
+use std/files
+
+let d = "std_files_list_files.tmpdir"
+files.make_dir(d)
+files.write(d + "/a.txt", "a")
+files.write(d + "/b.txt", "b")
+files.make_dir(d + "/sub")
+print(files.list_files(d))
+try
+    files.list_files(d + "/missing")
+catch e
+    print(e.message)
+files.remove_tree(d)
