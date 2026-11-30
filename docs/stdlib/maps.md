@@ -207,3 +207,13 @@ Program: [from_lists.relic](../../examples/ref/maps/from_lists.relic).
 `deep_merge({a: {x: 1}}, {a: {y: 2}})` → `{a: {x: 1, y: 2}}`
 
 Program: [deep_merge.relic](../../examples/ref/maps/deep_merge.relic).
+
+### has_path
+
+`has_path(m, path)` is true when every key in `path` is present, each mid value is a map, and the walk would return a value. `path` must be a list of strings. An empty path is true.
+
+`has_path({a: {b: 1}}, ["a", "b"])` → `true`
+
+`has_path({a: {b: 1}}, ["a", "c"])` → `false`
+
+Program: [has_path.relic](../../examples/ref/maps/has_path.relic).

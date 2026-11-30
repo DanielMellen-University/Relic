@@ -440,3 +440,21 @@ fun deep_merge(a, b)
         else
             out[k] = b[k]
     return out
+
+# true when every key in path is present, each mid value is a map, and the
+# walk would return a value. path must be a list of strings. An empty path
+# is true.
+fun has_path(m, path)
+    _map("has_path", "m", m)
+    if type(path) != "list"
+        fail("maps.has_path(): path must be a list, got " + type(path))
+    let cur = m
+    let i = 0
+    for k in path
+        if type(k) != "string"
+            fail("maps.has_path(): item " + str(i) + " must be a string, got " + type(k))
+        if type(cur) != "map" or not k in cur
+            return false
+        cur = cur[k]
+        i = i + 1
+    return true
