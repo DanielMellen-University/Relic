@@ -1,0 +1,7 @@
+# files.clear replaces an existing file with no bytes.
+use std/files
+let p = "std_files_clear_ref.tmpdir.txt"
+files.write(p, "hello")
+files.clear(p)
+print(files.size(p))
+files.remove(p)

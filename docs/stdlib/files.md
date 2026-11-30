@@ -68,3 +68,9 @@ Program: [list_dirs.relic](../../examples/ref/files/list_dirs.relic).
 `ensure_parent(path)` creates the folder that holds `path`, including any missing parents. A path with no folder part is a no-op.
 
 Program: [ensure_parent.relic](../../examples/ref/files/ensure_parent.relic).
+
+### clear
+
+`clear(path)` replaces the file at `path` with no bytes. A missing path or a folder is an error.
+
+Program: [clear.relic](../../examples/ref/files/clear.relic).

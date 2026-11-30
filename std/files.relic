@@ -127,3 +127,14 @@ fun ensure_parent(path)
     if d == "" or d == "."
         return
     make_dir(d)
+
+# Replace the file at path with no bytes. A missing path or a folder is
+# an error.
+fun clear(path)
+    if type(path) != "string"
+        fail("files.clear(): path must be a string, got " + type(path))
+    if is_dir(path)
+        fail("files.clear(): cannot clear a folder, got " + path)
+    if not exists(path)
+        fail("files.clear(): cannot open " + path)
+    write(path, "")
