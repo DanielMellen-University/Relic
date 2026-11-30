@@ -334,3 +334,10 @@ fun start_of_week(secs)
     let s = _secs("start_of_week", secs)
     let d = date(s)
     return add_days(start_of_day(s), 1 - d.weekday)
+
+# The last whole second of the UTC day that holds secs (23:59:59).
+# start_of_day is midnight at the start of that day; this is one second
+# before the next midnight.
+fun end_of_day(secs)
+    let s = _secs("end_of_day", secs)
+    return start_of_day(s) + 86399

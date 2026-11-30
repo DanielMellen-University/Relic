@@ -193,3 +193,11 @@ Program: [add_minutes.relic](../../examples/ref/time/add_minutes.relic).
 15 March 2020 was a Sunday, so `start_of_week` of that day is midnight on 9 March 2020.
 
 Program: [start_of_week.relic](../../examples/ref/time/start_of_week.relic).
+
+### end_of_day
+
+`end_of_day(secs)` is the last whole second of the UTC day that holds `secs` (23:59:59). `start_of_day` is midnight at the start of that day.
+
+`end_of_day(0)` → `86399`
+
+Program: [end_of_day.relic](../../examples/ref/time/end_of_day.relic).

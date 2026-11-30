@@ -1,0 +1,5 @@
+86399
+2020-03-15T23:59:59Z
+true
+true
+time.end_of_day(): secs must be a number, got string
