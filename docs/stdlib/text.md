@@ -114,3 +114,13 @@ Program: [truncate_words.relic](../../examples/ref/text/truncate_words.relic).
 `common_indent("  a\nb")` → `""`
 
 Program: [common_indent.relic](../../examples/ref/text/common_indent.relic).
+
+### hanging_indent
+
+`hanging_indent(s, first, rest)` puts `first` at the start of the first line and `rest` at the start of every later line. A final newline is kept. An empty text stays empty.
+
+`hanging_indent("one\ntwo", "- ", "  ")` → `"- one\n  two"`
+
+`hanging_indent("", "> ", "  ")` → `""`
+
+Program: [hanging_indent.relic](../../examples/ref/text/hanging_indent.relic).

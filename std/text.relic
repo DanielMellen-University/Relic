@@ -219,3 +219,26 @@ fun common_indent(s)
     if pref == none
         return ""
     return pref
+
+# first at the start of the first line and rest at the start of every
+# later line. A final newline is kept. An empty text stays empty.
+# first and rest must be strings.
+fun hanging_indent(s, first, rest)
+    _text("hanging_indent", "text", s)
+    _text("hanging_indent", "first", first)
+    _text("hanging_indent", "rest", rest)
+    if s == ""
+        return ""
+    let ended = strings.ends_with(s, "\n")
+    let ls = strings.lines(s)
+    let out = ""
+    let i = 0
+    for line in ls
+        if i > 0
+            out = out + "\n" + rest + line
+        else
+            out = first + line
+        i = i + 1
+    if ended
+        out = out + "\n"
+    return out
