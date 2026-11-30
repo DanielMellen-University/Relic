@@ -1,0 +1,5 @@
+2 2
+1 2
+a b
+[[], []]
+result.partition(): rs must be a list, got int

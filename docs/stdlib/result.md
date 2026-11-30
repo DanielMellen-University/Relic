@@ -156,3 +156,11 @@ Program: [is_err_and.relic](../../examples/ref/result/is_err_and.relic).
 `all_ok([ok(1), err("x")])` → `false`
 
 Program: [all_ok.relic](../../examples/ref/result/all_ok.relic).
+
+### partition
+
+`partition(rs)` is `[the ok results, the err results]` from `rs`, each in the same order they appeared. `rs` must be a list of results. An empty list is `[[], []]`.
+
+`partition([])` → `[[], []]`
+
+Program: [partition.relic](../../examples/ref/result/partition.relic).

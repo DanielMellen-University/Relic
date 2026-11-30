@@ -1,0 +1,4 @@
+# result.partition splits a list of results into oks and errs.
+use std/result
+let p = result.partition([result.ok(1), result.err("x"), result.ok(2)])
+print(len(p[0]), len(p[1]))

@@ -203,3 +203,19 @@ fun all_ok(rs)
         if r.kind == "err"
             return false
     return true
+
+# [the ok results, the err results] from rs, each in the same order
+# they appeared. rs must be a list, and every item must be a result.
+# An empty list is [[], []].
+fun partition(rs)
+    if type(rs) != "list"
+        fail("result.partition(): rs must be a list, got " + type(rs))
+    let oks = []
+    let errs = []
+    for r in rs
+        _result("partition", r)
+        if r.kind == "ok"
+            append(oks, r)
+        else
+            append(errs, r)
+    return [oks, errs]

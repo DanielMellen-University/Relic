@@ -1,0 +1,13 @@
+# std/result.partition: [ok results, err results] in the order they appeared.
+use std/result
+
+let p = result.partition([result.err("a"), result.ok(1), result.err("b"), result.ok(2)])
+print(len(p[0]), len(p[1]))
+print(result.unwrap(p[0][0]), result.unwrap(p[0][1]))
+print(result.unwrap_err(p[1][0]), result.unwrap_err(p[1][1]))
+let empty = result.partition([])
+print(empty)
+try
+    result.partition(1)
+catch e
+    print(e.message)
