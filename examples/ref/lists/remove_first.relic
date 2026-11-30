@@ -1,0 +1,3 @@
+# lists.remove_first is a copy with the first matching item left out.
+use std/lists
+print(lists.remove_first([1, 2, 1, 3], 1))

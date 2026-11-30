@@ -725,3 +725,13 @@ Program: [drop_until.relic](../../examples/ref/lists/drop_until.relic).
 `chunk_exact([1], 3)` → `[]`
 
 Program: [chunk_exact.relic](../../examples/ref/lists/chunk_exact.relic).
+
+### remove_first
+
+`remove_first(xs, value)` is a new list like `xs` with the first item that is `==` `value` left out. If `value` is not in `xs`, a copy of `xs` is returned. `xs` must be a list and is not changed.
+
+`remove_first([1, 2, 1, 3], 1)` → `[2, 1, 3]`
+
+`remove_first([1, 2], 9)` → `[1, 2]`
+
+Program: [remove_first.relic](../../examples/ref/lists/remove_first.relic).

@@ -1700,3 +1700,18 @@ fun chunk_exact(xs, n)
             append(out, part)
             part = []
     return out
+
+# A new list like xs with the first item that is == value left out. If
+# value is not in xs, a copy of xs is returned. xs must be a list and
+# is not changed.
+fun remove_first(xs, value)
+    if type(xs) != "list"
+        fail("lists.remove_first(): xs must be a list, got " + type(xs))
+    let out = []
+    let skipped = false
+    for x in xs
+        if not skipped and x == value
+            skipped = true
+            next
+        append(out, x)
+    return out
