@@ -166,3 +166,26 @@ fun pad_lines(s, prefix, suffix = "")
     if ended
         out = out + "\n"
     return out
+
+# The first n words of s, joined by a single space. n must be an int,
+# 0 or more. Words are those strings.words finds. n of 0 is "". If s
+# has n words or fewer, every word is kept, still joined by a space.
+fun truncate_words(s, n)
+    _text("truncate_words", "text", s)
+    if type(n) != "int" or n < 0
+        let got = type(n)
+        if got == "int" or got == "float"
+            got = str(n)
+        fail("text.truncate_words(): n must be a whole number, 0 or more, got " + got)
+    let ws = strings.words(s)
+    if n < len(ws)
+        # copy the prefix; slice on a list is not used here
+        let keep = []
+        let i = 0
+        for w in ws
+            if i >= n
+                break
+            append(keep, w)
+            i = i + 1
+        ws = keep
+    return strings.join(ws, " ")

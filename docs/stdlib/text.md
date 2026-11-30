@@ -94,3 +94,13 @@ Program: [strip_margin.relic](../../examples/ref/text/strip_margin.relic).
 `pad_lines("", "> ")` → `""`
 
 Program: [pad_lines.relic](../../examples/ref/text/pad_lines.relic).
+
+### truncate_words
+
+`truncate_words(s, n)` is the first `n` words of `s`, joined by a single space. `n` must be an int, 0 or more. Words are those `strings.words` finds. `n` of 0 is an empty string. If `s` has `n` words or fewer, every word is kept.
+
+`truncate_words("one two three four", 2)` → `"one two"`
+
+`truncate_words("a b", 0)` → `""`
+
+Program: [truncate_words.relic](../../examples/ref/text/truncate_words.relic).

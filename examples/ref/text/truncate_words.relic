@@ -1,0 +1,3 @@
+# text.truncate_words keeps the first n words, joined by a space.
+use std/text
+print(text.truncate_words("one two three four", 2))
