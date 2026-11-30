@@ -1,0 +1,12 @@
+# std/text.paragraphs: split on blank lines, keeping lines inside a paragraph.
+use std/text
+
+print(text.paragraphs("a\n\nb\nc\n\n\nd"))
+print(text.paragraphs("\n\none\n\n"))
+print(text.paragraphs(""))
+print(text.paragraphs("   \n\n"))
+print(text.paragraphs("only"))
+try
+    text.paragraphs(1)
+catch e
+    print(e.message)

@@ -83,3 +83,25 @@ fun normalize_newlines(s)
     let cr = chr(13)
     let out = strings.replace(s, cr + "\\n", "\\n")
     return strings.replace(out, cr, "\\n")
+
+# The paragraphs of s, split on one or more blank lines. Each paragraph
+# keeps the newlines between its own lines. Leading and trailing blank
+# lines are dropped. An empty text, or a text that is only blank lines,
+# is [].
+fun paragraphs(s)
+    _text("paragraphs", "argument", s)
+    let ls = strings.lines(s)
+    let out = []
+    let cur = none
+    for line in ls
+        if is_blank(line)
+            if cur != none
+                append(out, cur)
+                cur = none
+        else if cur == none
+            cur = line
+        else
+            cur = cur + "\n" + line
+    if cur != none
+        append(out, cur)
+    return out

@@ -54,3 +54,13 @@ More text helpers on top of `std/strings`. Case that looks at words, splitting o
 `normalize_newlines("")` → `""`
 
 Program: [normalize_newlines.relic](../../examples/ref/text/normalize_newlines.relic).
+
+### paragraphs
+
+`paragraphs(s)` is the list of paragraphs in `s`, split on one or more blank lines. Each paragraph keeps the newlines between its own lines. Leading and trailing blank lines are dropped. An empty text is `[]`.
+
+`paragraphs("hello\n\nworld")` → `["hello", "world"]`
+
+`paragraphs("")` → `[]`
+
+Program: [paragraphs.relic](../../examples/ref/text/paragraphs.relic).
