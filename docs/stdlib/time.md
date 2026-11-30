@@ -291,3 +291,13 @@ Program: [is_same_month.relic](../../examples/ref/time/is_same_month.relic).
 `is_same_year(time.from_date(2020, 12, 31), time.from_date(2021, 1, 1))` → `false`
 
 Program: [is_same_year.relic](../../examples/ref/time/is_same_year.relic).
+
+### is_same_week
+
+`is_same_week(a, b)` is true when `a` and `b` fall in the same UTC week. Weeks start on Monday, the same rule `start_of_week` uses.
+
+`is_same_week(time.from_date(2020, 3, 9), time.from_date(2020, 3, 15))` → `true`
+
+`is_same_week(time.from_date(2020, 3, 15), time.from_date(2020, 3, 16))` → `false`
+
+Program: [is_same_week.relic](../../examples/ref/time/is_same_week.relic).

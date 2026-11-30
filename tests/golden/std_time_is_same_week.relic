@@ -1,0 +1,10 @@
+# std/time.is_same_week: same Monday-starting UTC week.
+use std/time
+
+# 9 March 2020 was a Monday; 15 March was a Sunday; 16 March was the next Monday.
+print(time.is_same_week(time.from_date(2020, 3, 9), time.from_date(2020, 3, 15, 23)))
+print(time.is_same_week(time.from_date(2020, 3, 15, 23), time.from_date(2020, 3, 16)))
+try
+    time.is_same_week("x", 0)
+catch e
+    print(e.message)

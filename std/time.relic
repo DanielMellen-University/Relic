@@ -440,3 +440,10 @@ fun is_same_year(a, b)
     let sa = _secs("is_same_year", a)
     let sb = _secs("is_same_year", b)
     return date(sa).year == date(sb).year
+
+# true when a and b fall in the same UTC week. Weeks start on Monday,
+# the same rule start_of_week uses.
+fun is_same_week(a, b)
+    let sa = _secs("is_same_week", a)
+    let sb = _secs("is_same_week", b)
+    return start_of_week(sa) == start_of_week(sb)
