@@ -1,0 +1,10 @@
+# std/lists.cycle_take: the first n items, wrapping around the list.
+use std/lists
+
+print(lists.cycle_take([1, 2], 5))
+print(lists.cycle_take([7], 3))
+print(lists.cycle_take([1, 2], 0))
+try
+    lists.cycle_take([], 1)
+catch e
+    print(e.message)

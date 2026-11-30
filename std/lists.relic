@@ -1715,3 +1715,24 @@ fun remove_first(xs, value)
             next
         append(out, x)
     return out
+
+# The first n items walking around xs from the start, over and over.
+# xs must be a list, and n an int, 0 or more. n of 0 is []. An empty
+# xs with n greater than 0 is an error.
+fun cycle_take(xs, n)
+    if type(xs) != "list"
+        fail("lists.cycle_take(): xs must be a list, got " + type(xs))
+    if type(n) != "int"
+        fail("lists.cycle_take(): n must be an int, got " + type(n))
+    if n < 0
+        fail("lists.cycle_take(): n must be 0 or more, got " + str(n))
+    if n == 0
+        return []
+    if len(xs) == 0
+        fail("lists.cycle_take(): xs must not be empty when n is greater than 0")
+    let out = []
+    let i = 0
+    while i < n
+        append(out, xs[i % len(xs)])
+        i = i + 1
+    return out

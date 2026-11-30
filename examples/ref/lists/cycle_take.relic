@@ -1,0 +1,3 @@
+# lists.cycle_take walks around a list until n items have been taken.
+use std/lists
+print(lists.cycle_take([1, 2], 5))

@@ -735,3 +735,13 @@ Program: [chunk_exact.relic](../../examples/ref/lists/chunk_exact.relic).
 `remove_first([1, 2], 9)` → `[1, 2]`
 
 Program: [remove_first.relic](../../examples/ref/lists/remove_first.relic).
+
+### cycle_take
+
+`cycle_take(xs, n)` is the first `n` items walking around `xs` from the start, over and over. `xs` must be a list, and `n` an int, 0 or more. `n` of 0 is the empty list. An empty `xs` with `n` greater than 0 is an error.
+
+`cycle_take([1, 2], 5)` → `[1, 2, 1, 2, 1]`
+
+`cycle_take([1, 2], 0)` → `[]`
+
+Program: [cycle_take.relic](../../examples/ref/lists/cycle_take.relic).
