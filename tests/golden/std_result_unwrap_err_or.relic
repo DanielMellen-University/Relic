@@ -1,0 +1,9 @@
+# std/result.unwrap_err_or: err message, or a fallback when ok.
+use std/result
+
+print(result.unwrap_err_or(result.err("no"), "x"))
+print(result.unwrap_err_or(result.ok(1), "x"))
+try
+    result.unwrap_err_or(1, "x")
+catch e
+    print(e.message)

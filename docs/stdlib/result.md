@@ -164,3 +164,13 @@ Program: [all_ok.relic](../../examples/ref/result/all_ok.relic).
 `partition([])` → `[[], []]`
 
 Program: [partition.relic](../../examples/ref/result/partition.relic).
+
+### unwrap_err_or
+
+`unwrap_err_or(r, fallback)` is the message of an err result, or `fallback` when `r` is ok. `r` must be a result.
+
+`unwrap_err_or(result.err("no"), "x")` → `"no"`
+
+`unwrap_err_or(result.ok(1), "x")` → `"x"`
+
+Program: [unwrap_err_or.relic](../../examples/ref/result/unwrap_err_or.relic).

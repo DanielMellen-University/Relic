@@ -219,3 +219,10 @@ fun partition(rs)
         else
             append(errs, r)
     return [oks, errs]
+
+# The message of an err result, or fallback when r is ok. r must be a result.
+fun unwrap_err_or(r, fallback)
+    _result("unwrap_err_or", r)
+    if r.kind == "ok"
+        return fallback
+    return r.message

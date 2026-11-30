@@ -1,0 +1,3 @@
+# result.unwrap_err_or is the err message, or a fallback when the result is ok.
+use std/result
+print(result.unwrap_err_or(result.err("no"), "x"))
