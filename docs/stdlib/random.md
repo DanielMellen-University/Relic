@@ -39,3 +39,11 @@ The generator is L'Ecuyer's MRG32k3a. Its period is about 2^191 and its arithmet
 ### weighted
 
 `weighted(r, items, weights)` picks one item with probability proportional to the matching weight. Every weight is an int above 0, and `items` and `weights` are the same length.
+
+### pick_or
+
+`pick_or(r, xs, fallback)` is a random item of `xs`, or `fallback` when `xs` is empty. `r` must be a generator from `new()`, and `xs` a list.
+
+`pick_or(random.new(42), [], 9)` → `9`
+
+Program: [pick_or.relic](../../examples/ref/random/pick_or.relic).
