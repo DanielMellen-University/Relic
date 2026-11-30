@@ -1,0 +1,3 @@
+# paths.is_root is true for the root folder, including after normalize.
+use std/paths
+print(paths.is_root("/"), paths.is_root("/a/.."))

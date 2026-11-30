@@ -324,3 +324,7 @@ fun suffixes(p)
         cur = slice(cur, 0, len(cur) - len(e))
         e = ext(cur)
     return out
+
+# true when p normalizes to "/". An empty path is not the root.
+fun is_root(p)
+    return normalize(p) == "/"

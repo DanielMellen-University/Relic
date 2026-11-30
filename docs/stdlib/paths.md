@@ -195,3 +195,15 @@ Program: [with_dir.relic](../../examples/ref/paths/with_dir.relic).
 `suffixes(".bashrc")` → `[]`
 
 Program: [suffixes.relic](../../examples/ref/paths/suffixes.relic).
+
+### is_root
+
+`is_root(p)` is true when `p` normalizes to `"/"`. An empty path is not the root.
+
+`is_root("/")` → `true`
+
+`is_root("/a/..")` → `true`
+
+`is_root("")` → `false`
+
+Program: [is_root.relic](../../examples/ref/paths/is_root.relic).
