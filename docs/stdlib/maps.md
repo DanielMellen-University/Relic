@@ -217,3 +217,13 @@ Program: [deep_merge.relic](../../examples/ref/maps/deep_merge.relic).
 `has_path({a: {b: 1}}, ["a", "c"])` → `false`
 
 Program: [has_path.relic](../../examples/ref/maps/has_path.relic).
+
+### values_sorted
+
+`values_sorted(m)` is the values of `m` in rising order. `m` must be a map, and the values must be sortable with the same host sort `keys_sorted` uses.
+
+`values_sorted({b: 2, a: 1, c: 0})` → `[0, 1, 2]`
+
+`values_sorted({})` → `[]`
+
+Program: [values_sorted.relic](../../examples/ref/maps/values_sorted.relic).

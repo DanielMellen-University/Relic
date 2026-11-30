@@ -458,3 +458,16 @@ fun has_path(m, path)
         cur = cur[k]
         i = i + 1
     return true
+
+# The values of m in rising order. m must be a map, and the values must
+# be sortable with the host sort (the same rule keys_sorted uses).
+fun values_sorted(m)
+    if type(m) != "map"
+        fail("maps.values_sorted(): m must be a map, got " + type(m))
+    let out = []
+    for k in m
+        append(out, m[k])
+    let r = host_sort(out)
+    if r == none
+        fail("maps.values_sorted(): the values could not be sorted")
+    return r

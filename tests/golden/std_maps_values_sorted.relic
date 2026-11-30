@@ -1,0 +1,10 @@
+# std/maps.values_sorted: the values of a map in rising order.
+use std/maps
+
+print(maps.values_sorted({b: 2, a: 1, c: 0}))
+print(maps.values_sorted({}))
+print(maps.values_sorted({x: "z", y: "a"}))
+try
+    maps.values_sorted(1)
+catch e
+    print(e.message)

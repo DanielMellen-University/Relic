@@ -1,0 +1,3 @@
+# maps.values_sorted is the values of a map in rising order.
+use std/maps
+print(maps.values_sorted({b: 2, a: 1, c: 0}))
