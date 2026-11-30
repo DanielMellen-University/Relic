@@ -1553,3 +1553,20 @@ fun pairwise(xs)
         append(out, [xs[i], xs[i + 1]])
         i = i + 1
     return out
+
+# A new list with each item of xs repeated n times, in the original
+# order. xs must be a list, and n an int, 0 or more. n of 0 is [].
+fun repeat_each(xs, n)
+    if type(xs) != "list"
+        fail("lists.repeat_each(): xs must be a list, got " + type(xs))
+    if type(n) != "int"
+        fail("lists.repeat_each(): n must be an int, got " + type(n))
+    if n < 0
+        fail("lists.repeat_each(): n must be 0 or more, got " + str(n))
+    let out = []
+    for x in xs
+        let i = 0
+        while i < n
+            append(out, x)
+            i = i + 1
+    return out

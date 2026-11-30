@@ -635,3 +635,13 @@ Program: [insert_at.relic](../../examples/ref/lists/insert_at.relic).
 `pairwise([1])` → `[]`
 
 Program: [pairwise.relic](../../examples/ref/lists/pairwise.relic).
+
+### repeat_each
+
+`repeat_each(xs, n)` is a new list with each item of `xs` repeated `n` times, in the original order. `xs` must be a list, and `n` an int, 0 or more. `n` of 0 is the empty list.
+
+`repeat_each([1, 2], 3)` → `[1, 1, 1, 2, 2, 2]`
+
+`repeat_each([1, 2], 0)` → `[]`
+
+Program: [repeat_each.relic](../../examples/ref/lists/repeat_each.relic).

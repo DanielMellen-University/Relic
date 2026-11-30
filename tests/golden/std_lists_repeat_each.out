@@ -1,0 +1,4 @@
+[1, 1, 1, 2, 2, 2]
+[]
+[]
+lists.repeat_each(): n must be 0 or more, got -1

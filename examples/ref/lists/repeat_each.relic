@@ -1,0 +1,3 @@
+# lists.repeat_each repeats each item n times, in the original order.
+use std/lists
+print(lists.repeat_each([1, 2], 3))

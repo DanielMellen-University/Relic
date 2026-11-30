@@ -1,0 +1,10 @@
+# std/lists.repeat_each: each item repeated n times.
+use std/lists
+
+print(lists.repeat_each([1, 2], 3))
+print(lists.repeat_each([1, 2], 0))
+print(lists.repeat_each([], 4))
+try
+    lists.repeat_each([1], -1)
+catch e
+    print(e.message)
