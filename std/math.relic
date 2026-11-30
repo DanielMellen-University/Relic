@@ -831,3 +831,7 @@ fun next_prime(n)
         catch e
             fail("math.next_prime(): the result is out of the int range")
     return p
+
+# true when gcd(a, b) is 1. a and b must be ints.
+fun is_coprime(a, b)
+    return gcd(a, b) == 1

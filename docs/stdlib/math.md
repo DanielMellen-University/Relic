@@ -493,3 +493,15 @@ Program: [prime_factors.relic](../../examples/ref/math/prime_factors.relic).
 `next_prime(1)` → `2`
 
 Program: [next_prime.relic](../../examples/ref/math/next_prime.relic).
+
+### is_coprime
+
+`is_coprime(a, b)` is true when `gcd(a, b)` is 1. `a` and `b` must be ints.
+
+`is_coprime(4, 9)` → `true`
+
+`is_coprime(6, 9)` → `false`
+
+`is_coprime(1, 8)` → `true`
+
+Program: [is_coprime.relic](../../examples/ref/math/is_coprime.relic).
