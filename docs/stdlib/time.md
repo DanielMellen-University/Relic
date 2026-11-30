@@ -363,3 +363,13 @@ Program: [is_same_hour.relic](../../examples/ref/time/is_same_hour.relic).
 `start_of_minute(59)` → `0`
 
 Program: [start_of_minute.relic](../../examples/ref/time/start_of_minute.relic).
+
+### end_of_minute
+
+`end_of_minute(secs)` is the Unix time of the last second of the minute that holds `secs`, UTC (`start_of_minute` plus 59).
+
+`end_of_minute(61)` → `119`
+
+`end_of_minute(0)` → `59`
+
+Program: [end_of_minute.relic](../../examples/ref/time/end_of_minute.relic).

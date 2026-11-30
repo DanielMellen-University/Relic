@@ -486,3 +486,9 @@ fun is_same_hour(a, b)
 fun start_of_minute(secs)
     let s = _secs("start_of_minute", secs)
     return _fdiv(s, 60) * 60
+
+# The Unix time of the last second of the minute that holds secs, UTC
+# (start_of_minute plus 59).
+fun end_of_minute(secs)
+    let s = _secs("end_of_minute", secs)
+    return start_of_minute(s) + 59
