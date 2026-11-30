@@ -1541,3 +1541,15 @@ fun insert_at(xs, i, item)
     if i == len(xs)
         append(out, item)
     return out
+
+# Adjacent [item, next item] pairs from xs, in order. xs must be a list.
+# A list shorter than 2 is [].
+fun pairwise(xs)
+    if type(xs) != "list"
+        fail("lists.pairwise(): xs must be a list, got " + type(xs))
+    let out = []
+    let i = 0
+    while i + 1 < len(xs)
+        append(out, [xs[i], xs[i + 1]])
+        i = i + 1
+    return out

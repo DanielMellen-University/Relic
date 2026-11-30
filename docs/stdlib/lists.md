@@ -625,3 +625,13 @@ Program: [replace.relic](../../examples/ref/lists/replace.relic).
 `insert_at([1, 2], 2, 3)` → `[1, 2, 3]`
 
 Program: [insert_at.relic](../../examples/ref/lists/insert_at.relic).
+
+### pairwise
+
+`pairwise(xs)` is the adjacent pairs from `xs`, in order: each item with the next one. `xs` must be a list. A list shorter than 2 is `[]`.
+
+`pairwise([1, 2, 3, 4])` → `[[1, 2], [2, 3], [3, 4]]`
+
+`pairwise([1])` → `[]`
+
+Program: [pairwise.relic](../../examples/ref/lists/pairwise.relic).
