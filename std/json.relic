@@ -525,3 +525,25 @@ fun merge(a, b)
     for k in b
         out[k] = b[k]
     return out
+
+# The value at the end of path, the same walk at() uses, or fallback when
+# a key is missing, an index is out of range, or a step needs a list or a
+# map and the value is not one. An empty path still gives v back.
+# path must be a list.
+fun at_or(v, path, fallback)
+    if type(path) != "list"
+        fail("json.at_or(): path must be a list, got " + type(path))
+    let cur = v
+    for step in path
+        let t = type(cur)
+        if t == "map"
+            if type(step) != "string" or not step in cur
+                return fallback
+            cur = cur[step]
+        else if t == "list"
+            if type(step) != "int" or step < 0 or step >= len(cur)
+                return fallback
+            cur = cur[step]
+        else
+            return fallback
+    return cur

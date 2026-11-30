@@ -67,3 +67,13 @@ JSON in and out. `use std/json`. Objects become maps and keep key order. Arrays 
 `merge({a: 1, b: 2}, {b: 3, c: 4})` → `{a: 1, b: 3, c: 4}`
 
 Program: [merge.relic](../../examples/ref/json/merge.relic).
+
+### at_or
+
+`at_or(v, path, fallback)` is the value at the end of `path`, the same walk `at` uses, or `fallback` when a key is missing, an index is out of range, or a step needs a list or a map and the value is not one. An empty path gives `v` back. `path` must be a list.
+
+`at_or({a: 1}, ["a"], 0)` → `1`
+
+`at_or({a: 1}, ["b"], 0)` → `0`
+
+Program: [at_or.relic](../../examples/ref/json/at_or.relic).
