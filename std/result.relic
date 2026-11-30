@@ -172,3 +172,13 @@ fun or_else(r, f)
     let out = f(r.message)
     _result("or_else", out)
     return out
+
+# true when r is ok and f(r.value) is true. An err result is false, and
+# f is not called. f must be a function of one argument. Only a true
+# return from f counts; any other value is false.
+fun is_ok_and(r, f)
+    _result("is_ok_and", r)
+    _fn("is_ok_and", "f", f)
+    if r.kind == "err"
+        return false
+    return f(r.value) == true

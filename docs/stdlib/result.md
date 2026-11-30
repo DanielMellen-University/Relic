@@ -132,3 +132,11 @@ Program: [unwrap_err.relic](../../examples/ref/result/unwrap_err.relic).
 `or_else(r, f)` is `r` when `r` is ok. When `r` is err, `f(r.message)` is returned. `f` must be a function of one argument and must return a result.
 
 Program: [or_else.relic](../../examples/ref/result/or_else.relic).
+
+### is_ok_and
+
+`is_ok_and(r, f)` is true when `r` is ok and `f(r.value)` is true. An err result is false, and `f` is not called. `f` must be a function of one argument. Only a true return from `f` counts.
+
+`is_ok_and(ok(2), fun (n) = n > 0)` is true.
+
+Program: [is_ok_and.relic](../../examples/ref/result/is_ok_and.relic).
