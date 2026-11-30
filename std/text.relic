@@ -81,8 +81,8 @@ fun indent(s, prefix)
 fun normalize_newlines(s)
     _text("normalize_newlines", "argument", s)
     let cr = chr(13)
-    let out = strings.replace(s, cr + "\\n", "\\n")
-    return strings.replace(out, cr, "\\n")
+    let out = strings.replace(s, cr + "\n", "\n")
+    return strings.replace(out, cr, "\n")
 
 # The paragraphs of s, split on one or more blank lines. Each paragraph
 # keeps the newlines between its own lines. Leading and trailing blank
