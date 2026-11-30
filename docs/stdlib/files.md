@@ -32,3 +32,9 @@ These calls write in the current folder, so the checked examples are programs ra
 `read_or("no-such-file-for-read-or.txt", "missing")` → `"missing"`
 
 Program: [read_or.relic](../../examples/ref/files/read_or.relic).
+
+### is_empty
+
+`is_empty(path)` is true when `path` is a file with no bytes. A missing path or a folder fails, the same way `size()` does.
+
+Program: [is_empty.relic](../../examples/ref/files/is_empty.relic).

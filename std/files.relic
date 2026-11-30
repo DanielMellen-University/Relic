@@ -52,3 +52,8 @@ fun read_or(path, fallback)
     if not host_file_exists(path)
         return fallback
     return host_read_file(path)
+
+# true when path is a file with no bytes. A missing path or a folder
+# fails, the same way size() does.
+fun is_empty(path)
+    return host_file_size(path) == 0

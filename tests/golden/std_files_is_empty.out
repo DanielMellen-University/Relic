@@ -1,0 +1,3 @@
+true
+false
+files.is_empty(): cannot get the size of std_files_is_empty.tmpdir/missing.txt
