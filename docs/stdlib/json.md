@@ -77,3 +77,13 @@ Program: [merge.relic](../../examples/ref/json/merge.relic).
 `at_or({a: 1}, ["b"], 0)` → `0`
 
 Program: [at_or.relic](../../examples/ref/json/at_or.relic).
+
+### has
+
+`has(v, path)` is true when `at(v, path)` would return a value, and false when a key is missing, an index is out of range, or a step needs a list or a map and the value is not one. `path` must be a list. An empty path is true.
+
+`has({a: 1}, ["a"])` → `true`
+
+`has({a: 1}, ["b"])` → `false`
+
+Program: [has.relic](../../examples/ref/json/has.relic).

@@ -547,3 +547,24 @@ fun at_or(v, path, fallback)
         else
             return fallback
     return cur
+
+# true when at(v, path) would return a value. false when a key is missing,
+# an index is out of range, or a step needs a list or a map and the value
+# is not one. path must be a list. An empty path is true.
+fun has(v, path)
+    if type(path) != "list"
+        fail("json.has(): path must be a list, got " + type(path))
+    let cur = v
+    for step in path
+        let t = type(cur)
+        if t == "map"
+            if type(step) != "string" or not step in cur
+                return false
+            cur = cur[step]
+        else if t == "list"
+            if type(step) != "int" or step < 0 or step >= len(cur)
+                return false
+            cur = cur[step]
+        else
+            return false
+    return true
