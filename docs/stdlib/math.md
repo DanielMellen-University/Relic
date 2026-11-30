@@ -663,3 +663,13 @@ Program: [integer_sqrt.relic](../../examples/ref/math/integer_sqrt.relic).
 `reverse_digits(120)` → `21`
 
 Program: [reverse_digits.relic](../../examples/ref/math/reverse_digits.relic).
+
+### digit_count
+
+`digit_count(n)` is the number of decimal digits of `n`. `n` must be an int, 0 or more. 0 is 1.
+
+`digit_count(1234)` → `4`
+
+`digit_count(0)` → `1`
+
+Program: [digit_count.relic](../../examples/ref/math/digit_count.relic).

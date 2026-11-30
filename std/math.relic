@@ -1071,3 +1071,11 @@ fun reverse_digits(n)
         r = r * 10 + x % 10
         x = div_floor(x, 10)
     return r
+
+# The number of decimal digits of n. n must be an int, 0 or more. 0 is 1.
+fun digit_count(n)
+    if type(n) != "int"
+        fail("math.digit_count(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.digit_count(): argument must be 0 or more, got " + str(n))
+    return len(digits(n))

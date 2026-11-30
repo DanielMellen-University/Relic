@@ -1,0 +1,3 @@
+# math.digit_count is the number of decimal digits of a non-negative int.
+use std/math
+print(math.digit_count(1234), math.digit_count(0))
