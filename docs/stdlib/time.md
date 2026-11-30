@@ -219,3 +219,13 @@ Program: [end_of_week.relic](../../examples/ref/time/end_of_week.relic).
 `add_weeks(604800, -1)` → `0`
 
 Program: [add_weeks.relic](../../examples/ref/time/add_weeks.relic).
+
+### add_seconds
+
+`add_seconds(secs, seconds)` is `secs` moved by a whole number of seconds, which may be negative. The result must stay in the years 1 to 9999.
+
+`add_seconds(0, 1)` → `1`
+
+`add_seconds(1, -1)` → `0`
+
+Program: [add_seconds.relic](../../examples/ref/time/add_seconds.relic).

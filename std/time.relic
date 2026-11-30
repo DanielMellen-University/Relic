@@ -359,3 +359,15 @@ fun add_weeks(secs, weeks)
     if out < _min_secs or out > _max_secs
         fail("time.add_weeks(): the result is outside the years 1 to 9999")
     return out
+
+# secs moved by a whole number of seconds. seconds may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_seconds(secs, seconds)
+    let s = _secs("add_seconds", secs)
+    _whole("add_seconds", "seconds", seconds)
+    if seconds > 300000000000 or seconds < -300000000000
+        fail("time.add_seconds(): the result is outside the years 1 to 9999")
+    let out = s + seconds
+    if out < _min_secs or out > _max_secs
+        fail("time.add_seconds(): the result is outside the years 1 to 9999")
+    return out
