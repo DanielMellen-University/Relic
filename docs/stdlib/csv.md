@@ -71,3 +71,9 @@ Program: [drop_column.relic](../../examples/ref/csv/drop_column.relic).
 `rename_column(rows, old, new)` is a new list of maps, each a copy of a row with the field `old` renamed to `new`. `rows` must be a list of maps. `old` and `new` must be different strings. Each row must hold `old` and must not already hold `new`.
 
 Program: [rename_column.relic](../../examples/ref/csv/rename_column.relic).
+
+### map_column
+
+`map_column(rows, key, f)` is a new list of maps, each a copy of a row with the field named `key` replaced by `f` of its current value. `rows` must be a list of maps, `key` must be a string, and `f` must be a function of one argument. Each row must hold `key`.
+
+Program: [map_column.relic](../../examples/ref/csv/map_column.relic).

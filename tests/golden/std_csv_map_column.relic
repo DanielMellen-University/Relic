@@ -1,0 +1,16 @@
+# std/csv.map_column: copy each record with one field replaced by f(value).
+use std/csv
+
+fun bang(s)
+    return s + "!"
+
+let rows = csv.map_column(csv.records("n,x\na,1\nb,2\n"), "n", bang)
+print(rows[0].n, rows[0].x, rows[1].n)
+try
+    csv.map_column(rows, "n", 1)
+catch e
+    print(e.message)
+try
+    csv.map_column([{"n": "a"}], "z", bang)
+catch e
+    print(e.message)
