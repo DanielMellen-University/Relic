@@ -396,3 +396,13 @@ fun merge_all(ms)
             out[k] = m[k]
         i = i + 1
     return out
+
+# A new map like m, with k set to f(m[k]). k must already be in m. f must
+# be a function of one argument. m is not changed.
+fun update(m, k, f)
+    _map("update", "m", m)
+    _key("update", "key", k)
+    _fn("update", "f", f)
+    if not k in m
+        fail("maps.update(): missing key \"" + k + "\"")
+    return with(m, k, f(m[k]))

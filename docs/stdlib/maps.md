@@ -183,3 +183,9 @@ Program: [set_path.relic](../../examples/ref/maps/set_path.relic).
 `merge_all([])` → `{}`
 
 Program: [merge_all.relic](../../examples/ref/maps/merge_all.relic).
+
+### update
+
+`update(m, k, f)` is a new map like `m`, with `k` set to `f(m[k])`. `k` must already be in `m`. `f` must be a function of one argument. `m` is not changed.
+
+Program: [update.relic](../../examples/ref/maps/update.relic).

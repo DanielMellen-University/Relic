@@ -1,0 +1,14 @@
+# std/maps.update: replace one key with f of its current value.
+use std/maps
+
+fun inc(n) = n + 1
+print(maps.update({a: 1, b: 2}, "a", inc))
+print(maps.update({a: 1, b: 2}, "b", inc))
+try
+    maps.update({a: 1}, "z", inc)
+catch e
+    print(e.message)
+try
+    maps.update({a: 1}, "a", 1)
+catch e
+    print(e.message)
