@@ -487,3 +487,19 @@ fun has_all(m, keys)
             return false
         i = i + 1
     return true
+
+# true when m holds at least one key in keys. m must be a map, and keys
+# a list of strings. An empty keys is false.
+fun has_any(m, keys)
+    if type(m) != "map"
+        fail("maps.has_any(): m must be a map, got " + type(m))
+    if type(keys) != "list"
+        fail("maps.has_any(): keys must be a list, got " + type(keys))
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.has_any(): item " + str(i) + " must be a string, got " + type(k))
+        if k in m
+            return true
+        i = i + 1
+    return false

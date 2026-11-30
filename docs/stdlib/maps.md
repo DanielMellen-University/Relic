@@ -237,3 +237,13 @@ Program: [values_sorted.relic](../../examples/ref/maps/values_sorted.relic).
 `has_all({a: 1, b: 2}, ["a", "c"])` → `false`
 
 Program: [has_all.relic](../../examples/ref/maps/has_all.relic).
+
+### has_any
+
+`has_any(m, keys)` is true when `m` holds at least one key in `keys`. `m` must be a map, and `keys` a list of strings. An empty `keys` is false.
+
+`has_any({a: 1, b: 2}, ["z", "b"])` → `true`
+
+`has_any({a: 1, b: 2}, ["z"])` → `false`
+
+Program: [has_any.relic](../../examples/ref/maps/has_any.relic).

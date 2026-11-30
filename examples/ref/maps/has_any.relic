@@ -1,0 +1,3 @@
+# maps.has_any is true when a map holds at least one key from a list.
+use std/maps
+print(maps.has_any({a: 1, b: 2}, ["z", "b"]), maps.has_any({a: 1}, ["z"]))
