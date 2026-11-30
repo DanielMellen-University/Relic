@@ -861,3 +861,29 @@ fun digit_sum(n)
     for d in digits(n)
         s = s + d
     return s
+
+# base to the power exp, reduced modulo mod. All three must be ints.
+# exp must be 0 or more, and mod must be 1 or more. The result is in
+# 0 to mod - 1. 0 to the power 0 is 1, as pow usually has it.
+fun mod_pow(base, exp, mod)
+    if type(base) != "int"
+        fail("math.mod_pow(): base must be an int, got " + type(base))
+    if type(exp) != "int"
+        fail("math.mod_pow(): exp must be an int, got " + type(exp))
+    if type(mod) != "int"
+        fail("math.mod_pow(): mod must be an int, got " + type(mod))
+    if exp < 0
+        fail("math.mod_pow(): exp must be 0 or more, got " + str(exp))
+    if mod < 1
+        fail("math.mod_pow(): mod must be 1 or more, got " + str(mod))
+    let result = 1 % mod
+    let b = base % mod
+    if b < 0
+        b = b + mod
+    let e = exp
+    while e > 0
+        if e % 2 == 1
+            result = (result * b) % mod
+        b = (b * b) % mod
+        e = div_floor(e, 2)
+    return result

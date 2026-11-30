@@ -525,3 +525,13 @@ Program: [digits.relic](../../examples/ref/math/digits.relic).
 `digit_sum(2048)` → `14`
 
 Program: [digit_sum.relic](../../examples/ref/math/digit_sum.relic).
+
+### mod_pow
+
+`mod_pow(base, exp, mod)` is `base` to the power `exp`, reduced modulo `mod`. All three must be ints. `exp` must be 0 or more, and `mod` must be 1 or more. The result is in `0` to `mod - 1`.
+
+`mod_pow(2, 10, 1000)` → `24`
+
+`mod_pow(2, 0, 5)` → `1`
+
+Program: [mod_pow.relic](../../examples/ref/math/mod_pow.relic).

@@ -1,0 +1,6 @@
+24
+1
+1
+2
+math.mod_pow(): exp must be 0 or more, got -1
+math.mod_pow(): mod must be 1 or more, got 0

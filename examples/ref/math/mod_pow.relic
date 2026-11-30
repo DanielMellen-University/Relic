@@ -1,0 +1,3 @@
+# math.mod_pow is base to the power exp, reduced modulo mod.
+use std/math
+print(math.mod_pow(2, 10, 1000))
