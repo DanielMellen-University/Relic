@@ -1,0 +1,10 @@
+# std/json.write_pretty: pretty-printed JSON text to a file.
+use std/json
+use std/files
+
+let d = "std_json_write_pretty.tmpdir"
+files.make_dir(d)
+let p = d + "/out.json"
+json.write_pretty(p, {a: 1, b: [2]})
+print(files.read(p))
+files.remove_tree(d)

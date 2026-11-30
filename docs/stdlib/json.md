@@ -109,3 +109,9 @@ Program: [read.relic](../../examples/ref/json/read.relic).
 `write(path, v)` writes `encode(v)` to the file at `path`, replacing the file if it exists.
 
 Program: [write.relic](../../examples/ref/json/write.relic).
+
+### write_pretty
+
+`write_pretty(path, v)` writes `pretty(v)` to the file at `path`, replacing the file if it exists.
+
+Program: [write_pretty.relic](../../examples/ref/json/write_pretty.relic).

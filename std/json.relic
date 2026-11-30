@@ -591,3 +591,7 @@ fun read(path)
 # Write encode(v) to the file at path, replacing the file if it exists.
 fun write(path, v)
     host_write_file(path, encode(v), false)
+
+# Write pretty(v) to the file at path, replacing the file if it exists.
+fun write_pretty(path, v)
+    host_write_file(path, pretty(v), false)
