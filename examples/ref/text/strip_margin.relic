@@ -1,0 +1,3 @@
+# text.strip_margin drops a leading margin and | from each line.
+use std/text
+print(text.strip_margin("  |hello\n  |world"))

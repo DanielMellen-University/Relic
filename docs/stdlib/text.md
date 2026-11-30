@@ -74,3 +74,13 @@ Program: [paragraphs.relic](../../examples/ref/text/paragraphs.relic).
 `unwrap_lines("")` → `""`
 
 Program: [unwrap_lines.relic](../../examples/ref/text/unwrap_lines.relic).
+
+### strip_margin
+
+`strip_margin(s)` takes a leading run of spaces or tabs and a following `|` off each line. A line with no `|` is left as it is. A final newline is kept.
+
+`strip_margin("  |hello\n  |world")` → `"hello\nworld"`
+
+`strip_margin("")` → `""`
+
+Program: [strip_margin.relic](../../examples/ref/text/strip_margin.relic).

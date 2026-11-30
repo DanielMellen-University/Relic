@@ -118,3 +118,29 @@ fun unwrap_lines(s)
     for p in ps
         append(parts, strings.join(strings.split(p, "\n"), " "))
     return strings.join(parts, "\n\n")
+
+# Each line with a leading run of spaces or tabs and a following | taken
+# off. A line with no | is left as it is, including its leading spaces.
+# A final newline is kept.
+fun strip_margin(s)
+    _text("strip_margin", "argument", s)
+    if s == ""
+        return ""
+    let ended = strings.ends_with(s, "\n")
+    let ls = strings.lines(s)
+    let out = ""
+    let i = 0
+    for line in ls
+        if i > 0
+            out = out + "\n"
+        let j = 0
+        while j < len(line) and (line[j] == " " or line[j] == "\t")
+            j = j + 1
+        if j < len(line) and line[j] == "|"
+            out = out + slice(line, j + 1, len(line))
+        else
+            out = out + line
+        i = i + 1
+    if ended
+        out = out + "\n"
+    return out

@@ -1,0 +1,8 @@
+hello
+world
+a
+plain
+
+x
+
+text.strip_margin(): argument must be a string, got int
