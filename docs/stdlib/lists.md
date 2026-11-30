@@ -547,3 +547,13 @@ Program: [flatten_all.relic](../../examples/ref/lists/flatten_all.relic).
 `cartesian([])` → `[[]]`
 
 Program: [cartesian.relic](../../examples/ref/lists/cartesian.relic).
+
+### combinations
+
+`combinations(xs, k)` is every sublist of `k` items from `xs`, keeping the original order, in the order of rising index tuples. `xs` must be a list, and `k` an int, 0 or more. `k` greater than `len(xs)` is `[]`. `k` of 0 is `[[]]`.
+
+`combinations([1, 2, 3], 2)` → `[[1, 2], [1, 3], [2, 3]]`
+
+`combinations([1, 2], 5)` → `[]`
+
+Program: [combinations.relic](../../examples/ref/lists/combinations.relic).

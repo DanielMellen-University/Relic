@@ -1396,3 +1396,33 @@ fun cartesian(xss)
                 append(nxt, row)
         out = nxt
     return out
+# Every sublist of k items from xs, keeping the original order, in the
+# order of rising index tuples. xs must be a list, and k an int, 0 or
+# more. k greater than len(xs) is []. k of 0 is [[]].
+fun combinations(xs, k)
+    if type(xs) != "list"
+        fail("lists.combinations(): xs must be a list, got " + type(xs))
+    if type(k) != "int"
+        fail("lists.combinations(): k must be an int, got " + type(k))
+    if k < 0
+        fail("lists.combinations(): k must be 0 or more, got " + str(k))
+    if k == 0
+        return [[]]
+    if k > len(xs)
+        return []
+    return _combos(xs, 0, k)
+
+fun _combos(xs, start, k)
+    if k == 0
+        return [[]]
+    let out = []
+    let i = start
+    while i <= len(xs) - k
+        let tails = _combos(xs, i + 1, k - 1)
+        for tail in tails
+            let row = [xs[i]]
+            for x in tail
+                append(row, x)
+            append(out, row)
+        i = i + 1
+    return out
