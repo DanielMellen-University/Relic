@@ -1,0 +1,4 @@
+2 3 1 false
+[]
+csv.select_columns(): row 1 has no "z"
+csv.select_columns(): rows must be a list, got string

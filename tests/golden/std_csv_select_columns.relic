@@ -1,0 +1,14 @@
+# std/csv.select_columns: keep only the named fields, in that order.
+use std/csv
+
+let rows = csv.select_columns(csv.records("a,b,c\n1,2,3\n4,5,6\n"), ["c", "a"])
+print(len(rows), rows[0].c, rows[0].a, "b" in rows[0])
+print(csv.select_columns([], ["a"]))
+try
+    csv.select_columns(csv.records("a,b\n1,2\n"), ["z"])
+catch e
+    print(e.message)
+try
+    csv.select_columns("x", ["a"])
+catch e
+    print(e.message)
