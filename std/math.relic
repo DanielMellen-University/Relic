@@ -850,3 +850,14 @@ fun digits(n)
         insert(out, 0, n % 10)
         n = div_floor(n, 10)
     return out
+
+# The sum of the decimal digits of n. n must be an int, 0 or more.
+fun digit_sum(n)
+    if type(n) != "int"
+        fail("math.digit_sum(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.digit_sum(): argument must be 0 or more, got " + str(n))
+    let s = 0
+    for d in digits(n)
+        s = s + d
+    return s

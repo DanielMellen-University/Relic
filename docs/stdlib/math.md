@@ -515,3 +515,13 @@ Program: [is_coprime.relic](../../examples/ref/math/is_coprime.relic).
 `digits(2048)` → `[2, 0, 4, 8]`
 
 Program: [digits.relic](../../examples/ref/math/digits.relic).
+
+### digit_sum
+
+`digit_sum(n)` is the sum of the decimal digits of `n`. `n` must be an int, 0 or more.
+
+`digit_sum(0)` → `0`
+
+`digit_sum(2048)` → `14`
+
+Program: [digit_sum.relic](../../examples/ref/math/digit_sum.relic).
