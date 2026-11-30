@@ -479,3 +479,15 @@ Program: [parse_int.relic](../../examples/ref/strings/parse_int.relic).
 `parse_float("1e-2")` → `0.01`
 
 Program: [parse_float.relic](../../examples/ref/strings/parse_float.relic).
+
+### is_ident
+
+`is_ident(s)` is true when `s` is one or more characters, the first a letter or underscore, and every later one a letter, a digit, or an underscore. Letters are ASCII `a` to `z` in either case.
+
+`is_ident("_tmp2")` → `true`
+
+`is_ident("1a")` → `false`
+
+`is_ident("")` → `false`
+
+Program: [is_ident.relic](../../examples/ref/strings/is_ident.relic).
