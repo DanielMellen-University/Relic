@@ -373,3 +373,13 @@ Program: [start_of_minute.relic](../../examples/ref/time/start_of_minute.relic).
 `end_of_minute(0)` → `59`
 
 Program: [end_of_minute.relic](../../examples/ref/time/end_of_minute.relic).
+
+### is_same_minute
+
+`is_same_minute(a, b)` is true when `a` and `b` fall in the same UTC minute.
+
+`is_same_minute(60, 119)` → `true`
+
+`is_same_minute(59, 60)` → `false`
+
+Program: [is_same_minute.relic](../../examples/ref/time/is_same_minute.relic).

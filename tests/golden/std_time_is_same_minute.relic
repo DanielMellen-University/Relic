@@ -1,0 +1,10 @@
+# std/time.is_same_minute: true when two Unix times are in the same UTC minute.
+use std/time
+
+print(time.is_same_minute(60, 119))
+print(time.is_same_minute(59, 60))
+print(time.is_same_minute(0, 0))
+try
+    time.is_same_minute("x", 0)
+catch e
+    print(e.message)

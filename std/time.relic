@@ -492,3 +492,7 @@ fun start_of_minute(secs)
 fun end_of_minute(secs)
     let s = _secs("end_of_minute", secs)
     return start_of_minute(s) + 59
+
+# true when a and b fall in the same UTC minute.
+fun is_same_minute(a, b)
+    return start_of_minute(a) == start_of_minute(b)
