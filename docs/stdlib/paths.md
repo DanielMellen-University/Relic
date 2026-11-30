@@ -207,3 +207,15 @@ Program: [suffixes.relic](../../examples/ref/paths/suffixes.relic).
 `is_root("")` → `false`
 
 Program: [is_root.relic](../../examples/ref/paths/is_root.relic).
+
+### common
+
+`common(a, b)` is the longest shared prefix of `a` and `b` after normalize, as a path. If one is absolute and the other is not, the result is an empty string. Two absolute paths that share only the root give `"/"`.
+
+`common("/a/b/c", "/a/b/d")` → `"/a/b"`
+
+`common("a/b", "a/c")` → `"a"`
+
+`common("/a", "/b")` → `"/"`
+
+Program: [common.relic](../../examples/ref/paths/common.relic).

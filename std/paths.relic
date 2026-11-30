@@ -328,3 +328,45 @@ fun suffixes(p)
 # true when p normalizes to "/". An empty path is not the root.
 fun is_root(p)
     return normalize(p) == "/"
+
+# The longest shared prefix of a and b after normalize, as a path. If one
+# is absolute and the other is not, the result is "". Two relative paths
+# with no shared component give "". The root is "/" when both are
+# absolute and share nothing else. Two empty or "." paths give ".".
+fun common(a, b)
+    let pa = parts(a)
+    let pb = parts(b)
+    let a_abs = len(pa) > 0 and pa[0] == "/"
+    let b_abs = len(pb) > 0 and pb[0] == "/"
+    if a_abs != b_abs
+        return ""
+    let n = 0
+    let lim = len(pa)
+    if len(pb) < lim
+        lim = len(pb)
+    while n < lim and pa[n] == pb[n]
+        n = n + 1
+    if n == 0
+        if len(pa) == 0 and len(pb) == 0
+            return "."
+        return ""
+    if a_abs
+        if n == 1
+            return "/"
+        let names = ["/"]
+        let i = 1
+        while i < n
+            append(names, pa[i])
+            i = i + 1
+        let s = names[1]
+        let k = 2
+        while k < len(names)
+            s = s + "/" + names[k]
+            k = k + 1
+        return "/" + s
+    let names = []
+    let i = 0
+    while i < n
+        append(names, pa[i])
+        i = i + 1
+    return _join_names(names)

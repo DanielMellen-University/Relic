@@ -1,0 +1,3 @@
+# paths.common is the shared prefix of two paths after normalize.
+use std/paths
+print(paths.common("/a/b/c", "/a/b/d"))
