@@ -1,0 +1,3 @@
+# strings.parse_int reads a whole number from a string.
+use std/strings
+print(strings.parse_int("-3"))

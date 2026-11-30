@@ -457,3 +457,15 @@ Program: [quote.relic](../../examples/ref/strings/quote.relic).
 `ordinal(22)` → `"22nd"`
 
 Program: [ordinal.relic](../../examples/ref/strings/ordinal.relic).
+
+### parse_int
+
+`parse_int(s)` is the int `s` holds. `s` must be a string of digits, optionally starting with `+` or `-`. Leading zeros are allowed.
+
+`parse_int("12")` → `12`
+
+`parse_int("-3")` → `-3`
+
+`parse_int("+007")` → `7`
+
+Program: [parse_int.relic](../../examples/ref/strings/parse_int.relic).

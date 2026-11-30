@@ -1074,3 +1074,15 @@ fun ordinal(n)
         else if a % 10 == 3
             tail = "rd"
     return str(n) + tail
+
+# The int s holds. s must be a string of digits, optionally starting
+# with + or -. Leading zeros are allowed. A value outside the int range
+# fails as out of range.
+fun parse_int(s)
+    _text("parse_int", "argument", s)
+    if not is_int(s)
+        fail("strings.parse_int(): not an int, got \"" + s + "\"")
+    try
+        return int(s)
+    catch e
+        fail("strings.parse_int(): number is out of the int range")

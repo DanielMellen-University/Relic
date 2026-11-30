@@ -1,0 +1,7 @@
+12
+-3
+7
+0
+strings.parse_int(): not an int, got "1.5"
+strings.parse_int(): number is out of the int range
+strings.parse_int(): argument must be a string, got int
