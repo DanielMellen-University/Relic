@@ -1680,3 +1680,23 @@ fun drop_until(xs, start)
         if started
             append(out, x)
     return out
+
+# The items of xs in lists of n, dropping a leftover shorter tail. xs
+# must be a list, and n an int, 1 or more. When xs is shorter than n,
+# the result is [].
+fun chunk_exact(xs, n)
+    if type(xs) != "list"
+        fail("lists.chunk_exact(): xs must be a list, got " + type(xs))
+    if type(n) != "int" or n < 1
+        let got = type(n)
+        if got == "int"
+            got = str(n)
+        fail("lists.chunk_exact(): n must be an int, 1 or more, got " + got)
+    let out = []
+    let part = []
+    for x in xs
+        append(part, x)
+        if len(part) == n
+            append(out, part)
+            part = []
+    return out

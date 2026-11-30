@@ -715,3 +715,13 @@ Program: [take_until.relic](../../examples/ref/lists/take_until.relic).
 `drop_until([1, 2], 9)` → `[]`
 
 Program: [drop_until.relic](../../examples/ref/lists/drop_until.relic).
+
+### chunk_exact
+
+`chunk_exact(xs, n)` is the items of `xs` in lists of `n`, dropping a leftover shorter tail. `xs` must be a list, and `n` an int, 1 or more. When `xs` is shorter than `n`, the result is the empty list.
+
+`chunk_exact([1, 2, 3, 4, 5], 2)` → `[[1, 2], [3, 4]]`
+
+`chunk_exact([1], 3)` → `[]`
+
+Program: [chunk_exact.relic](../../examples/ref/lists/chunk_exact.relic).

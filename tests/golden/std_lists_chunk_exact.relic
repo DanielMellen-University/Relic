@@ -1,0 +1,10 @@
+# std/lists.chunk_exact: chunks of length n, leftover dropped.
+use std/lists
+
+print(lists.chunk_exact([1, 2, 3, 4, 5], 2))
+print(lists.chunk_exact([1, 2, 3, 4], 2))
+print(lists.chunk_exact([1], 3))
+try
+    lists.chunk_exact([1, 2], 0)
+catch e
+    print(e.message)
