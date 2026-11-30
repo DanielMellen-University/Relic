@@ -986,3 +986,17 @@ fun totient(n)
             out = out - div_floor(out, p)
             last = p
     return out
+
+# The largest prime strictly less than n. n must be an int. There is
+# no prime less than 2, so n of 2 or less is an error.
+fun prev_prime(n)
+    if type(n) != "int"
+        fail("math.prev_prime(): argument must be an int, got " + type(n))
+    if n <= 2
+        fail("math.prev_prime(): no prime less than " + str(n))
+    let p = n - 1
+    while not is_prime(p)
+        p = p - 1
+        if p < 2
+            fail("math.prev_prime(): no prime less than " + str(n))
+    return p

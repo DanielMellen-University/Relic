@@ -1,0 +1,10 @@
+# std/math.prev_prime: the largest prime strictly less than n.
+use std/math
+
+print(math.prev_prime(10))
+print(math.prev_prime(3))
+print(math.prev_prime(5))
+try
+    math.prev_prime(2)
+catch e
+    print(e.message)

@@ -621,3 +621,13 @@ Program: [lcm_all.relic](../../examples/ref/math/lcm_all.relic).
 `totient(10)` → `4`
 
 Program: [totient.relic](../../examples/ref/math/totient.relic).
+
+### prev_prime
+
+`prev_prime(n)` is the largest prime strictly less than `n`. `n` must be an int. There is no prime less than 2, so `n` of 2 or less is an error.
+
+`prev_prime(10)` → `7`
+
+`prev_prime(3)` → `2`
+
+Program: [prev_prime.relic](../../examples/ref/math/prev_prime.relic).
