@@ -43,3 +43,13 @@ So `write([["a", "b,c"]])` is the text `a,"b,c"` and a line break.
 `write_records(rows, names)` is the CSV text of a list of maps, with `names` as the header and the column order. Every record must hold each name. Extra keys are skipped.
 
 Program: [write_records.relic](../../examples/ref/csv/write_records.relic).
+
+### row_count
+
+`row_count(rows)` is the number of rows in `rows`. `rows` must be a list. An empty list is 0.
+
+`row_count([])` → `0`
+
+`row_count([[1, 2], [3, 4]])` → `2`
+
+Program: [row_count.relic](../../examples/ref/csv/row_count.relic).

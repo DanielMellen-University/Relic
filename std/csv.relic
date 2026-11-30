@@ -249,3 +249,9 @@ fun write_records(rows, names, sep = ",")
         append(table, fields)
         r = r + 1
     return write(table, sep)
+
+# The number of rows in rows. rows must be a list. An empty list is 0.
+fun row_count(rows)
+    if type(rows) != "list"
+        fail("csv.row_count(): rows must be a list, got " + type(rows))
+    return len(rows)
