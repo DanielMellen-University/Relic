@@ -1356,3 +1356,19 @@ fun zip_longest(a, b, fill = none)
         append(out, [x, y])
         i = i + 1
     return out
+
+# A list of the non-list items in xs, walking into nested lists in order.
+# xs must be a list. Maps, strings and other values are kept as they are.
+fun flatten_all(xs)
+    if type(xs) != "list"
+        fail("lists.flatten_all(): xs must be a list, got " + type(xs))
+    let out = []
+    _flatten_all(xs, out)
+    return out
+
+fun _flatten_all(xs, out)
+    for x in xs
+        if type(x) == "list"
+            _flatten_all(x, out)
+        else
+            append(out, x)

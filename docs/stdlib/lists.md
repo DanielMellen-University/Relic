@@ -527,3 +527,13 @@ Program: [is_superset.relic](../../examples/ref/lists/is_superset.relic).
 `zip_longest([], [])` → `[]`
 
 Program: [zip_longest.relic](../../examples/ref/lists/zip_longest.relic).
+
+### flatten_all
+
+`flatten_all(xs)` is a list of the non-list items in `xs`, walking into nested lists in order. `xs` must be a list. Maps, strings and other values are kept as they are.
+
+`flatten_all([1, [2, [3]], 4])` → `[1, 2, 3, 4]`
+
+`flatten_all([])` → `[]`
+
+Program: [flatten_all.relic](../../examples/ref/lists/flatten_all.relic).

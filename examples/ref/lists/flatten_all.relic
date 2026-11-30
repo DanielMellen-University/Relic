@@ -1,0 +1,3 @@
+# lists.flatten_all walks into every nested list.
+use std/lists
+print(lists.flatten_all([1, [2, [3]], 4]))
