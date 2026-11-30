@@ -333,3 +333,13 @@ Program: [iso_week_year.relic](../../examples/ref/time/iso_week_year.relic).
 `start_of_hour(3599)` → `0`
 
 Program: [start_of_hour.relic](../../examples/ref/time/start_of_hour.relic).
+
+### end_of_hour
+
+`end_of_hour(secs)` is the Unix time of the last second of the hour that holds `secs`, UTC, which is `start_of_hour` plus 3599.
+
+`end_of_hour(3661)` → `7199`
+
+`end_of_hour(0)` → `3599`
+
+Program: [end_of_hour.relic](../../examples/ref/time/end_of_hour.relic).

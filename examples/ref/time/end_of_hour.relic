@@ -1,0 +1,3 @@
+# time.end_of_hour is the last second of that hour, UTC.
+use std/time
+print(time.end_of_hour(3661))

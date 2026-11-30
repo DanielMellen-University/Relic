@@ -471,3 +471,9 @@ fun iso_week_year(secs)
 fun start_of_hour(secs)
     let s = _secs("start_of_hour", secs)
     return _fdiv(s, 3600) * 3600
+
+# The Unix time of the last second of the hour that holds secs, UTC
+# (start_of_hour plus 3599).
+fun end_of_hour(secs)
+    let s = _secs("end_of_hour", secs)
+    return start_of_hour(s) + 3599
