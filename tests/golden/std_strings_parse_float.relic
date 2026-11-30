@@ -1,0 +1,21 @@
+# std/strings.parse_float: read a float from a string.
+use std/strings
+
+print(strings.parse_float("1.5"))
+print(strings.parse_float("-2"))
+print(strings.parse_float("1e-2"))
+print(strings.parse_float("+2.5"))
+print(strings.parse_float("inf"))
+print(str(strings.parse_float("nan")))
+try
+    strings.parse_float("")
+catch e
+    print(e.message)
+try
+    strings.parse_float(" 1.5")
+catch e
+    print(e.message)
+try
+    strings.parse_float(1)
+catch e
+    print(e.message)

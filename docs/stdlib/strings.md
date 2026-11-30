@@ -469,3 +469,13 @@ Program: [ordinal.relic](../../examples/ref/strings/ordinal.relic).
 `parse_int("+007")` → `7`
 
 Program: [parse_int.relic](../../examples/ref/strings/parse_int.relic).
+
+### parse_float
+
+`parse_float(s)` is the float `s` holds. `s` may be a decimal, an exponent form, or `inf` or `nan` in either case, each with an optional sign. Spaces are not allowed.
+
+`parse_float("1.5")` → `1.5`
+
+`parse_float("1e-2")` → `0.01`
+
+Program: [parse_float.relic](../../examples/ref/strings/parse_float.relic).
