@@ -504,3 +504,12 @@ fun start_of_quarter(secs)
     let d = date(s)
     let m = (quarter(s) - 1) * 3 + 1
     return from_date(d.year, m, 1)
+
+# Midnight UTC on the last day of the quarter that holds secs
+# (31 March, 30 June, 30 September, or 31 December), the same rule
+# end_of_month uses for a month.
+fun end_of_quarter(secs)
+    let s = _secs("end_of_quarter", secs)
+    let d = date(s)
+    let m = quarter(s) * 3
+    return from_date(d.year, m, days_in_month(d.year, m))

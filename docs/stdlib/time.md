@@ -391,3 +391,11 @@ Program: [is_same_minute.relic](../../examples/ref/time/is_same_minute.relic).
 `start_of_quarter(time.from_date(2020, 5, 15))` → `time.from_date(2020, 4, 1)`
 
 Program: [start_of_quarter.relic](../../examples/ref/time/start_of_quarter.relic).
+
+### end_of_quarter
+
+`end_of_quarter(secs)` is midnight UTC on the last day of the quarter that holds `secs` (31 March, 30 June, 30 September, or 31 December), the same rule `end_of_month` uses for a month.
+
+`end_of_quarter(time.from_date(2020, 5, 15))` → `time.from_date(2020, 6, 30)`
+
+Program: [end_of_quarter.relic](../../examples/ref/time/end_of_quarter.relic).
