@@ -1,0 +1,5 @@
+true
+true
+false
+true
+math.is_cube(): argument must be an int, got float

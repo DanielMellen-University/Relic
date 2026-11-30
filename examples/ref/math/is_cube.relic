@@ -1,0 +1,3 @@
+# math.is_cube is true when n is the cube of an int.
+use std/math
+print(math.is_cube(8), math.is_cube(9), math.is_cube(-8))

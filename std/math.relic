@@ -1000,3 +1000,31 @@ fun prev_prime(n)
         if p < 2
             fail("math.prev_prime(): no prime less than " + str(n))
     return p
+
+# true when n is the cube of an int, including 0 and negative cubes.
+# n must be an int.
+fun is_cube(n)
+    if type(n) != "int"
+        fail("math.is_cube(): argument must be an int, got " + type(n))
+    let v = n
+    if v < 0
+        v = 0 - v
+    if v <= 1
+        return true
+    let lo = 1
+    let hi = v
+    while lo <= hi
+        let mid = lo + int((hi - lo) / 2)
+        let q = 0
+        try
+            q = mid * mid * mid
+        catch e
+            hi = mid - 1
+            next
+        if q == v
+            return true
+        if q < v
+            lo = mid + 1
+        else
+            hi = mid - 1
+    return false

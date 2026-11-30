@@ -631,3 +631,15 @@ Program: [totient.relic](../../examples/ref/math/totient.relic).
 `prev_prime(3)` → `2`
 
 Program: [prev_prime.relic](../../examples/ref/math/prev_prime.relic).
+
+### is_cube
+
+`is_cube(n)` is true when `n` is the cube of an int, including 0 and negative cubes. `n` must be an int.
+
+`is_cube(8)` → `true`
+
+`is_cube(9)` → `false`
+
+`is_cube(-8)` → `true`
+
+Program: [is_cube.relic](../../examples/ref/math/is_cube.relic).
