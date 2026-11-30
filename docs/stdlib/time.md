@@ -323,3 +323,13 @@ Program: [iso_week.relic](../../examples/ref/time/iso_week.relic).
 `iso_week_year(time.from_date(2021, 1, 4))` → `2021`
 
 Program: [iso_week_year.relic](../../examples/ref/time/iso_week_year.relic).
+
+### start_of_hour
+
+`start_of_hour(secs)` is the Unix time of the start of the hour that holds `secs`, UTC.
+
+`start_of_hour(3661)` → `3600`
+
+`start_of_hour(3599)` → `0`
+
+Program: [start_of_hour.relic](../../examples/ref/time/start_of_hour.relic).

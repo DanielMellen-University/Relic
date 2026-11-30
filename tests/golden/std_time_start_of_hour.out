@@ -1,0 +1,4 @@
+3600
+0
+0
+time.start_of_hour(): secs must be a number, got string

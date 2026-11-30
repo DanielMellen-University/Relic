@@ -466,3 +466,8 @@ fun iso_week_year(secs)
     let s = _secs("iso_week_year", secs)
     let thu = add_days(start_of_week(s), 3)
     return date(thu).year
+
+# The Unix time of the start of the hour that holds secs, UTC.
+fun start_of_hour(secs)
+    let s = _secs("start_of_hour", secs)
+    return _fdiv(s, 3600) * 3600
