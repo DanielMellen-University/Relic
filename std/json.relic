@@ -578,3 +578,12 @@ fun keys(v)
     for k in v
         append(out, k)
     return out
+
+# The value decode would give for the text of the file at path.
+fun read(path)
+    let text = none
+    try
+        text = host_read_file(path)
+    catch e
+        fail("json.read(): cannot open " + str(path))
+    return decode(text)

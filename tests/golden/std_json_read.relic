@@ -1,0 +1,13 @@
+# std/json.read: decode the JSON text of a file.
+use std/json
+use std/files
+
+let d = "std_json_read.tmpdir"
+files.make_dir(d)
+files.write(d + "/ok.json", json.encode({n: 3}))
+print(json.read(d + "/ok.json"))
+try
+    json.read(d + "/missing.json")
+catch e
+    print(e.message)
+files.remove_tree(d)

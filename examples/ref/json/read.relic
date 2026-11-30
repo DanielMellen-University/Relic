@@ -1,0 +1,8 @@
+# json.read decodes the JSON text of a file.
+use std/json
+use std/files
+
+let p = "std_json_read_ref.tmpdir.json"
+files.write(p, "[1, 2]")
+print(json.read(p))
+files.remove(p)

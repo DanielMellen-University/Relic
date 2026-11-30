@@ -97,3 +97,9 @@ Program: [has.relic](../../examples/ref/json/has.relic).
 `keys({})` → `[]`
 
 Program: [keys.relic](../../examples/ref/json/keys.relic).
+
+### read
+
+`read(path)` is the value `decode` would give for the text of the file at `path`. A missing file fails as `json.read(): cannot open` and the path. Invalid JSON fails the same way `decode` would.
+
+Program: [read.relic](../../examples/ref/json/read.relic).
