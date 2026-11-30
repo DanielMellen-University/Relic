@@ -392,3 +392,22 @@ fun add_months(secs, months)
     if day > last
         day = last
     return from_date(y, m, day, d.hour, d.minute, d.second)
+
+# secs moved by a whole number of calendar years. years may be negative.
+# The month, day and time of day are kept, except 29 February in a year
+# that is not a leap year becomes 28 February. A result whose year is
+# outside 1 to 9999 is an error.
+fun add_years(secs, years)
+    let s = _secs("add_years", secs)
+    _whole("add_years", "years", years)
+    if years > 10000 or years < -10000
+        fail("time.add_years(): the result is outside the years 1 to 9999")
+    let d = date(s)
+    let y = d.year + years
+    if y < 1 or y > 9999
+        fail("time.add_years(): the result is outside the years 1 to 9999")
+    let day = d.day
+    let last = days_in_month(y, d.month)
+    if day > last
+        day = last
+    return from_date(y, d.month, day, d.hour, d.minute, d.second)

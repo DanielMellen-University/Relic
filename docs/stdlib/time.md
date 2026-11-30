@@ -239,3 +239,13 @@ Program: [add_seconds.relic](../../examples/ref/time/add_seconds.relic).
 `add_months(time.from_date(2020, 1, 31), 1)` is 29 February 2020, because 2020 is a leap year.
 
 Program: [add_months.relic](../../examples/ref/time/add_months.relic).
+
+### add_years
+
+`add_years(secs, years)` is `secs` moved by a whole number of calendar years, which may be negative. 29 February in a year that is not a leap year becomes 28 February. The result must stay in the years 1 to 9999.
+
+`add_years(time.from_date(2020, 2, 29), 1)` is 28 February 2021.
+
+`add_years(time.from_date(2020, 2, 29), 4)` is 29 February 2024.
+
+Program: [add_years.relic](../../examples/ref/time/add_years.relic).

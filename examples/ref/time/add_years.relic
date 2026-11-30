@@ -1,0 +1,3 @@
+# time.add_years moves secs by calendar years, clamping 29 February.
+use std/time
+print(time.iso(time.add_years(time.from_date(2020, 2, 29), 1)))

@@ -1,0 +1,15 @@
+# std/time.add_years: calendar years, clamping 29 February in a common year.
+use std/time
+
+print(time.iso(time.add_years(time.from_date(2020, 3, 15, 8, 1, 2), 1)))
+print(time.iso(time.add_years(time.from_date(2020, 2, 29), 1)))
+print(time.iso(time.add_years(time.from_date(2020, 2, 29), 4)))
+print(time.iso(time.add_years(time.from_date(2021, 2, 28), -1)))
+try
+    time.add_years(0, 2.0)
+catch e
+    print(e.message)
+try
+    time.add_years(time.from_date(9999, 6, 1), 1)
+catch e
+    print(e.message)
