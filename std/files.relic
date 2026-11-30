@@ -15,8 +15,8 @@ fun lines(path) = strings.lines(read(path))
 # Folders. list gives names (not full paths), sorted.
 fun list(path) = host_list_dir(path)
 fun is_dir(path) = host_is_dir(path)
-fun make_dir(path) = host_make_dir(path)       # makes parent folders too
-fun remove(path) = host_remove(path)           # a file or an empty folder
+fun make_dir(path) = host_make_dir(path)  # makes parent folders too
+fun remove(path) = host_remove(path)  # a file or an empty folder
 # A folder is not renamed: rename moves a file only, so renaming a folder
 # fails as "files.rename(): cannot rename {from}". The type check keeps a
 # non-string from failing as before, from host_rename, not from is_dir.
@@ -24,7 +24,7 @@ fun rename(from, to)
     if type(from) == "string" and is_dir(from)
         fail("files.rename(): cannot rename " + from)
     host_rename(from, to)
-fun size(path) = host_file_size(path)          # in bytes
+fun size(path) = host_file_size(path)  # in bytes
 
 # remove_tree(path): a folder and everything in it, or one file.
 # Missing path is a no-op (like `rm -rf`). A link goes as the link: since
@@ -43,3 +43,12 @@ fun remove_tree(path)
     for name in host_list_dir(path)
         remove_tree(path + "/" + name)
     host_remove(path)
+
+# The text of path, or fallback when the path is missing. fallback must
+# be a string. A path that exists as a folder fails as files.read would.
+fun read_or(path, fallback)
+    if type(fallback) != "string"
+        fail("files.read_or(): fallback must be a string, got " + type(fallback))
+    if not host_file_exists(path)
+        return fallback
+    return host_read_file(path)

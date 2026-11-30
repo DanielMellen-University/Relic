@@ -24,3 +24,11 @@ These calls write in the current folder, so the checked examples are programs ra
 | `size(path)` | int, bytes | `cannot get the size of {path}`, also for a folder | [size.relic](../../examples/ref/files/size.relic) prints `2` |
 
 `{path}` in the failure column is the path you passed, not a second argument.
+
+### read_or
+
+`read_or(path, fallback)` is the text of `path`, or `fallback` when the path is missing. `fallback` must be a string. A path that exists as a folder fails as `files.read` would.
+
+`read_or("no-such-file-for-read-or.txt", "missing")` → `"missing"`
+
+Program: [read_or.relic](../../examples/ref/files/read_or.relic).

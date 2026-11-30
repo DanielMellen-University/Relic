@@ -1,0 +1,3 @@
+# files.read_or is the file text, or fallback when the path is missing.
+use std/files
+print(files.read_or("no-such-file-for-read-or.txt", "missing"))
