@@ -370,3 +370,16 @@ fun common(a, b)
         append(names, pa[i])
         i = i + 1
     return _join_names(names)
+
+# The parent folders of p after normalize, nearest first. An absolute path
+# ends with "/". A relative path ends with "." (the current folder). p
+# itself is not included. The root and "." give [].
+fun ancestors(p)
+    let x = normalize(p)
+    let out = []
+    while x != "/" and x != "."
+        x = dir(x)
+        if x == ""
+            x = "."
+        append(out, x)
+    return out

@@ -219,3 +219,13 @@ Program: [is_root.relic](../../examples/ref/paths/is_root.relic).
 `common("/a", "/b")` → `"/"`
 
 Program: [common.relic](../../examples/ref/paths/common.relic).
+
+### ancestors
+
+`ancestors(p)` is the parent folders of `p` after normalize, nearest first. An absolute path ends at `"/"`. A relative path ends at `"."`. `p` itself is not in the list. The root and `"."` give `[]`.
+
+`ancestors("/a/b/c")` → `["/a/b", "/a", "/"]`
+
+`ancestors("a")` → `["."]`
+
+Program: [ancestors.relic](../../examples/ref/paths/ancestors.relic).

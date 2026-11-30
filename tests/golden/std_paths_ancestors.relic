@@ -1,0 +1,12 @@
+# std/paths.ancestors: parent folders, nearest first.
+use std/paths
+
+print(paths.ancestors("/a/b/c"))
+print(paths.ancestors("a/b/c"))
+print(paths.ancestors("/"))
+print(paths.ancestors(""))
+print(paths.ancestors("a"))
+try
+    paths.ancestors(1)
+catch e
+    print(e.message)
