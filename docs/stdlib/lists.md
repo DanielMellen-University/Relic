@@ -605,3 +605,13 @@ Program: [intersect_all.relic](../../examples/ref/lists/intersect_all.relic).
 `pad([1, 2, 3], 2, 0)` → `[1, 2, 3]`
 
 Program: [pad.relic](../../examples/ref/lists/pad.relic).
+
+### replace
+
+`replace(xs, old, new)` is a new list like `xs`, with every item that is `==` `old` replaced by `new`. `xs` must be a list and is not changed.
+
+`replace([1, 2, 1], 1, 9)` → `[9, 2, 9]`
+
+`replace([1, 2], 3, 9)` → `[1, 2]`
+
+Program: [replace.relic](../../examples/ref/lists/replace.relic).

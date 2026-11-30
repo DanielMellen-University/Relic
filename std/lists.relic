@@ -1507,3 +1507,16 @@ fun pad(xs, n, fill = none)
     while len(out) < n
         append(out, fill)
     return out
+
+# A new list like xs, with every item that is == old replaced by new.
+# xs must be a list. xs is not changed.
+fun replace(xs, old, new)
+    if type(xs) != "list"
+        fail("lists.replace(): xs must be a list, got " + type(xs))
+    let out = []
+    for x in xs
+        if x == old
+            append(out, new)
+        else
+            append(out, x)
+    return out
