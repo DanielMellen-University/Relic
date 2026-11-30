@@ -227,3 +227,13 @@ Program: [has_path.relic](../../examples/ref/maps/has_path.relic).
 `values_sorted({})` → `[]`
 
 Program: [values_sorted.relic](../../examples/ref/maps/values_sorted.relic).
+
+### has_all
+
+`has_all(m, keys)` is true when `m` holds every key in `keys`. `m` must be a map, and `keys` a list of strings. An empty `keys` is true.
+
+`has_all({a: 1, b: 2}, ["a", "b"])` → `true`
+
+`has_all({a: 1, b: 2}, ["a", "c"])` → `false`
+
+Program: [has_all.relic](../../examples/ref/maps/has_all.relic).

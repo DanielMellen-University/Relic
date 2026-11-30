@@ -471,3 +471,19 @@ fun values_sorted(m)
     if r == none
         fail("maps.values_sorted(): the values could not be sorted")
     return r
+
+# true when m holds every key in keys. m must be a map, and keys a list
+# of strings. An empty keys is true.
+fun has_all(m, keys)
+    if type(m) != "map"
+        fail("maps.has_all(): m must be a map, got " + type(m))
+    if type(keys) != "list"
+        fail("maps.has_all(): keys must be a list, got " + type(keys))
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.has_all(): item " + str(i) + " must be a string, got " + type(k))
+        if not k in m
+            return false
+        i = i + 1
+    return true

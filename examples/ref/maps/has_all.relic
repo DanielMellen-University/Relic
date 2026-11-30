@@ -1,0 +1,3 @@
+# maps.has_all is true when a map holds every key in a list.
+use std/maps
+print(maps.has_all({a: 1, b: 2}, ["a", "b"]), maps.has_all({a: 1}, ["z"]))
