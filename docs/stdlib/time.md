@@ -311,3 +311,15 @@ Program: [is_same_week.relic](../../examples/ref/time/is_same_week.relic).
 `iso_week(time.from_date(2021, 1, 1))` → `53`
 
 Program: [iso_week.relic](../../examples/ref/time/iso_week.relic).
+
+### iso_week_year
+
+`iso_week_year(secs)` is the ISO 8601 week-numbering year of `secs`: the year of the Thursday of that week. Near 1 January this can differ from the calendar year `date()` reports.
+
+`iso_week_year(time.from_date(2020, 12, 31))` → `2020`
+
+`iso_week_year(time.from_date(2021, 1, 1))` → `2020`
+
+`iso_week_year(time.from_date(2021, 1, 4))` → `2021`
+
+Program: [iso_week_year.relic](../../examples/ref/time/iso_week_year.relic).

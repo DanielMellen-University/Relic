@@ -458,3 +458,11 @@ fun iso_week(secs)
     let y = date(thu).year
     let week1 = start_of_week(from_date(y, 1, 4))
     return _fdiv(days_between(week1, start_of_week(s)), 7) + 1
+
+# The ISO 8601 week-numbering year of secs: the year of the Thursday
+# of the week that holds secs. Near 1 January this can differ from
+# the calendar year date() reports.
+fun iso_week_year(secs)
+    let s = _secs("iso_week_year", secs)
+    let thu = add_days(start_of_week(s), 3)
+    return date(thu).year

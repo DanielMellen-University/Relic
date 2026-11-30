@@ -1,0 +1,11 @@
+# std/time.iso_week_year: ISO 8601 week-numbering year of secs.
+use std/time
+
+print(time.iso_week_year(0))
+print(time.iso_week_year(time.from_date(2020, 12, 31)))
+print(time.iso_week_year(time.from_date(2021, 1, 1)))
+print(time.iso_week_year(time.from_date(2021, 1, 4)))
+try
+    time.iso_week_year("x")
+catch e
+    print(e.message)
