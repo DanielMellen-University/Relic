@@ -1,0 +1,4 @@
+true
+false
+true
+lists.all_equal(): xs must be a list, got int

@@ -675,3 +675,13 @@ Program: [last_index_of.relic](../../examples/ref/lists/last_index_of.relic).
 `is_unique([1, 2, 1])` → `false`
 
 Program: [is_unique.relic](../../examples/ref/lists/is_unique.relic).
+
+### all_equal
+
+`all_equal(xs)` is true when every item of `xs` compares equal with `==`. `xs` must be a list. An empty list, or a list of one item, is all equal.
+
+`all_equal([1, 1, 1])` → `true`
+
+`all_equal([1, 2])` → `false`
+
+Program: [all_equal.relic](../../examples/ref/lists/all_equal.relic).

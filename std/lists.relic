@@ -1617,3 +1617,16 @@ fun is_unique(xs)
             j = j + 1
         i = i + 1
     return true
+
+# true when every item of xs compares equal with ==. xs must be a list.
+# An empty list, or a list of one item, is all equal.
+fun all_equal(xs)
+    if type(xs) != "list"
+        fail("lists.all_equal(): xs must be a list, got " + type(xs))
+    if len(xs) == 0
+        return true
+    let first = xs[0]
+    for x in xs
+        if not (x == first)
+            return false
+    return true
