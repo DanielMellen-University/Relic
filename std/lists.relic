@@ -1665,3 +1665,18 @@ fun take_until(xs, stop)
             return out
         append(out, x)
     return out
+
+# The items of xs from the first item that is == start, including that
+# item, through the end. If start is not in xs, the result is []. xs
+# must be a list.
+fun drop_until(xs, start)
+    if type(xs) != "list"
+        fail("lists.drop_until(): xs must be a list, got " + type(xs))
+    let out = []
+    let started = false
+    for x in xs
+        if not started and x == start
+            started = true
+        if started
+            append(out, x)
+    return out

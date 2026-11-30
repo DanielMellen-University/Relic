@@ -705,3 +705,13 @@ Program: [run_lengths.relic](../../examples/ref/lists/run_lengths.relic).
 `take_until([1, 2], 9)` → `[1, 2]`
 
 Program: [take_until.relic](../../examples/ref/lists/take_until.relic).
+
+### drop_until
+
+`drop_until(xs, start)` is the items of `xs` from the first item that is `==` `start`, including that item, through the end. If `start` is not in `xs`, the result is the empty list. `xs` must be a list.
+
+`drop_until([1, 2, 3, 4], 3)` → `[3, 4]`
+
+`drop_until([1, 2], 9)` → `[]`
+
+Program: [drop_until.relic](../../examples/ref/lists/drop_until.relic).
