@@ -910,3 +910,24 @@ fun is_abundant(n)
 # than 2 n. n must be an int, 1 or more. 1 is deficient.
 fun is_deficient(n)
     return divisor_sum(n) < n + n
+
+# The number of permutations of k items taken from n: n (n - 1) ... (n - k
+# + 1). n and k must be ints, n 0 or more, and k from 0 to n. P(n, 0) is 1.
+fun perm(n, k)
+    if type(n) != "int"
+        fail("math.perm(): n must be an int, got " + type(n))
+    if type(k) != "int"
+        fail("math.perm(): k must be an int, got " + type(k))
+    if n < 0
+        fail("math.perm(): n must be 0 or more, got " + str(n))
+    if k < 0 or k > n
+        fail("math.perm(): k must be from 0 to " + str(n) + ", got " + str(k))
+    let r = 1
+    let i = 0
+    while i < k
+        try
+            r = r * (n - i)
+        catch e
+            fail("math.perm(): the result is out of the int range")
+        i = i + 1
+    return r

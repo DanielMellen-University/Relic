@@ -579,3 +579,13 @@ Program: [is_abundant.relic](../../examples/ref/math/is_abundant.relic).
 `is_deficient(6)` → `false`
 
 Program: [is_deficient.relic](../../examples/ref/math/is_deficient.relic).
+
+### perm
+
+`perm(n, k)` is the number of permutations of `k` items taken from `n`: `n (n - 1) ... (n - k + 1)`. `n` and `k` must be ints, `n` 0 or more, and `k` from 0 to `n`. `perm(n, 0)` is 1.
+
+`perm(5, 2)` → `20`
+
+`perm(5, 0)` → `1`
+
+Program: [perm.relic](../../examples/ref/math/perm.relic).

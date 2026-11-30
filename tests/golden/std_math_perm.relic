@@ -1,0 +1,15 @@
+# std/math.perm: n! / (n-k)! permutations.
+use std/math
+
+print(math.perm(5, 2))
+print(math.perm(5, 0))
+print(math.perm(5, 5))
+print(math.perm(0, 0))
+try
+    math.perm(5, 6)
+catch e
+    print(e.message)
+try
+    math.perm(5, -1)
+catch e
+    print(e.message)

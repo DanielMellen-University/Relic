@@ -1,0 +1,3 @@
+# math.perm is the number of permutations of k items taken from n.
+use std/math
+print(math.perm(5, 2))
