@@ -189,3 +189,33 @@ fun truncate_words(s, n)
             i = i + 1
         ws = keep
     return strings.join(ws, " ")
+
+# The longest prefix of spaces or tabs that every non-blank line of s
+# starts with. Blank lines are ignored. If s has no non-blank line, or
+# the shared prefix is empty, the result is "". Tabs and spaces are
+# compared as written, so a tab and a space do not match.
+fun common_indent(s)
+    _text("common_indent", "argument", s)
+    let pref = none
+    for line in strings.lines(s)
+        if is_blank(line)
+            next
+        let j = 0
+        while j < len(line) and (line[j] == " " or line[j] == "\t")
+            j = j + 1
+        let lead = slice(line, 0, j)
+        if pref == none
+            pref = lead
+        else
+            let n = len(pref)
+            if len(lead) < n
+                n = len(lead)
+            let k = 0
+            while k < n and pref[k] == lead[k]
+                k = k + 1
+            pref = slice(pref, 0, k)
+        if pref == ""
+            return ""
+    if pref == none
+        return ""
+    return pref

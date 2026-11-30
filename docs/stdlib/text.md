@@ -104,3 +104,13 @@ Program: [pad_lines.relic](../../examples/ref/text/pad_lines.relic).
 `truncate_words("a b", 0)` → `""`
 
 Program: [truncate_words.relic](../../examples/ref/text/truncate_words.relic).
+
+### common_indent
+
+`common_indent(s)` is the longest prefix of spaces or tabs that every non-blank line of `s` starts with. Blank lines are ignored. If `s` has no non-blank line, the result is an empty string.
+
+`common_indent("  a\n  b\n    c")` → `"  "`
+
+`common_indent("  a\nb")` → `""`
+
+Program: [common_indent.relic](../../examples/ref/text/common_indent.relic).
