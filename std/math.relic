@@ -1028,3 +1028,31 @@ fun is_cube(n)
         else
             hi = mid - 1
     return false
+
+# The greatest int whose square is at most n. n must be an int, 0 or more.
+fun integer_sqrt(n)
+    if type(n) != "int"
+        fail("math.integer_sqrt(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.integer_sqrt(): argument must be 0 or more, got " + str(n))
+    if n <= 1
+        return n
+    let lo = 1
+    let hi = n
+    let ans = 1
+    while lo <= hi
+        let mid = lo + int((hi - lo) / 2)
+        let q = 0
+        try
+            q = mid * mid
+        catch e
+            hi = mid - 1
+            next
+        if q == n
+            return mid
+        if q < n
+            ans = mid
+            lo = mid + 1
+        else
+            hi = mid - 1
+    return ans

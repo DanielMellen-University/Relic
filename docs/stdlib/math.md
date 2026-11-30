@@ -643,3 +643,13 @@ Program: [prev_prime.relic](../../examples/ref/math/prev_prime.relic).
 `is_cube(-8)` → `true`
 
 Program: [is_cube.relic](../../examples/ref/math/is_cube.relic).
+
+### integer_sqrt
+
+`integer_sqrt(n)` is the greatest int whose square is at most `n`. `n` must be an int, 0 or more.
+
+`integer_sqrt(10)` → `3`
+
+`integer_sqrt(9)` → `3`
+
+Program: [integer_sqrt.relic](../../examples/ref/math/integer_sqrt.relic).
