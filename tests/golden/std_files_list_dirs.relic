@@ -1,0 +1,10 @@
+# std/files.list_dirs: folder names inside a folder.
+use std/files
+
+let d = "std_files_list_dirs.tmpdir"
+files.make_dir(d)
+files.write(d + "/a.txt", "a")
+files.make_dir(d + "/sub")
+files.make_dir(d + "/other")
+print(files.list_dirs(d))
+files.remove_tree(d)

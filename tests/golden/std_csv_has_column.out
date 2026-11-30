@@ -1,0 +1,5 @@
+true
+false
+true
+csv.has_column(): rows must be a list, got string
+csv.has_column(): row 2 must be a map, got int

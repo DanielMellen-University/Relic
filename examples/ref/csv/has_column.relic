@@ -1,0 +1,3 @@
+# csv.has_column is true when every record holds the named field.
+use std/csv
+print(csv.has_column(csv.records("a,b\n1,2\n"), "a"))

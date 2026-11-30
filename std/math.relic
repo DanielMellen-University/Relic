@@ -831,3 +831,72 @@ fun next_prime(n)
         catch e
             fail("math.next_prime(): the result is out of the int range")
     return p
+
+# true when gcd(a, b) is 1. a and b must be ints.
+fun is_coprime(a, b)
+    return gcd(a, b) == 1
+
+# The decimal digits of n, from the left. n must be an int, 0 or more.
+# 0 is [0].
+fun digits(n)
+    if type(n) != "int"
+        fail("math.digits(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.digits(): argument must be 0 or more, got " + str(n))
+    if n == 0
+        return [0]
+    let out = []
+    while n > 0
+        insert(out, 0, n % 10)
+        n = div_floor(n, 10)
+    return out
+
+# The sum of the decimal digits of n. n must be an int, 0 or more.
+fun digit_sum(n)
+    if type(n) != "int"
+        fail("math.digit_sum(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.digit_sum(): argument must be 0 or more, got " + str(n))
+    let s = 0
+    for d in digits(n)
+        s = s + d
+    return s
+
+# base to the power exp, reduced modulo mod. All three must be ints.
+# exp must be 0 or more, and mod must be 1 or more. The result is in
+# 0 to mod - 1. 0 to the power 0 is 1, as pow usually has it.
+fun mod_pow(base, exp, mod)
+    if type(base) != "int"
+        fail("math.mod_pow(): base must be an int, got " + type(base))
+    if type(exp) != "int"
+        fail("math.mod_pow(): exp must be an int, got " + type(exp))
+    if type(mod) != "int"
+        fail("math.mod_pow(): mod must be an int, got " + type(mod))
+    if exp < 0
+        fail("math.mod_pow(): exp must be 0 or more, got " + str(exp))
+    if mod < 1
+        fail("math.mod_pow(): mod must be 1 or more, got " + str(mod))
+    let result = 1 % mod
+    let b = base % mod
+    if b < 0
+        b = b + mod
+    let e = exp
+    while e > 0
+        if e % 2 == 1
+            result = (result * b) % mod
+        b = (b * b) % mod
+        e = div_floor(e, 2)
+    return result
+
+# The sum of every positive divisor of n, including n itself. n must be
+# an int, 1 or more.
+fun divisor_sum(n)
+    let s = 0
+    for d in divisors(n)
+        s = s + d
+    return s
+
+# true when n equals the sum of its proper divisors (every divisor but
+# n itself). n must be an int, 1 or more. 1 is not perfect.
+fun is_perfect(n)
+    return divisor_sum(n) == n + n

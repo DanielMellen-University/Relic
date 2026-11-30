@@ -1,0 +1,14 @@
+# std/maps.from_lists: a map from two lists of the same length.
+use std/maps
+
+print(maps.from_lists(["a", "b"], [1, 2]))
+print(maps.from_lists(["a", "a"], [1, 2]))
+print(maps.from_lists([], []))
+try
+    maps.from_lists(["a"], [1, 2])
+catch e
+    print(e.message)
+try
+    maps.from_lists([1], [2])
+catch e
+    print(e.message)

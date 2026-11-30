@@ -1,0 +1,3 @@
+# json.has is true for a path that at() can follow.
+use std/json
+print(json.has({a: 1}, ["a"]), json.has({a: 1}, ["b"]))

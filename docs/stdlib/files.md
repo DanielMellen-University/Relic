@@ -44,3 +44,33 @@ Program: [is_empty.relic](../../examples/ref/files/is_empty.relic).
 `touch(path)` creates an empty file when `path` is missing. An existing file is left as it is, including its bytes. A folder at `path` is an error. Relic has no host call to update a file's modification time.
 
 Program: [touch.relic](../../examples/ref/files/touch.relic).
+
+### append_line
+
+`append_line(path, line)` appends `line` and a newline to the file at `path`. A missing file is created. `line` must be a string.
+
+Program: [append_line.relic](../../examples/ref/files/append_line.relic).
+
+### list_files
+
+`list_files(path)` is the names in the folder at `path` that are not folders, in the same order `list` gives. `path` must be a folder.
+
+Program: [list_files.relic](../../examples/ref/files/list_files.relic).
+
+### list_dirs
+
+`list_dirs(path)` is the names in the folder at `path` that are folders, in the same order `list` gives. `path` must be a folder.
+
+Program: [list_dirs.relic](../../examples/ref/files/list_dirs.relic).
+
+### ensure_parent
+
+`ensure_parent(path)` creates the folder that holds `path`, including any missing parents. A path with no folder part is a no-op.
+
+Program: [ensure_parent.relic](../../examples/ref/files/ensure_parent.relic).
+
+### clear
+
+`clear(path)` replaces the file at `path` with no bytes. A missing path or a folder is an error.
+
+Program: [clear.relic](../../examples/ref/files/clear.relic).

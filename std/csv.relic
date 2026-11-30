@@ -356,3 +356,46 @@ fun map_column(rows, key, f)
         append(out, copy)
         r = r + 1
     return out
+
+# A new list of maps, each a copy of a row with only the fields in keys,
+# in that order. rows must be a list of maps, and keys a list of strings.
+# Every row must hold every key.
+fun select_columns(rows, keys)
+    if type(rows) != "list"
+        fail("csv.select_columns(): rows must be a list, got " + type(rows))
+    if type(keys) != "list"
+        fail("csv.select_columns(): keys must be a list, got " + type(keys))
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("csv.select_columns(): item " + str(i) + " must be a string, got " + type(k))
+        i = i + 1
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.select_columns(): row " + str(r + 1) + " must be a map, got " + type(row))
+        let copy = {}
+        for k in keys
+            if not k in row
+                fail("csv.select_columns(): row " + str(r + 1) + " has no \"" + k + "\"")
+            copy[k] = row[k]
+        append(out, copy)
+        r = r + 1
+    return out
+
+# true when every row holds the field named key. rows must be a list of
+# maps, and key a string. An empty list is true.
+fun has_column(rows, key)
+    if type(rows) != "list"
+        fail("csv.has_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.has_column(): key must be a string, got " + type(key))
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.has_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        if not key in row
+            return false
+        r = r + 1
+    return true

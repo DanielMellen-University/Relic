@@ -1,0 +1,2 @@
+{n: 3}
+json.read(): cannot open std_json_read.tmpdir/missing.json

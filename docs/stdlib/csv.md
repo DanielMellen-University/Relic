@@ -77,3 +77,21 @@ Program: [rename_column.relic](../../examples/ref/csv/rename_column.relic).
 `map_column(rows, key, f)` is a new list of maps, each a copy of a row with the field named `key` replaced by `f` of its current value. `rows` must be a list of maps, `key` must be a string, and `f` must be a function of one argument. Each row must hold `key`.
 
 Program: [map_column.relic](../../examples/ref/csv/map_column.relic).
+
+### select_columns
+
+`select_columns(rows, keys)` is a new list of records with only the fields in `keys`, in that order. `rows` must be a list of maps, and `keys` a list of strings. Every row must hold every key.
+
+Program: [select_columns.relic](../../examples/ref/csv/select_columns.relic).
+
+### has_column
+
+`has_column(rows, key)` is true when every row holds the field named `key`. `rows` must be a list of maps, and `key` a string. An empty list is true.
+
+`has_column([{a: "1"}], "a")` → `true`
+
+`has_column([{a: "1"}], "z")` → `false`
+
+`has_column([], "a")` → `true`
+
+Program: [has_column.relic](../../examples/ref/csv/has_column.relic).

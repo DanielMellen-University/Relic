@@ -1,0 +1,11 @@
+# std/json.has: true when at() would find a value at the path.
+use std/json
+
+print(json.has({a: [1, 2]}, ["a", 1]))
+print(json.has({a: [1, 2]}, ["a", 9]))
+print(json.has({a: 1}, []))
+print(json.has(1, ["a"]))
+try
+    json.has(1, "a")
+catch e
+    print(e.message)

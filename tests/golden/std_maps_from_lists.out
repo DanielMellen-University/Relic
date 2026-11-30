@@ -1,0 +1,5 @@
+{a: 1, b: 2}
+{a: 2}
+{}
+maps.from_lists(): keys and values must have the same length, got 1 and 2
+maps.from_lists(): item 0 must be a string, got int

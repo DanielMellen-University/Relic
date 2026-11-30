@@ -1,0 +1,12 @@
+# std/paths.is_root: true when the path normalizes to "/".
+use std/paths
+
+print(paths.is_root("/"))
+print(paths.is_root("/."))
+print(paths.is_root("/a/.."))
+print(paths.is_root(""))
+print(paths.is_root("a"))
+try
+    paths.is_root(1)
+catch e
+    print(e.message)

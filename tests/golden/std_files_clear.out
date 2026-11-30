@@ -1,0 +1,3 @@
+0 true
+files.clear(): cannot open std_files_clear.tmpdir/missing.txt
+files.clear(): cannot clear a folder, got std_files_clear.tmpdir

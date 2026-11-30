@@ -1,0 +1,8 @@
+/a/b
+a
+
+/
+
+/a/b
+.
+paths.parts(): path must be a string, got int

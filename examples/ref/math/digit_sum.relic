@@ -1,0 +1,3 @@
+# math.digit_sum is the sum of the decimal digits of a non-negative int.
+use std/math
+print(math.digit_sum(2048))

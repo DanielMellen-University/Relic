@@ -1,0 +1,15 @@
+# std/math.mod_pow: modular exponentiation.
+use std/math
+
+print(math.mod_pow(2, 10, 1000))
+print(math.mod_pow(2, 0, 5))
+print(math.mod_pow(0, 0, 7))
+print(math.mod_pow(-2, 3, 5))
+try
+    math.mod_pow(2, -1, 5)
+catch e
+    print(e.message)
+try
+    math.mod_pow(2, 3, 0)
+catch e
+    print(e.message)

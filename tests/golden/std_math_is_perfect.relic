@@ -1,0 +1,11 @@
+# std/math.is_perfect: n equals the sum of its proper divisors.
+use std/math
+
+print(math.is_perfect(6))
+print(math.is_perfect(28))
+print(math.is_perfect(1))
+print(math.is_perfect(12))
+try
+    math.is_perfect(0)
+catch e
+    print(e.message)

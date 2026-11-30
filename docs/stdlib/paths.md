@@ -177,3 +177,67 @@ Program: [is_hidden.relic](../../examples/ref/paths/is_hidden.relic).
 `depth("a/./b/../c")` → `2`
 
 Program: [depth.relic](../../examples/ref/paths/depth.relic).
+
+### with_dir
+
+`with_dir(p, d)` is the final component of `p` under folder `d`, the same as `join(d, base(p))`.
+
+`with_dir("a/b.txt", "out")` → `"out/b.txt"`
+
+Program: [with_dir.relic](../../examples/ref/paths/with_dir.relic).
+
+### suffixes
+
+`suffixes(p)` is every trailing extension of the final component of `p`, last one last, each including the dot. `a.tar.gz` is `[".tar", ".gz"]`. A name with no extension, or a dotfile such as `.bashrc`, is `[]`.
+
+`suffixes("a.tar.gz")` → `[".tar", ".gz"]`
+
+`suffixes(".bashrc")` → `[]`
+
+Program: [suffixes.relic](../../examples/ref/paths/suffixes.relic).
+
+### is_root
+
+`is_root(p)` is true when `p` normalizes to `"/"`. An empty path is not the root.
+
+`is_root("/")` → `true`
+
+`is_root("/a/..")` → `true`
+
+`is_root("")` → `false`
+
+Program: [is_root.relic](../../examples/ref/paths/is_root.relic).
+
+### common
+
+`common(a, b)` is the longest shared prefix of `a` and `b` after normalize, as a path. If one is absolute and the other is not, the result is an empty string. Two absolute paths that share only the root give `"/"`.
+
+`common("/a/b/c", "/a/b/d")` → `"/a/b"`
+
+`common("a/b", "a/c")` → `"a"`
+
+`common("/a", "/b")` → `"/"`
+
+Program: [common.relic](../../examples/ref/paths/common.relic).
+
+### ancestors
+
+`ancestors(p)` is the parent folders of `p` after normalize, nearest first. An absolute path ends at `"/"`. A relative path ends at `"."`. `p` itself is not in the list. The root and `"."` give `[]`.
+
+`ancestors("/a/b/c")` → `["/a/b", "/a", "/"]`
+
+`ancestors("a")` → `["."]`
+
+Program: [ancestors.relic](../../examples/ref/paths/ancestors.relic).
+
+### equal
+
+`equal(a, b)` is true when `a` and `b` are the same path after normalize. An empty path and `"."` are equal.
+
+`equal("a/b/../c", "a/c")` → `true`
+
+`equal("a", "/a")` → `false`
+
+`equal("", ".")` → `true`
+
+Program: [equal.relic](../../examples/ref/paths/equal.relic).

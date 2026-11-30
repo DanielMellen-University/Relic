@@ -1,0 +1,13 @@
+# std/strings.is_ident: a letter or underscore, then letters, digits, or underscores.
+use std/strings
+
+print(strings.is_ident("n"))
+print(strings.is_ident("_tmp2"))
+print(strings.is_ident("A1"))
+print(strings.is_ident("1a"))
+print(strings.is_ident(""))
+print(strings.is_ident("a-b"))
+try
+    strings.is_ident(1)
+catch e
+    print(e.message)

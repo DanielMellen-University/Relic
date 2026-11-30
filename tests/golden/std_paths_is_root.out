@@ -1,0 +1,6 @@
+true
+true
+true
+false
+false
+paths.normalize(): path must be a string, got int

@@ -67,3 +67,51 @@ JSON in and out. `use std/json`. Objects become maps and keep key order. Arrays 
 `merge({a: 1, b: 2}, {b: 3, c: 4})` → `{a: 1, b: 3, c: 4}`
 
 Program: [merge.relic](../../examples/ref/json/merge.relic).
+
+### at_or
+
+`at_or(v, path, fallback)` is the value at the end of `path`, the same walk `at` uses, or `fallback` when a key is missing, an index is out of range, or a step needs a list or a map and the value is not one. An empty path gives `v` back. `path` must be a list.
+
+`at_or({a: 1}, ["a"], 0)` → `1`
+
+`at_or({a: 1}, ["b"], 0)` → `0`
+
+Program: [at_or.relic](../../examples/ref/json/at_or.relic).
+
+### has
+
+`has(v, path)` is true when `at(v, path)` would return a value, and false when a key is missing, an index is out of range, or a step needs a list or a map and the value is not one. `path` must be a list. An empty path is true.
+
+`has({a: 1}, ["a"])` → `true`
+
+`has({a: 1}, ["b"])` → `false`
+
+Program: [has.relic](../../examples/ref/json/has.relic).
+
+### keys
+
+`keys(v)` is the keys of a JSON object, in the order they stand in the map. `v` must be a map.
+
+`keys({a: 1, b: 2})` → `["a", "b"]`
+
+`keys({})` → `[]`
+
+Program: [keys.relic](../../examples/ref/json/keys.relic).
+
+### read
+
+`read(path)` is the value `decode` would give for the text of the file at `path`. A missing file fails as `json.read(): cannot open` and the path. Invalid JSON fails the same way `decode` would.
+
+Program: [read.relic](../../examples/ref/json/read.relic).
+
+### write
+
+`write(path, v)` writes `encode(v)` to the file at `path`, replacing the file if it exists.
+
+Program: [write.relic](../../examples/ref/json/write.relic).
+
+### write_pretty
+
+`write_pretty(path, v)` writes `pretty(v)` to the file at `path`, replacing the file if it exists.
+
+Program: [write_pretty.relic](../../examples/ref/json/write_pretty.relic).

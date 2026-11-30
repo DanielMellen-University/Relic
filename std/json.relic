@@ -525,3 +525,73 @@ fun merge(a, b)
     for k in b
         out[k] = b[k]
     return out
+
+# The value at the end of path, the same walk at() uses, or fallback when
+# a key is missing, an index is out of range, or a step needs a list or a
+# map and the value is not one. An empty path still gives v back.
+# path must be a list.
+fun at_or(v, path, fallback)
+    if type(path) != "list"
+        fail("json.at_or(): path must be a list, got " + type(path))
+    let cur = v
+    for step in path
+        let t = type(cur)
+        if t == "map"
+            if type(step) != "string" or not step in cur
+                return fallback
+            cur = cur[step]
+        else if t == "list"
+            if type(step) != "int" or step < 0 or step >= len(cur)
+                return fallback
+            cur = cur[step]
+        else
+            return fallback
+    return cur
+
+# true when at(v, path) would return a value. false when a key is missing,
+# an index is out of range, or a step needs a list or a map and the value
+# is not one. path must be a list. An empty path is true.
+fun has(v, path)
+    if type(path) != "list"
+        fail("json.has(): path must be a list, got " + type(path))
+    let cur = v
+    for step in path
+        let t = type(cur)
+        if t == "map"
+            if type(step) != "string" or not step in cur
+                return false
+            cur = cur[step]
+        else if t == "list"
+            if type(step) != "int" or step < 0 or step >= len(cur)
+                return false
+            cur = cur[step]
+        else
+            return false
+    return true
+
+# The keys of a JSON object, in the order they stand in the map. v must
+# be a map.
+fun keys(v)
+    if type(v) != "map"
+        fail("json.keys(): argument must be a map, got " + type(v))
+    let out = []
+    for k in v
+        append(out, k)
+    return out
+
+# The value decode would give for the text of the file at path.
+fun read(path)
+    let text = none
+    try
+        text = host_read_file(path)
+    catch e
+        fail("json.read(): cannot open " + str(path))
+    return decode(text)
+
+# Write encode(v) to the file at path, replacing the file if it exists.
+fun write(path, v)
+    host_write_file(path, encode(v), false)
+
+# Write pretty(v) to the file at path, replacing the file if it exists.
+fun write_pretty(path, v)
+    host_write_file(path, pretty(v), false)

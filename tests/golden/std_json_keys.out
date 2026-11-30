@@ -1,0 +1,3 @@
+["a", "b"]
+[]
+json.keys(): argument must be a map, got list

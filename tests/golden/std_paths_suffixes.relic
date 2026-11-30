@@ -1,0 +1,12 @@
+# std/paths.suffixes: every trailing extension, last one last.
+use std/paths
+
+print(paths.suffixes("a.tar.gz"))
+print(paths.suffixes("notes.txt"))
+print(paths.suffixes(".bashrc"))
+print(paths.suffixes("a"))
+print(paths.suffixes("dir/a.b.c"))
+try
+    paths.suffixes(1)
+catch e
+    print(e.message)

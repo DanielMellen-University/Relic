@@ -1,0 +1,3 @@
+# paths.ancestors lists parent folders, nearest first.
+use std/paths
+print(paths.ancestors("/a/b/c"))

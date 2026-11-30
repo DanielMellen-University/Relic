@@ -1,0 +1,14 @@
+# std/math.digits: decimal digits of a non-negative int.
+use std/math
+
+print(math.digits(0))
+print(math.digits(7))
+print(math.digits(2048))
+try
+    math.digits(-1)
+catch e
+    print(e.message)
+try
+    math.digits(1.5)
+catch e
+    print(e.message)

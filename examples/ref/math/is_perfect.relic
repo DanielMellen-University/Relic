@@ -1,0 +1,3 @@
+# math.is_perfect is true when n equals the sum of its proper divisors.
+use std/math
+print(math.is_perfect(6), math.is_perfect(12))

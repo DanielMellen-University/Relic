@@ -1,0 +1,6 @@
+true
+false
+true
+true
+true
+math.gcd(): a must be an int, got float

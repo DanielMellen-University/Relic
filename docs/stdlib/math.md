@@ -493,3 +493,69 @@ Program: [prime_factors.relic](../../examples/ref/math/prime_factors.relic).
 `next_prime(1)` → `2`
 
 Program: [next_prime.relic](../../examples/ref/math/next_prime.relic).
+
+### is_coprime
+
+`is_coprime(a, b)` is true when `gcd(a, b)` is 1. `a` and `b` must be ints.
+
+`is_coprime(4, 9)` → `true`
+
+`is_coprime(6, 9)` → `false`
+
+`is_coprime(1, 8)` → `true`
+
+Program: [is_coprime.relic](../../examples/ref/math/is_coprime.relic).
+
+### digits
+
+`digits(n)` is the decimal digits of `n`, from the left. `n` must be an int, 0 or more. `0` is `[0]`.
+
+`digits(0)` → `[0]`
+
+`digits(2048)` → `[2, 0, 4, 8]`
+
+Program: [digits.relic](../../examples/ref/math/digits.relic).
+
+### digit_sum
+
+`digit_sum(n)` is the sum of the decimal digits of `n`. `n` must be an int, 0 or more.
+
+`digit_sum(0)` → `0`
+
+`digit_sum(2048)` → `14`
+
+Program: [digit_sum.relic](../../examples/ref/math/digit_sum.relic).
+
+### mod_pow
+
+`mod_pow(base, exp, mod)` is `base` to the power `exp`, reduced modulo `mod`. All three must be ints. `exp` must be 0 or more, and `mod` must be 1 or more. The result is in `0` to `mod - 1`.
+
+`mod_pow(2, 10, 1000)` → `24`
+
+`mod_pow(2, 0, 5)` → `1`
+
+Program: [mod_pow.relic](../../examples/ref/math/mod_pow.relic).
+
+### divisor_sum
+
+`divisor_sum(n)` is the sum of every positive divisor of `n`, including `n` itself. `n` must be an int, 1 or more.
+
+`divisor_sum(1)` → `1`
+
+`divisor_sum(6)` → `12`
+
+`divisor_sum(28)` → `56`
+
+Program: [divisor_sum.relic](../../examples/ref/math/divisor_sum.relic).
+
+### is_perfect
+
+`is_perfect(n)` is true when `n` equals the sum of its proper divisors (every divisor but `n` itself). `n` must be an int, 1 or more. `1` is not perfect.
+
+`is_perfect(6)` → `true`
+
+`is_perfect(28)` → `true`
+
+`is_perfect(12)` → `false`
+
+Program: [is_perfect.relic](../../examples/ref/math/is_perfect.relic).

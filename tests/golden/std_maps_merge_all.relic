@@ -1,0 +1,14 @@
+# std/maps.merge_all: later maps replace earlier keys.
+use std/maps
+
+print(maps.merge_all([{a: 1}, {a: 2, b: 3}]))
+print(maps.merge_all([]))
+print(maps.merge_all([{a: 1}]))
+try
+    maps.merge_all({a: 1})
+catch e
+    print(e.message)
+try
+    maps.merge_all([1])
+catch e
+    print(e.message)

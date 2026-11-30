@@ -1,0 +1,14 @@
+# std/paths.common: the longest shared prefix after normalize.
+use std/paths
+
+print(paths.common("/a/b/c", "/a/b/d"))
+print(paths.common("a/b", "a/c"))
+print(paths.common("/a", "a"))
+print(paths.common("/a", "/b"))
+print(paths.common("a", "b"))
+print(paths.common("/a/b", "/a/b"))
+print(paths.common("", "."))
+try
+    paths.common(1, "a")
+catch e
+    print(e.message)

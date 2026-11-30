@@ -303,3 +303,87 @@ fun depth(p)
             start = i + 1
         i = i + 1
     return n
+
+# The final component of p under folder d, as join(d, base(p)). d and p
+# must be strings.
+fun with_dir(p, d)
+    _fix(p, "with_dir")
+    _fix(d, "with_dir")
+    return join(d, base(p))
+
+# Every trailing extension of the final component of p, last one last, each
+# including the dot. "a.tar.gz" is [".tar", ".gz"]. A name with no ext, or
+# a dotfile such as ".bashrc", is [].
+fun suffixes(p)
+    _chars(p, "suffixes")
+    let out = []
+    let cur = base(p)
+    let e = ext(cur)
+    while e != ""
+        insert(out, 0, e)
+        cur = slice(cur, 0, len(cur) - len(e))
+        e = ext(cur)
+    return out
+
+# true when p normalizes to "/". An empty path is not the root.
+fun is_root(p)
+    return normalize(p) == "/"
+
+# The longest shared prefix of a and b after normalize, as a path. If one
+# is absolute and the other is not, the result is "". Two relative paths
+# with no shared component give "". The root is "/" when both are
+# absolute and share nothing else. Two empty or "." paths give ".".
+fun common(a, b)
+    let pa = parts(a)
+    let pb = parts(b)
+    let a_abs = len(pa) > 0 and pa[0] == "/"
+    let b_abs = len(pb) > 0 and pb[0] == "/"
+    if a_abs != b_abs
+        return ""
+    let n = 0
+    let lim = len(pa)
+    if len(pb) < lim
+        lim = len(pb)
+    while n < lim and pa[n] == pb[n]
+        n = n + 1
+    if n == 0
+        if len(pa) == 0 and len(pb) == 0
+            return "."
+        return ""
+    if a_abs
+        if n == 1
+            return "/"
+        let names = ["/"]
+        let i = 1
+        while i < n
+            append(names, pa[i])
+            i = i + 1
+        let s = names[1]
+        let k = 2
+        while k < len(names)
+            s = s + "/" + names[k]
+            k = k + 1
+        return "/" + s
+    let names = []
+    let i = 0
+    while i < n
+        append(names, pa[i])
+        i = i + 1
+    return _join_names(names)
+
+# The parent folders of p after normalize, nearest first. An absolute path
+# ends with "/". A relative path ends with "." (the current folder). p
+# itself is not included. The root and "." give [].
+fun ancestors(p)
+    let x = normalize(p)
+    let out = []
+    while x != "/" and x != "."
+        x = dir(x)
+        if x == ""
+            x = "."
+        append(out, x)
+    return out
+
+# true when a and b are the same path after normalize.
+fun equal(a, b)
+    return normalize(a) == normalize(b)

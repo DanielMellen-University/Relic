@@ -173,3 +173,29 @@ Program: [get_path.relic](../../examples/ref/maps/get_path.relic).
 `set_path({user: {name: "Ann"}}, ["user", "age"], 3)` → `{user: {name: "Ann", age: 3}}`
 
 Program: [set_path.relic](../../examples/ref/maps/set_path.relic).
+
+### merge_all
+
+`merge_all(ms)` is a new map with the keys of every map in `ms`, in order. A later map replaces an earlier key. `ms` must be a list of maps. An empty list is `{}`. The input maps are not changed.
+
+`merge_all([{a: 1}, {a: 2, b: 3}])` → `{a: 2, b: 3}`
+
+`merge_all([])` → `{}`
+
+Program: [merge_all.relic](../../examples/ref/maps/merge_all.relic).
+
+### update
+
+`update(m, k, f)` is a new map like `m`, with `k` set to `f(m[k])`. `k` must already be in `m`. `f` must be a function of one argument. `m` is not changed.
+
+Program: [update.relic](../../examples/ref/maps/update.relic).
+
+### from_lists
+
+`from_lists(keys, values)` is a new map from two lists of the same length. Each key must be a string. When a key is repeated, the later value wins.
+
+`from_lists(["a", "b"], [1, 2])` → `{a: 1, b: 2}`
+
+`from_lists([], [])` → `{}`
+
+Program: [from_lists.relic](../../examples/ref/maps/from_lists.relic).

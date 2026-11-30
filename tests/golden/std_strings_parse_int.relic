@@ -1,0 +1,19 @@
+# std/strings.parse_int: read a whole number from a string.
+use std/strings
+
+print(strings.parse_int("12"))
+print(strings.parse_int("-3"))
+print(strings.parse_int("+007"))
+print(strings.parse_int("0"))
+try
+    strings.parse_int("1.5")
+catch e
+    print(e.message)
+try
+    strings.parse_int("9223372036854775808")
+catch e
+    print(e.message)
+try
+    strings.parse_int(1)
+catch e
+    print(e.message)

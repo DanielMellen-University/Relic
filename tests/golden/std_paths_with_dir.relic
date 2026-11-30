@@ -1,0 +1,10 @@
+# std/paths.with_dir: the name of p under a different folder.
+use std/paths
+
+print(paths.with_dir("a/b.txt", "out"))
+print(paths.with_dir("b.txt", "/tmp"))
+print(paths.with_dir("/x/y", ""))
+try
+    paths.with_dir(1, "out")
+catch e
+    print(e.message)

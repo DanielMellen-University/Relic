@@ -1,0 +1,12 @@
+# std/json.at_or: value at a path, or a fallback when the walk fails.
+use std/json
+
+print(json.at_or({a: [1, 2]}, ["a", 1], 0))
+print(json.at_or({a: [1, 2]}, ["a", 9], 0))
+print(json.at_or({a: [1, 2]}, ["b"], 0))
+print(json.at_or({a: 1}, ["a", 0], 9))
+print(json.at_or(5, [], "x"))
+try
+    json.at_or(1, "a", 0)
+catch e
+    print(e.message)

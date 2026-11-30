@@ -1,0 +1,8 @@
+# json.write_pretty writes indented JSON text to a file.
+use std/json
+use std/files
+
+let p = "std_json_write_pretty_ref.tmpdir.json"
+json.write_pretty(p, {a: [1]})
+print(files.read(p))
+files.remove(p)

@@ -1,0 +1,6 @@
+# files.append_line appends one line and a newline.
+use std/files
+let p = "std_files_append_line_ref.tmpdir.txt"
+files.append_line(p, "hi")
+print(files.read(p))
+files.remove(p)

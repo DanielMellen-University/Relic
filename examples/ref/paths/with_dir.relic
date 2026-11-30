@@ -1,0 +1,3 @@
+# paths.with_dir keeps the file name and changes the folder.
+use std/paths
+print(paths.with_dir("a/b.txt", "out"))

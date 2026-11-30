@@ -1,0 +1,3 @@
+# maps.from_lists builds a map from keys and values of the same length.
+use std/maps
+print(maps.from_lists(["a", "b"], [1, 2]))

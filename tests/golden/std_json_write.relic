@@ -1,0 +1,12 @@
+# std/json.write: compact JSON text to a file.
+use std/json
+use std/files
+
+let d = "std_json_write.tmpdir"
+files.make_dir(d)
+let p = d + "/out.json"
+json.write(p, {a: 1})
+print(files.read(p))
+json.write(p, [true, none])
+print(files.read(p))
+files.remove_tree(d)

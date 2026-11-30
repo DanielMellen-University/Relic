@@ -1,0 +1,12 @@
+# std/math.is_coprime: true when gcd is 1.
+use std/math
+
+print(math.is_coprime(4, 9))
+print(math.is_coprime(6, 9))
+print(math.is_coprime(1, 8))
+print(math.is_coprime(0, 1))
+print(math.is_coprime(-3, 2))
+try
+    math.is_coprime(1.5, 2)
+catch e
+    print(e.message)

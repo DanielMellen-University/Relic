@@ -1,0 +1,3 @@
+# json.at_or gives the fallback when a key is missing.
+use std/json
+print(json.at_or({a: 1}, ["b"], 0))

@@ -1,0 +1,9 @@
+1.5
+-2.0
+0.01
+2.5
+inf
+nan
+strings.parse_float(): not a number, got ""
+strings.parse_float(): not a number, got " 1.5"
+strings.parse_float(): argument must be a string, got int
