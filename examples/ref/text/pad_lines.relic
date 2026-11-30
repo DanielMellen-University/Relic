@@ -1,0 +1,3 @@
+# text.pad_lines puts a prefix and a suffix on every line.
+use std/text
+print(text.pad_lines("a\nb", "> ", " <"))

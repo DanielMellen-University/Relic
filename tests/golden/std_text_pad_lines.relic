@@ -1,0 +1,15 @@
+# std/text.pad_lines: prefix and suffix every line, including blank ones.
+use std/text
+
+print(text.pad_lines("a\nb", "> ", " <"))
+print(text.pad_lines("a\n\nb", "[", "]"))
+print(text.pad_lines("", "> "))
+print(text.pad_lines("x\n", "(", ")"))
+try
+    text.pad_lines(1, ">")
+catch e
+    print(e.message)
+try
+    text.pad_lines("a", 1)
+catch e
+    print(e.message)

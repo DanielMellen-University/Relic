@@ -144,3 +144,25 @@ fun strip_margin(s)
     if ended
         out = out + "\n"
     return out
+
+# prefix at the start of every line and suffix at the end. A final
+# newline is kept, and a blank line in the middle gets both too. An
+# empty text stays empty. suffix defaults to "".
+fun pad_lines(s, prefix, suffix = "")
+    _text("pad_lines", "text", s)
+    _text("pad_lines", "prefix", prefix)
+    _text("pad_lines", "suffix", suffix)
+    if s == ""
+        return ""
+    let ended = strings.ends_with(s, "\n")
+    let ls = strings.lines(s)
+    let out = ""
+    let i = 0
+    for line in ls
+        if i > 0
+            out = out + "\n"
+        out = out + prefix + line + suffix
+        i = i + 1
+    if ended
+        out = out + "\n"
+    return out

@@ -84,3 +84,13 @@ Program: [unwrap_lines.relic](../../examples/ref/text/unwrap_lines.relic).
 `strip_margin("")` → `""`
 
 Program: [strip_margin.relic](../../examples/ref/text/strip_margin.relic).
+
+### pad_lines
+
+`pad_lines(s, prefix, suffix)` puts `prefix` at the start of every line and `suffix` at the end. `suffix` defaults to an empty string. A final newline is kept. An empty text stays empty.
+
+`pad_lines("a\nb", "> ", " <")` → `"> a <\n> b <"`
+
+`pad_lines("", "> ")` → `""`
+
+Program: [pad_lines.relic](../../examples/ref/text/pad_lines.relic).
