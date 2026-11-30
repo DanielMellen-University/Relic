@@ -69,7 +69,7 @@ Program: [paragraphs.relic](../../examples/ref/text/paragraphs.relic).
 
 `unwrap_lines(s)` joins the lines of each paragraph with a space, and keeps a blank line between paragraphs. A paragraph is a run of non-blank lines, the same split `paragraphs` uses.
 
-`unwrap_lines("hello\nthere\n\nworld")` → `"hello there\n\nworld"`
+`unwrap_lines("hello\nthere")` → `"hello there"`
 
 `unwrap_lines("")` → `""`
 
@@ -79,7 +79,7 @@ Program: [unwrap_lines.relic](../../examples/ref/text/unwrap_lines.relic).
 
 `strip_margin(s)` takes a leading run of spaces or tabs and a following `|` off each line. A line with no `|` is left as it is. A final newline is kept.
 
-`strip_margin("  |hello\n  |world")` → `"hello\nworld"`
+`strip_margin("  |hello")` → `"hello"`
 
 `strip_margin("")` → `""`
 
@@ -89,7 +89,7 @@ Program: [strip_margin.relic](../../examples/ref/text/strip_margin.relic).
 
 `pad_lines(s, prefix, suffix)` puts `prefix` at the start of every line and `suffix` at the end. `suffix` defaults to an empty string. A final newline is kept. An empty text stays empty.
 
-`pad_lines("a\nb", "> ", " <")` → `"> a <\n> b <"`
+`pad_lines("a", "> ", " <")` → `"> a <"`
 
 `pad_lines("", "> ")` → `""`
 
@@ -119,7 +119,7 @@ Program: [common_indent.relic](../../examples/ref/text/common_indent.relic).
 
 `hanging_indent(s, first, rest)` puts `first` at the start of the first line and `rest` at the start of every later line. A final newline is kept. An empty text stays empty.
 
-`hanging_indent("one\ntwo", "- ", "  ")` → `"- one\n  two"`
+`hanging_indent("one", "- ", "  ")` → `"- one"`
 
 `hanging_indent("", "> ", "  ")` → `""`
 

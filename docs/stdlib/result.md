@@ -123,7 +123,7 @@ Program: [first_ok.relic](../../examples/ref/result/first_ok.relic).
 
 `unwrap_err(r)` is the message of an err result. An ok result fails as `result.unwrap_err(): ok result`.
 
-`unwrap_err(err("nope"))` → `"nope"`
+`unwrap_err(result.err("nope"))` → `"nope"`
 
 Program: [unwrap_err.relic](../../examples/ref/result/unwrap_err.relic).
 
@@ -153,13 +153,13 @@ Program: [is_err_and.relic](../../examples/ref/result/is_err_and.relic).
 
 `all_ok([])` → `true`
 
-`all_ok([ok(1), err("x")])` → `false`
+`all_ok([result.ok(1), result.err("x")])` → `false`
 
 Program: [all_ok.relic](../../examples/ref/result/all_ok.relic).
 
 ### partition
 
-`partition(rs)` is `[the ok results, the err results]` from `rs`, each in the same order they appeared. `rs` must be a list of results. An empty list is `[[], []]`.
+`partition(rs)` returns two lists: the ok results, then the err results, each in the same order they appeared. `rs` must be a list of results. An empty list is `[[], []]`.
 
 `partition([])` → `[[], []]`
 
