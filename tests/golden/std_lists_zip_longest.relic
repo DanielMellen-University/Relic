@@ -1,0 +1,11 @@
+# std/lists.zip_longest: pairs padded to the longer list.
+use std/lists
+
+print(lists.zip_longest([1, 2], ["a"]))
+print(lists.zip_longest([1], ["a", "b"], 0))
+print(lists.zip_longest([], [1], 9))
+print(lists.zip_longest([], []))
+try
+    lists.zip_longest(1, [])
+catch e
+    print(e.message)

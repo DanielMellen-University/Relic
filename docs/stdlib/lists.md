@@ -517,3 +517,13 @@ Program: [is_subset.relic](../../examples/ref/lists/is_subset.relic).
 `is_superset([1, 2, 3], [1, 4])` → `false`
 
 Program: [is_superset.relic](../../examples/ref/lists/is_superset.relic).
+
+### zip_longest
+
+`zip_longest(a, b, fill)` is `[a item, b item]` pairs in order, as many as the longer list has. A missing item is `fill`, which defaults to `none`. `a` and `b` must be lists.
+
+`zip_longest([1, 2], ["a"], 0)` → `[[1, "a"], [2, 0]]`
+
+`zip_longest([], [])` → `[]`
+
+Program: [zip_longest.relic](../../examples/ref/lists/zip_longest.relic).

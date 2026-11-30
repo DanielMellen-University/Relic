@@ -1333,3 +1333,26 @@ fun is_superset(a, b)
     _seq_named("is_superset", "a", a)
     _seq_named("is_superset", "b", b)
     return is_subset(b, a)
+
+# [a item, b item] pairs in order, as many as the longer list has. A
+# missing item is fill (none if omitted). a and b must be lists.
+fun zip_longest(a, b, fill = none)
+    if type(a) != "list"
+        fail("lists.zip_longest(): a must be a list, got " + type(a))
+    if type(b) != "list"
+        fail("lists.zip_longest(): b must be a list, got " + type(b))
+    let n = len(a)
+    if len(b) > n
+        n = len(b)
+    let out = []
+    let i = 0
+    while i < n
+        let x = fill
+        let y = fill
+        if i < len(a)
+            x = a[i]
+        if i < len(b)
+            y = b[i]
+        append(out, [x, y])
+        i = i + 1
+    return out

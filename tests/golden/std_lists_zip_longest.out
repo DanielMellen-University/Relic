@@ -1,0 +1,5 @@
+[[1, "a"], [2, none]]
+[[1, "a"], [0, "b"]]
+[[9, 1]]
+[]
+lists.zip_longest(): a must be a list, got int
