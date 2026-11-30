@@ -615,3 +615,13 @@ Program: [pad.relic](../../examples/ref/lists/pad.relic).
 `replace([1, 2], 3, 9)` → `[1, 2]`
 
 Program: [replace.relic](../../examples/ref/lists/replace.relic).
+
+### insert_at
+
+`insert_at(xs, i, item)` is a new list like `xs` with `item` at index `i`. `i` must be an int from 0 to `len(xs)`. `i` of 0 is the front, and `i` of `len(xs)` is the end. `xs` is not changed.
+
+`insert_at([1, 3], 1, 2)` → `[1, 2, 3]`
+
+`insert_at([1, 2], 2, 3)` → `[1, 2, 3]`
+
+Program: [insert_at.relic](../../examples/ref/lists/insert_at.relic).

@@ -1520,3 +1520,24 @@ fun replace(xs, old, new)
         else
             append(out, x)
     return out
+
+# A new list like xs with item at index i. i must be an int from 0 to
+# len(xs). i of 0 is the front, and i of len(xs) is the end. xs is not
+# changed.
+fun insert_at(xs, i, item)
+    if type(xs) != "list"
+        fail("lists.insert_at(): xs must be a list, got " + type(xs))
+    if type(i) != "int"
+        fail("lists.insert_at(): i must be an int, got " + type(i))
+    if i < 0 or i > len(xs)
+        fail("lists.insert_at(): i must be from 0 to " + str(len(xs)) + ", got " + str(i))
+    let out = []
+    let j = 0
+    for x in xs
+        if j == i
+            append(out, item)
+        append(out, x)
+        j = j + 1
+    if i == len(xs)
+        append(out, item)
+    return out
