@@ -192,3 +192,14 @@ fun is_err_and(r, f)
     if r.kind == "ok"
         return false
     return f(r.message) == true
+
+# true when every item of rs is an ok result. rs must be a list, and
+# every item must be a result. An empty list is true.
+fun all_ok(rs)
+    if type(rs) != "list"
+        fail("result.all_ok(): rs must be a list, got " + type(rs))
+    for r in rs
+        _result("all_ok", r)
+        if r.kind == "err"
+            return false
+    return true

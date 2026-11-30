@@ -146,3 +146,13 @@ Program: [is_ok_and.relic](../../examples/ref/result/is_ok_and.relic).
 `is_err_and(r, f)` is true when `r` is err and `f(r.message)` is true. An ok result is false, and `f` is not called. `f` must be a function of one argument. Only a true return from `f` counts.
 
 Program: [is_err_and.relic](../../examples/ref/result/is_err_and.relic).
+
+### all_ok
+
+`all_ok(rs)` is true when every item of `rs` is an ok result. `rs` must be a list of results. An empty list is true.
+
+`all_ok([])` → `true`
+
+`all_ok([ok(1), err("x")])` → `false`
+
+Program: [all_ok.relic](../../examples/ref/result/all_ok.relic).

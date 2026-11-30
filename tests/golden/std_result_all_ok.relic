@@ -1,0 +1,15 @@
+# std/result.all_ok: true when every item is ok. An empty list is true.
+use std/result
+
+print(result.all_ok([]))
+print(result.all_ok([result.ok(1), result.ok(2)]))
+print(result.all_ok([result.ok(1), result.err("x")]))
+print(result.all_ok([result.err("x")]))
+try
+    result.all_ok(1)
+catch e
+    print(e.message)
+try
+    result.all_ok([1])
+catch e
+    print(e.message)
