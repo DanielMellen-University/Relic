@@ -520,7 +520,7 @@ Program: [is_superset.relic](../../examples/ref/lists/is_superset.relic).
 
 ### zip_longest
 
-`zip_longest(a, b, fill)` is `[a item, b item]` pairs in order, as many as the longer list has. A missing item is `fill`, which defaults to `none`. `a` and `b` must be lists.
+`zip_longest(a, b, fill)` pairs one item from each list in order, as many pairs as the longer list has. A missing item is `fill`, which defaults to `none`. `a` and `b` must be lists.
 
 `zip_longest([1, 2], ["a"], 0)` → `[[1, "a"], [2, 0]]`
 
@@ -550,7 +550,7 @@ Program: [cartesian.relic](../../examples/ref/lists/cartesian.relic).
 
 ### combinations
 
-`combinations(xs, k)` is every sublist of `k` items from `xs`, keeping the original order, in the order of rising index tuples. `xs` must be a list, and `k` an int, 0 or more. `k` greater than `len(xs)` is `[]`. `k` of 0 is `[[]]`.
+`combinations(xs, k)` is every sublist of `k` items from `xs`, keeping the original order, in the order of rising index tuples. `xs` must be a list, and `k` an int, 0 or more. When `k` is greater than the length of `xs`, the result is the empty list. When `k` is 0, the result is a list holding one empty list.
 
 `combinations([1, 2, 3], 2)` → `[[1, 2], [1, 3], [2, 3]]`
 
