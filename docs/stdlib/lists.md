@@ -567,3 +567,13 @@ Program: [combinations.relic](../../examples/ref/lists/combinations.relic).
 `is_disjoint([1, 2], [2, 3])` → `false`
 
 Program: [is_disjoint.relic](../../examples/ref/lists/is_disjoint.relic).
+
+### split_by
+
+`split_by(xs, sep)` is the runs of items in `xs` between items that are `==` `sep`, in order, the same shape `strings.split` has. `xs` must be a list. An empty `xs` is `[]`. A leading, trailing or repeated `sep` makes an empty run.
+
+`split_by([1, 0, 2, 0, 3], 0)` → `[[1], [2], [3]]`
+
+`split_by([0], 0)` → `[[], []]`
+
+Program: [split_by.relic](../../examples/ref/lists/split_by.relic).

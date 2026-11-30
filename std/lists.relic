@@ -1438,3 +1438,22 @@ fun is_disjoint(a, b)
             if x == y
                 return false
     return true
+
+# The runs of items in xs between items that are == sep, in order, the
+# same shape strings.split has. xs must be a list. An empty xs is [].
+# A leading, trailing or repeated sep makes an empty run.
+fun split_by(xs, sep)
+    if type(xs) != "list"
+        fail("lists.split_by(): xs must be a list, got " + type(xs))
+    if len(xs) == 0
+        return []
+    let out = []
+    let cur = []
+    for x in xs
+        if x == sep
+            append(out, cur)
+            cur = []
+        else
+            append(cur, x)
+    append(out, cur)
+    return out
