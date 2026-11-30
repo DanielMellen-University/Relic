@@ -103,3 +103,9 @@ Program: [keys.relic](../../examples/ref/json/keys.relic).
 `read(path)` is the value `decode` would give for the text of the file at `path`. A missing file fails as `json.read(): cannot open` and the path. Invalid JSON fails the same way `decode` would.
 
 Program: [read.relic](../../examples/ref/json/read.relic).
+
+### write
+
+`write(path, v)` writes `encode(v)` to the file at `path`, replacing the file if it exists.
+
+Program: [write.relic](../../examples/ref/json/write.relic).

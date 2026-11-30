@@ -587,3 +587,7 @@ fun read(path)
     catch e
         fail("json.read(): cannot open " + str(path))
     return decode(text)
+
+# Write encode(v) to the file at path, replacing the file if it exists.
+fun write(path, v)
+    host_write_file(path, encode(v), false)
