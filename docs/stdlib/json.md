@@ -87,3 +87,13 @@ Program: [at_or.relic](../../examples/ref/json/at_or.relic).
 `has({a: 1}, ["b"])` → `false`
 
 Program: [has.relic](../../examples/ref/json/has.relic).
+
+### keys
+
+`keys(v)` is the keys of a JSON object, in the order they stand in the map. `v` must be a map.
+
+`keys({a: 1, b: 2})` → `["a", "b"]`
+
+`keys({})` → `[]`
+
+Program: [keys.relic](../../examples/ref/json/keys.relic).

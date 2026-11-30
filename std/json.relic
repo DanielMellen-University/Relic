@@ -568,3 +568,13 @@ fun has(v, path)
         else
             return false
     return true
+
+# The keys of a JSON object, in the order they stand in the map. v must
+# be a map.
+fun keys(v)
+    if type(v) != "map"
+        fail("json.keys(): argument must be a map, got " + type(v))
+    let out = []
+    for k in v
+        append(out, k)
+    return out

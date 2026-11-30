@@ -1,0 +1,9 @@
+# std/json.keys: keys of an object, in map order.
+use std/json
+
+print(json.keys({a: 1, b: 2}))
+print(json.keys({}))
+try
+    json.keys([1])
+catch e
+    print(e.message)

@@ -1,0 +1,3 @@
+# json.keys lists the keys of an object in map order.
+use std/json
+print(json.keys({a: 1, b: 2}))
