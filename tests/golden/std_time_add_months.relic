@@ -1,0 +1,16 @@
+# std/time.add_months: calendar months, clamping a day that does not exist.
+use std/time
+
+print(time.iso(time.add_months(time.from_date(2020, 1, 15, 8, 30, 1), 1)))
+print(time.iso(time.add_months(time.from_date(2020, 1, 31), 1)))
+print(time.iso(time.add_months(time.from_date(2019, 1, 31), 1)))
+print(time.iso(time.add_months(time.from_date(2020, 3, 31), -1)))
+print(time.iso(time.add_months(time.from_date(2020, 1, 1), 12)))
+try
+    time.add_months(0, 1.0)
+catch e
+    print(e.message)
+try
+    time.add_months(time.from_date(1, 1, 1), -1)
+catch e
+    print(e.message)

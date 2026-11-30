@@ -1,0 +1,3 @@
+# text.common_indent is the shared leading spaces or tabs of non-blank lines.
+use std/text
+print(len(text.common_indent("  a\n  b\n    c")))

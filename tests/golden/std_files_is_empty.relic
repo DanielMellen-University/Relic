@@ -1,0 +1,16 @@
+# std/files.is_empty: true when path is a file with no bytes.
+use std/files
+
+let d = "std_files_is_empty.tmpdir"
+if files.exists(d) or files.is_dir(d)
+    files.remove_tree(d)
+files.make_dir(d)
+files.write(d + "/empty.txt", "")
+files.write(d + "/full.txt", "x")
+print(files.is_empty(d + "/empty.txt"))
+print(files.is_empty(d + "/full.txt"))
+try
+    files.is_empty(d + "/missing.txt")
+catch e
+    print(e.message)
+files.remove_tree(d)

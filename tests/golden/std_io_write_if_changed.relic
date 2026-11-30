@@ -1,0 +1,22 @@
+# std/io.write_if_changed: write only when missing or different; true if written.
+use std/io
+use std/files
+
+let d = "std_io_write_if_changed.tmpdir"
+if files.exists(d) or files.is_dir(d)
+    files.remove_tree(d)
+files.make_dir(d)
+print(io.write_if_changed(d + "/f.txt", "a"))
+print(files.read(d + "/f.txt"))
+print(io.write_if_changed(d + "/f.txt", "a"))
+print(io.write_if_changed(d + "/f.txt", "b"))
+print(files.read(d + "/f.txt"))
+try
+    io.write_if_changed(d + "/f.txt", 1)
+catch e
+    print(e.message)
+try
+    io.write_if_changed(1, "a")
+catch e
+    print(e.message)
+files.remove_tree(d)

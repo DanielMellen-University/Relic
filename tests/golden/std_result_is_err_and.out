@@ -1,0 +1,4 @@
+true
+false
+false
+result.is_err_and(): f must be a function, got int

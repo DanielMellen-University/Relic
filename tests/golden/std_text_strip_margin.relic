@@ -1,0 +1,11 @@
+# std/text.strip_margin: drop leading spaces or tabs and a | from each line.
+use std/text
+
+print(text.strip_margin("  |hello\n  |world"))
+print(text.strip_margin("\t|a\nplain"))
+print(text.strip_margin(""))
+print(text.strip_margin("  |x\n"))
+try
+    text.strip_margin(1)
+catch e
+    print(e.message)

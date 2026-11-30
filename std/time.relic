@@ -334,3 +334,135 @@ fun start_of_week(secs)
     let s = _secs("start_of_week", secs)
     let d = date(s)
     return add_days(start_of_day(s), 1 - d.weekday)
+
+# The last whole second of the UTC day that holds secs (23:59:59).
+# start_of_day is midnight at the start of that day; this is one second
+# before the next midnight.
+fun end_of_day(secs)
+    let s = _secs("end_of_day", secs)
+    return start_of_day(s) + 86399
+
+# Midnight UTC on the Sunday of the week that holds secs. Weeks start
+# on Monday, the same rule start_of_week uses, so this is six days later.
+fun end_of_week(secs)
+    let s = _secs("end_of_week", secs)
+    return add_days(start_of_week(s), 6)
+
+# secs moved by a whole number of weeks. weeks may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_weeks(secs, weeks)
+    let s = _secs("add_weeks", secs)
+    _whole("add_weeks", "weeks", weeks)
+    if weeks > 500000 or weeks < -500000
+        fail("time.add_weeks(): the result is outside the years 1 to 9999")
+    let out = s + weeks * 604800
+    if out < _min_secs or out > _max_secs
+        fail("time.add_weeks(): the result is outside the years 1 to 9999")
+    return out
+
+# secs moved by a whole number of seconds. seconds may be negative. A
+# result outside the years 1 to 9999 is an error, as date() refuses those.
+fun add_seconds(secs, seconds)
+    let s = _secs("add_seconds", secs)
+    _whole("add_seconds", "seconds", seconds)
+    if seconds > 300000000000 or seconds < -300000000000
+        fail("time.add_seconds(): the result is outside the years 1 to 9999")
+    let out = s + seconds
+    if out < _min_secs or out > _max_secs
+        fail("time.add_seconds(): the result is outside the years 1 to 9999")
+    return out
+
+# secs moved by a whole number of calendar months. months may be negative.
+# The time of day is kept. If the starting day does not exist in the target
+# month (31 January plus one month), the last day of that month is used.
+# A result whose year is outside 1 to 9999 is an error.
+fun add_months(secs, months)
+    let s = _secs("add_months", secs)
+    _whole("add_months", "months", months)
+    if months > 120000 or months < -120000
+        fail("time.add_months(): the result is outside the years 1 to 9999")
+    let d = date(s)
+    let total = d.year * 12 + (d.month - 1) + months
+    if total < 12 or total > 9999 * 12 + 11
+        fail("time.add_months(): the result is outside the years 1 to 9999")
+    let y = _fdiv(total, 12)
+    let m = total - y * 12 + 1
+    let last = days_in_month(y, m)
+    let day = d.day
+    if day > last
+        day = last
+    return from_date(y, m, day, d.hour, d.minute, d.second)
+
+# secs moved by a whole number of calendar years. years may be negative.
+# The month, day and time of day are kept, except 29 February in a year
+# that is not a leap year becomes 28 February. A result whose year is
+# outside 1 to 9999 is an error.
+fun add_years(secs, years)
+    let s = _secs("add_years", secs)
+    _whole("add_years", "years", years)
+    if years > 10000 or years < -10000
+        fail("time.add_years(): the result is outside the years 1 to 9999")
+    let d = date(s)
+    let y = d.year + years
+    if y < 1 or y > 9999
+        fail("time.add_years(): the result is outside the years 1 to 9999")
+    let day = d.day
+    let last = days_in_month(y, d.month)
+    if day > last
+        day = last
+    return from_date(y, d.month, day, d.hour, d.minute, d.second)
+
+# The day of the year of secs, 1 on 1 January through 365 or 366.
+# This is the same number date() stores in yday.
+fun day_of_year(secs)
+    let s = _secs("day_of_year", secs)
+    return date(s).yday
+
+# 365, or 366 when year is a Gregorian leap year, the same rule is_leap uses.
+fun days_in_year(year)
+    _whole("days_in_year", "year", year)
+    if is_leap(year)
+        return 366
+    return 365
+
+# true when a and b fall in the same UTC calendar month. The day and
+# the time of day do not count.
+fun is_same_month(a, b)
+    let sa = _secs("is_same_month", a)
+    let sb = _secs("is_same_month", b)
+    let da = date(sa)
+    let db = date(sb)
+    return da.year == db.year and da.month == db.month
+
+# true when a and b fall in the same UTC calendar year. The month, day
+# and time of day do not count.
+fun is_same_year(a, b)
+    let sa = _secs("is_same_year", a)
+    let sb = _secs("is_same_year", b)
+    return date(sa).year == date(sb).year
+
+# true when a and b fall in the same UTC week. Weeks start on Monday,
+# the same rule start_of_week uses.
+fun is_same_week(a, b)
+    let sa = _secs("is_same_week", a)
+    let sb = _secs("is_same_week", b)
+    return start_of_week(sa) == start_of_week(sb)
+
+# The ISO 8601 week number of secs, 1 to 53. Weeks start on Monday.
+# Week 1 is the week that holds 4 January (the first Thursday of the
+# year). A date near 1 January can belong to week 52 or 53 of the
+# previous year; iso_week_year gives that year.
+fun iso_week(secs)
+    let s = _secs("iso_week", secs)
+    let thu = add_days(start_of_week(s), 3)
+    let y = date(thu).year
+    let week1 = start_of_week(from_date(y, 1, 4))
+    return _fdiv(days_between(week1, start_of_week(s)), 7) + 1
+
+# The ISO 8601 week-numbering year of secs: the year of the Thursday
+# of the week that holds secs. Near 1 January this can differ from
+# the calendar year date() reports.
+fun iso_week_year(secs)
+    let s = _secs("iso_week_year", secs)
+    let thu = add_days(start_of_week(s), 3)
+    return date(thu).year

@@ -1,0 +1,3 @@
+# time.iso_week is the ISO 8601 week number of secs, 1 to 53.
+use std/time
+print(time.iso_week(time.from_date(2021, 1, 1)))

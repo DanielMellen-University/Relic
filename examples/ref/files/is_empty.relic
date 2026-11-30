@@ -1,0 +1,5 @@
+# files.is_empty is true when path is a file with no bytes.
+use std/files
+files.write("std_files_is_empty_ref.txt", "")
+print(files.is_empty("std_files_is_empty_ref.txt"))
+files.remove("std_files_is_empty_ref.txt")

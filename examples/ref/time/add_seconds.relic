@@ -1,0 +1,3 @@
+# time.add_seconds moves secs by a whole number of seconds.
+use std/time
+print(time.add_seconds(0, 90))

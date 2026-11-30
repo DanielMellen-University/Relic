@@ -24,3 +24,23 @@ These calls write in the current folder, so the checked examples are programs ra
 | `size(path)` | int, bytes | `cannot get the size of {path}`, also for a folder | [size.relic](../../examples/ref/files/size.relic) prints `2` |
 
 `{path}` in the failure column is the path you passed, not a second argument.
+
+### read_or
+
+`read_or(path, fallback)` is the text of `path`, or `fallback` when the path is missing. `fallback` must be a string. A path that exists as a folder fails as `files.read` would.
+
+`read_or("no-such-file-for-read-or.txt", "missing")` → `"missing"`
+
+Program: [read_or.relic](../../examples/ref/files/read_or.relic).
+
+### is_empty
+
+`is_empty(path)` is true when `path` is a file with no bytes. A missing path or a folder fails, the same way `size()` does.
+
+Program: [is_empty.relic](../../examples/ref/files/is_empty.relic).
+
+### touch
+
+`touch(path)` creates an empty file when `path` is missing. An existing file is left as it is, including its bytes. A folder at `path` is an error. Relic has no host call to update a file's modification time.
+
+Program: [touch.relic](../../examples/ref/files/touch.relic).

@@ -1,0 +1,3 @@
+# time.is_same_month is true when a and b fall in the same UTC month.
+use std/time
+print(time.is_same_month(time.from_date(2020, 3, 1), time.from_date(2020, 3, 31)))

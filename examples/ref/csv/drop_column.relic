@@ -1,0 +1,4 @@
+# csv.drop_column returns records without the named field.
+use std/csv
+let rows = csv.drop_column(csv.records("a,b\n1,2\n"), "b")
+print("b" in rows[0], rows[0].a)

@@ -1,0 +1,10 @@
+> a <
+> b <
+[a]
+[]
+[b]
+
+(x)
+
+text.pad_lines(): text must be a string, got int
+text.pad_lines(): prefix must be a string, got int

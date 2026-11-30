@@ -1,0 +1,14 @@
+# std/time.add_seconds: secs moved by a whole number of seconds.
+use std/time
+
+print(time.add_seconds(0, 1))
+print(time.add_seconds(1, -1))
+print(time.iso(time.add_seconds(time.from_date(2020, 1, 1, 0, 0, 0), 90)))
+try
+    time.add_seconds(0, 0.5)
+catch e
+    print(e.message)
+try
+    time.add_seconds(-62135596800, -1)
+catch e
+    print(e.message)

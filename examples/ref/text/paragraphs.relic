@@ -1,0 +1,3 @@
+# text.paragraphs splits text on blank lines.
+use std/text
+print(text.paragraphs("hello\n\nworld"))

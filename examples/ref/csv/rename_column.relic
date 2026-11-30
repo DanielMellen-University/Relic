@@ -1,0 +1,4 @@
+# csv.rename_column copies each record with one field renamed.
+use std/csv
+let rows = csv.rename_column(csv.records("a,b\n1,2\n"), "a", "id")
+print(rows[0].id, rows[0].b)

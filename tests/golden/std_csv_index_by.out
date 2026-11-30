@@ -1,0 +1,5 @@
+3 2
+{}
+csv.index_by(): rows must be a list, got int
+csv.index_by(): row 1 must be a map, got list
+csv.index_by(): row 1 has no "id"

@@ -1,0 +1,3 @@
+# text.unwrap_lines joins wrapped lines and keeps paragraph breaks.
+use std/text
+print(text.unwrap_lines("hello\nthere\n\nworld"))

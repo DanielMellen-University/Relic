@@ -1,0 +1,3 @@
+nope
+result.unwrap_err(): ok result
+result.unwrap_err(): r must be a result from result.ok or result.err, got int

@@ -1,0 +1,5 @@
+# files.touch creates an empty file when the path is missing.
+use std/files
+files.touch("std_files_touch_ref.txt")
+print(files.size("std_files_touch_ref.txt"))
+files.remove("std_files_touch_ref.txt")

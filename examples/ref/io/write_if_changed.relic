@@ -1,0 +1,6 @@
+# io.write_if_changed writes text only when the file is missing or different.
+use std/io
+use std/files
+print(io.write_if_changed("std_io_write_if_changed_ref.txt", "hi"))
+print(io.write_if_changed("std_io_write_if_changed_ref.txt", "hi"))
+files.remove("std_io_write_if_changed_ref.txt")

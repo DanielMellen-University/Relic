@@ -249,3 +249,110 @@ fun write_records(rows, names, sep = ",")
         append(table, fields)
         r = r + 1
     return write(table, sep)
+
+# The number of rows in rows. rows must be a list. An empty list is 0.
+fun row_count(rows)
+    if type(rows) != "list"
+        fail("csv.row_count(): rows must be a list, got " + type(rows))
+    return len(rows)
+
+# A map from the field named key in each record to that record. rows
+# must be a list of maps, and key must be a string. Each record must
+# hold key, and the value is turned into a string with str so it can
+# be a map key. When two rows share a key, the later row is kept.
+fun index_by(rows, key)
+    if type(rows) != "list"
+        fail("csv.index_by(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.index_by(): key must be a string, got " + type(key))
+    let out = {}
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.index_by(): row " + str(r + 1) + " must be a map, got " + type(row))
+        if not key in row
+            fail("csv.index_by(): row " + str(r + 1) + " has no \"" + key + "\"")
+        out[str(row[key])] = row
+        r = r + 1
+    return out
+
+# A new list of maps, each a copy of a row with the field named key
+# removed when it is present. rows must be a list of maps, and key
+# must be a string. Rows that do not hold key are copied as they are.
+fun drop_column(rows, key)
+    if type(rows) != "list"
+        fail("csv.drop_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.drop_column(): key must be a string, got " + type(key))
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.drop_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        let copy = {}
+        for k in row
+            if k != key
+                copy[k] = row[k]
+        append(out, copy)
+        r = r + 1
+    return out
+
+# A new list of maps, each a copy of a row with the field old renamed
+# to new. rows must be a list of maps. old and new must be strings, and
+# must not be the same. Each row must hold old and must not already
+# hold new.
+fun rename_column(rows, old, new)
+    if type(rows) != "list"
+        fail("csv.rename_column(): rows must be a list, got " + type(rows))
+    if type(old) != "string"
+        fail("csv.rename_column(): old must be a string, got " + type(old))
+    if type(new) != "string"
+        fail("csv.rename_column(): new must be a string, got " + type(new))
+    if old == new
+        fail("csv.rename_column(): old and new must be different, got \"" + old + "\"")
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.rename_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        if not old in row
+            fail("csv.rename_column(): row " + str(r + 1) + " has no \"" + old + "\"")
+        if new in row
+            fail("csv.rename_column(): row " + str(r + 1) + " already has \"" + new + "\"")
+        let copy = {}
+        for k in row
+            if k == old
+                copy[new] = row[k]
+            else
+                copy[k] = row[k]
+        append(out, copy)
+        r = r + 1
+    return out
+
+# A new list of maps, each a copy of a row with the field named key
+# replaced by f of its current value. rows must be a list of maps, key
+# must be a string, and f must be a function of one argument. Each
+# row must hold key.
+fun map_column(rows, key, f)
+    if type(rows) != "list"
+        fail("csv.map_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.map_column(): key must be a string, got " + type(key))
+    if type(f) != "function"
+        fail("csv.map_column(): f must be a function, got " + type(f))
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.map_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        if not key in row
+            fail("csv.map_column(): row " + str(r + 1) + " has no \"" + key + "\"")
+        let copy = {}
+        for k in row
+            if k == key
+                copy[k] = f(row[k])
+            else
+                copy[k] = row[k]
+        append(out, copy)
+        r = r + 1
+    return out

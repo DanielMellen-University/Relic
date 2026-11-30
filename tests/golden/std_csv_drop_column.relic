@@ -1,0 +1,15 @@
+# std/csv.drop_column: a copy of each record without the named field.
+use std/csv
+
+let rows = csv.drop_column(csv.records("a,b\n1,2\n3,4\n"), "b")
+print(len(rows), "b" in rows[0], rows[0].a, rows[1].a)
+print(csv.drop_column([], "a"))
+print(len(csv.drop_column([{"a": "1"}], "z")[0]))
+try
+    csv.drop_column("x", "a")
+catch e
+    print(e.message)
+try
+    csv.drop_column([1], "a")
+catch e
+    print(e.message)

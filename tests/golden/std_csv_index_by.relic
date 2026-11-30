@@ -1,0 +1,19 @@
+# std/csv.index_by: a map from one field of each record to that record.
+use std/csv
+
+let rows = csv.records("id,n\na,1\nb,2\na,3\n")
+let by = csv.index_by(rows, "id")
+print(by["a"].n, by["b"].n)
+print(csv.index_by([], "id"))
+try
+    csv.index_by(1, "id")
+catch e
+    print(e.message)
+try
+    csv.index_by([[]], "id")
+catch e
+    print(e.message)
+try
+    csv.index_by([{"a": "1"}], "id")
+catch e
+    print(e.message)

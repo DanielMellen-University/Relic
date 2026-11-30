@@ -1,0 +1,12 @@
+# std/result.unwrap_err: the message of an err, or an error when r is ok.
+use std/result
+
+print(result.unwrap_err(result.err("nope")))
+try
+    result.unwrap_err(result.ok(1))
+catch e
+    print(e.message)
+try
+    result.unwrap_err(1)
+catch e
+    print(e.message)

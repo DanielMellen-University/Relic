@@ -1,0 +1,15 @@
+# std/text.truncate_words: the first n words, joined by a single space.
+use std/text
+
+print(text.truncate_words("  a  bb   ccc d", 2))
+print(text.truncate_words("a b", 5))
+print(text.truncate_words("a b", 0))
+print(text.truncate_words("", 3))
+try
+    text.truncate_words("a", -1)
+catch e
+    print(e.message)
+try
+    text.truncate_words("a", 1.5)
+catch e
+    print(e.message)

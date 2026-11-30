@@ -1,0 +1,3 @@
+# text.normalize_newlines turns CR LF and bare CR into LF.
+use std/text
+print(text.normalize_newlines("a" + chr(13) + "\n" + "b\nc"))

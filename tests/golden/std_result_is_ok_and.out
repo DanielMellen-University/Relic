@@ -1,0 +1,5 @@
+true
+false
+false
+false
+result.is_ok_and(): f must be a function, got int

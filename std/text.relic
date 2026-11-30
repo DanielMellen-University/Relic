@@ -75,3 +75,170 @@ fun indent(s, prefix)
     if ended
         out = out + "\n"
     return out
+
+# s with CR LF and bare CR turned into LF. LF already in s stays LF.
+# A lone CR at the end becomes a newline.
+fun normalize_newlines(s)
+    _text("normalize_newlines", "argument", s)
+    let cr = chr(13)
+    let out = strings.replace(s, cr + "\n", "\n")
+    return strings.replace(out, cr, "\n")
+
+# The paragraphs of s, split on one or more blank lines. Each paragraph
+# keeps the newlines between its own lines. Leading and trailing blank
+# lines are dropped. An empty text, or a text that is only blank lines,
+# is [].
+fun paragraphs(s)
+    _text("paragraphs", "argument", s)
+    let ls = strings.lines(s)
+    let out = []
+    let cur = none
+    for line in ls
+        if is_blank(line)
+            if cur != none
+                append(out, cur)
+                cur = none
+        else if cur == none
+            cur = line
+        else
+            cur = cur + "\n" + line
+    if cur != none
+        append(out, cur)
+    return out
+
+# Lines of each paragraph joined with a space, and paragraphs separated
+# by a blank line. A paragraph is a run of non-blank lines, the same
+# split paragraphs() uses. An empty text stays empty.
+fun unwrap_lines(s)
+    _text("unwrap_lines", "argument", s)
+    let ps = paragraphs(s)
+    if len(ps) == 0
+        return ""
+    let parts = []
+    for p in ps
+        append(parts, strings.join(strings.split(p, "\n"), " "))
+    return strings.join(parts, "\n\n")
+
+# Each line with a leading run of spaces or tabs and a following | taken
+# off. A line with no | is left as it is, including its leading spaces.
+# A final newline is kept.
+fun strip_margin(s)
+    _text("strip_margin", "argument", s)
+    if s == ""
+        return ""
+    let ended = strings.ends_with(s, "\n")
+    let ls = strings.lines(s)
+    let out = ""
+    let i = 0
+    for line in ls
+        if i > 0
+            out = out + "\n"
+        let j = 0
+        while j < len(line) and (line[j] == " " or line[j] == "\t")
+            j = j + 1
+        if j < len(line) and line[j] == "|"
+            out = out + slice(line, j + 1, len(line))
+        else
+            out = out + line
+        i = i + 1
+    if ended
+        out = out + "\n"
+    return out
+
+# prefix at the start of every line and suffix at the end. A final
+# newline is kept, and a blank line in the middle gets both too. An
+# empty text stays empty. suffix defaults to "".
+fun pad_lines(s, prefix, suffix = "")
+    _text("pad_lines", "text", s)
+    _text("pad_lines", "prefix", prefix)
+    _text("pad_lines", "suffix", suffix)
+    if s == ""
+        return ""
+    let ended = strings.ends_with(s, "\n")
+    let ls = strings.lines(s)
+    let out = ""
+    let i = 0
+    for line in ls
+        if i > 0
+            out = out + "\n"
+        out = out + prefix + line + suffix
+        i = i + 1
+    if ended
+        out = out + "\n"
+    return out
+
+# The first n words of s, joined by a single space. n must be an int,
+# 0 or more. Words are those strings.words finds. n of 0 is "". If s
+# has n words or fewer, every word is kept, still joined by a space.
+fun truncate_words(s, n)
+    _text("truncate_words", "text", s)
+    if type(n) != "int" or n < 0
+        let got = type(n)
+        if got == "int" or got == "float"
+            got = str(n)
+        fail("text.truncate_words(): n must be a whole number, 0 or more, got " + got)
+    let ws = strings.words(s)
+    if n < len(ws)
+        # copy the prefix; slice on a list is not used here
+        let keep = []
+        let i = 0
+        for w in ws
+            if i >= n
+                break
+            append(keep, w)
+            i = i + 1
+        ws = keep
+    return strings.join(ws, " ")
+
+# The longest prefix of spaces or tabs that every non-blank line of s
+# starts with. Blank lines are ignored. If s has no non-blank line, or
+# the shared prefix is empty, the result is "". Tabs and spaces are
+# compared as written, so a tab and a space do not match.
+fun common_indent(s)
+    _text("common_indent", "argument", s)
+    let pref = none
+    for line in strings.lines(s)
+        if is_blank(line)
+            next
+        let j = 0
+        while j < len(line) and (line[j] == " " or line[j] == "\t")
+            j = j + 1
+        let lead = slice(line, 0, j)
+        if pref == none
+            pref = lead
+        else
+            let n = len(pref)
+            if len(lead) < n
+                n = len(lead)
+            let k = 0
+            while k < n and pref[k] == lead[k]
+                k = k + 1
+            pref = slice(pref, 0, k)
+        if pref == ""
+            return ""
+    if pref == none
+        return ""
+    return pref
+
+# first at the start of the first line and rest at the start of every
+# later line. A final newline is kept. An empty text stays empty.
+# first and rest must be strings.
+fun hanging_indent(s, first, rest)
+    _text("hanging_indent", "text", s)
+    _text("hanging_indent", "first", first)
+    _text("hanging_indent", "rest", rest)
+    if s == ""
+        return ""
+    let ended = strings.ends_with(s, "\n")
+    let ls = strings.lines(s)
+    let out = ""
+    let i = 0
+    for line in ls
+        if i > 0
+            out = out + "\n" + rest + line
+        else
+            out = first + line
+        i = i + 1
+    if ended
+        out = out + "\n"
+    return out

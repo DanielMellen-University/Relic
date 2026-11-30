@@ -1,0 +1,11 @@
+# std/text.hanging_indent: first on the first line, rest on later lines.
+use std/text
+
+print(text.hanging_indent("a\nb\nc", "- ", "  "))
+print(text.hanging_indent("only", "> ", "  "))
+print(text.hanging_indent("", "> ", "  "))
+print(text.hanging_indent("a\n", "> ", "  "))
+try
+    text.hanging_indent(1, ">", " ")
+catch e
+    print(e.message)

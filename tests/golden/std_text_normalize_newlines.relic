@@ -1,0 +1,12 @@
+# std/text.normalize_newlines: CR LF and bare CR become LF.
+use std/text
+
+let cr = chr(13)
+print(text.normalize_newlines("a" + cr + "\n" + "b\nc" + cr + "d"))
+print(text.normalize_newlines("ab"))
+print(text.normalize_newlines(""))
+print(text.normalize_newlines(cr + "\n"))
+try
+    text.normalize_newlines(1)
+catch e
+    print(e.message)

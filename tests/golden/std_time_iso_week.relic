@@ -1,0 +1,12 @@
+# std/time.iso_week: ISO 8601 week number, 1 to 53.
+use std/time
+
+print(time.iso_week(0))
+print(time.iso_week(time.from_date(2020, 1, 1)))
+print(time.iso_week(time.from_date(2020, 12, 31)))
+print(time.iso_week(time.from_date(2021, 1, 1)))
+print(time.iso_week(time.from_date(2021, 1, 4)))
+try
+    time.iso_week("x")
+catch e
+    print(e.message)

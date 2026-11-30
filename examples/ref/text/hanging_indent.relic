@@ -1,0 +1,3 @@
+# text.hanging_indent prefixes the first line and later lines differently.
+use std/text
+print(text.hanging_indent("one\ntwo", "- ", "  "))

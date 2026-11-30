@@ -1,0 +1,9 @@
+# std/csv.row_count: the number of rows in a list.
+use std/csv
+
+print(csv.row_count([]))
+print(csv.row_count(csv.records("a,b\n1,2\n3,4\n")))
+try
+    csv.row_count("x")
+catch e
+    print(e.message)

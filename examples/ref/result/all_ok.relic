@@ -1,0 +1,4 @@
+# result.all_ok is true when every item of a list of results is ok.
+use std/result
+print(result.all_ok([result.ok(1), result.ok(2)]))
+print(result.all_ok([result.ok(1), result.err("x")]))

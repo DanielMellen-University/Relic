@@ -153,3 +153,69 @@ fun first_ok(rs)
     if last == none
         return err("result.first_ok(): empty")
     return last
+
+# The message of an err result. An ok result fails as
+# "result.unwrap_err(): ok result".
+fun unwrap_err(r)
+    _result("unwrap_err", r)
+    if r.kind == "ok"
+        fail("result.unwrap_err(): ok result")
+    return r.message
+
+# r when r is ok. When r is err, f(r.message) is returned. f must be a
+# function of one argument and must return a result.
+fun or_else(r, f)
+    _result("or_else", r)
+    _fn("or_else", "f", f)
+    if r.kind == "ok"
+        return r
+    let out = f(r.message)
+    _result("or_else", out)
+    return out
+
+# true when r is ok and f(r.value) is true. An err result is false, and
+# f is not called. f must be a function of one argument. Only a true
+# return from f counts; any other value is false.
+fun is_ok_and(r, f)
+    _result("is_ok_and", r)
+    _fn("is_ok_and", "f", f)
+    if r.kind == "err"
+        return false
+    return f(r.value) == true
+
+# true when r is err and f(r.message) is true. An ok result is false, and
+# f is not called. f must be a function of one argument. Only a true
+# return from f counts; any other value is false.
+fun is_err_and(r, f)
+    _result("is_err_and", r)
+    _fn("is_err_and", "f", f)
+    if r.kind == "ok"
+        return false
+    return f(r.message) == true
+
+# true when every item of rs is an ok result. rs must be a list, and
+# every item must be a result. An empty list is true.
+fun all_ok(rs)
+    if type(rs) != "list"
+        fail("result.all_ok(): rs must be a list, got " + type(rs))
+    for r in rs
+        _result("all_ok", r)
+        if r.kind == "err"
+            return false
+    return true
+
+# [the ok results, the err results] from rs, each in the same order
+# they appeared. rs must be a list, and every item must be a result.
+# An empty list is [[], []].
+fun partition(rs)
+    if type(rs) != "list"
+        fail("result.partition(): rs must be a list, got " + type(rs))
+    let oks = []
+    let errs = []
+    for r in rs
+        _result("partition", r)
+        if r.kind == "ok"
+            append(oks, r)
+        else
+            append(errs, r)
+    return [oks, errs]

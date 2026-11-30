@@ -1,0 +1,15 @@
+# std/files.read_or: the file text, or fallback when the path is missing.
+use std/files
+
+let d = "std_files_read_or.tmpdir"
+if files.exists(d) or files.is_dir(d)
+    files.remove_tree(d)
+files.make_dir(d)
+print(files.read_or(d + "/missing.txt", "DEF"))
+files.write(d + "/f.txt", "hi")
+print(files.read_or(d + "/f.txt", "DEF"))
+try
+    files.read_or(d + "/missing.txt", 1)
+catch e
+    print(e.message)
+files.remove_tree(d)

@@ -1,0 +1,12 @@
+# std/text.common_indent: shared leading spaces or tabs of non-blank lines.
+use std/text
+
+print(text.common_indent("  a\n  b\n    c"))
+print(text.common_indent("  a\nb"))
+print(text.common_indent("\n\n"))
+print(text.common_indent(""))
+print(text.common_indent("\ta\n\tb"))
+try
+    text.common_indent(1)
+catch e
+    print(e.message)

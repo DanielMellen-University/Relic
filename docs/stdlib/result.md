@@ -118,3 +118,49 @@ Program: [collect.relic](../../examples/ref/result/collect.relic).
 `first_ok([result.err("a"), result.ok(2)])` → `{kind: "ok", value: 2}`
 
 Program: [first_ok.relic](../../examples/ref/result/first_ok.relic).
+
+### unwrap_err
+
+`unwrap_err(r)` is the message of an err result. An ok result fails as `result.unwrap_err(): ok result`.
+
+`unwrap_err(result.err("nope"))` → `"nope"`
+
+Program: [unwrap_err.relic](../../examples/ref/result/unwrap_err.relic).
+
+### or_else
+
+`or_else(r, f)` is `r` when `r` is ok. When `r` is err, `f(r.message)` is returned. `f` must be a function of one argument and must return a result.
+
+Program: [or_else.relic](../../examples/ref/result/or_else.relic).
+
+### is_ok_and
+
+`is_ok_and(r, f)` is true when `r` is ok and `f(r.value)` is true. An err result is false, and `f` is not called. `f` must be a function of one argument. Only a true return from `f` counts.
+
+`is_ok_and(ok(2), fun (n) = n > 0)` is true.
+
+Program: [is_ok_and.relic](../../examples/ref/result/is_ok_and.relic).
+
+### is_err_and
+
+`is_err_and(r, f)` is true when `r` is err and `f(r.message)` is true. An ok result is false, and `f` is not called. `f` must be a function of one argument. Only a true return from `f` counts.
+
+Program: [is_err_and.relic](../../examples/ref/result/is_err_and.relic).
+
+### all_ok
+
+`all_ok(rs)` is true when every item of `rs` is an ok result. `rs` must be a list of results. An empty list is true.
+
+`all_ok([])` → `true`
+
+`all_ok([result.ok(1), result.err("x")])` → `false`
+
+Program: [all_ok.relic](../../examples/ref/result/all_ok.relic).
+
+### partition
+
+`partition(rs)` returns two lists: the ok results, then the err results, each in the same order they appeared. `rs` must be a list of results. An empty list is `[[], []]`.
+
+`partition([])` → `[[], []]`
+
+Program: [partition.relic](../../examples/ref/result/partition.relic).

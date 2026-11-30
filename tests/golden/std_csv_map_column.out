@@ -1,0 +1,3 @@
+a! 1 b!
+csv.map_column(): f must be a function, got int
+csv.map_column(): row 1 has no "z"

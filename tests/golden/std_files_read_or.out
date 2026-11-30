@@ -1,0 +1,3 @@
+DEF
+hi
+files.read_or(): fallback must be a string, got int

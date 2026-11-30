@@ -1,0 +1,16 @@
+# std/result.is_ok_and: true when r is ok and f(value) is true.
+use std/result
+
+fun pos(n)
+    return n > 0
+
+print(result.is_ok_and(result.ok(2), pos))
+print(result.is_ok_and(result.ok(-1), pos))
+print(result.is_ok_and(result.err("x"), pos))
+fun not_bool(n)
+    return n
+print(result.is_ok_and(result.ok(1), not_bool))
+try
+    result.is_ok_and(result.ok(1), 1)
+catch e
+    print(e.message)

@@ -1,0 +1,3 @@
+true
+false
+time.is_same_year(): secs must be a number, got string

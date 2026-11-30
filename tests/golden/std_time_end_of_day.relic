@@ -1,0 +1,11 @@
+# std/time.end_of_day: the last whole second of the UTC day that holds secs.
+use std/time
+
+print(time.end_of_day(0))
+print(time.iso(time.end_of_day(time.from_date(2020, 3, 15, 18, 1, 2))))
+print(time.end_of_day(time.from_date(2020, 3, 15, 23, 59, 59)) == time.from_date(2020, 3, 15, 23, 59, 59))
+print(time.start_of_day(time.end_of_day(123)) + 86399 == time.end_of_day(123))
+try
+    time.end_of_day("x")
+catch e
+    print(e.message)

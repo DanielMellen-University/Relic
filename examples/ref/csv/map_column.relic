@@ -1,0 +1,6 @@
+# csv.map_column copies each record with one field replaced by f(value).
+use std/csv
+fun bang(s)
+    return s + "!"
+let rows = csv.map_column(csv.records("n\na\n"), "n", bang)
+print(rows[0].n)

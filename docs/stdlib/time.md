@@ -193,3 +193,133 @@ Program: [add_minutes.relic](../../examples/ref/time/add_minutes.relic).
 15 March 2020 was a Sunday, so `start_of_week` of that day is midnight on 9 March 2020.
 
 Program: [start_of_week.relic](../../examples/ref/time/start_of_week.relic).
+
+### end_of_day
+
+`end_of_day(secs)` is the last whole second of the UTC day that holds `secs` (23:59:59). `start_of_day` is midnight at the start of that day.
+
+`end_of_day(0)` → `86399`
+
+Program: [end_of_day.relic](../../examples/ref/time/end_of_day.relic).
+
+### end_of_week
+
+`end_of_week(secs)` is midnight UTC on the Sunday of the week that holds `secs`. Weeks start on Monday, the same weekday numbering as `start_of_week`.
+
+15 March 2020 was a Sunday, so `end_of_week` of that day is midnight on 15 March 2020.
+
+Program: [end_of_week.relic](../../examples/ref/time/end_of_week.relic).
+
+### add_weeks
+
+`add_weeks(secs, weeks)` is `secs` moved by a whole number of weeks, which may be negative. The result must stay in the years 1 to 9999.
+
+`add_weeks(0, 1)` → `604800`
+
+`add_weeks(604800, -1)` → `0`
+
+Program: [add_weeks.relic](../../examples/ref/time/add_weeks.relic).
+
+### add_seconds
+
+`add_seconds(secs, seconds)` is `secs` moved by a whole number of seconds, which may be negative. The result must stay in the years 1 to 9999.
+
+`add_seconds(0, 1)` → `1`
+
+`add_seconds(1, -1)` → `0`
+
+Program: [add_seconds.relic](../../examples/ref/time/add_seconds.relic).
+
+### add_months
+
+`add_months(secs, months)` is `secs` moved by a whole number of calendar months, which may be negative. The time of day is kept. If the starting day does not exist in the target month, the last day of that month is used. The result must stay in the years 1 to 9999.
+
+`add_months(time.from_date(2020, 1, 15), 1)` is 15 February 2020.
+
+`add_months(time.from_date(2020, 1, 31), 1)` is 29 February 2020, because 2020 is a leap year.
+
+Program: [add_months.relic](../../examples/ref/time/add_months.relic).
+
+### add_years
+
+`add_years(secs, years)` is `secs` moved by a whole number of calendar years, which may be negative. 29 February in a year that is not a leap year becomes 28 February. The result must stay in the years 1 to 9999.
+
+`add_years(time.from_date(2020, 2, 29), 1)` is 28 February 2021.
+
+`add_years(time.from_date(2020, 2, 29), 4)` is 29 February 2024.
+
+Program: [add_years.relic](../../examples/ref/time/add_years.relic).
+
+### day_of_year
+
+`day_of_year(secs)` is the day of the year of `secs`, 1 on 1 January through 365 or 366. It is the same number `date()` stores in `yday`.
+
+`day_of_year(time.from_date(2020, 1, 1))` → `1`
+
+`day_of_year(time.from_date(2020, 12, 31))` → `366`
+
+Program: [day_of_year.relic](../../examples/ref/time/day_of_year.relic).
+
+### days_in_year
+
+`days_in_year(year)` is 365, or 366 when `year` is a Gregorian leap year, the same rule `is_leap` uses.
+
+`days_in_year(2020)` → `366`
+
+`days_in_year(2021)` → `365`
+
+`days_in_year(1900)` → `365`
+
+Program: [days_in_year.relic](../../examples/ref/time/days_in_year.relic).
+
+### is_same_month
+
+`is_same_month(a, b)` is true when `a` and `b` fall in the same UTC calendar month. The day and the time of day do not count.
+
+`is_same_month(time.from_date(2020, 3, 1), time.from_date(2020, 3, 31))` → `true`
+
+`is_same_month(time.from_date(2020, 3, 31), time.from_date(2020, 4, 1))` → `false`
+
+Program: [is_same_month.relic](../../examples/ref/time/is_same_month.relic).
+
+### is_same_year
+
+`is_same_year(a, b)` is true when `a` and `b` fall in the same UTC calendar year. The month, day and time of day do not count.
+
+`is_same_year(time.from_date(2020, 1, 1), time.from_date(2020, 12, 31))` → `true`
+
+`is_same_year(time.from_date(2020, 12, 31), time.from_date(2021, 1, 1))` → `false`
+
+Program: [is_same_year.relic](../../examples/ref/time/is_same_year.relic).
+
+### is_same_week
+
+`is_same_week(a, b)` is true when `a` and `b` fall in the same UTC week. Weeks start on Monday, the same rule `start_of_week` uses.
+
+`is_same_week(time.from_date(2020, 3, 9), time.from_date(2020, 3, 15))` → `true`
+
+`is_same_week(time.from_date(2020, 3, 15), time.from_date(2020, 3, 16))` → `false`
+
+Program: [is_same_week.relic](../../examples/ref/time/is_same_week.relic).
+
+### iso_week
+
+`iso_week(secs)` is the ISO 8601 week number of `secs`, 1 to 53. Weeks start on Monday. Week 1 is the week that holds 4 January. A date near 1 January can belong to week 52 or 53 of the previous year; `iso_week_year` gives that year.
+
+`iso_week(0)` → `1`
+
+`iso_week(time.from_date(2021, 1, 1))` → `53`
+
+Program: [iso_week.relic](../../examples/ref/time/iso_week.relic).
+
+### iso_week_year
+
+`iso_week_year(secs)` is the ISO 8601 week-numbering year of `secs`: the year of the Thursday of that week. Near 1 January this can differ from the calendar year `date()` reports.
+
+`iso_week_year(time.from_date(2020, 12, 31))` → `2020`
+
+`iso_week_year(time.from_date(2021, 1, 1))` → `2020`
+
+`iso_week_year(time.from_date(2021, 1, 4))` → `2021`
+
+Program: [iso_week_year.relic](../../examples/ref/time/iso_week_year.relic).

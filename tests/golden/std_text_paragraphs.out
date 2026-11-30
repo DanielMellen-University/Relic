@@ -1,0 +1,6 @@
+["a", "b\nc", "d"]
+["one"]
+[]
+[]
+["only"]
+text.paragraphs(): argument must be a string, got int

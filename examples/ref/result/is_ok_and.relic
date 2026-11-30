@@ -1,0 +1,5 @@
+# result.is_ok_and is true when r is ok and f(value) is true.
+use std/result
+fun pos(n)
+    return n > 0
+print(result.is_ok_and(result.ok(2), pos))
