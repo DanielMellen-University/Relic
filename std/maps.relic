@@ -406,3 +406,21 @@ fun update(m, k, f)
     if not k in m
         fail("maps.update(): missing key \"" + k + "\"")
     return with(m, k, f(m[k]))
+
+# A new map from keys and values, which must be lists of the same length.
+# Each key must be a string. When a key is repeated, the later value wins.
+fun from_lists(keys, values)
+    if type(keys) != "list"
+        fail("maps.from_lists(): keys must be a list, got " + type(keys))
+    if type(values) != "list"
+        fail("maps.from_lists(): values must be a list, got " + type(values))
+    if len(keys) != len(values)
+        fail("maps.from_lists(): keys and values must have the same length, got " + str(len(keys)) + " and " + str(len(values)))
+    let out = {}
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.from_lists(): item " + str(i) + " must be a string, got " + type(k))
+        out[k] = values[i]
+        i = i + 1
+    return out

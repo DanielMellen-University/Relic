@@ -189,3 +189,13 @@ Program: [merge_all.relic](../../examples/ref/maps/merge_all.relic).
 `update(m, k, f)` is a new map like `m`, with `k` set to `f(m[k])`. `k` must already be in `m`. `f` must be a function of one argument. `m` is not changed.
 
 Program: [update.relic](../../examples/ref/maps/update.relic).
+
+### from_lists
+
+`from_lists(keys, values)` is a new map from two lists of the same length. Each key must be a string. When a key is repeated, the later value wins.
+
+`from_lists(["a", "b"], [1, 2])` → `{a: 1, b: 2}`
+
+`from_lists([], [])` → `{}`
+
+Program: [from_lists.relic](../../examples/ref/maps/from_lists.relic).
