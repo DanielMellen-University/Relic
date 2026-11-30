@@ -399,3 +399,11 @@ Program: [start_of_quarter.relic](../../examples/ref/time/start_of_quarter.relic
 `end_of_quarter(time.from_date(2020, 5, 15))` → `time.from_date(2020, 6, 30)`
 
 Program: [end_of_quarter.relic](../../examples/ref/time/end_of_quarter.relic).
+
+### add_quarters
+
+`add_quarters(secs, n)` is `secs` moved by a whole number of calendar quarters (three months). `n` may be negative. The day and time of day are kept, with the same end-of-month rule `add_months` uses. A result outside the years 1 to 9999 is an error.
+
+`add_quarters(time.from_date(2020, 1, 15), 1)` → `time.from_date(2020, 4, 15)`
+
+Program: [add_quarters.relic](../../examples/ref/time/add_quarters.relic).
