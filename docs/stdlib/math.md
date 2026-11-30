@@ -535,3 +535,15 @@ Program: [digit_sum.relic](../../examples/ref/math/digit_sum.relic).
 `mod_pow(2, 0, 5)` → `1`
 
 Program: [mod_pow.relic](../../examples/ref/math/mod_pow.relic).
+
+### divisor_sum
+
+`divisor_sum(n)` is the sum of every positive divisor of `n`, including `n` itself. `n` must be an int, 1 or more.
+
+`divisor_sum(1)` → `1`
+
+`divisor_sum(6)` → `12`
+
+`divisor_sum(28)` → `56`
+
+Program: [divisor_sum.relic](../../examples/ref/math/divisor_sum.relic).

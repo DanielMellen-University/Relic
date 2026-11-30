@@ -887,3 +887,11 @@ fun mod_pow(base, exp, mod)
         b = (b * b) % mod
         e = div_floor(e, 2)
     return result
+
+# The sum of every positive divisor of n, including n itself. n must be
+# an int, 1 or more.
+fun divisor_sum(n)
+    let s = 0
+    for d in divisors(n)
+        s = s + d
+    return s
