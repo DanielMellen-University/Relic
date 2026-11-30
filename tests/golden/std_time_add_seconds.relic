@@ -9,6 +9,6 @@ try
 catch e
     print(e.message)
 try
-    time.add_seconds(_min_secs, -1)
+    time.add_seconds(-62135596800, -1)
 catch e
     print(e.message)
