@@ -1,0 +1,4 @@
+[2, 3]
+[1, 2]
+lists.intersect_all(): the list is empty
+lists.intersect_all(): argument must be a list, got int

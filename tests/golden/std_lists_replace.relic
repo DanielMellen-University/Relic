@@ -1,0 +1,11 @@
+# std/lists.replace: replace every item equal to old.
+use std/lists
+
+print(lists.replace([1, 2, 1], 1, 9))
+print(lists.replace([1, 2], 3, 9))
+print(lists.replace([], 1, 9))
+print(lists.replace([1, 1.0], 1, 0))
+try
+    lists.replace(1, 1, 2)
+catch e
+    print(e.message)

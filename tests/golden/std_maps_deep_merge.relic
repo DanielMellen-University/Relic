@@ -1,0 +1,10 @@
+# std/maps.deep_merge: nested maps are merged, not replaced.
+use std/maps
+
+print(maps.deep_merge({a: {x: 1, y: 2}, b: 1}, {a: {y: 3, z: 4}, c: 5}))
+print(maps.deep_merge({a: 1}, {a: {x: 1}}))
+print(maps.deep_merge({}, {a: 1}))
+try
+    maps.deep_merge(1, {})
+catch e
+    print(e.message)

@@ -1,0 +1,14 @@
+# std/math.gcd_all: gcd of every int in a non-empty list.
+use std/math
+
+print(math.gcd_all([12, 18, 30]))
+print(math.gcd_all([7]))
+print(math.gcd_all([-8, 12]))
+try
+    math.gcd_all([])
+catch e
+    print(e.message)
+try
+    math.gcd_all(1)
+catch e
+    print(e.message)

@@ -1,0 +1,3 @@
+# math.is_abundant is true when the divisor sum is greater than 2n.
+use std/math
+print(math.is_abundant(12), math.is_abundant(6))

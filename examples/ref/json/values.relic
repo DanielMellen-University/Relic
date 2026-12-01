@@ -1,0 +1,3 @@
+# json.values lists the values of an object in key order.
+use std/json
+print(json.values({a: 1, b: 2}))

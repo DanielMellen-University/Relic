@@ -1,0 +1,3 @@
+# math.totient is how many ints from 1 to n are coprime to n.
+use std/math
+print(math.totient(10))

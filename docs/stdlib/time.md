@@ -323,3 +323,43 @@ Program: [iso_week.relic](../../examples/ref/time/iso_week.relic).
 `iso_week_year(time.from_date(2021, 1, 4))` → `2021`
 
 Program: [iso_week_year.relic](../../examples/ref/time/iso_week_year.relic).
+
+### start_of_hour
+
+`start_of_hour(secs)` is the Unix time of the start of the hour that holds `secs`, UTC.
+
+`start_of_hour(3661)` → `3600`
+
+`start_of_hour(3599)` → `0`
+
+Program: [start_of_hour.relic](../../examples/ref/time/start_of_hour.relic).
+
+### end_of_hour
+
+`end_of_hour(secs)` is the Unix time of the last second of the hour that holds `secs`, UTC, which is `start_of_hour` plus 3599.
+
+`end_of_hour(3661)` → `7199`
+
+`end_of_hour(0)` → `3599`
+
+Program: [end_of_hour.relic](../../examples/ref/time/end_of_hour.relic).
+
+### is_same_hour
+
+`is_same_hour(a, b)` is true when `a` and `b` fall in the same UTC hour.
+
+`is_same_hour(3600, 7199)` → `true`
+
+`is_same_hour(3599, 3600)` → `false`
+
+Program: [is_same_hour.relic](../../examples/ref/time/is_same_hour.relic).
+
+### start_of_minute
+
+`start_of_minute(secs)` is the Unix time of the start of the minute that holds `secs`, UTC.
+
+`start_of_minute(61)` → `60`
+
+`start_of_minute(59)` → `0`
+
+Program: [start_of_minute.relic](../../examples/ref/time/start_of_minute.relic).

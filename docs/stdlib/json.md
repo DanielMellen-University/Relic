@@ -115,3 +115,13 @@ Program: [write.relic](../../examples/ref/json/write.relic).
 `write_pretty(path, v)` writes `pretty(v)` to the file at `path`, replacing the file if it exists.
 
 Program: [write_pretty.relic](../../examples/ref/json/write_pretty.relic).
+
+### values
+
+`values(v)` is the values of a JSON object, in the order of its keys. `v` must be a map.
+
+`values({a: 1, b: 2})` → `[1, 2]`
+
+`values({})` → `[]`
+
+Program: [values.relic](../../examples/ref/json/values.relic).

@@ -424,3 +424,37 @@ fun from_lists(keys, values)
         out[k] = values[i]
         i = i + 1
     return out
+
+# A new map with the keys of a and b. When both sides have a map at the
+# same key, those maps are merged the same way. Any other value in b
+# replaces the value in a. a and b must be maps and are not changed.
+fun deep_merge(a, b)
+    _map("deep_merge", "a", a)
+    _map("deep_merge", "b", b)
+    let out = {}
+    for k in a
+        out[k] = a[k]
+    for k in b
+        if k in out and type(out[k]) == "map" and type(b[k]) == "map"
+            out[k] = deep_merge(out[k], b[k])
+        else
+            out[k] = b[k]
+    return out
+
+# true when every key in path is present, each mid value is a map, and the
+# walk would return a value. path must be a list of strings. An empty path
+# is true.
+fun has_path(m, path)
+    _map("has_path", "m", m)
+    if type(path) != "list"
+        fail("maps.has_path(): path must be a list, got " + type(path))
+    let cur = m
+    let i = 0
+    for k in path
+        if type(k) != "string"
+            fail("maps.has_path(): item " + str(i) + " must be a string, got " + type(k))
+        if type(cur) != "map" or not k in cur
+            return false
+        cur = cur[k]
+        i = i + 1
+    return true

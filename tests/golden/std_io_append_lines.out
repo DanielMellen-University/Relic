@@ -1,0 +1,5 @@
+a
+b
+c
+
+io.append_lines(): line 0 must be a string, got int

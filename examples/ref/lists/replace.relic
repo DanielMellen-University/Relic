@@ -1,0 +1,3 @@
+# lists.replace builds a new list with every matching item changed.
+use std/lists
+print(lists.replace([1, 2, 1], 1, 9))

@@ -1,0 +1,3 @@
+# lists.intersect_all keeps items that appear in every list.
+use std/lists
+print(lists.intersect_all([[1, 2, 3], [2, 3, 4]]))

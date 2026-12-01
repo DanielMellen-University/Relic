@@ -900,3 +900,89 @@ fun divisor_sum(n)
 # n itself). n must be an int, 1 or more. 1 is not perfect.
 fun is_perfect(n)
     return divisor_sum(n) == n + n
+
+# true when the sum of the positive divisors of n, including n, is
+# greater than 2 n. n must be an int, 1 or more.
+fun is_abundant(n)
+    return divisor_sum(n) > n + n
+
+# true when the sum of the positive divisors of n, including n, is less
+# than 2 n. n must be an int, 1 or more. 1 is deficient.
+fun is_deficient(n)
+    return divisor_sum(n) < n + n
+
+# The number of permutations of k items taken from n: n (n - 1) ... (n - k
+# + 1). n and k must be ints, n 0 or more, and k from 0 to n. P(n, 0) is 1.
+fun perm(n, k)
+    if type(n) != "int"
+        fail("math.perm(): n must be an int, got " + type(n))
+    if type(k) != "int"
+        fail("math.perm(): k must be an int, got " + type(k))
+    if n < 0
+        fail("math.perm(): n must be 0 or more, got " + str(n))
+    if k < 0 or k > n
+        fail("math.perm(): k must be from 0 to " + str(n) + ", got " + str(k))
+    let r = 1
+    let i = 0
+    while i < k
+        try
+            r = r * (n - i)
+        catch e
+            fail("math.perm(): the result is out of the int range")
+        i = i + 1
+    return r
+
+# The greatest common divisor of every int in ns, never negative. ns must
+# be a non-empty list of ints.
+fun gcd_all(ns)
+    if type(ns) != "list"
+        fail("math.gcd_all(): argument must be a list, got " + type(ns))
+    if len(ns) == 0
+        fail("math.gcd_all(): the list is empty")
+    let i = 0
+    for n in ns
+        if type(n) != "int"
+            fail("math.gcd_all(): item " + str(i) + " must be an int, got " + type(n))
+        i = i + 1
+    let g = ns[0]
+    let j = 1
+    while j < len(ns)
+        g = gcd(g, ns[j])
+        j = j + 1
+    return g
+
+# The least common multiple of every int in ns, never negative, or 0 if
+# any item is 0. ns must be a non-empty list of ints.
+fun lcm_all(ns)
+    if type(ns) != "list"
+        fail("math.lcm_all(): argument must be a list, got " + type(ns))
+    if len(ns) == 0
+        fail("math.lcm_all(): the list is empty")
+    let i = 0
+    for n in ns
+        if type(n) != "int"
+            fail("math.lcm_all(): item " + str(i) + " must be an int, got " + type(n))
+        i = i + 1
+    let m = ns[0]
+    let j = 1
+    while j < len(ns)
+        m = lcm(m, ns[j])
+        j = j + 1
+    return m
+
+# How many ints from 1 to n are coprime to n (Euler's totient). n must be
+# an int, 1 or more. totient(1) is 1.
+fun totient(n)
+    if type(n) != "int"
+        fail("math.totient(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.totient(): argument must be 1 or more, got " + str(n))
+    if n == 1
+        return 1
+    let out = n
+    let last = 0
+    for p in prime_factors(n)
+        if p != last
+            out = out - div_floor(out, p)
+            last = p
+    return out

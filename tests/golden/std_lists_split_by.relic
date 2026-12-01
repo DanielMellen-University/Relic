@@ -1,0 +1,12 @@
+# std/lists.split_by: runs between items equal to the separator.
+use std/lists
+
+print(lists.split_by([1, 0, 2, 0, 3], 0))
+print(lists.split_by([1, 2], 0))
+print(lists.split_by([], 0))
+print(lists.split_by([0], 0))
+print(lists.split_by([0, 1, 0], 0))
+try
+    lists.split_by(1, 0)
+catch e
+    print(e.message)

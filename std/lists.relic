@@ -1333,3 +1333,211 @@ fun is_superset(a, b)
     _seq_named("is_superset", "a", a)
     _seq_named("is_superset", "b", b)
     return is_subset(b, a)
+
+# [a item, b item] pairs in order, as many as the longer list has. A
+# missing item is fill (none if omitted). a and b must be lists.
+fun zip_longest(a, b, fill = none)
+    if type(a) != "list"
+        fail("lists.zip_longest(): a must be a list, got " + type(a))
+    if type(b) != "list"
+        fail("lists.zip_longest(): b must be a list, got " + type(b))
+    let n = len(a)
+    if len(b) > n
+        n = len(b)
+    let out = []
+    let i = 0
+    while i < n
+        let x = fill
+        let y = fill
+        if i < len(a)
+            x = a[i]
+        if i < len(b)
+            y = b[i]
+        append(out, [x, y])
+        i = i + 1
+    return out
+
+# A list of the non-list items in xs, walking into nested lists in order.
+# xs must be a list. Maps, strings and other values are kept as they are.
+fun flatten_all(xs)
+    if type(xs) != "list"
+        fail("lists.flatten_all(): xs must be a list, got " + type(xs))
+    let out = []
+    _flatten_all(xs, out)
+    return out
+
+fun _flatten_all(xs, out)
+    for x in xs
+        if type(x) == "list"
+            _flatten_all(x, out)
+        else
+            append(out, x)
+
+# Every tuple that takes one item from each list in xss, in order. xss
+# must be a list of lists. An empty xss is [[]]. A list in xss that is
+# empty makes the result empty.
+fun cartesian(xss)
+    if type(xss) != "list"
+        fail("lists.cartesian(): argument must be a list, got " + type(xss))
+    let i = 0
+    for xs in xss
+        if type(xs) != "list"
+            fail("lists.cartesian(): item " + str(i) + " must be a list, got " + type(xs))
+        i = i + 1
+    let out = [[]]
+    for xs in xss
+        let nxt = []
+        for pref in out
+            for x in xs
+                let row = []
+                for y in pref
+                    append(row, y)
+                append(row, x)
+                append(nxt, row)
+        out = nxt
+    return out
+# Every sublist of k items from xs, keeping the original order, in the
+# order of rising index tuples. xs must be a list, and k an int, 0 or
+# more. k greater than len(xs) is []. k of 0 is [[]].
+fun combinations(xs, k)
+    if type(xs) != "list"
+        fail("lists.combinations(): xs must be a list, got " + type(xs))
+    if type(k) != "int"
+        fail("lists.combinations(): k must be an int, got " + type(k))
+    if k < 0
+        fail("lists.combinations(): k must be 0 or more, got " + str(k))
+    if k == 0
+        return [[]]
+    if k > len(xs)
+        return []
+    return _combos(xs, 0, k)
+
+fun _combos(xs, start, k)
+    if k == 0
+        return [[]]
+    let out = []
+    let i = start
+    while i <= len(xs) - k
+        let tails = _combos(xs, i + 1, k - 1)
+        for tail in tails
+            let row = [xs[i]]
+            for x in tail
+                append(row, x)
+            append(out, row)
+        i = i + 1
+    return out
+
+# true when no item of a is == an item of b. a and b must be lists.
+fun is_disjoint(a, b)
+    if type(a) != "list"
+        fail("lists.is_disjoint(): a must be a list, got " + type(a))
+    if type(b) != "list"
+        fail("lists.is_disjoint(): b must be a list, got " + type(b))
+    for x in a
+        for y in b
+            if x == y
+                return false
+    return true
+
+# The runs of items in xs between items that are == sep, in order, the
+# same shape strings.split has. xs must be a list. An empty xs is [].
+# A leading, trailing or repeated sep makes an empty run.
+fun split_by(xs, sep)
+    if type(xs) != "list"
+        fail("lists.split_by(): xs must be a list, got " + type(xs))
+    if len(xs) == 0
+        return []
+    let out = []
+    let cur = []
+    for x in xs
+        if x == sep
+            append(out, cur)
+            cur = []
+        else
+            append(cur, x)
+    append(out, cur)
+    return out
+
+# The items that appear in any list in xss, first-seen order, compared
+# with ==. xss must be a list of lists. An empty xss is [].
+fun union_all(xss)
+    if type(xss) != "list"
+        fail("lists.union_all(): argument must be a list, got " + type(xss))
+    let out = []
+    let i = 0
+    for xs in xss
+        if type(xs) != "list"
+            fail("lists.union_all(): item " + str(i) + " must be a list, got " + type(xs))
+        out = union(out, xs)
+        i = i + 1
+    return out
+
+# The items of the first list that appear in every later list, first-seen
+# order, compared with ==. xss must be a non-empty list of lists.
+fun intersect_all(xss)
+    if type(xss) != "list"
+        fail("lists.intersect_all(): argument must be a list, got " + type(xss))
+    if len(xss) == 0
+        fail("lists.intersect_all(): the list is empty")
+    let i = 0
+    for xs in xss
+        if type(xs) != "list"
+            fail("lists.intersect_all(): item " + str(i) + " must be a list, got " + type(xs))
+        i = i + 1
+    let out = xss[0]
+    let j = 1
+    while j < len(xss)
+        out = intersect(out, xss[j])
+        j = j + 1
+    return out
+
+# A new list of length n: the items of xs, then fill as needed. If xs is
+# already n long or longer, a copy of xs is returned and fill is unused.
+# xs must be a list, and n an int, 0 or more.
+fun pad(xs, n, fill = none)
+    if type(xs) != "list"
+        fail("lists.pad(): xs must be a list, got " + type(xs))
+    if type(n) != "int"
+        fail("lists.pad(): n must be an int, got " + type(n))
+    if n < 0
+        fail("lists.pad(): n must be 0 or more, got " + str(n))
+    let out = []
+    for x in xs
+        append(out, x)
+    while len(out) < n
+        append(out, fill)
+    return out
+
+# A new list like xs, with every item that is == old replaced by new.
+# xs must be a list. xs is not changed.
+fun replace(xs, old, new)
+    if type(xs) != "list"
+        fail("lists.replace(): xs must be a list, got " + type(xs))
+    let out = []
+    for x in xs
+        if x == old
+            append(out, new)
+        else
+            append(out, x)
+    return out
+
+# A new list like xs with item at index i. i must be an int from 0 to
+# len(xs). i of 0 is the front, and i of len(xs) is the end. xs is not
+# changed.
+fun insert_at(xs, i, item)
+    if type(xs) != "list"
+        fail("lists.insert_at(): xs must be a list, got " + type(xs))
+    if type(i) != "int"
+        fail("lists.insert_at(): i must be an int, got " + type(i))
+    if i < 0 or i > len(xs)
+        fail("lists.insert_at(): i must be from 0 to " + str(len(xs)) + ", got " + str(i))
+    let out = []
+    let j = 0
+    for x in xs
+        if j == i
+            append(out, item)
+        append(out, x)
+        j = j + 1
+    if i == len(xs)
+        append(out, item)
+    return out

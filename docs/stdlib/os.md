@@ -35,3 +35,11 @@ In a module, prefer `os.args()` to the built-in `args()`. They are the same list
 ### has_env
 
 `has_env(name)` is whether `name` is set, even when the value is empty.
+
+### arg_or
+
+`arg_or(i, fallback)` is the command-line argument at index `i`, or `fallback` when `i` is out of range. `i` must be an int, 0 or more. The arguments are those `args()` returns: the words after the file name.
+
+`arg_or(99, "none")` → `"none"`
+
+Program: [arg_or.relic](../../examples/ref/os/arg_or.relic).

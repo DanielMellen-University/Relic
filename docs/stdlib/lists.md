@@ -517,3 +517,111 @@ Program: [is_subset.relic](../../examples/ref/lists/is_subset.relic).
 `is_superset([1, 2, 3], [1, 4])` → `false`
 
 Program: [is_superset.relic](../../examples/ref/lists/is_superset.relic).
+
+### zip_longest
+
+`zip_longest(a, b, fill)` pairs one item from each list in order, as many pairs as the longer list has. A missing item is `fill`, which defaults to `none`. `a` and `b` must be lists.
+
+`zip_longest([1, 2], ["a"], 0)` → `[[1, "a"], [2, 0]]`
+
+`zip_longest([], [])` → `[]`
+
+Program: [zip_longest.relic](../../examples/ref/lists/zip_longest.relic).
+
+### flatten_all
+
+`flatten_all(xs)` is a list of the non-list items in `xs`, walking into nested lists in order. `xs` must be a list. Maps, strings and other values are kept as they are.
+
+`flatten_all([1, [2, [3]], 4])` → `[1, 2, 3, 4]`
+
+`flatten_all([])` → `[]`
+
+Program: [flatten_all.relic](../../examples/ref/lists/flatten_all.relic).
+
+### cartesian
+
+`cartesian(xss)` is every tuple that takes one item from each list in `xss`, in order. `xss` must be a list of lists. An empty `xss` is `[[]]`. A list in `xss` that is empty makes the result empty.
+
+`cartesian([[1, 2], ["a"]])` → `[[1, "a"], [2, "a"]]`
+
+`cartesian([])` → `[[]]`
+
+Program: [cartesian.relic](../../examples/ref/lists/cartesian.relic).
+
+### combinations
+
+`combinations(xs, k)` is every sublist of `k` items from `xs`, keeping the original order, in the order of rising index tuples. `xs` must be a list, and `k` an int, 0 or more. When `k` is greater than the length of `xs`, the result is the empty list. When `k` is 0, the result is a list holding one empty list.
+
+`combinations([1, 2, 3], 2)` → `[[1, 2], [1, 3], [2, 3]]`
+
+`combinations([1, 2], 5)` → `[]`
+
+Program: [combinations.relic](../../examples/ref/lists/combinations.relic).
+
+### is_disjoint
+
+`is_disjoint(a, b)` is true when no item of `a` is `==` an item of `b`. `a` and `b` must be lists.
+
+`is_disjoint([1, 2], [3, 4])` → `true`
+
+`is_disjoint([1, 2], [2, 3])` → `false`
+
+Program: [is_disjoint.relic](../../examples/ref/lists/is_disjoint.relic).
+
+### split_by
+
+`split_by(xs, sep)` is the runs of items in `xs` between items that are `==` `sep`, in order, the same shape `strings.split` has. `xs` must be a list. An empty `xs` is `[]`. A leading, trailing or repeated `sep` makes an empty run.
+
+`split_by([1, 0, 2, 0, 3], 0)` → `[[1], [2], [3]]`
+
+`split_by([0], 0)` → `[[], []]`
+
+Program: [split_by.relic](../../examples/ref/lists/split_by.relic).
+
+### union_all
+
+`union_all(xss)` is the items that appear in any list in `xss`, first-seen order, compared with `==`. `xss` must be a list of lists. An empty `xss` is `[]`.
+
+`union_all([[1, 2], [2, 3]])` → `[1, 2, 3]`
+
+`union_all([])` → `[]`
+
+Program: [union_all.relic](../../examples/ref/lists/union_all.relic).
+
+### intersect_all
+
+`intersect_all(xss)` is the items of the first list that appear in every later list, first-seen order, compared with `==`. `xss` must be a non-empty list of lists.
+
+`intersect_all([[1, 2, 3], [2, 3, 4]])` → `[2, 3]`
+
+Program: [intersect_all.relic](../../examples/ref/lists/intersect_all.relic).
+
+### pad
+
+`pad(xs, n, fill)` is a new list of length `n`: the items of `xs`, then `fill` as needed. If `xs` is already `n` long or longer, a copy of `xs` is returned. `fill` defaults to `none`. `xs` must be a list, and `n` an int, 0 or more.
+
+`pad([1, 2], 4, 0)` → `[1, 2, 0, 0]`
+
+`pad([1, 2, 3], 2, 0)` → `[1, 2, 3]`
+
+Program: [pad.relic](../../examples/ref/lists/pad.relic).
+
+### replace
+
+`replace(xs, old, new)` is a new list like `xs`, with every item that is `==` `old` replaced by `new`. `xs` must be a list and is not changed.
+
+`replace([1, 2, 1], 1, 9)` → `[9, 2, 9]`
+
+`replace([1, 2], 3, 9)` → `[1, 2]`
+
+Program: [replace.relic](../../examples/ref/lists/replace.relic).
+
+### insert_at
+
+`insert_at(xs, i, item)` is a new list like `xs` with `item` at index `i`. `i` must be an int from 0 to `len(xs)`. `i` of 0 is the front, and `i` of `len(xs)` is the end. `xs` is not changed.
+
+`insert_at([1, 3], 1, 2)` → `[1, 2, 3]`
+
+`insert_at([1, 2], 2, 3)` → `[1, 2, 3]`
+
+Program: [insert_at.relic](../../examples/ref/lists/insert_at.relic).

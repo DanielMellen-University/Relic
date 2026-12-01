@@ -1,0 +1,3 @@
+# lists.split_by splits a list on a separator item.
+use std/lists
+print(lists.split_by([1, 0, 2, 0, 3], 0))

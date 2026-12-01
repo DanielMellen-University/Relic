@@ -22,3 +22,9 @@ Small file helpers on top of `std/files`. Paths are relative to where the progra
 `write_if_changed(path, text)` writes `text` to `path` when the file is missing or its contents differ. It returns true when a write happened, false when the file already held `text`. `path` and `text` must be strings.
 
 Program: [write_if_changed.relic](../../examples/ref/io/write_if_changed.relic).
+
+### append_lines
+
+`append_lines(path, lines)` appends each string as its own line, with a newline after every one, including the last. An empty list is a no-op and does not create a file. `path` must be a string, and `lines` a list of strings.
+
+Program: [append_lines.relic](../../examples/ref/io/append_lines.relic).

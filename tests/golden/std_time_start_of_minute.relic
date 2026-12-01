@@ -1,0 +1,10 @@
+# std/time.start_of_minute: the start of the minute that holds secs, UTC.
+use std/time
+
+print(time.start_of_minute(61))
+print(time.start_of_minute(0))
+print(time.start_of_minute(59))
+try
+    time.start_of_minute("x")
+catch e
+    print(e.message)

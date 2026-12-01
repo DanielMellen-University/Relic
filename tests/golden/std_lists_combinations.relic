@@ -1,0 +1,15 @@
+# std/lists.combinations: sublists of k items, original order kept.
+use std/lists
+
+print(lists.combinations([1, 2, 3], 2))
+print(lists.combinations([1, 2, 3], 0))
+print(lists.combinations([1, 2, 3], 3))
+print(lists.combinations([1, 2], 5))
+try
+    lists.combinations(1, 1)
+catch e
+    print(e.message)
+try
+    lists.combinations([1], -1)
+catch e
+    print(e.message)

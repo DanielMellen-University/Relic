@@ -1,0 +1,4 @@
+# csv.sort_by sorts records by one field, stably, rising.
+use std/csv
+let rows = csv.sort_by(csv.records("n\n2\n1\n"), "n")
+print(rows[0].n, rows[1].n)

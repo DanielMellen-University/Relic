@@ -1,0 +1,4 @@
+1 b 2 a 2 c
+[]
+csv.sort_by(): row 1 has no "z"
+csv.sort_by(): rows must be a list, got string

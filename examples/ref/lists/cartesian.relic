@@ -1,0 +1,3 @@
+# lists.cartesian is the product of a list of lists.
+use std/lists
+print(lists.cartesian([[1, 2], ["a"]]))

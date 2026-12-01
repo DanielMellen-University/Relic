@@ -399,3 +399,71 @@ fun has_column(rows, key)
             return false
         r = r + 1
     return true
+
+# A new list of rows sorted by the field named key, stably, rising with
+# <. rows must be a list of maps, and key a string. Every row must hold
+# key, and those values must be comparable with <.
+fun sort_by(rows, key)
+    if type(rows) != "list"
+        fail("csv.sort_by(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.sort_by(): key must be a string, got " + type(key))
+    let src = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.sort_by(): row " + str(r + 1) + " must be a map, got " + type(row))
+        if not key in row
+            fail("csv.sort_by(): row " + str(r + 1) + " has no \"" + key + "\"")
+        append(src, row)
+        r = r + 1
+    return _sort_rows(src, key)
+
+fun _sort_rows(xs, key)
+    if len(xs) <= 1
+        let out = []
+        for x in xs
+            append(out, x)
+        return out
+    let mid = int(len(xs) / 2)
+    let a = _sort_rows(slice(xs, 0, mid), key)
+    let b = _sort_rows(slice(xs, mid, len(xs)), key)
+    let out = []
+    let i = 0
+    let j = 0
+    while i < len(a) and j < len(b)
+        if b[j][key] < a[i][key]
+            append(out, b[j])
+            j = j + 1
+        else
+            append(out, a[i])
+            i = i + 1
+    while i < len(a)
+        append(out, a[i])
+        i = i + 1
+    while j < len(b)
+        append(out, b[j])
+        j = j + 1
+    return out
+
+# A new list of maps, each a copy of a row with key set to fallback when
+# the row has no such field. An existing field is left as it is. rows
+# must be a list of maps, and key a string.
+fun fill_column(rows, key, fallback)
+    if type(rows) != "list"
+        fail("csv.fill_column(): rows must be a list, got " + type(rows))
+    if type(key) != "string"
+        fail("csv.fill_column(): key must be a string, got " + type(key))
+    let out = []
+    let r = 0
+    for row in rows
+        if type(row) != "map"
+            fail("csv.fill_column(): row " + str(r + 1) + " must be a map, got " + type(row))
+        let copy = {}
+        for k in row
+            copy[k] = row[k]
+        if not key in copy
+            copy[key] = fallback
+        append(out, copy)
+        r = r + 1
+    return out

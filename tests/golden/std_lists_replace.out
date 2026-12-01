@@ -1,0 +1,5 @@
+[9, 2, 9]
+[1, 2]
+[]
+[0, 0]
+lists.replace(): xs must be a list, got int

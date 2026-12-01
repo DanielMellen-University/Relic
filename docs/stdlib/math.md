@@ -559,3 +559,65 @@ Program: [divisor_sum.relic](../../examples/ref/math/divisor_sum.relic).
 `is_perfect(12)` → `false`
 
 Program: [is_perfect.relic](../../examples/ref/math/is_perfect.relic).
+
+### is_abundant
+
+`is_abundant(n)` is true when the sum of the positive divisors of `n`, including `n`, is greater than `2n`. `n` must be an int, 1 or more.
+
+`is_abundant(12)` → `true`
+
+`is_abundant(6)` → `false`
+
+Program: [is_abundant.relic](../../examples/ref/math/is_abundant.relic).
+
+### is_deficient
+
+`is_deficient(n)` is true when the sum of the positive divisors of `n`, including `n`, is less than `2n`. `n` must be an int, 1 or more. `1` is deficient.
+
+`is_deficient(8)` → `true`
+
+`is_deficient(6)` → `false`
+
+Program: [is_deficient.relic](../../examples/ref/math/is_deficient.relic).
+
+### perm
+
+`perm(n, k)` is the number of permutations of `k` items taken from `n`: `n (n - 1) ... (n - k + 1)`. `n` and `k` must be ints, `n` 0 or more, and `k` from 0 to `n`. `perm(n, 0)` is 1.
+
+`perm(5, 2)` → `20`
+
+`perm(5, 0)` → `1`
+
+Program: [perm.relic](../../examples/ref/math/perm.relic).
+
+### gcd_all
+
+`gcd_all(ns)` is the greatest common divisor of every int in `ns`, never negative. `ns` must be a non-empty list of ints.
+
+`gcd_all([12, 18, 30])` → `6`
+
+`gcd_all([7])` → `7`
+
+Program: [gcd_all.relic](../../examples/ref/math/gcd_all.relic).
+
+### lcm_all
+
+`lcm_all(ns)` is the least common multiple of every int in `ns`, never negative, or 0 if any item is 0. `ns` must be a non-empty list of ints.
+
+`lcm_all([4, 6, 8])` → `24`
+
+`lcm_all([3, 0])` → `0`
+
+Program: [lcm_all.relic](../../examples/ref/math/lcm_all.relic).
+
+### totient
+
+`totient(n)` is how many ints from 1 to `n` are coprime to `n` (Euler's totient). `n` must be an int, 1 or more. `totient(1)` is 1.
+
+`totient(1)` → `1`
+
+`totient(9)` → `6`
+
+`totient(10)` → `4`
+
+Program: [totient.relic](../../examples/ref/math/totient.relic).

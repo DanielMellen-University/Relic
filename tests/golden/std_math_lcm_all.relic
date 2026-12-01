@@ -1,0 +1,10 @@
+# std/math.lcm_all: lcm of every int in a non-empty list.
+use std/math
+
+print(math.lcm_all([4, 6, 8]))
+print(math.lcm_all([7]))
+print(math.lcm_all([3, 0]))
+try
+    math.lcm_all([])
+catch e
+    print(e.message)

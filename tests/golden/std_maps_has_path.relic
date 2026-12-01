@@ -1,0 +1,11 @@
+# std/maps.has_path: true when a nested key path is present.
+use std/maps
+
+print(maps.has_path({a: {b: 1}}, ["a", "b"]))
+print(maps.has_path({a: {b: 1}}, ["a", "c"]))
+print(maps.has_path({a: 1}, ["a", "b"]))
+print(maps.has_path({a: 1}, []))
+try
+    maps.has_path({a: 1}, "a")
+catch e
+    print(e.message)

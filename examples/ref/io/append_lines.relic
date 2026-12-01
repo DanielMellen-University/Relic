@@ -1,0 +1,7 @@
+# io.append_lines appends each string as its own line.
+use std/io
+use std/files
+let p = "std_io_append_lines_ref.tmpdir.txt"
+io.append_lines(p, ["hi"])
+print(files.read(p))
+files.remove(p)

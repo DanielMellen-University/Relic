@@ -1,0 +1,10 @@
+# std/csv.fill_column: set a missing field to a fallback.
+use std/csv
+
+let rows = csv.fill_column([{n: "1"}, {}], "n", "0")
+print(rows[0].n, rows[1].n)
+print(csv.fill_column([], "n", "0"))
+try
+    csv.fill_column("x", "n", "0")
+catch e
+    print(e.message)

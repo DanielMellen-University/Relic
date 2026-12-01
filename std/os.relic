@@ -1,8 +1,8 @@
 # std/os: the running process.
 
-fun args() = host_args()             # words after the file name
-fun env(name) = host_env(name)    # a string, or none when not set
-fun cwd() = host_cwd()            # current folder, with "/" separators
+fun args() = host_args()  # words after the file name
+fun env(name) = host_env(name)  # a string, or none when not set
+fun cwd() = host_cwd()  # current folder, with "/" separators
 fun exit(code) = host_exit(code)  # stops the program now with this exit code
 
 # The path of this executable. A program can pass it to run to start itself.
@@ -38,3 +38,16 @@ fun has_env(name)
     if type(name) != "string"
         fail("os.has_env(): name must be a string, got " + type(name))
     return env(name) != none
+
+# The command-line argument at index i, or fallback when i is out of
+# range. i must be an int, 0 or more. The arguments are those args()
+# returns: the words after the file name.
+fun arg_or(i, fallback)
+    if type(i) != "int"
+        fail("os.arg_or(): i must be an int, got " + type(i))
+    if i < 0
+        fail("os.arg_or(): i must be 0 or more, got " + str(i))
+    let a = args()
+    if i >= len(a)
+        return fallback
+    return a[i]

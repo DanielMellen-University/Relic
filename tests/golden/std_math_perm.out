@@ -1,0 +1,6 @@
+20
+1
+120
+1
+math.perm(): k must be from 0 to 5, got 6
+math.perm(): k must be from 0 to 5, got -1

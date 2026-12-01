@@ -1,0 +1,3 @@
+# lists.zip_longest pads the shorter list with a fill value.
+use std/lists
+print(lists.zip_longest([1, 2], ["a"], 0))

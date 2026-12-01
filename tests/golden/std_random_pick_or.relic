@@ -1,0 +1,10 @@
+# std/random.pick_or: a random item, or a fallback when the list is empty.
+use std/random
+
+let r = random.new(42)
+print(random.pick_or(r, [1, 2, 3], 0))
+print(random.pick_or(r, [], 9))
+try
+    random.pick_or(r, 1, 0)
+catch e
+    print(e.message)

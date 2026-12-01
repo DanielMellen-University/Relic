@@ -187,3 +187,14 @@ fun weighted(r, items, weights)
         pick = pick - w
         i = i + 1
     return items[len(items) - 1]
+
+# A random item of xs, or fallback when xs is empty. r must be a generator
+# from new(), and xs a list.
+fun pick_or(r, xs, fallback)
+    _gen("pick_or", r)
+    _list("pick_or", xs)
+    if len(xs) == 0
+        return fallback
+    if len(xs) > _m1
+        fail("random.pick_or(): the list has more than 4294967087 items")
+    return xs[_below(r, len(xs))]

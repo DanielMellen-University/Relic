@@ -1,0 +1,6 @@
+[1, 2, 3]
+[0, 1, 2]
+[1, 2, 3]
+[1]
+lists.insert_at(): i must be from 0 to 1, got 2
+lists.insert_at(): xs must be a list, got int

@@ -1,0 +1,3 @@
+# lists.combinations lists every sublist of k items, in the original order.
+use std/lists
+print(lists.combinations([1, 2, 3], 2))

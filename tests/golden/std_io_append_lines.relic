@@ -1,0 +1,16 @@
+# std/io.append_lines: append each string as its own line.
+use std/io
+use std/files
+
+let d = "std_io_append_lines.tmpdir"
+files.make_dir(d)
+let p = d + "/log.txt"
+io.append_lines(p, ["a", "b"])
+io.append_lines(p, ["c"])
+io.append_lines(p, [])
+print(files.read(p))
+try
+    io.append_lines(p, [1])
+catch e
+    print(e.message)
+files.remove_tree(d)
