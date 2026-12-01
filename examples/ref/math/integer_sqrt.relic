@@ -1,0 +1,3 @@
+# math.integer_sqrt is the greatest int whose square is at most n.
+use std/math
+print(math.integer_sqrt(10), math.integer_sqrt(9))

@@ -1,0 +1,4 @@
+[1, 2, 1, 2, 1]
+[7, 7, 7]
+[]
+lists.cycle_take(): xs must not be empty when n is greater than 0

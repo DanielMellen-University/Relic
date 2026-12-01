@@ -1,0 +1,10 @@
+# std/lists.pairwise: adjacent pairs from a list.
+use std/lists
+
+print(lists.pairwise([1, 2, 3, 4]))
+print(lists.pairwise([1]))
+print(lists.pairwise([]))
+try
+    lists.pairwise(1)
+catch e
+    print(e.message)

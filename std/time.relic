@@ -486,3 +486,39 @@ fun is_same_hour(a, b)
 fun start_of_minute(secs)
     let s = _secs("start_of_minute", secs)
     return _fdiv(s, 60) * 60
+
+# The Unix time of the last second of the minute that holds secs, UTC
+# (start_of_minute plus 59).
+fun end_of_minute(secs)
+    let s = _secs("end_of_minute", secs)
+    return start_of_minute(s) + 59
+
+# true when a and b fall in the same UTC minute.
+fun is_same_minute(a, b)
+    return start_of_minute(a) == start_of_minute(b)
+
+# Midnight UTC on the first day of the quarter that holds secs
+# (1 January, 1 April, 1 July, or 1 October).
+fun start_of_quarter(secs)
+    let s = _secs("start_of_quarter", secs)
+    let d = date(s)
+    let m = (quarter(s) - 1) * 3 + 1
+    return from_date(d.year, m, 1)
+
+# Midnight UTC on the last day of the quarter that holds secs
+# (31 March, 30 June, 30 September, or 31 December), the same rule
+# end_of_month uses for a month.
+fun end_of_quarter(secs)
+    let s = _secs("end_of_quarter", secs)
+    let d = date(s)
+    let m = quarter(s) * 3
+    return from_date(d.year, m, days_in_month(d.year, m))
+
+# secs moved by a whole number of calendar quarters (three months).
+# n may be negative. The day and time of day are kept, with the same
+# end-of-month rule add_months uses. A result outside the years 1 to
+# 9999 is an error.
+fun add_quarters(secs, n)
+    let s = _secs("add_quarters", secs)
+    _whole("add_quarters", "quarters", n)
+    return add_months(s, n * 3)

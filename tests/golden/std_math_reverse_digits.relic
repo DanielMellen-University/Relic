@@ -1,0 +1,10 @@
+# std/math.reverse_digits: reverse the decimal digits of a non-negative int.
+use std/math
+
+print(math.reverse_digits(1234))
+print(math.reverse_digits(120))
+print(math.reverse_digits(0))
+try
+    math.reverse_digits(-1)
+catch e
+    print(e.message)

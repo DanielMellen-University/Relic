@@ -625,3 +625,133 @@ Program: [replace.relic](../../examples/ref/lists/replace.relic).
 `insert_at([1, 2], 2, 3)` → `[1, 2, 3]`
 
 Program: [insert_at.relic](../../examples/ref/lists/insert_at.relic).
+
+### pairwise
+
+`pairwise(xs)` is the adjacent pairs from `xs`, in order: each item with the next one. `xs` must be a list. A list shorter than 2 is `[]`.
+
+`pairwise([1, 2, 3, 4])` → `[[1, 2], [2, 3], [3, 4]]`
+
+`pairwise([1])` → `[]`
+
+Program: [pairwise.relic](../../examples/ref/lists/pairwise.relic).
+
+### repeat_each
+
+`repeat_each(xs, n)` is a new list with each item of `xs` repeated `n` times, in the original order. `xs` must be a list, and `n` an int, 0 or more. `n` of 0 is the empty list.
+
+`repeat_each([1, 2], 3)` → `[1, 1, 1, 2, 2, 2]`
+
+`repeat_each([1, 2], 0)` → `[]`
+
+Program: [repeat_each.relic](../../examples/ref/lists/repeat_each.relic).
+
+### frequencies
+
+`frequencies(xs)` is a list of `[item, count]` pairs for the distinct items of `xs`, in the order each item first appears, compared with `==`. `xs` must be a list.
+
+`frequencies([1, 2, 1, 3, 2, 1])` → `[[1, 3], [2, 2], [3, 1]]`
+
+`frequencies([])` → `[]`
+
+Program: [frequencies.relic](../../examples/ref/lists/frequencies.relic).
+
+### last_index_of
+
+`last_index_of(xs, value)` is the last index where `xs` has an item `==` `value`, or `-1` when there is none. `xs` must be a list.
+
+`last_index_of([1, 2, 1, 3], 1)` → `2`
+
+`last_index_of([1, 2], 9)` → `-1`
+
+Program: [last_index_of.relic](../../examples/ref/lists/last_index_of.relic).
+
+### is_unique
+
+`is_unique(xs)` is true when no two items of `xs` compare equal with `==`. `xs` must be a list. An empty list is unique.
+
+`is_unique([1, 2, 3])` → `true`
+
+`is_unique([1, 2, 1])` → `false`
+
+Program: [is_unique.relic](../../examples/ref/lists/is_unique.relic).
+
+### all_equal
+
+`all_equal(xs)` is true when every item of `xs` compares equal with `==`. `xs` must be a list. An empty list, or a list of one item, is all equal.
+
+`all_equal([1, 1, 1])` → `true`
+
+`all_equal([1, 2])` → `false`
+
+Program: [all_equal.relic](../../examples/ref/lists/all_equal.relic).
+
+### run_lengths
+
+`run_lengths(xs)` is a list of `[item, length]` pairs for each run of equal items in `xs`, in order, compared with `==`. `xs` must be a list.
+
+`run_lengths([1, 1, 2, 2, 2, 1])` → `[[1, 2], [2, 3], [1, 1]]`
+
+`run_lengths([])` → `[]`
+
+Program: [run_lengths.relic](../../examples/ref/lists/run_lengths.relic).
+
+### take_until
+
+`take_until(xs, stop)` is the items of `xs` before the first item that is `==` `stop`, not including that item. If `stop` is not in `xs`, a copy of `xs` is returned. `xs` must be a list.
+
+`take_until([1, 2, 3, 4], 3)` → `[1, 2]`
+
+`take_until([1, 2], 9)` → `[1, 2]`
+
+Program: [take_until.relic](../../examples/ref/lists/take_until.relic).
+
+### drop_until
+
+`drop_until(xs, start)` is the items of `xs` from the first item that is `==` `start`, including that item, through the end. If `start` is not in `xs`, the result is the empty list. `xs` must be a list.
+
+`drop_until([1, 2, 3, 4], 3)` → `[3, 4]`
+
+`drop_until([1, 2], 9)` → `[]`
+
+Program: [drop_until.relic](../../examples/ref/lists/drop_until.relic).
+
+### chunk_exact
+
+`chunk_exact(xs, n)` is the items of `xs` in lists of `n`, dropping a leftover shorter tail. `xs` must be a list, and `n` an int, 1 or more. When `xs` is shorter than `n`, the result is the empty list.
+
+`chunk_exact([1, 2, 3, 4, 5], 2)` → `[[1, 2], [3, 4]]`
+
+`chunk_exact([1], 3)` → `[]`
+
+Program: [chunk_exact.relic](../../examples/ref/lists/chunk_exact.relic).
+
+### remove_first
+
+`remove_first(xs, value)` is a new list like `xs` with the first item that is `==` `value` left out. If `value` is not in `xs`, a copy of `xs` is returned. `xs` must be a list and is not changed.
+
+`remove_first([1, 2, 1, 3], 1)` → `[2, 1, 3]`
+
+`remove_first([1, 2], 9)` → `[1, 2]`
+
+Program: [remove_first.relic](../../examples/ref/lists/remove_first.relic).
+
+### cycle_take
+
+`cycle_take(xs, n)` is the first `n` items walking around `xs` from the start, over and over. `xs` must be a list, and `n` an int, 0 or more. `n` of 0 is the empty list. An empty `xs` with `n` greater than 0 is an error.
+
+`cycle_take([1, 2], 5)` → `[1, 2, 1, 2, 1]`
+
+`cycle_take([1, 2], 0)` → `[]`
+
+Program: [cycle_take.relic](../../examples/ref/lists/cycle_take.relic).
+
+### permutations
+
+`permutations(xs)` is every ordering of `xs`, as a list of lists. Items are told apart by index, so a repeated value still appears in more than one place. `xs` must be a list. An empty `xs` is a list holding one empty list.
+
+`permutations([1, 2])` → `[[1, 2], [2, 1]]`
+
+`permutations([])` → `[[]]`
+
+Program: [permutations.relic](../../examples/ref/lists/permutations.relic).

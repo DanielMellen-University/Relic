@@ -458,3 +458,48 @@ fun has_path(m, path)
         cur = cur[k]
         i = i + 1
     return true
+
+# The values of m in rising order. m must be a map, and the values must
+# be sortable with the host sort (the same rule keys_sorted uses).
+fun values_sorted(m)
+    if type(m) != "map"
+        fail("maps.values_sorted(): m must be a map, got " + type(m))
+    let out = []
+    for k in m
+        append(out, m[k])
+    let r = host_sort(out)
+    if r == none
+        fail("maps.values_sorted(): the values could not be sorted")
+    return r
+
+# true when m holds every key in keys. m must be a map, and keys a list
+# of strings. An empty keys is true.
+fun has_all(m, keys)
+    if type(m) != "map"
+        fail("maps.has_all(): m must be a map, got " + type(m))
+    if type(keys) != "list"
+        fail("maps.has_all(): keys must be a list, got " + type(keys))
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.has_all(): item " + str(i) + " must be a string, got " + type(k))
+        if not k in m
+            return false
+        i = i + 1
+    return true
+
+# true when m holds at least one key in keys. m must be a map, and keys
+# a list of strings. An empty keys is false.
+fun has_any(m, keys)
+    if type(m) != "map"
+        fail("maps.has_any(): m must be a map, got " + type(m))
+    if type(keys) != "list"
+        fail("maps.has_any(): keys must be a list, got " + type(keys))
+    let i = 0
+    for k in keys
+        if type(k) != "string"
+            fail("maps.has_any(): item " + str(i) + " must be a string, got " + type(k))
+        if k in m
+            return true
+        i = i + 1
+    return false

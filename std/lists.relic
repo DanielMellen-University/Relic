@@ -1541,3 +1541,226 @@ fun insert_at(xs, i, item)
     if i == len(xs)
         append(out, item)
     return out
+
+# Adjacent [item, next item] pairs from xs, in order. xs must be a list.
+# A list shorter than 2 is [].
+fun pairwise(xs)
+    if type(xs) != "list"
+        fail("lists.pairwise(): xs must be a list, got " + type(xs))
+    let out = []
+    let i = 0
+    while i + 1 < len(xs)
+        append(out, [xs[i], xs[i + 1]])
+        i = i + 1
+    return out
+
+# A new list with each item of xs repeated n times, in the original
+# order. xs must be a list, and n an int, 0 or more. n of 0 is [].
+fun repeat_each(xs, n)
+    if type(xs) != "list"
+        fail("lists.repeat_each(): xs must be a list, got " + type(xs))
+    if type(n) != "int"
+        fail("lists.repeat_each(): n must be an int, got " + type(n))
+    if n < 0
+        fail("lists.repeat_each(): n must be 0 or more, got " + str(n))
+    let out = []
+    for x in xs
+        let i = 0
+        while i < n
+            append(out, x)
+            i = i + 1
+    return out
+
+# A list of [item, count] pairs for the distinct items of xs, in the
+# order each item first appears, compared with ==. xs must be a list.
+fun frequencies(xs)
+    if type(xs) != "list"
+        fail("lists.frequencies(): xs must be a list, got " + type(xs))
+    let out = []
+    for x in xs
+        let found = false
+        let i = 0
+        while i < len(out)
+            if out[i][0] == x
+                out[i][1] = out[i][1] + 1
+                found = true
+                break
+            i = i + 1
+        if not found
+            append(out, [x, 1])
+    return out
+
+# The last index where xs has an item == value, or -1 when there is
+# none. xs must be a list.
+fun last_index_of(xs, value)
+    if type(xs) != "list"
+        fail("lists.last_index_of(): xs must be a list, got " + type(xs))
+    let found = -1
+    let i = 0
+    for x in xs
+        if x == value
+            found = i
+        i = i + 1
+    return found
+
+# true when no two items of xs compare equal with ==. xs must be a list.
+# An empty list is unique.
+fun is_unique(xs)
+    if type(xs) != "list"
+        fail("lists.is_unique(): xs must be a list, got " + type(xs))
+    let i = 0
+    while i < len(xs)
+        let j = i + 1
+        while j < len(xs)
+            if xs[i] == xs[j]
+                return false
+            j = j + 1
+        i = i + 1
+    return true
+
+# true when every item of xs compares equal with ==. xs must be a list.
+# An empty list, or a list of one item, is all equal.
+fun all_equal(xs)
+    if type(xs) != "list"
+        fail("lists.all_equal(): xs must be a list, got " + type(xs))
+    if len(xs) == 0
+        return true
+    let first = xs[0]
+    for x in xs
+        if not (x == first)
+            return false
+    return true
+
+# A list of [item, length] pairs for each run of equal items in xs, in
+# order, compared with ==. xs must be a list.
+fun run_lengths(xs)
+    if type(xs) != "list"
+        fail("lists.run_lengths(): xs must be a list, got " + type(xs))
+    let out = []
+    if len(xs) == 0
+        return out
+    let cur = xs[0]
+    let n = 1
+    let i = 1
+    while i < len(xs)
+        if xs[i] == cur
+            n = n + 1
+        else
+            append(out, [cur, n])
+            cur = xs[i]
+            n = 1
+        i = i + 1
+    append(out, [cur, n])
+    return out
+
+# The items of xs before the first item that is == stop, not including
+# that item. If stop is not in xs, a copy of xs is returned. xs must be
+# a list.
+fun take_until(xs, stop)
+    if type(xs) != "list"
+        fail("lists.take_until(): xs must be a list, got " + type(xs))
+    let out = []
+    for x in xs
+        if x == stop
+            return out
+        append(out, x)
+    return out
+
+# The items of xs from the first item that is == start, including that
+# item, through the end. If start is not in xs, the result is []. xs
+# must be a list.
+fun drop_until(xs, start)
+    if type(xs) != "list"
+        fail("lists.drop_until(): xs must be a list, got " + type(xs))
+    let out = []
+    let started = false
+    for x in xs
+        if not started and x == start
+            started = true
+        if started
+            append(out, x)
+    return out
+
+# The items of xs in lists of n, dropping a leftover shorter tail. xs
+# must be a list, and n an int, 1 or more. When xs is shorter than n,
+# the result is [].
+fun chunk_exact(xs, n)
+    if type(xs) != "list"
+        fail("lists.chunk_exact(): xs must be a list, got " + type(xs))
+    if type(n) != "int" or n < 1
+        let got = type(n)
+        if got == "int"
+            got = str(n)
+        fail("lists.chunk_exact(): n must be an int, 1 or more, got " + got)
+    let out = []
+    let part = []
+    for x in xs
+        append(part, x)
+        if len(part) == n
+            append(out, part)
+            part = []
+    return out
+
+# A new list like xs with the first item that is == value left out. If
+# value is not in xs, a copy of xs is returned. xs must be a list and
+# is not changed.
+fun remove_first(xs, value)
+    if type(xs) != "list"
+        fail("lists.remove_first(): xs must be a list, got " + type(xs))
+    let out = []
+    let skipped = false
+    for x in xs
+        if not skipped and x == value
+            skipped = true
+            next
+        append(out, x)
+    return out
+
+# The first n items walking around xs from the start, over and over.
+# xs must be a list, and n an int, 0 or more. n of 0 is []. An empty
+# xs with n greater than 0 is an error.
+fun cycle_take(xs, n)
+    if type(xs) != "list"
+        fail("lists.cycle_take(): xs must be a list, got " + type(xs))
+    if type(n) != "int"
+        fail("lists.cycle_take(): n must be an int, got " + type(n))
+    if n < 0
+        fail("lists.cycle_take(): n must be 0 or more, got " + str(n))
+    if n == 0
+        return []
+    if len(xs) == 0
+        fail("lists.cycle_take(): xs must not be empty when n is greater than 0")
+    let out = []
+    let i = 0
+    while i < n
+        append(out, xs[i % len(xs)])
+        i = i + 1
+    return out
+
+# Every ordering of xs, as a list of lists. Items are told apart by
+# index, so a repeated value still appears in more than one place.
+# xs must be a list. An empty xs is [[]].
+fun permutations(xs)
+    if type(xs) != "list"
+        fail("lists.permutations(): xs must be a list, got " + type(xs))
+    return _permutations(xs)
+
+fun _permutations(xs)
+    if len(xs) == 0
+        return [[]]
+    let out = []
+    let i = 0
+    while i < len(xs)
+        let rest = []
+        let j = 0
+        while j < len(xs)
+            if j != i
+                append(rest, xs[j])
+            j = j + 1
+        for p in _permutations(rest)
+            let row = [xs[i]]
+            for y in p
+                append(row, y)
+            append(out, row)
+        i = i + 1
+    return out

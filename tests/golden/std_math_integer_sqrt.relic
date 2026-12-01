@@ -1,0 +1,10 @@
+# std/math.integer_sqrt: the greatest int whose square is at most n.
+use std/math
+
+print(math.integer_sqrt(10))
+print(math.integer_sqrt(9))
+print(math.integer_sqrt(0))
+try
+    math.integer_sqrt(-1)
+catch e
+    print(e.message)

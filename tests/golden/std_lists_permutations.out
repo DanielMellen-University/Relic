@@ -1,0 +1,4 @@
+[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+[[]]
+[[9]]
+lists.permutations(): xs must be a list, got int

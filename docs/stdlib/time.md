@@ -363,3 +363,47 @@ Program: [is_same_hour.relic](../../examples/ref/time/is_same_hour.relic).
 `start_of_minute(59)` → `0`
 
 Program: [start_of_minute.relic](../../examples/ref/time/start_of_minute.relic).
+
+### end_of_minute
+
+`end_of_minute(secs)` is the Unix time of the last second of the minute that holds `secs`, UTC (`start_of_minute` plus 59).
+
+`end_of_minute(61)` → `119`
+
+`end_of_minute(0)` → `59`
+
+Program: [end_of_minute.relic](../../examples/ref/time/end_of_minute.relic).
+
+### is_same_minute
+
+`is_same_minute(a, b)` is true when `a` and `b` fall in the same UTC minute.
+
+`is_same_minute(60, 119)` → `true`
+
+`is_same_minute(59, 60)` → `false`
+
+Program: [is_same_minute.relic](../../examples/ref/time/is_same_minute.relic).
+
+### start_of_quarter
+
+`start_of_quarter(secs)` is midnight UTC on the first day of the quarter that holds `secs` (1 January, 1 April, 1 July, or 1 October).
+
+`start_of_quarter(time.from_date(2020, 5, 15))` → `time.from_date(2020, 4, 1)`
+
+Program: [start_of_quarter.relic](../../examples/ref/time/start_of_quarter.relic).
+
+### end_of_quarter
+
+`end_of_quarter(secs)` is midnight UTC on the last day of the quarter that holds `secs` (31 March, 30 June, 30 September, or 31 December), the same rule `end_of_month` uses for a month.
+
+`end_of_quarter(time.from_date(2020, 5, 15))` → `time.from_date(2020, 6, 30)`
+
+Program: [end_of_quarter.relic](../../examples/ref/time/end_of_quarter.relic).
+
+### add_quarters
+
+`add_quarters(secs, n)` is `secs` moved by a whole number of calendar quarters (three months). `n` may be negative. The day and time of day are kept, with the same end-of-month rule `add_months` uses. A result outside the years 1 to 9999 is an error.
+
+`add_quarters(time.from_date(2020, 1, 15), 1)` → `time.from_date(2020, 4, 15)`
+
+Program: [add_quarters.relic](../../examples/ref/time/add_quarters.relic).

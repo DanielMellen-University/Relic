@@ -1,0 +1,3 @@
+# lists.pairwise is each item paired with the next one.
+use std/lists
+print(lists.pairwise([1, 2, 3, 4]))

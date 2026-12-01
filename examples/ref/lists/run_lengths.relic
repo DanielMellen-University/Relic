@@ -1,0 +1,3 @@
+# lists.run_lengths is each run of equal items with its length.
+use std/lists
+print(lists.run_lengths([1, 1, 2, 2, 2, 1]))

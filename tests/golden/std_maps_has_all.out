@@ -1,0 +1,4 @@
+true
+false
+true
+maps.has_all(): m must be a map, got int

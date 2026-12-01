@@ -1,0 +1,3 @@
+# time.add_quarters moves a Unix time by a whole number of calendar quarters.
+use std/time
+print(time.add_quarters(time.from_date(2020, 1, 15), 1) == time.from_date(2020, 4, 15))

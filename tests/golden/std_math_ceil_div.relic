@@ -1,0 +1,11 @@
+# std/math.ceil_div: integer division rounded toward +infinity.
+use std/math
+
+print(math.ceil_div(5, 2))
+print(math.ceil_div(-5, 2))
+print(math.ceil_div(4, 2))
+print(math.ceil_div(5, -2))
+try
+    math.ceil_div(1, 0)
+catch e
+    print(e.message)

@@ -621,3 +621,99 @@ Program: [lcm_all.relic](../../examples/ref/math/lcm_all.relic).
 `totient(10)` → `4`
 
 Program: [totient.relic](../../examples/ref/math/totient.relic).
+
+### prev_prime
+
+`prev_prime(n)` is the largest prime strictly less than `n`. `n` must be an int. There is no prime less than 2, so `n` of 2 or less is an error.
+
+`prev_prime(10)` → `7`
+
+`prev_prime(3)` → `2`
+
+Program: [prev_prime.relic](../../examples/ref/math/prev_prime.relic).
+
+### is_cube
+
+`is_cube(n)` is true when `n` is the cube of an int, including 0 and negative cubes. `n` must be an int.
+
+`is_cube(8)` → `true`
+
+`is_cube(9)` → `false`
+
+`is_cube(-8)` → `true`
+
+Program: [is_cube.relic](../../examples/ref/math/is_cube.relic).
+
+### integer_sqrt
+
+`integer_sqrt(n)` is the greatest int whose square is at most `n`. `n` must be an int, 0 or more.
+
+`integer_sqrt(10)` → `3`
+
+`integer_sqrt(9)` → `3`
+
+Program: [integer_sqrt.relic](../../examples/ref/math/integer_sqrt.relic).
+
+### reverse_digits
+
+`reverse_digits(n)` is the integer formed by reversing the decimal digits of `n`. `n` must be an int, 0 or more. Leading zeros after the reverse are dropped, so 120 is 21, and 0 is 0.
+
+`reverse_digits(1234)` → `4321`
+
+`reverse_digits(120)` → `21`
+
+Program: [reverse_digits.relic](../../examples/ref/math/reverse_digits.relic).
+
+### digit_count
+
+`digit_count(n)` is the number of decimal digits of `n`. `n` must be an int, 0 or more. 0 is 1.
+
+`digit_count(1234)` → `4`
+
+`digit_count(0)` → `1`
+
+Program: [digit_count.relic](../../examples/ref/math/digit_count.relic).
+
+### is_harshad
+
+`is_harshad(n)` is true when `n` is divisible by the sum of its decimal digits. `n` must be an int, 1 or more.
+
+`is_harshad(18)` → `true`
+
+`is_harshad(19)` → `false`
+
+Program: [is_harshad.relic](../../examples/ref/math/is_harshad.relic).
+
+### ceil_div
+
+`ceil_div(a, b)` is integer division of `a` by `b`, rounded toward positive infinity. `a` and `b` must be ints, and `b` must not be 0.
+
+`ceil_div(5, 2)` → `3`
+
+`ceil_div(-5, 2)` → `-2`
+
+`ceil_div(4, 2)` → `2`
+
+Program: [ceil_div.relic](../../examples/ref/math/ceil_div.relic).
+
+### is_divisible
+
+`is_divisible(n, d)` is true when `n` is a multiple of `d`. `n` and `d` must be ints, and `d` must not be 0.
+
+`is_divisible(10, 5)` → `true`
+
+`is_divisible(10, 3)` → `false`
+
+Program: [is_divisible.relic](../../examples/ref/math/is_divisible.relic).
+
+### proper_divisor_sum
+
+`proper_divisor_sum(n)` is the sum of every positive divisor of `n` except `n` itself. `n` must be an int, 1 or more. 1 is 0.
+
+`proper_divisor_sum(6)` → `6`
+
+`proper_divisor_sum(12)` → `16`
+
+`proper_divisor_sum(1)` → `0`
+
+Program: [proper_divisor_sum.relic](../../examples/ref/math/proper_divisor_sum.relic).

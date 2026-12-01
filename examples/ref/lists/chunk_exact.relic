@@ -1,0 +1,3 @@
+# lists.chunk_exact splits a list into chunks of length n and drops a leftover.
+use std/lists
+print(lists.chunk_exact([1, 2, 3, 4, 5], 2))

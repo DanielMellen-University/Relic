@@ -986,3 +986,135 @@ fun totient(n)
             out = out - div_floor(out, p)
             last = p
     return out
+
+# The largest prime strictly less than n. n must be an int. There is
+# no prime less than 2, so n of 2 or less is an error.
+fun prev_prime(n)
+    if type(n) != "int"
+        fail("math.prev_prime(): argument must be an int, got " + type(n))
+    if n <= 2
+        fail("math.prev_prime(): no prime less than " + str(n))
+    let p = n - 1
+    while not is_prime(p)
+        p = p - 1
+        if p < 2
+            fail("math.prev_prime(): no prime less than " + str(n))
+    return p
+
+# true when n is the cube of an int, including 0 and negative cubes.
+# n must be an int.
+fun is_cube(n)
+    if type(n) != "int"
+        fail("math.is_cube(): argument must be an int, got " + type(n))
+    let v = n
+    if v < 0
+        v = 0 - v
+    if v <= 1
+        return true
+    let lo = 1
+    let hi = v
+    while lo <= hi
+        let mid = lo + int((hi - lo) / 2)
+        let q = 0
+        try
+            q = mid * mid * mid
+        catch e
+            hi = mid - 1
+            next
+        if q == v
+            return true
+        if q < v
+            lo = mid + 1
+        else
+            hi = mid - 1
+    return false
+
+# The greatest int whose square is at most n. n must be an int, 0 or more.
+fun integer_sqrt(n)
+    if type(n) != "int"
+        fail("math.integer_sqrt(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.integer_sqrt(): argument must be 0 or more, got " + str(n))
+    if n <= 1
+        return n
+    let lo = 1
+    let hi = n
+    let ans = 1
+    while lo <= hi
+        let mid = lo + int((hi - lo) / 2)
+        let q = 0
+        try
+            q = mid * mid
+        catch e
+            hi = mid - 1
+            next
+        if q == n
+            return mid
+        if q < n
+            ans = mid
+            lo = mid + 1
+        else
+            hi = mid - 1
+    return ans
+
+# The integer formed by reversing the decimal digits of n. n must be an
+# int, 0 or more. Leading zeros after the reverse are dropped, so 120
+# is 21, and 0 is 0.
+fun reverse_digits(n)
+    if type(n) != "int"
+        fail("math.reverse_digits(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.reverse_digits(): argument must be 0 or more, got " + str(n))
+    let r = 0
+    let x = n
+    while x > 0
+        r = r * 10 + x % 10
+        x = div_floor(x, 10)
+    return r
+
+# The number of decimal digits of n. n must be an int, 0 or more. 0 is 1.
+fun digit_count(n)
+    if type(n) != "int"
+        fail("math.digit_count(): argument must be an int, got " + type(n))
+    if n < 0
+        fail("math.digit_count(): argument must be 0 or more, got " + str(n))
+    return len(digits(n))
+
+# true when n is divisible by the sum of its decimal digits. n must be
+# an int, 1 or more.
+fun is_harshad(n)
+    if type(n) != "int"
+        fail("math.is_harshad(): argument must be an int, got " + type(n))
+    if n < 1
+        fail("math.is_harshad(): argument must be 1 or more, got " + str(n))
+    return n % digit_sum(n) == 0
+
+# Integer division of a by b, rounded toward positive infinity. a and b
+# must be ints, and b must not be 0.
+fun ceil_div(a, b)
+    if type(a) != "int"
+        fail("math.ceil_div(): a must be an int, got " + type(a))
+    if type(b) != "int"
+        fail("math.ceil_div(): b must be an int, got " + type(b))
+    if b == 0
+        fail("math.ceil_div(): b must not be 0")
+    let q = div_floor(a, b)
+    if a % b == 0
+        return q
+    return q + 1
+
+# true when n is a multiple of d. n and d must be ints, and d must not
+# be 0.
+fun is_divisible(n, d)
+    if type(n) != "int"
+        fail("math.is_divisible(): n must be an int, got " + type(n))
+    if type(d) != "int"
+        fail("math.is_divisible(): d must be an int, got " + type(d))
+    if d == 0
+        fail("math.is_divisible(): d must not be 0")
+    return n % d == 0
+
+# The sum of every positive divisor of n except n itself. n must be an
+# int, 1 or more. 1 is 0.
+fun proper_divisor_sum(n)
+    return divisor_sum(n) - n

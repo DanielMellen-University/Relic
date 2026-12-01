@@ -217,3 +217,33 @@ Program: [deep_merge.relic](../../examples/ref/maps/deep_merge.relic).
 `has_path({a: {b: 1}}, ["a", "c"])` → `false`
 
 Program: [has_path.relic](../../examples/ref/maps/has_path.relic).
+
+### values_sorted
+
+`values_sorted(m)` is the values of `m` in rising order. `m` must be a map, and the values must be sortable with the same host sort `keys_sorted` uses.
+
+`values_sorted({b: 2, a: 1, c: 0})` → `[0, 1, 2]`
+
+`values_sorted({})` → `[]`
+
+Program: [values_sorted.relic](../../examples/ref/maps/values_sorted.relic).
+
+### has_all
+
+`has_all(m, keys)` is true when `m` holds every key in `keys`. `m` must be a map, and `keys` a list of strings. An empty `keys` is true.
+
+`has_all({a: 1, b: 2}, ["a", "b"])` → `true`
+
+`has_all({a: 1, b: 2}, ["a", "c"])` → `false`
+
+Program: [has_all.relic](../../examples/ref/maps/has_all.relic).
+
+### has_any
+
+`has_any(m, keys)` is true when `m` holds at least one key in `keys`. `m` must be a map, and `keys` a list of strings. An empty `keys` is false.
+
+`has_any({a: 1, b: 2}, ["z", "b"])` → `true`
+
+`has_any({a: 1, b: 2}, ["z"])` → `false`
+
+Program: [has_any.relic](../../examples/ref/maps/has_any.relic).
