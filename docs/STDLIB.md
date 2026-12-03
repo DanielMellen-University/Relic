@@ -48,6 +48,8 @@ plain Relic in `std/`; the few `host_*` calls they make are the C++ host
 | `lines(s)` | list | split at `"\n"`, with a carriage return (`"\u{d}"`, as Relic has no `\r` escape) before it dropped too, and no empty last line when the text ends with a newline: what `files.lines` gives for a file (since 1.0.49) |
 | `join(items, sep)` | string | each item through `str()`; `items` not a list, or `sep` not a string, is `strings.join(): separator must be a string, got int` (since 1.0.52) |
 | `replace(s, old, new)` | string | all non-overlapping, left to right (`replace("aaa", "aa", "b")` is `"ba"`); an empty `old` puts `new` between characters; an argument that is not a string is `strings.replace(): new text must be a string, got int` (`text`, `old text`; since 1.0.52) |
+| `replace_first(s, old, new)` | string | only the first match is replaced; no match returns the original text; an empty `old` is an error |
+| `rsplitn(s, sep, n)` | list | split on at most `n` non-overlapping separators starting from the right, leaving earlier separators in the first piece and returning the pieces in original order; `n` must be a non-negative integer and `sep` cannot be empty |
 | `repeat(s, n)` | string | `n` a whole number; 0 or less gives `""` |
 | `pad_left(s, width, fill)` / `pad_right(...)` | string | adds `fill` whole until the string is at least `width` long (a longer `fill` can overshoot); an empty `fill` that would have to be added is an error, and so is a `width` of +infinity; a NaN width adds nothing |
 | `center(s, width, fill)` | string | `fill` on both sides, as many copies on each or one more on the right, with the checks `pad_left` makes (since 1.0.50) |

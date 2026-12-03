@@ -18,3 +18,22 @@ try
     strings.splitn("a", ",", 1.0)
 catch e
     print(e.message)
+
+print(strings.rsplitn("a=b=c", "=", 1))
+print(strings.rsplitn("a,b,c", ",", 0))
+print(strings.rsplitn("a,b,c", ",", 5))
+print(strings.rsplitn("", ",", 2))
+print(strings.rsplitn("aaaaa", "aa", 2))
+print(strings.rsplitn("é•aé•bé•", "é•", 2))
+try
+    strings.rsplitn("a", "", 1)
+catch e
+    print(e.message)
+try
+    strings.rsplitn("a", ",", -1)
+catch e
+    print(e.message)
+try
+    strings.rsplitn("a", ",", 1.0)
+catch e
+    print(e.message)
