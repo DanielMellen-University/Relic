@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `std/strings` adds `replace_first` to change only the first match and `rsplitn` to split at up to a fixed number of separators from the right.
+
 - CI runs on Linux and Windows only. The macOS jobs are gone. Workflows run on push to `main` and on pull requests, not on every branch push, and a new pull-request run cancels an earlier one on the same branch. 13 jobs per run, down from 18.
 
 - `std/csv`: `parse(text, sep)` reads RFC 4180 text into rows of strings, `records(text, sep)` gives maps keyed by the header, and `write(rows, sep)` writes rows back, quoting only the fields that need it. Quoted fields may hold the separator, doubled quotes and line breaks; lines end in LF or CRLF. `parse` errors give the line and column. Python's `csv` module and `std/csv` read each other's output on 300 random tables. Goldens `std_csv` and `std_csv_errors`.

@@ -14,3 +14,16 @@ try
     strings.replace_last("abc", "a", 1)
 catch e
     print(e.message)
+
+print(strings.replace_first("a.b.c", ".", "/"))
+print(strings.replace_first("absent", "x", "y"))
+print(strings.replace_first("aaa", "aa", ""))
+print(strings.replace_first("é•é•", "é•", "x"))
+try
+    strings.replace_first("abc", "", "x")
+catch e
+    print(e.message)
+try
+    strings.replace_first("abc", "a", 1)
+catch e
+    print(e.message)

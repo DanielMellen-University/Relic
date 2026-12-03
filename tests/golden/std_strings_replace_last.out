@@ -5,3 +5,9 @@ aa
 ée
 strings.replace_last(): old part must not be empty
 strings.replace_last(): new part must be a string, got int
+a/b.c
+absent
+a
+xé•
+strings.replace_first(): old part must not be empty
+strings.replace_first(): new part must be a string, got int

@@ -6,3 +6,12 @@
 strings.splitn(): separator must not be empty
 strings.splitn(): count must be a whole number, 0 or more, got -1
 strings.splitn(): count must be a whole number, 0 or more, got 1.0
+["a=b", "c"]
+["a,b,c"]
+["a", "b", "c"]
+[""]
+["a", "", ""]
+["é•a", "b", ""]
+strings.rsplitn(): separator must not be empty
+strings.rsplitn(): count must be a whole number, 0 or more, got -1
+strings.rsplitn(): count must be a whole number, 0 or more, got 1.0

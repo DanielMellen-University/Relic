@@ -814,6 +814,18 @@ fun find_all(s, sub)
         base = base + i + len(sub)
         rest = slice(s, base, len(s))
 
+# s with only its first old changed to new. Text without old comes back as is.
+fun replace_first(s, old, new)
+    _text("replace_first", "text", s)
+    _text("replace_first", "old part", old)
+    _text("replace_first", "new part", new)
+    if old == ""
+        fail("strings.replace_first(): old part must not be empty")
+    let i = host_find(s, old)
+    if i < 0
+        return s
+    return slice(s, 0, i) + new + slice(s, i + len(old), len(s))
+
 # s with only its last old changed to new. replace_last("a.b.c", ".", "/")
 # is "a.b/c". Text without old comes back as is.
 fun replace_last(s, old, new)
@@ -1055,6 +1067,28 @@ fun splitn(s, sep, n)
         append(out, slice(rest, 0, i))
         rest = slice(rest, i + len(sep), len(rest))
     append(out, rest)
+    return out
+
+# Split on at most n copies of sep from the right, keeping pieces in order.
+# rsplitn("a=b=c", "=", 1) is ["a=b", "c"].
+fun rsplitn(s, sep, n)
+    _text("rsplitn", "text", s)
+    _text("rsplitn", "separator", sep)
+    if sep == ""
+        fail("strings.rsplitn(): separator must not be empty")
+    if type(n) != "int" or n < 0
+        let got = type(n)
+        if got == "float" or got == "int"
+            got = str(n)
+        fail("strings.rsplitn(): count must be a whole number, 0 or more, got " + got)
+    if n == 0
+        return [s]
+    let parts = splitn(_reversed(s), _reversed(sep), n)
+    let out = []
+    let i = len(parts) - 1
+    while i >= 0
+        append(out, _reversed(parts[i]))
+        i = i - 1
     return out
 
 # A whole number with its English ordinal ending: 1st, 2nd, 3rd, 4th, and
