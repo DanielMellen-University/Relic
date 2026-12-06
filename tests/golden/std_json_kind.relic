@@ -1,3 +1,4 @@
+# std/json.kind: the JSON kind of a value encode can write: "null", "bool", "number", "string", "array" or "object".
 use std/json
 fun gives() = 1
 print(json.kind(none))
