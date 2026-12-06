@@ -1,3 +1,4 @@
+# std/result.try_call: ok(f()) when f returns, or err of the message when f fails.
 use std/result
 fun gives() = 7
 fun throws()

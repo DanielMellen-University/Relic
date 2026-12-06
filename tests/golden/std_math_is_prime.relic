@@ -1,3 +1,4 @@
+# std/math.is_prime: whether an int is prime.
 use std/math
 print(math.is_prime(2))
 print(math.is_prime(1))

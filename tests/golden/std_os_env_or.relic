@@ -1,3 +1,4 @@
+# std/os.env_or: the value of name, or fallback when it is not set.
 use std/os
 print(os.env_or("RELIC_NOT_A_REAL_ENV_NAME_22", "fallback"))
 let path = os.env("PATH")

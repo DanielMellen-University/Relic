@@ -1,3 +1,4 @@
+# std/math.is_nan: true only for nan.
 use std/math
 print(math.is_nan(math.sqrt(-1)))
 print(math.is_nan(1))

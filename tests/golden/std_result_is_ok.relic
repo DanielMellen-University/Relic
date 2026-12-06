@@ -1,3 +1,4 @@
+# std/result.is_ok: true for a result from ok.
 use std/result
 print(result.is_ok(result.ok(1)))
 print(result.is_ok(result.err("no")))

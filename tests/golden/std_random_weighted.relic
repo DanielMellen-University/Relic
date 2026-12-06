@@ -1,3 +1,4 @@
+# std/random.weighted: weighted(r, items, weights) picks one item with probability proportional to the matching weight.
 use std/random
 let r = random.new(2)
 let picks = []

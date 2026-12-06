@@ -1,3 +1,4 @@
+# std/math.div_floor: a / b rounded down, as an int, for every int.
 use std/math
 print(math.div_floor(7, 3))
 print(math.div_floor(-7, 3))

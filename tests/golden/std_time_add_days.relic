@@ -1,3 +1,4 @@
+# std/time.add_days: add_days(secs, days) moves a UTC timestamp by whole days.
 use std/time
 print(time.add_days(0, 1))
 print(time.add_days(86400, -1))

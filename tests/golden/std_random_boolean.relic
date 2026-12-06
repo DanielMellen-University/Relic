@@ -1,3 +1,4 @@
+# std/random.boolean: true or false, each half the time.
 use std/random
 fun bits(seed)
     let r = random.new(seed)

@@ -1,3 +1,4 @@
+# std/os.has_env: whether name is set, even when the value is empty.
 use std/os
 print(os.has_env("RELIC_NOT_A_REAL_ENV_NAME_22"))
 let path = os.env("PATH")

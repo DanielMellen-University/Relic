@@ -1,3 +1,4 @@
+# std/math.factorial: n! for an int n from 0 to 20.
 use std/math
 print(math.factorial(0))
 print(math.factorial(1))

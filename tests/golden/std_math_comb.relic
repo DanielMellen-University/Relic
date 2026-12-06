@@ -1,3 +1,4 @@
+# std/math.comb: the binomial coefficient C(n, k).
 use std/math
 print(math.comb(10, 3))
 print(math.comb(5, 0))
