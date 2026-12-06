@@ -103,7 +103,7 @@ host executable is needed by that copied binary at runtime. The invalid
 ## Usage and data rules
 
 ```text
-tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--output summary|csv] [--] FILE
+tablecheck [OPTIONS] [--] FILE
 tablecheck --help
 ```
 
@@ -147,9 +147,10 @@ tablecheck --help
   encoding; Relic preserves invalid bytes as text.
 - Column order follows the input header by default. The complete file is held
   in memory. Summaries also keep the set of distinct values in each column.
-- `--output csv` writes the validated header and data to stdout as
-  comma-separated text. It preserves the parsed values and writes LF between
-  records. The default, `--output summary`, prints the column summary.
+- `--output csv` and `--output tsv` write the validated header and data to
+  stdout with the chosen output delimiter. They preserve parsed values and
+  write LF between records. The default, `--output summary`, prints the column
+  summary.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|

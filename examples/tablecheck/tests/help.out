@@ -1,6 +1,6 @@
-usage: tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--output summary|csv] [--] FILE
+usage: tablecheck [OPTIONS] [--] FILE
 Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.
-Default: csv. --key requires nonblank, unique values. --help shows this help.
+--delimiter csv|tsv selects input (default csv). --key COLUMN checks unique, nonblank values.
 --require requires nonblank values; repeat it to check several columns.
---output csv writes the validated table to stdout. The default is summary.
-Exit: 0 valid/help, 2 usage error, 3 input/read error. No summary on error.
+--output summary|csv|tsv selects the output (default summary).
+Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.

@@ -10,8 +10,8 @@ fun _line(row, separator)
         return "\"\""
     return strings.join(cells, separator)
 
-fun write_csv(data)
-    let lines = [_line(data.names, ",")]
+fun write_delimited(data, separator)
+    let lines = [_line(data.names, separator)]
     for row in data.rows
-        append(lines, _line(row, ","))
+        append(lines, _line(row, separator))
     print(strings.join(lines, "\n"))

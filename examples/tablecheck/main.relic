@@ -5,12 +5,12 @@ use formats
 use table
 
 fun usage()
-    print("usage: tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--output summary|csv] [--] FILE")
+    print("usage: tablecheck [OPTIONS] [--] FILE")
     print("Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.")
-    print("Default: csv. --key requires nonblank, unique values. --help shows this help.")
+    print("--delimiter csv|tsv selects input (default csv). --key COLUMN checks unique, nonblank values.")
     print("--require requires nonblank values; repeat it to check several columns.")
-    print("--output csv writes the validated table to stdout. The default is summary.")
-    print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No summary on error.")
+    print("--output summary|csv|tsv selects the output (default summary).")
+    print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.")
 
 fun usage_error(message)
     eprint("tablecheck: {message}; run tablecheck --help")
@@ -57,8 +57,8 @@ fun main()
                 if have_output
                     usage_error("--output was supplied twice")
                 have_output = true
-                if value != "summary" and value != "csv"
-                    usage_error("unknown output '{value}' (choose summary or csv)")
+                if value not in ["summary", "csv", "tsv"]
+                    usage_error("unknown output '{value}' (choose summary, csv or tsv)")
                 output = value
             else
                 if have_key
@@ -86,7 +86,10 @@ fun main()
             table.report(table.summarize(text, delimiter, key, required))
         else
             let data = table.read(text, delimiter, key, required)
-            formats.write_csv(data)
+            let separator = ","
+            if output == "tsv"
+                separator = "\t"
+            formats.write_delimited(data, separator)
     catch err
         eprint("tablecheck: {path}: {err.message}")
         os.exit(3)
