@@ -25,3 +25,6 @@ UTF-8 in paths or messages is replaced with the Unicode replacement character.
 
 Pass a directory to check its immediate `.relic` files in name order.
 Explicit file arguments can have any extension.
+
+`--depth N` visits up to N levels of subdirectories. The default is 0.
+Set N between 0 and 32 to bound the scan, including through directory links.
