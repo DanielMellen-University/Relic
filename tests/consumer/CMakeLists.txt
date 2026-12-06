@@ -34,3 +34,8 @@ relic_add_program(consumer_generated "${generated}" EXPLICIT_MODULES)
 add_test(NAME consumer_generated COMMAND consumer_generated)
 set_tests_properties(consumer_generated PROPERTIES
   PASS_REGULAR_EXPRESSION "^hello from a generated entry point\n$")
+
+add_test(NAME consumer_invalid_options
+  COMMAND "${CMAKE_COMMAND}" "-DRELIC=${relic_dir}"
+    "-DBUILD=${CMAKE_CURRENT_BINARY_DIR}/invalid-options"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_options.cmake")
