@@ -9,7 +9,7 @@ fun usage()
     print("Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.")
     print("--delimiter csv|tsv selects input (default csv). --key COLUMN checks unique, nonblank values.")
     print("--require requires nonblank values; repeat it to check several columns.")
-    print("--output summary|csv|tsv selects the output (default summary).")
+    print("--output summary|csv|tsv|json selects the output (default summary).")
     print("--select COLUMN picks an export column. Repeat it to set column order.")
     print("--where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.")
     print("--order-by COLUMN sorts by a column. --descending reverses the sort direction.")
@@ -110,8 +110,8 @@ fun main()
                 if have_output
                     usage_error("--output was supplied twice")
                 have_output = true
-                if value not in ["summary", "csv", "tsv"]
-                    usage_error("unknown output '{value}' (choose summary, csv or tsv)")
+                if value not in ["summary", "csv", "tsv", "json"]
+                    usage_error("unknown output '{value}' (choose summary, csv, tsv or json)")
                 output = value
             else
                 if have_key
@@ -159,10 +159,13 @@ fun main()
                 data.rows = table.page(data.rows, offset, limit)
             if len(selected) > 0
                 data = table.project(data, selected)
-            let separator = ","
-            if output == "tsv"
-                separator = "\t"
-            formats.write_delimited(data, separator)
+            if output == "json"
+                formats.write_json(data)
+            else
+                let separator = ","
+                if output == "tsv"
+                    separator = "\t"
+                formats.write_delimited(data, separator)
     catch err
         eprint("tablecheck: {path}: {err.message}")
         os.exit(3)

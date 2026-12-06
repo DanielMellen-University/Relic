@@ -159,9 +159,12 @@ tablecheck --help
 - `--order-by COLUMN` sorts matching rows by exact text before projection.
   Add `--descending` for descending order. Equal values retain their input order.
 - `--limit N` writes at most N rows after filtering and sorting. Zero
-  writes only the header.
+  writes the header for CSV and TSV, or an empty array for JSON.
 - `--offset N` skips N matching rows before the limit. Both arguments are
   nonnegative decimal integers.
+- `--output json` writes an array of objects. Field names follow the output
+  column order, and all field values are strings, including empty values.
+  JSON output requires valid UTF-8 in the exported cells and names.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|

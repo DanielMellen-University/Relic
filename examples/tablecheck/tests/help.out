@@ -2,7 +2,7 @@ usage: tablecheck [OPTIONS] [--] FILE
 Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.
 --delimiter csv|tsv selects input (default csv). --key COLUMN checks unique, nonblank values.
 --require requires nonblank values; repeat it to check several columns.
---output summary|csv|tsv selects the output (default summary).
+--output summary|csv|tsv|json selects the output (default summary).
 --select COLUMN picks an export column. Repeat it to set column order.
 --where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.
 --order-by COLUMN sorts by a column. --descending reverses the sort direction.
