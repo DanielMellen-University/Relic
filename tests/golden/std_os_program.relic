@@ -1,0 +1,4 @@
+# os.program: the path of this executable.
+use std/os
+print(type(os.program()))
+print(len(os.program()) > 0)
