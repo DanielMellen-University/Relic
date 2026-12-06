@@ -1,3 +1,4 @@
+# std/lists.split_at: [the first n items, the rest].
 use std/lists
 print(lists.split_at([1, 2, 3, 4], 2))
 print(lists.split_at([1], 5))
