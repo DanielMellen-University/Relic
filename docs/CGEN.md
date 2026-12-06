@@ -37,7 +37,7 @@ Exit codes: 0 when the C was written, 1 when the file has a lex or parse error (
 
 ### In CMake
 
-`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
+`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [INSTALL] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
 
 ```cmake
 add_subdirectory(relic)                       # the Relic checkout, e.g. a submodule
@@ -50,13 +50,17 @@ relic_add_program(paint apps/paint.relic GRAPHICS)   # links relic_rt_gfx (SDL2)
 
 When the C is written again: when `relicc` changes, when `file` changes, or when any `.relic` file under the folder of `file` (subfolders too) or in Relic's `std/` changes. That is a safe superset of what the program uses, since a module is usually in the program's folder or below it. A module somewhere else (`use ../shared/util`) is not seen on its own, so list it under `DEPENDS`. A new `.relic` file is picked up at the next build (the folder is globbed with `CONFIGURE_DEPENDS`), and files inside the build folder are left out.
 
-Added to another project, Relic builds `relicc` and the runtime but leaves out its own 728 compiled goldens (`RELIC_CGEN_TESTS` defaults to off there). The program reads `std/` from the Relic tree it was built from; `$RELIC_STD` overrides that at run time.
+Added to another project, Relic builds `relicc` and the runtime but leaves out its own 728 compiled goldens (`RELIC_CGEN_TESTS` defaults to off there). The compiler embeds the modules used by each executable.
 
 The generated program takes its command-line args like `relic FILE args...` does. With `RELIC_LEAK_CHECK` set in the environment it checks at exit that every container and string was freed, and exits 3 with `leak: ...` if not.
 
 Each call creates an ordinary executable target. A consumer can declare
 several entry points in one project, as the [consumer fixture](../tests/consumer/)
 shows with independently tested executables.
+
+Pass `INSTALL` to install a Relic executable into `CMAKE_INSTALL_BINDIR`
+with `cmake --install`. Consumers choose the install prefix and configuration
+as they do for any other CMake target.
 
 ## What it covers
 

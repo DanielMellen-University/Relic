@@ -1,4 +1,4 @@
-# relic_add_program(name file [GRAPHICS] [DEPENDS extra_files...])
+# relic_add_program(name file [GRAPHICS] [INSTALL] [DEPENDS extra_files...])
 #
 # Builds the Relic program `file` into an executable target `name`: relicc
 # compiles it, with every module it uses, to one C file in the build folder,
@@ -28,7 +28,7 @@ get_filename_component(RELIC_ROOT ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
 set(RELIC_ROOT ${RELIC_ROOT} CACHE INTERNAL "Relic source tree")
 
 function(relic_add_program name file)
-  cmake_parse_arguments(ARG "GRAPHICS" "" "DEPENDS" ${ARGN})
+  cmake_parse_arguments(ARG "GRAPHICS;INSTALL" "" "DEPENDS" ${ARGN})
   if(NOT TARGET relicc)
     message(FATAL_ERROR "relic_add_program: no relicc target; add Relic with add_subdirectory first")
   endif()
@@ -58,4 +58,8 @@ function(relic_add_program name file)
     target_link_libraries(${name} PRIVATE relic_rt)
   endif()
   relic_c_target(${name})
+  if(ARG_INSTALL)
+    include(GNUInstallDirs)
+    install(TARGETS "${name}" RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+  endif()
 endfunction()
