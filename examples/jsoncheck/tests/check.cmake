@@ -38,3 +38,6 @@ expect(invalid_escape 3 "" "jsoncheck: record.json: JSON pointer escapes must be
 expect(invalid_pointer 3 "" "jsoncheck: record.json: JSON pointer must start with / or be empty\n" --at roles record.json)
 expect(missing_index 3 "" "jsoncheck: record.json: array index '99999999999999999999' is out of range\n" --at /roles/99999999999999999999 record.json)
 expect(leading_zero 3 "" "jsoncheck: record.json: invalid array index '01' in JSON pointer\n" --at /roles/01 record.json)
+expect(kind_null 0 "null\n" "" --at /roles/1 --output kind record.json)
+expect(kind_object 0 "object\n" "" --output kind record.json)
+expect(kind_number 0 "number\n" "" --output kind -- -item.json)
