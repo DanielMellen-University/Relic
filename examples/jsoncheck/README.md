@@ -20,7 +20,7 @@ Use `--` before a filename that begins with a hyphen.
 ## Usage
 
 ```text
-jsoncheck [--output check|compact|pretty|kind|keys|length|exists] [--at POINTER] [--] FILE|-
+jsoncheck [--output check|compact|pretty|kind|keys|length|exists|jsonl] [--at POINTER] [--] FILE|-
 jsoncheck --help
 ```
 
@@ -48,3 +48,6 @@ Pass `-` to read standard input. To open a literal file named `-`, pass `./-`.
 `--output exists` writes `true` if the selected path exists, including
 a path to `null`. A missing path writes `false`. Malformed pointers and
 invalid input still produce an error.
+
+`--output jsonl` encodes each element of a selected array as a compact JSON
+value on its own line. An empty array produces no output.
