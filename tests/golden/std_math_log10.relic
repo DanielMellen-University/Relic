@@ -1,3 +1,4 @@
+# std/math.log10: the base-10 logarithm.
 use std/math
 print(math.log10(1))
 print(math.log10(1000) > 2.999 and math.log10(1000) < 3.001)
