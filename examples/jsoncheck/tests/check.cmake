@@ -28,3 +28,4 @@ expect(compact 0 "{\"name\":\"Zoë\",\"active\":true,\"roles\":[\"reader\",null]
 expect(explicit_check 0 "" "" record.json --output check)
 expect(missing_output 2 "" "jsoncheck: --output needs a value\n" record.json --output)
 expect(duplicate_output 2 "" "jsoncheck: --output was supplied twice\n" --output check --output compact record.json)
+expect(pretty 0 "{\n  \"name\": \"Zoë\",\n  \"active\": true,\n  \"roles\": [\n    \"reader\",\n    null\n  ]\n}\n" "" record.json --output pretty)

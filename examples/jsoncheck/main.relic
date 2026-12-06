@@ -4,8 +4,8 @@ use std/os
 use std/strings
 
 fun usage()
-    print("usage: jsoncheck [--output check|compact] [--] FILE")
-    print("Validate a UTF-8 JSON file. --output compact writes its JSON value.")
+    print("usage: jsoncheck [--output check|compact|pretty] [--] FILE")
+    print("Validate JSON, or write it compact or indented with --output.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
 
 fun usage_error(message)
@@ -28,7 +28,7 @@ fun parse_args(words)
             if i >= len(words)
                 usage_error("--output needs a value")
             output = words[i]
-            if output not in ["check", "compact"]
+            if output not in ["check", "compact", "pretty"]
                 usage_error("unknown output '{output}'")
         else if not position_only and strings.starts_with(word, "-")
             usage_error("unknown option '{word}'")
@@ -62,6 +62,8 @@ fun main()
         let value = decode(text)
         if options.output == "compact"
             print(json.encode(value))
+        else if options.output == "pretty"
+            print(json.pretty(value))
     catch err
         eprint("jsoncheck: {path}: {err.message}")
         os.exit(3)
