@@ -226,7 +226,10 @@ fun filter(data, predicates)
             append(rows, row)
     return {names: data.names, rows: rows}
 
-fun order(data, name)
+fun order(data, name, descending)
     let index = _column(data.names, name)
-    fun less(a, b) = a[index] < b[index]
+    fun less(a, b)
+        if descending
+            return b[index] < a[index]
+        return a[index] < b[index]
     return {names: data.names, rows: lists.sort_by(data.rows, less)}

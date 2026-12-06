@@ -157,7 +157,7 @@ tablecheck --help
   require every match. The whole input is validated before filtering, and a
   filter column can be omitted from the projection.
 - `--order-by COLUMN` sorts matching rows by exact text before projection.
-  Equal values retain their input order.
+  Add `--descending` for descending order. Equal values retain their input order.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|
