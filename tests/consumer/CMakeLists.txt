@@ -46,3 +46,11 @@ add_test(NAME consumer_invalid_options
   COMMAND "${CMAKE_COMMAND}" "-DRELIC=${relic_dir}"
     "-DBUILD=${CMAKE_CURRENT_BINARY_DIR}/invalid-options"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_options.cmake")
+
+add_test(NAME consumer_dependency_rebuild
+  COMMAND "${CMAKE_COMMAND}" "-DBUILD=${CMAKE_CURRENT_BINARY_DIR}"
+    "-DCONFIG=$<CONFIG>" "-DSEED=${version_seed}"
+    "-DSEED_TEMPLATE=${CMAKE_CURRENT_SOURCE_DIR}/version.relic.in"
+    "-DAPP=$<TARGET_FILE:consumer_generated>"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_rebuild.cmake")
+set_tests_properties(consumer_dependency_rebuild PROPERTIES RUN_SERIAL TRUE)
