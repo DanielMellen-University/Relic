@@ -17,3 +17,8 @@ A regular top-level build places the executable in `build/examples/sourcecheck/`
 A clean file prints nothing. Text reports go to stderr with one-based lines
 and columns. Exit status 0 means clean, 1 means syntax or scope diagnostics,
 and 2 means an argument or read error.
+
+Use `--format json` to write the diagnostic array to stdout. Each record
+includes the path, severity, line, column, inclusive end column, message,
+and optional hint. Positions are `null` when a file cannot be read. Invalid
+UTF-8 in paths or messages is replaced with the Unicode replacement character.

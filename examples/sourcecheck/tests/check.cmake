@@ -21,3 +21,6 @@ expect(syntax 1 "" "syntax.relic:1:3: error: expected an expression, got end of 
 expect(mixed 2 "" "scope.relic:1:7: warning: 'unbound' is not defined\nmissing.relic: error: cannot read file\n" scope.relic missing.relic)
 expect(no_args 2 "" "sourcecheck: provide at least one file\n")
 expect(dash_name 0 "" "" -- -option.relic)
+expect(json_clean 0 "[]\n" "" --format json clean.relic)
+expect(json_scope 1 "[{\"path\":\"scope.relic\",\"severity\":\"warning\",\"line\":1,\"column\":7,\"end_column\":7,\"message\":\"'unbound' is not defined\",\"hint\":null}]\n" "" --format json scope.relic)
+expect(json_missing 2 "[{\"path\":\"missing.relic\",\"severity\":\"error\",\"line\":null,\"column\":null,\"end_column\":null,\"message\":\"cannot read file\",\"hint\":null}]\n" "" --format json missing.relic)

@@ -1,10 +1,11 @@
 use std/files
+use std/json
 use std/os
 use std/strings
 use ../../selfhost/analysis/checker
 
 fun usage()
-    print("usage: sourcecheck [--] FILE...")
+    print("usage: sourcecheck [--format text|json] [--] FILE...")
     print("Report Relic syntax errors and scope warnings without running the files.")
     print("Exit: 0 clean/help, 1 diagnostics, 2 usage or read error.")
 
@@ -15,16 +16,29 @@ fun usage_error(message)
 fun parse_args(words)
     let positional = false
     let paths = []
-    for word in words
+    let format = none
+    let i = 0
+    while i < len(words)
+        let word = words[i]
         if not positional and word == "--"
             positional = true
+        else if not positional and word == "--format"
+            if format != none
+                usage_error("--format was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--format needs a value")
+            format = words[i]
+            if format not in ["text", "json"]
+                usage_error("unknown format '{format}'")
         else if not positional and strings.starts_with(word, "-")
             usage_error("unknown option '{word}'")
         else
             append(paths, word)
+        i = i + 1
     if len(paths) == 0
         usage_error("provide at least one file")
-    return {paths: paths}
+    return {paths: paths, format: format}
 
 fun unreadable(path, message)
     return {code: 2, items: [{path: path, severity: "error", line: none,
@@ -63,6 +77,21 @@ fun print_text(item)
     if item.hint != none and item.hint != ""
         eprint("hint: {item.hint}")
 
+fun utf8(text)
+    let out = ""
+    for c in text
+        if chr(ord(c)) != c
+            c = chr(65533)
+        out = out + c
+    return out
+
+fun json_item(item)
+    item.path = utf8(item.path)
+    item.message = utf8(item.message)
+    if item.hint != none
+        item.hint = utf8(item.hint)
+    return item
+
 fun main()
     let words = os.args()
     if words == ["--help"]
@@ -70,12 +99,18 @@ fun main()
         return
     let options = parse_args(words)
     let code = 0
+    let items = []
     for path in options.paths
         let report = check_file(path)
         for item in report.items
-            print_text(item)
+            if options.format == "json"
+                append(items, json_item(item))
+            else
+                print_text(item)
         if report.code > code
             code = report.code
+    if options.format == "json"
+        print(json.encode(items))
     if code != 0
         os.exit(code)
 
