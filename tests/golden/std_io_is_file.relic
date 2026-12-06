@@ -1,3 +1,4 @@
+# std/io.is_file: true when path is a file.
 use std/io
 use std/files
 let p = "_io_is_file.tmp"
