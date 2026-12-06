@@ -20,7 +20,7 @@ Use `--` before a filename that begins with a hyphen.
 ## Usage
 
 ```text
-jsoncheck [--output check|compact|pretty] [--] FILE
+jsoncheck [--output check|compact|pretty] [--at POINTER] [--] FILE
 jsoncheck --help
 ```
 
@@ -30,3 +30,9 @@ Decoder positions count code points from zero.
 
 `--output compact` writes the parsed value as compact JSON followed by LF.
 `--output pretty` writes indented JSON followed by LF.
+
+`--at POINTER` selects a nested value before checking or writing it. An
+empty pointer selects the whole document. In each slash-separated token,
+`~1` represents a slash and `~0` a tilde. Array indices start at zero.
+For example, `--at /roles/0 --output compact` prints the first role.
+The pointer uses the string syntax from [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901.html).

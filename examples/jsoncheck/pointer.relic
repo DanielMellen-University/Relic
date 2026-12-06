@@ -1,0 +1,51 @@
+use std/strings
+
+fun _unescape(token)
+    let out = ""
+    let escaped = false
+    for c in token
+        if escaped
+            if c == "0"
+                out = out + "~"
+            else if c == "1"
+                out = out + "/"
+            else
+                fail("JSON pointer escapes must be ~0 or ~1")
+            escaped = false
+        else if c == "~"
+            escaped = true
+        else
+            out = out + c
+    if escaped
+        fail("JSON pointer escapes must be ~0 or ~1")
+    return out
+
+fun _tokens(path)
+    if path == ""
+        return []
+    if not strings.starts_with(path, "/")
+        fail("JSON pointer must start with / or be empty")
+    let tokens = []
+    for part in strings.split(slice(path, 1, len(path)), "/")
+        append(tokens, _unescape(part))
+    return tokens
+
+fun resolve(value, path)
+    for token in _tokens(path)
+        let kind = type(value)
+        if kind == "map"
+            if token not in value
+                return {found: false, reason: "missing object key '{token}'"}
+            value = value[token]
+        else if kind == "list"
+            if token == "-"
+                return {found: false, reason: "array has no element after its last index"}
+            if not strings.is_digits(token) or (len(token) > 1 and token[0] == "0")
+                fail("invalid array index '{token}' in JSON pointer")
+            let size = str(len(value))
+            if len(token) > len(size) or (len(token) == len(size) and token >= size)
+                return {found: false, reason: "array index '{token}' is out of range"}
+            value = value[num(token)]
+        else
+            return {found: false, reason: "cannot select '{token}' from {kind}"}
+    return {found: true, value: value}

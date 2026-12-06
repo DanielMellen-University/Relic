@@ -2,9 +2,10 @@ use std/files
 use std/json
 use std/os
 use std/strings
+use pointer
 
 fun usage()
-    print("usage: jsoncheck [--output check|compact|pretty] [--] FILE")
+    print("usage: jsoncheck [--output check|compact|pretty] [--at POINTER] [--] FILE")
     print("Validate JSON, or write it compact or indented with --output.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
 
@@ -16,6 +17,7 @@ fun parse_args(words)
     let position_only = false
     let paths = []
     let output = none
+    let path_pointer = none
     let i = 0
     while i < len(words)
         let word = words[i]
@@ -30,6 +32,13 @@ fun parse_args(words)
             output = words[i]
             if output not in ["check", "compact", "pretty"]
                 usage_error("unknown output '{output}'")
+        else if not position_only and word == "--at"
+            if path_pointer != none
+                usage_error("--at was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--at needs a JSON pointer")
+            path_pointer = words[i]
         else if not position_only and strings.starts_with(word, "-")
             usage_error("unknown option '{word}'")
         else
@@ -37,7 +46,7 @@ fun parse_args(words)
         i = i + 1
     if len(paths) != 1
         usage_error("expected one input file, got {len(paths)}")
-    return {path: paths[0], output: output}
+    return {path: paths[0], output: output, pointer: path_pointer}
 
 fun decode(text)
     for c in text
@@ -60,6 +69,11 @@ fun main()
         os.exit(3)
     try
         let value = decode(text)
+        if options.pointer != none
+            let selected = pointer.resolve(value, options.pointer)
+            if not selected.found
+                fail(selected.reason)
+            value = selected.value
         if options.output == "compact"
             print(json.encode(value))
         else if options.output == "pretty"
