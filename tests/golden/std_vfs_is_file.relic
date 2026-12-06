@@ -1,3 +1,4 @@
+# std/vfs.is_file: true when path is a file.
 use std/vfs
 let fs = vfs.new()
 vfs.write(fs, "/tmp/a.txt", "hello")
