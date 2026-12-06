@@ -1,3 +1,4 @@
+# std/text.title: each word an ASCII capital first letter and lower case for the rest.
 use std/text
 print(text.title("hELLO  world"))
 print(text.title(""))
