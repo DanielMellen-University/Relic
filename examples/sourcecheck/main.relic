@@ -5,7 +5,7 @@ use std/strings
 use ../../selfhost/analysis/checker
 
 fun usage()
-    print("usage: sourcecheck [--format text|json] [--depth N] [--] PATH...")
+    print("usage: sourcecheck [--format text|json] [--depth N] [--exclude NAME]... [--] PATH...")
     print("Report Relic syntax errors and scope warnings without running the files.")
     print("Exit: 0 clean/help, 1 diagnostics, 2 usage or read error.")
 
@@ -29,6 +29,7 @@ fun parse_args(words)
     let paths = []
     let format = none
     let depth = none
+    let excluded = {}
     let i = 0
     while i < len(words)
         let word = words[i]
@@ -50,6 +51,11 @@ fun parse_args(words)
             if i >= len(words)
                 usage_error("--depth needs a value")
             depth = parse_depth(words[i])
+        else if not positional and word == "--exclude"
+            i = i + 1
+            if i >= len(words) or words[i] == ""
+                usage_error("--exclude needs an entry name")
+            excluded[words[i]] = true
         else if not positional and strings.starts_with(word, "-")
             usage_error("unknown option '{word}'")
         else
@@ -59,7 +65,7 @@ fun parse_args(words)
         usage_error("provide at least one path")
     if depth == none
         depth = 0
-    return {paths: paths, format: format, depth: depth}
+    return {paths: paths, format: format, depth: depth, excluded: excluded}
 
 fun unreadable(path, message)
     return {code: 2, items: [{path: path, severity: "error", line: none,
@@ -120,7 +126,7 @@ fun child_path(directory, name)
         return directory + name
     return directory + "/" + name
 
-fun discover(path, selection, depth)
+fun discover(path, selection, depth, excluded)
     if not files.is_dir(path)
         append(selection.paths, path)
         return
@@ -132,10 +138,12 @@ fun discover(path, selection, depth)
         selection.failed[path] = unreadable(path, "cannot list directory")
         return
     for name in names
+        if name in excluded
+            next
         let child = child_path(path, name)
         if files.is_dir(child)
             if depth > 0
-                discover(child, selection, depth - 1)
+                discover(child, selection, depth - 1, excluded)
         else if strings.ends_with(name, ".relic")
             append(selection.paths, child)
 
@@ -149,7 +157,7 @@ fun main()
     let items = []
     let selection = {paths: [], failed: {}}
     for path in options.paths
-        discover(path, selection, options.depth)
+        discover(path, selection, options.depth, options.excluded)
     for path in selection.paths
         let report = none
         if path in selection.failed

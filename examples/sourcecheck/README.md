@@ -28,3 +28,6 @@ Explicit file arguments can have any extension.
 
 `--depth N` visits up to N levels of subdirectories. The default is 0.
 Set N between 0 and 32 to bound the scan, including through directory links.
+
+Repeat `--exclude NAME` to skip exact entry names during scans, such as
+`--exclude build --exclude .git`. Explicit file arguments are still checked.
