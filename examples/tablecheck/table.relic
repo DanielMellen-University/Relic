@@ -209,3 +209,18 @@ fun project(data, names)
             append(projected, row[index])
         append(rows, projected)
     return {names: names, rows: rows}
+
+fun filter(data, predicates)
+    let tests = []
+    for pred in predicates
+        append(tests, {index: _column(data.names, pred.name), value: pred.value})
+    let rows = []
+    for row in data.rows
+        let keep = true
+        for test in tests
+            if row[test.index] != test.value
+                keep = false
+                break
+        if keep
+            append(rows, row)
+    return {names: data.names, rows: rows}

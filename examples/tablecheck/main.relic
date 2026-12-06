@@ -11,6 +11,7 @@ fun usage()
     print("--require requires nonblank values; repeat it to check several columns.")
     print("--output summary|csv|tsv selects the output (default summary).")
     print("--select COLUMN picks an export column. Repeat it to set column order.")
+    print("--where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.")
 
 fun usage_error(message)
@@ -31,6 +32,7 @@ fun main()
     let required = []
     let output = "summary"
     let selected = []
+    let predicates = []
     let have_delimiter = false
     let have_key = false
     let have_output = false
@@ -41,7 +43,7 @@ fun main()
         let word = words[i]
         if not positional and word == "--"
             positional = true
-        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select")
+        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where")
             if i + 1 >= len(words)
                 usage_error("{word} needs a value")
             i = i + 1
@@ -65,6 +67,11 @@ fun main()
                 if value in selected
                     usage_error("selected column '{value}' was supplied twice")
                 append(selected, value)
+            else if word == "--where"
+                if strings.trim(value) == "" or i + 1 >= len(words)
+                    usage_error("--where needs a nonblank column name and a value")
+                i = i + 1
+                append(predicates, {name: value, value: words[i]})
             else if word == "--output"
                 if have_output
                     usage_error("--output was supplied twice")
@@ -88,6 +95,8 @@ fun main()
         usage_error("expected exactly one input file, got {len(paths)}")
     if len(selected) > 0
         require_export(output, "--select")
+    if len(predicates) > 0
+        require_export(output, "--where")
     let path = paths[0]
     let text = ""
     try
@@ -100,6 +109,8 @@ fun main()
             table.report(table.summarize(text, delimiter, key, required))
         else
             let data = table.read(text, delimiter, key, required)
+            if len(predicates) > 0
+                data = table.filter(data, predicates)
             if len(selected) > 0
                 data = table.project(data, selected)
             let separator = ","

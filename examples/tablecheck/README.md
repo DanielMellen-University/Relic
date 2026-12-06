@@ -153,6 +153,9 @@ tablecheck --help
   summary.
 - `--select COLUMN` projects a column in an export. Repeat it to choose
   columns in the order they should appear. Names must exist and be unique.
+- `--where COLUMN VALUE` keeps rows whose value matches exactly. Repeat it to
+  require every match. The whole input is validated before filtering, and a
+  filter column can be omitted from the projection.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|
