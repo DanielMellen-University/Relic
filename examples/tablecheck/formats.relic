@@ -1,0 +1,17 @@
+use std/strings
+
+fun _line(row, separator)
+    let cells = []
+    for value in row
+        if separator in value or "\"" in value or "\t" in value or "\n" in value or strings.trim(value) != value
+            value = "\"" + strings.replace(value, "\"", "\"\"") + "\""
+        append(cells, value)
+    if cells == [""]
+        return "\"\""
+    return strings.join(cells, separator)
+
+fun write_csv(data)
+    let lines = [_line(data.names, ",")]
+    for row in data.rows
+        append(lines, _line(row, ","))
+    print(strings.join(lines, "\n"))

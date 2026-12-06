@@ -1,13 +1,15 @@
 use std/files
 use std/os
 use std/strings
+use formats
 use table
 
 fun usage()
-    print("usage: tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--] FILE")
+    print("usage: tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--output summary|csv] [--] FILE")
     print("Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.")
     print("Default: csv. --key requires nonblank, unique values. --help shows this help.")
     print("--require requires nonblank values; repeat it to check several columns.")
+    print("--output csv writes the validated table to stdout. The default is summary.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No summary on error.")
 
 fun usage_error(message)
@@ -22,8 +24,10 @@ fun main()
     let delimiter = ","
     let key = ""
     let required = []
+    let output = "summary"
     let have_delimiter = false
     let have_key = false
+    let have_output = false
     let positional = false
     let paths = []
     let i = 0
@@ -31,7 +35,7 @@ fun main()
         let word = words[i]
         if not positional and word == "--"
             positional = true
-        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require")
+        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output")
             if i + 1 >= len(words)
                 usage_error("{word} needs a value")
             i = i + 1
@@ -49,6 +53,13 @@ fun main()
                     usage_error("--require needs a nonblank column name")
                 if value not in required
                     append(required, value)
+            else if word == "--output"
+                if have_output
+                    usage_error("--output was supplied twice")
+                have_output = true
+                if value != "summary" and value != "csv"
+                    usage_error("unknown output '{value}' (choose summary or csv)")
+                output = value
             else
                 if have_key
                     usage_error("--key was supplied twice")
@@ -70,12 +81,14 @@ fun main()
     catch err
         eprint("tablecheck: cannot read '{path}'; check that it is a readable file ({err.message})")
         os.exit(3)
-    let summary = none
     try
-        summary = table.summarize(text, delimiter, key, required)
+        if output == "summary"
+            table.report(table.summarize(text, delimiter, key, required))
+        else
+            let data = table.read(text, delimiter, key, required)
+            formats.write_csv(data)
     catch err
         eprint("tablecheck: {path}: {err.message}")
         os.exit(3)
-    table.report(summary)
 
 main()

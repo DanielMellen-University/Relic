@@ -103,7 +103,7 @@ host executable is needed by that copied binary at runtime. The invalid
 ## Usage and data rules
 
 ```text
-tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--] FILE
+tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--output summary|csv] [--] FILE
 tablecheck --help
 ```
 
@@ -145,13 +145,15 @@ tablecheck --help
   quoted field is kept. Other ASCII controls, DEL, and a leading UTF-8 BOM
   are rejected. UTF-8 text works, but this tool does not validate UTF-8
   encoding; Relic preserves invalid bytes as text.
-- Output order follows the header, independent of map iteration order. The
-  complete file and distinct-value sets are held in memory. Use it for exports
-  that fit comfortably in memory; it is not a streaming or large-data tool.
+- Column order follows the input header by default. The complete file is held
+  in memory. Summaries also keep the set of distinct values in each column.
+- `--output csv` writes the validated header and data to stdout as
+  comma-separated text. It preserves the parsed values and writes LF between
+  records. The default, `--output summary`, prints the column summary.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|
-| 0 | Valid input or `--help` | Summary or help | Empty |
+| 0 | Valid input or `--help` | Summary, export or help | Empty |
 | 2 | Invalid command line | Empty | Usage error and help hint |
 | 3 | Cannot read input or invalid data | Empty | Path, line and column for data errors, and a repair hint |
 

@@ -104,7 +104,7 @@ fun _rows(text as string, delimiter as string) as list
         _end_record(rows, fields, value, field_line, field_column, line, column)
     return rows
 
-fun summarize(text as string, delimiter as string, key as string, required as list = []) as map
+fun _inspect(text, delimiter, key, required, collect_rows)
     if delimiter != "," and delimiter != "\t"
         fail("delimiter must be comma or tab")
     let rows = _rows(text, delimiter)
@@ -127,7 +127,8 @@ fun summarize(text as string, delimiter as string, key as string, required as li
             _bad(field.line, field.column, "duplicate header '{name}'; rename one column")
         positions[name] = i
         append(names, name)
-        append(columns, {name: name, present: 0, empty: 0, seen: {}})
+        if not collect_rows
+            append(columns, {name: name, present: 0, empty: 0, seen: {}})
     let key_index = -1
     if key != ""
         if not (key in positions)
@@ -139,6 +140,7 @@ fun summarize(text as string, delimiter as string, key as string, required as li
             _bad(1, 1, "required column '{name}' is absent; choose one of: " + strings.join(names, ", "))
         append(required_indices, positions[name])
     let key_lines = {}
+    let values = []
     for r in 1..len(rows)
         let row = rows[r]
         let rec = row.fields
@@ -159,15 +161,29 @@ fun summarize(text as string, delimiter as string, key as string, required as li
             let field = rec[index]
             if strings.trim(field.value) == ""
                 _bad(field.line, field.column, "required column '{names[index]}' is blank; supply a nonblank value")
-        for j in 0..len(rec)
-            let column = columns[j]
-            let value = rec[j].value
-            if value == ""
-                column.empty = column.empty + 1
-            else
-                column.present = column.present + 1
-                column.seen[value] = true
+        if collect_rows
+            let record = []
+            for field in rec
+                append(record, field.value)
+            append(values, record)
+        else
+            for j in 0..len(rec)
+                let column = columns[j]
+                let value = rec[j].value
+                if value == ""
+                    column.empty = column.empty + 1
+                else
+                    column.present = column.present + 1
+                    column.seen[value] = true
+    if collect_rows
+        return {names: names, rows: values}
     return {rows: len(rows) - 1, columns: columns}
+
+fun summarize(text as string, delimiter as string, key as string, required as list = []) as map
+    return _inspect(text, delimiter, key, required, false)
+
+fun read(text as string, delimiter as string, key as string, required as list = []) as map
+    return _inspect(text, delimiter, key, required, true)
 
 fun report(summary as map)
     print("rows: {summary.rows}")
