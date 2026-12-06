@@ -1,1 +1,3 @@
-print("hello from a generated entry point")
+use version
+
+print("hello from " + version.label())

@@ -30,10 +30,17 @@ add_custom_command(OUTPUT "${generated}"
     "${CMAKE_CURRENT_SOURCE_DIR}/generated.relic.in" "${generated}"
   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/generated.relic.in"
   VERBATIM)
-relic_add_program(consumer_generated "${generated}" EXPLICIT_MODULES)
+set(version "${CMAKE_CURRENT_BINARY_DIR}/version.relic")
+set(version_seed "${CMAKE_CURRENT_BINARY_DIR}/version.relic.in")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/version.relic.in" "${version_seed}" COPYONLY)
+add_custom_command(OUTPUT "${version}"
+  COMMAND "${CMAKE_COMMAND}" -E copy "${version_seed}" "${version}"
+  DEPENDS "${version_seed}"
+  VERBATIM)
+relic_add_program(consumer_generated "${generated}" EXPLICIT_MODULES DEPENDS "${version}")
 add_test(NAME consumer_generated COMMAND consumer_generated)
 set_tests_properties(consumer_generated PROPERTIES
-  PASS_REGULAR_EXPRESSION "^hello from a generated entry point\n$")
+  PASS_REGULAR_EXPRESSION "^hello from a generated module\n$")
 
 add_test(NAME consumer_invalid_options
   COMMAND "${CMAKE_COMMAND}" "-DRELIC=${relic_dir}"

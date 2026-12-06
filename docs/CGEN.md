@@ -81,6 +81,9 @@ A generated entry point can be the absolute path of an `OUTPUT` declared
 by `add_custom_command` in the same directory. CMake builds it before
 running `relicc`.
 
+Use `DEPENDS` for generated modules too. CMake runs the custom command
+that produces each listed module before compiling the entry point.
+
 ## What it covers
 
 The whole language:
