@@ -12,7 +12,7 @@ set_tests_properties(hello PROPERTIES PASS_REGULAR_EXPRESSION "^hello from a con
 
 relic_add_program(consumer_report reports/main.relic
   INSTALL_DESTINATION tools INSTALL_COMPONENT reporting
-  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shared/banner.relic")
+  EXPLICIT_MODULES DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shared/banner.relic")
 add_test(NAME consumer_report COMMAND consumer_report "two words" --flag)
 set_tests_properties(consumer_report PROPERTIES
   PASS_REGULAR_EXPRESSION "^\\{\"tool\":\"consumer report\",\"args\":\\[\"two words\",\"--flag\"\\]\\}\n$")

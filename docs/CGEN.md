@@ -37,7 +37,7 @@ Exit codes: 0 when the C was written, 1 when the file has a lex or parse error (
 
 ### In CMake
 
-`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [INSTALL] [INSTALL_DESTINATION dir] [INSTALL_COMPONENT name] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
+`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [INSTALL] [INSTALL_DESTINATION dir] [INSTALL_COMPONENT name] [EXPLICIT_MODULES] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
 
 ```cmake
 add_subdirectory(relic)                       # the Relic checkout, e.g. a submodule
@@ -72,6 +72,10 @@ to install that component by itself.
 List a shared module outside the entry point's directory under `DEPENDS`.
 The consumer's report program imports its banner from a sibling directory
 and declares that module in its target.
+
+`EXPLICIT_MODULES` turns off the recursive search for nearby module
+files. List all of the program's own modules under `DEPENDS` in this mode.
+The main source, the compiler, and std modules remain dependencies.
 
 ## What it covers
 
