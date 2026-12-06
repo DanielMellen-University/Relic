@@ -1,3 +1,4 @@
+# std/lists take_while and drop_while: split a list at the first item that fails the test.
 use std/lists
 fun small(x) = x < 3
 fun space(c) = c == " "
