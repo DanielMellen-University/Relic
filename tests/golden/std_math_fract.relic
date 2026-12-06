@@ -1,3 +1,4 @@
+# std/math.fract: the fractional part of x in the range from 0 up to but not including 1, x - floor(x).
 use std/math
 print(math.fract(2.75))
 print(math.fract(-1.25))
