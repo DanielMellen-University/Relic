@@ -37,7 +37,7 @@ Exit codes: 0 when the C was written, 1 when the file has a lex or parse error (
 
 ### In CMake
 
-`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [DEPENDS files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
+`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
 
 ```cmake
 add_subdirectory(relic)                       # the Relic checkout, e.g. a submodule
@@ -53,6 +53,10 @@ When the C is written again: when `relicc` changes, when `file` changes, or when
 Added to another project, Relic builds `relicc` and the runtime but leaves out its own 728 compiled goldens (`RELIC_CGEN_TESTS` defaults to off there). The program reads `std/` from the Relic tree it was built from; `$RELIC_STD` overrides that at run time.
 
 The generated program takes its command-line args like `relic FILE args...` does. With `RELIC_LEAK_CHECK` set in the environment it checks at exit that every container and string was freed, and exits 3 with `leak: ...` if not.
+
+Each call creates an ordinary executable target. A consumer can declare
+several entry points in one project, as the [consumer fixture](../tests/consumer/)
+shows with independently tested executables.
 
 ## What it covers
 

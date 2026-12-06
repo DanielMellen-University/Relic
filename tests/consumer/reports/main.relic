@@ -1,0 +1,4 @@
+use std/json
+use std/os
+
+print(json.encode({args: os.args()}))
