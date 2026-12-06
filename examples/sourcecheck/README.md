@@ -22,3 +22,6 @@ Use `--format json` to write the diagnostic array to stdout. Each record
 includes the path, severity, line, column, inclusive end column, message,
 and optional hint. Positions are `null` when a file cannot be read. Invalid
 UTF-8 in paths or messages is replaced with the Unicode replacement character.
+
+Pass a directory to check its immediate `.relic` files in name order.
+Explicit file arguments can have any extension.

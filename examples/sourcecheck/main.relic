@@ -5,7 +5,7 @@ use std/strings
 use ../../selfhost/analysis/checker
 
 fun usage()
-    print("usage: sourcecheck [--format text|json] [--] FILE...")
+    print("usage: sourcecheck [--format text|json] [--] PATH...")
     print("Report Relic syntax errors and scope warnings without running the files.")
     print("Exit: 0 clean/help, 1 diagnostics, 2 usage or read error.")
 
@@ -37,7 +37,7 @@ fun parse_args(words)
             append(paths, word)
         i = i + 1
     if len(paths) == 0
-        usage_error("provide at least one file")
+        usage_error("provide at least one path")
     return {paths: paths, format: format}
 
 fun unreadable(path, message)
@@ -92,6 +92,29 @@ fun json_item(item)
         item.hint = utf8(item.hint)
     return item
 
+fun child_path(directory, name)
+    if directory == "."
+        return name
+    if strings.ends_with(directory, "/")
+        return directory + name
+    return directory + "/" + name
+
+fun discover(path, selection)
+    if not files.is_dir(path)
+        append(selection.paths, path)
+        return
+    let names = []
+    try
+        names = files.list(path)
+    catch err
+        append(selection.paths, path)
+        selection.failed[path] = unreadable(path, "cannot list directory")
+        return
+    for name in names
+        let child = child_path(path, name)
+        if strings.ends_with(name, ".relic") and not files.is_dir(child)
+            append(selection.paths, child)
+
 fun main()
     let words = os.args()
     if words == ["--help"]
@@ -100,8 +123,15 @@ fun main()
     let options = parse_args(words)
     let code = 0
     let items = []
+    let selection = {paths: [], failed: {}}
     for path in options.paths
-        let report = check_file(path)
+        discover(path, selection)
+    for path in selection.paths
+        let report = none
+        if path in selection.failed
+            report = selection.failed[path]
+        else
+            report = check_file(path)
         for item in report.items
             if options.format == "json"
                 append(items, json_item(item))
