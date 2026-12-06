@@ -191,3 +191,21 @@ fun report(summary as map)
     print("column\tpresent\tempty\tdistinct")
     for column in summary.columns
         print("{column.name}\t{column.present}\t{column.empty}\t{len(column.seen)}")
+
+fun _column(names, name)
+    for i in 0..len(names)
+        if names[i] == name
+            return i
+    _bad(1, 1, "column '{name}' is absent; choose one of: " + strings.join(names, ", "))
+
+fun project(data, names)
+    let indices = []
+    for name in names
+        append(indices, _column(data.names, name))
+    let rows = []
+    for row in data.rows
+        let projected = []
+        for index in indices
+            append(projected, row[index])
+        append(rows, projected)
+    return {names: names, rows: rows}

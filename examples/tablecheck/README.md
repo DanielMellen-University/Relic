@@ -151,6 +151,8 @@ tablecheck --help
   stdout with the chosen output delimiter. They preserve parsed values and
   write LF between records. The default, `--output summary`, prints the column
   summary.
+- `--select COLUMN` projects a column in an export. Repeat it to choose
+  columns in the order they should appear. Names must exist and be unique.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|

@@ -3,4 +3,5 @@ Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.
 --delimiter csv|tsv selects input (default csv). --key COLUMN checks unique, nonblank values.
 --require requires nonblank values; repeat it to check several columns.
 --output summary|csv|tsv selects the output (default summary).
+--select COLUMN picks an export column. Repeat it to set column order.
 Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.
