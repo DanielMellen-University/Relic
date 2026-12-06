@@ -10,7 +10,7 @@ enable_testing()
 add_test(NAME hello COMMAND hello)
 set_tests_properties(hello PROPERTIES PASS_REGULAR_EXPRESSION "^hello from a consuming project\nHELLO\n$")
 
-relic_add_program(consumer_report reports/main.relic INSTALL_DESTINATION tools)
+relic_add_program(consumer_report reports/main.relic INSTALL_DESTINATION tools INSTALL_COMPONENT reporting)
 add_test(NAME consumer_report COMMAND consumer_report "two words" --flag)
 set_tests_properties(consumer_report PROPERTIES
   PASS_REGULAR_EXPRESSION "^\\{\"args\":\\[\"two words\",\"--flag\"\\]\\}\n$")

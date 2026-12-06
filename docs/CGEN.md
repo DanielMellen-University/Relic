@@ -37,7 +37,7 @@ Exit codes: 0 when the C was written, 1 when the file has a lex or parse error (
 
 ### In CMake
 
-`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [INSTALL] [INSTALL_DESTINATION dir] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
+`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [INSTALL] [INSTALL_DESTINATION dir] [INSTALL_COMPONENT name] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
 
 ```cmake
 add_subdirectory(relic)                       # the Relic checkout, e.g. a submodule
@@ -64,6 +64,10 @@ as they do for any other CMake target.
 
 `INSTALL_DESTINATION path` opts in to installation and sets the executable
 location. Use a relative path to keep it under the chosen prefix.
+
+`INSTALL_COMPONENT name` assigns the executable to a named install component
+and also opts in to installation. Use `cmake --install build --component name`
+to install that component by itself.
 
 ## What it covers
 

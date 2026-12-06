@@ -19,3 +19,11 @@ endif()
 if(NOT EXISTS "${prefix}/${REPORT}")
   message(FATAL_ERROR "Expected ${REPORT} in staged install\n${out}")
 endif()
+
+set(component_prefix "${prefix}/component")
+execute_process(COMMAND "${CMAKE_COMMAND}" ${install_args}
+  --prefix "${component_prefix}" --component reporting
+  RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err)
+if(NOT code EQUAL 0 OR NOT EXISTS "${component_prefix}/${REPORT}" OR EXISTS "${component_prefix}/${HELLO}")
+  message(FATAL_ERROR "Expected only ${REPORT} in the reporting component (exit ${code})\n${out}${err}")
+endif()
