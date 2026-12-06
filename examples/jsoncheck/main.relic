@@ -1,0 +1,54 @@
+use std/files
+use std/json
+use std/os
+use std/strings
+
+fun usage()
+    print("usage: jsoncheck [--] FILE")
+    print("Validate a UTF-8 JSON file. A valid file produces no output.")
+    print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
+
+fun usage_error(message)
+    eprint("jsoncheck: {message}")
+    os.exit(2)
+
+fun parse_args(words)
+    let position_only = false
+    let paths = []
+    for word in words
+        if not position_only and word == "--"
+            position_only = true
+        else if not position_only and strings.starts_with(word, "-")
+            usage_error("unknown option '{word}'")
+        else
+            append(paths, word)
+    if len(paths) != 1
+        usage_error("expected one input file, got {len(paths)}")
+    return {path: paths[0]}
+
+fun decode(text)
+    for c in text
+        if chr(ord(c)) != c
+            fail("invalid UTF-8")
+    return json.decode(text)
+
+fun main()
+    let words = os.args()
+    if words == ["--help"]
+        usage()
+        return
+    let options = parse_args(words)
+    let path = options.path
+    let text = none
+    try
+        text = files.read(path)
+    catch err
+        eprint("jsoncheck: cannot read '{path}'")
+        os.exit(3)
+    try
+        decode(text)
+    catch err
+        eprint("jsoncheck: {path}: {err.message}")
+        os.exit(3)
+
+main()

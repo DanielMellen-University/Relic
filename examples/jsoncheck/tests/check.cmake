@@ -1,0 +1,26 @@
+file(MAKE_DIRECTORY "${TMP}")
+file(WRITE "${TMP}/record.json" "{\"name\":\"Zoë\",\"active\":true,\"roles\":[\"reader\",null]}\n")
+file(WRITE "${TMP}/bad.json" "[1,]\n")
+file(WRITE "${TMP}/-item.json" "42\n")
+string(ASCII 255 invalid_byte)
+file(WRITE "${TMP}/invalid.json" "\"${invalid_byte}\"\n")
+
+function(expect label want_code want_out want_err)
+  execute_process(COMMAND "${CMAKE_COMMAND}" -E env RELIC_LEAK_CHECK=1
+    "${EXE}" ${ARGN} WORKING_DIRECTORY "${TMP}"
+    OUTPUT_VARIABLE out ERROR_VARIABLE err RESULT_VARIABLE code)
+  string(REPLACE "\r\n" "\n" out "${out}")
+  string(REPLACE "\r\n" "\n" err "${err}")
+  if(NOT "${code}" STREQUAL "${want_code}" OR NOT "${out}" STREQUAL "${want_out}" OR NOT "${err}" STREQUAL "${want_err}")
+    message(FATAL_ERROR "${label}: exit ${code} (expected ${want_code})\nstdout: ${out}\nexpected: ${want_out}\nstderr: ${err}\nexpected: ${want_err}")
+  endif()
+endfunction()
+
+expect(valid 0 "" "" record.json)
+expect(scalar_with_dash 0 "" "" -- -item.json)
+expect(missing_file 3 "" "jsoncheck: cannot read 'missing.json'\n" missing.json)
+expect(syntax_error 3 "" "jsoncheck: bad.json: json: expected a value at 3\n" bad.json)
+expect(invalid_utf8 3 "" "jsoncheck: invalid.json: invalid UTF-8\n" invalid.json)
+expect(no_path 2 "" "jsoncheck: expected one input file, got 0\n")
+expect(many_paths 2 "" "jsoncheck: expected one input file, got 2\n" record.json bad.json)
+expect(unknown_option 2 "" "jsoncheck: unknown option '--unknown'\n" --unknown record.json)
