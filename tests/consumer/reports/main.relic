@@ -1,4 +1,5 @@
 use std/json
 use std/os
+use ../shared/banner
 
-print(json.encode({args: os.args()}))
+print(json.encode({tool: banner.label(), args: os.args()}))

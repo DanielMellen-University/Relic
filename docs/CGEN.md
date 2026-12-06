@@ -69,6 +69,10 @@ location. Use a relative path to keep it under the chosen prefix.
 and also opts in to installation. Use `cmake --install build --component name`
 to install that component by itself.
 
+List a shared module outside the entry point's directory under `DEPENDS`.
+The consumer's report program imports its banner from a sibling directory
+and declares that module in its target.
+
 ## What it covers
 
 The whole language:
