@@ -20,10 +20,12 @@ Use `--` before a filename that begins with a hyphen.
 ## Usage
 
 ```text
-jsoncheck [--] FILE
+jsoncheck [--output check|compact] [--] FILE
 jsoncheck --help
 ```
 
-A valid document produces no output and exits 0. Bad arguments exit 2.
+By default, a valid document produces no output and exits 0. Bad arguments exit 2.
 Input and read errors exit 3 and put the filename and diagnostic on stderr.
 Decoder positions count code points from zero.
+
+`--output compact` writes the parsed value as compact JSON followed by LF.

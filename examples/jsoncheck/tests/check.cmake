@@ -24,3 +24,7 @@ expect(invalid_utf8 3 "" "jsoncheck: invalid.json: invalid UTF-8\n" invalid.json
 expect(no_path 2 "" "jsoncheck: expected one input file, got 0\n")
 expect(many_paths 2 "" "jsoncheck: expected one input file, got 2\n" record.json bad.json)
 expect(unknown_option 2 "" "jsoncheck: unknown option '--unknown'\n" --unknown record.json)
+expect(compact 0 "{\"name\":\"Zoë\",\"active\":true,\"roles\":[\"reader\",null]}\n" "" --output compact record.json)
+expect(explicit_check 0 "" "" record.json --output check)
+expect(missing_output 2 "" "jsoncheck: --output needs a value\n" record.json --output)
+expect(duplicate_output 2 "" "jsoncheck: --output was supplied twice\n" --output check --output compact record.json)

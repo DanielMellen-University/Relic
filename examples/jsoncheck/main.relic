@@ -4,8 +4,8 @@ use std/os
 use std/strings
 
 fun usage()
-    print("usage: jsoncheck [--] FILE")
-    print("Validate a UTF-8 JSON file. A valid file produces no output.")
+    print("usage: jsoncheck [--output check|compact] [--] FILE")
+    print("Validate a UTF-8 JSON file. --output compact writes its JSON value.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
 
 fun usage_error(message)
@@ -15,16 +15,29 @@ fun usage_error(message)
 fun parse_args(words)
     let position_only = false
     let paths = []
-    for word in words
+    let output = none
+    let i = 0
+    while i < len(words)
+        let word = words[i]
         if not position_only and word == "--"
             position_only = true
+        else if not position_only and word == "--output"
+            if output != none
+                usage_error("--output was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--output needs a value")
+            output = words[i]
+            if output not in ["check", "compact"]
+                usage_error("unknown output '{output}'")
         else if not position_only and strings.starts_with(word, "-")
             usage_error("unknown option '{word}'")
         else
             append(paths, word)
+        i = i + 1
     if len(paths) != 1
         usage_error("expected one input file, got {len(paths)}")
-    return {path: paths[0]}
+    return {path: paths[0], output: output}
 
 fun decode(text)
     for c in text
@@ -46,7 +59,9 @@ fun main()
         eprint("jsoncheck: cannot read '{path}'")
         os.exit(3)
     try
-        decode(text)
+        let value = decode(text)
+        if options.output == "compact"
+            print(json.encode(value))
     catch err
         eprint("jsoncheck: {path}: {err.message}")
         os.exit(3)
