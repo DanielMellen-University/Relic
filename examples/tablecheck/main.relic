@@ -15,6 +15,7 @@ fun usage()
     print("--order-by COLUMN sorts by a column. --descending reverses the sort direction.")
     print("--limit N writes at most N rows after filtering and sorting.")
     print("--offset N skips the first N matching rows before applying --limit.")
+    print("--no-header omits the first row in CSV or TSV output.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.")
 
 fun usage_error(message)
@@ -51,6 +52,7 @@ fun main()
     let descending = false
     let limit = none
     let offset = none
+    let header = true
     let have_delimiter = false
     let have_key = false
     let have_output = false
@@ -61,6 +63,8 @@ fun main()
         let word = words[i]
         if not positional and word == "--"
             positional = true
+        else if not positional and word == "--no-header"
+            header = false
         else if not positional and word == "--descending"
             descending = true
         else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where" or word == "--order-by" or word == "--limit" or word == "--offset")
@@ -139,6 +143,8 @@ fun main()
         require_export(output, "--limit")
     if offset != none
         require_export(output, "--offset")
+    if not header and output not in ["csv", "tsv"]
+        usage_error("--no-header requires --output csv or tsv")
     let path = paths[0]
     let text = ""
     try
@@ -165,7 +171,7 @@ fun main()
                 let separator = ","
                 if output == "tsv"
                     separator = "\t"
-                formats.write_delimited(data, separator)
+                formats.write_delimited(data, separator, header)
     catch err
         eprint("tablecheck: {path}: {err.message}")
         os.exit(3)

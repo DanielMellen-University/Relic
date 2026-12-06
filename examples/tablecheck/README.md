@@ -165,6 +165,8 @@ tablecheck --help
 - `--output json` writes an array of objects. Field names follow the output
   column order, and all field values are strings, including empty values.
   JSON output requires valid UTF-8 in the exported cells and names.
+- `--no-header` omits the header from CSV and TSV exports. With no matching
+  rows, a headerless export writes nothing.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|

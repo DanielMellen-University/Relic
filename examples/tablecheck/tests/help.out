@@ -8,4 +8,5 @@ Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.
 --order-by COLUMN sorts by a column. --descending reverses the sort direction.
 --limit N writes at most N rows after filtering and sorting.
 --offset N skips the first N matching rows before applying --limit.
+--no-header omits the first row in CSV or TSV output.
 Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.
