@@ -158,6 +158,8 @@ tablecheck --help
   filter column can be omitted from the projection.
 - `--order-by COLUMN` sorts matching rows by exact text before projection.
   Add `--descending` for descending order. Equal values retain their input order.
+- `--limit N` writes at most N rows after filtering and sorting. Zero
+  writes only the header.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|

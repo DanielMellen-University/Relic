@@ -13,6 +13,7 @@ fun usage()
     print("--select COLUMN picks an export column. Repeat it to set column order.")
     print("--where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.")
     print("--order-by COLUMN sorts by a column. --descending reverses the sort direction.")
+    print("--limit N writes at most N rows after filtering and sorting.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.")
 
 fun usage_error(message)
@@ -22,6 +23,17 @@ fun usage_error(message)
 fun require_export(output, option)
     if output == "summary"
         usage_error(option + " requires an export format in --output")
+
+fun nonnegative(value, option)
+    let count = none
+    if strings.is_digits(value)
+        try
+            count = num(value)
+        catch err
+            count = none
+    if type(count) != "int"
+        usage_error(option + " needs an integer from 0 to 9223372036854775807")
+    return count
 
 fun main()
     let words = os.args()
@@ -36,6 +48,7 @@ fun main()
     let predicates = []
     let order_by = none
     let descending = false
+    let limit = none
     let have_delimiter = false
     let have_key = false
     let have_output = false
@@ -48,7 +61,7 @@ fun main()
             positional = true
         else if not positional and word == "--descending"
             descending = true
-        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where" or word == "--order-by")
+        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where" or word == "--order-by" or word == "--limit")
             if i + 1 >= len(words)
                 usage_error("{word} needs a value")
             i = i + 1
@@ -83,6 +96,10 @@ fun main()
                 if strings.trim(value) == ""
                     usage_error("--order-by needs a nonblank column name")
                 order_by = value
+            else if word == "--limit"
+                if limit != none
+                    usage_error("--limit was supplied twice")
+                limit = nonnegative(value, word)
             else if word == "--output"
                 if have_output
                     usage_error("--output was supplied twice")
@@ -112,6 +129,8 @@ fun main()
         require_export(output, "--order-by")
     if descending and order_by == none
         usage_error("--descending requires --order-by")
+    if limit != none
+        require_export(output, "--limit")
     let path = paths[0]
     let text = ""
     try
@@ -128,6 +147,8 @@ fun main()
                 data = table.filter(data, predicates)
             if order_by != none
                 data = table.order(data, order_by, descending)
+            if limit != none and limit < len(data.rows)
+                data.rows = slice(data.rows, 0, limit)
             if len(selected) > 0
                 data = table.project(data, selected)
             let separator = ","
