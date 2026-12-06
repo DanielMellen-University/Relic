@@ -1,0 +1,82 @@
+use std/files
+use std/os
+use std/strings
+use ../../selfhost/analysis/checker
+
+fun usage()
+    print("usage: sourcecheck [--] FILE...")
+    print("Report Relic syntax errors and scope warnings without running the files.")
+    print("Exit: 0 clean/help, 1 diagnostics, 2 usage or read error.")
+
+fun usage_error(message)
+    eprint("sourcecheck: {message}")
+    os.exit(2)
+
+fun parse_args(words)
+    let positional = false
+    let paths = []
+    for word in words
+        if not positional and word == "--"
+            positional = true
+        else if not positional and strings.starts_with(word, "-")
+            usage_error("unknown option '{word}'")
+        else
+            append(paths, word)
+    if len(paths) == 0
+        usage_error("provide at least one file")
+    return {paths: paths}
+
+fun unreadable(path, message)
+    return {code: 2, items: [{path: path, severity: "error", line: none,
+        column: none, end_column: none, message: message, hint: none}]}
+
+fun check_file(path)
+    let src = none
+    try
+        src = files.read(path)
+    catch err
+        return unreadable(path, "cannot read file")
+    let checked = checker.analyze(src)
+    let items = []
+    if checked.error != none
+        let err = checked.error
+        let last = err.col
+        if "end" in err and err.end != none and err.end > last
+            last = err.end
+        let hint = none
+        if "hint" in err
+            hint = err.hint
+        append(items, {path: path, severity: "error", line: err.line,
+            column: err.col, end_column: last, message: err.msg, hint: hint})
+    for warning in checked.warnings
+        append(items, {path: path, severity: "warning", line: warning.line,
+            column: warning.col, end_column: warning.col, message: warning.msg, hint: none})
+    if len(items) > 0
+        return {code: 1, items: items}
+    return {code: 0, items: []}
+
+fun print_text(item)
+    let position = item.path
+    if item.line != none
+        position = "{position}:{item.line}:{item.column}"
+    eprint("{position}: {item.severity}: {item.message}")
+    if item.hint != none and item.hint != ""
+        eprint("hint: {item.hint}")
+
+fun main()
+    let words = os.args()
+    if words == ["--help"]
+        usage()
+        return
+    let options = parse_args(words)
+    let code = 0
+    for path in options.paths
+        let report = check_file(path)
+        for item in report.items
+            print_text(item)
+        if report.code > code
+            code = report.code
+    if code != 0
+        os.exit(code)
+
+main()

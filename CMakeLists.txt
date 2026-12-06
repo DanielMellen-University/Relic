@@ -328,6 +328,9 @@ if(RELIC_C_RUNTIME)
   set(RELIC_BOOT ${CMAKE_CURRENT_BINARY_DIR}/bootstrap)
   file(MAKE_DIRECTORY ${RELIC_BOOT} ${CMAKE_CURRENT_BINARY_DIR}/cgen)
   file(GLOB RELIC_CGEN_DEPS ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/*.relic ${CMAKE_CURRENT_SOURCE_DIR}/std/*.relic)
+  # The check driver is a separate executable. Its source and analysis
+  # module are tracked by its own target below.
+  list(REMOVE_ITEM RELIC_CGEN_DEPS "${CMAKE_CURRENT_SOURCE_DIR}/selfhost/check.relic")
 
   # Stage 0: the committed C. Stage 1: cgen from this checkout, compiled by
   # stage 0. relicc is the compiler a build uses: relicc FILE -o OUT.c
@@ -350,6 +353,7 @@ if(RELIC_C_RUNTIME)
   endif()
   if(RELIC_TOP_LEVEL)
     add_subdirectory(examples/tablecheck)
+    add_subdirectory(examples/sourcecheck)
     relic_add_program(example_compiled examples/compiled/main.relic)
     add_test(NAME example_compiled COMMAND example_compiled one two)
     set_tests_properties(example_compiled PROPERTIES PASS_REGULAR_EXPRESSION
@@ -422,13 +426,13 @@ if(RELIC_C_RUNTIME AND RELIC_CGEN_TESTS)
     if(RELIC_BUILD_HOST)
       add_custom_command(OUTPUT ${c}
         COMMAND relic ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/cgen.relic ${src} -o ${c} --stub
-        DEPENDS relic ${src} ${RELIC_CGEN_DEPS}
+        DEPENDS relic ${src} ${RELIC_CGEN_DEPS} ${ARGN}
         COMMENT "cgen ${name}.relic"
         VERBATIM)
     else()
       add_custom_command(OUTPUT ${c}
         COMMAND relicc ${src} -o ${c} --stub
-        DEPENDS relicc ${src} ${RELIC_CGEN_DEPS}
+        DEPENDS relicc ${src} ${RELIC_CGEN_DEPS} ${ARGN}
         COMMENT "relicc ${name}.relic"
         VERBATIM)
     endif()
@@ -506,7 +510,8 @@ if(RELIC_C_RUNTIME AND RELIC_CGEN_TESTS)
     relic_cgen_exe(selfhost_tokens ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/tokens.relic)
     relic_cgen_exe(selfhost_ast ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/ast.relic)
     relic_cgen_exe(selfhost_cgen ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/cgen.relic)
-    relic_cgen_exe(selfhost_check ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/check.relic)
+    relic_cgen_exe(selfhost_check ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/check.relic
+      ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/analysis/checker.relic)
     relic_cgen_exe(selfhost_repl ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/repl.relic)
     add_test(NAME cgen_selfhost_lexer
       COMMAND ${CMAKE_COMMAND} -DRELIC=$<TARGET_FILE:relic> -DSRC=${CMAKE_CURRENT_SOURCE_DIR}

@@ -1,0 +1,19 @@
+# sourcecheck
+
+Check Relic sources for syntax and scope diagnostics. The program builds
+with the C-only compiler and uses the same analysis as the self-hosted
+checker.
+
+## Build and run
+
+```sh
+cmake -S examples/sourcecheck -B build-sourcecheck -DCMAKE_BUILD_TYPE=Release
+cmake --build build-sourcecheck
+ctest --test-dir build-sourcecheck --output-on-failure
+./build-sourcecheck/sourcecheck src/main.relic src/config.relic
+```
+
+A regular top-level build places the executable in `build/examples/sourcecheck/`.
+A clean file prints nothing. Text reports go to stderr with one-based lines
+and columns. Exit status 0 means clean, 1 means syntax or scope diagnostics,
+and 2 means an argument or read error.
