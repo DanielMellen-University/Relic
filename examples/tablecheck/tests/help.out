@@ -5,4 +5,5 @@ Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.
 --output summary|csv|tsv selects the output (default summary).
 --select COLUMN picks an export column. Repeat it to set column order.
 --where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.
+--order-by COLUMN sorts the matching rows by a column.
 Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.

@@ -12,6 +12,7 @@ fun usage()
     print("--output summary|csv|tsv selects the output (default summary).")
     print("--select COLUMN picks an export column. Repeat it to set column order.")
     print("--where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.")
+    print("--order-by COLUMN sorts the matching rows by a column.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.")
 
 fun usage_error(message)
@@ -33,6 +34,7 @@ fun main()
     let output = "summary"
     let selected = []
     let predicates = []
+    let order_by = none
     let have_delimiter = false
     let have_key = false
     let have_output = false
@@ -43,7 +45,7 @@ fun main()
         let word = words[i]
         if not positional and word == "--"
             positional = true
-        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where")
+        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where" or word == "--order-by")
             if i + 1 >= len(words)
                 usage_error("{word} needs a value")
             i = i + 1
@@ -72,6 +74,12 @@ fun main()
                     usage_error("--where needs a nonblank column name and a value")
                 i = i + 1
                 append(predicates, {name: value, value: words[i]})
+            else if word == "--order-by"
+                if order_by != none
+                    usage_error("--order-by was supplied twice")
+                if strings.trim(value) == ""
+                    usage_error("--order-by needs a nonblank column name")
+                order_by = value
             else if word == "--output"
                 if have_output
                     usage_error("--output was supplied twice")
@@ -97,6 +105,8 @@ fun main()
         require_export(output, "--select")
     if len(predicates) > 0
         require_export(output, "--where")
+    if order_by != none
+        require_export(output, "--order-by")
     let path = paths[0]
     let text = ""
     try
@@ -111,6 +121,8 @@ fun main()
             let data = table.read(text, delimiter, key, required)
             if len(predicates) > 0
                 data = table.filter(data, predicates)
+            if order_by != none
+                data = table.order(data, order_by)
             if len(selected) > 0
                 data = table.project(data, selected)
             let separator = ","

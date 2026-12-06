@@ -47,6 +47,8 @@ expect(export_filter 0 "ticket\nINC-1042\nINC-1046\n" "" --output csv --where te
 expect(export_no_matches 0 "ticket\n" "" --output csv --where status missing --select ticket tickets.csv)
 expect(export_filter_validates_all 3 "" "tablecheck: broken.csv: line 3, column 24: expected 4 fields, got 3; check the delimiter and supply empty trailing fields\n" --output csv --where status missing broken.csv)
 bad_usage(export_filter_no_value "--where needs a nonblank column name and a value" --output csv tickets.csv --where team)
+expect(export_sort 0 "ticket\nINC-1043\nINC-1047\nINC-1042\nINC-1044\nINC-1046\nINC-1045\n" "" --output csv --order-by status --select ticket tickets.csv)
+bad_usage(export_duplicate_sort "--order-by was supplied twice" --output csv --order-by status --order-by ticket tickets.csv)
 expect(explicit_summary 0 "${tickets}" "" tickets.csv --output summary)
 expect(export_no_partial_output 3 "" "tablecheck: broken.csv: line 3, column 24: expected 4 fields, got 3; check the delimiter and supply empty trailing fields\n" --output csv broken.csv)
 bad_usage(export_invalid "unknown output 'xml' (choose summary, csv or tsv)" --output xml tickets.csv)

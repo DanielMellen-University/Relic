@@ -156,6 +156,8 @@ tablecheck --help
 - `--where COLUMN VALUE` keeps rows whose value matches exactly. Repeat it to
   require every match. The whole input is validated before filtering, and a
   filter column can be omitted from the projection.
+- `--order-by COLUMN` sorts matching rows by exact text before projection.
+  Equal values retain their input order.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|
