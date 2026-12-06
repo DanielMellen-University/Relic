@@ -5,7 +5,7 @@ use std/strings
 use pointer
 
 fun usage()
-    print("usage: jsoncheck [--output check|compact|pretty|kind|keys] [--at POINTER] [--] FILE")
+    print("usage: jsoncheck [--output check|compact|pretty|kind|keys|length] [--at POINTER] [--] FILE")
     print("Validate JSON, or write it compact or indented with --output.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
 
@@ -30,7 +30,7 @@ fun parse_args(words)
             if i >= len(words)
                 usage_error("--output needs a value")
             output = words[i]
-            if output not in ["check", "compact", "pretty", "kind", "keys"]
+            if output not in ["check", "compact", "pretty", "kind", "keys", "length"]
                 usage_error("unknown output '{output}'")
         else if not position_only and word == "--at"
             if path_pointer != none
@@ -65,6 +65,10 @@ fun write_value(value, output)
         if type(value) != "map"
             fail("--output keys needs an object")
         print(json.encode(json.keys(value)))
+    else if output == "length"
+        if type(value) not in ["string", "list", "map"]
+            fail("--output length needs a string, array, or object")
+        print(len(value))
 
 fun main()
     let words = os.args()
