@@ -1,3 +1,4 @@
+# std/text.partition: [the text before sep, sep, the text after] for the first sep.
 use std/text
 print(text.partition("a=b=c", "="))
 print(text.partition("abc", "="))
