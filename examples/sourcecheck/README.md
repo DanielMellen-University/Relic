@@ -31,3 +31,6 @@ Set N between 0 and 32 to bound the scan, including through directory links.
 
 Repeat `--exclude NAME` to skip exact entry names during scans, such as
 `--exclude build --exclude .git`. Explicit file arguments are still checked.
+
+Paths are sorted by their spelling. Overlapping inputs with the same
+path string are checked once, followed by diagnostics in source order.
