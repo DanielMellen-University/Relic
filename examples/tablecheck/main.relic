@@ -1,18 +1,41 @@
 use std/files
 use std/os
 use std/strings
+use formats
 use table
 
 fun usage()
-    print("usage: tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--] FILE")
+    print("usage: tablecheck [OPTIONS] [--] FILE")
     print("Validate CSV or TSV, including RFC 4180 quoted fields, and summarize columns.")
-    print("Default: csv. --key requires nonblank, unique values. --help shows this help.")
+    print("--delimiter csv|tsv selects input (default csv). --key COLUMN checks unique, nonblank values.")
     print("--require requires nonblank values; repeat it to check several columns.")
-    print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No summary on error.")
+    print("--output summary|csv|tsv|json selects the output (default summary).")
+    print("--select COLUMN picks an export column. Repeat it to set column order.")
+    print("--where COLUMN VALUE keeps rows with an exact match. Repeat to combine filters.")
+    print("--order-by COLUMN sorts by a column. --descending reverses the sort direction.")
+    print("--limit N writes at most N rows after filtering and sorting.")
+    print("--offset N skips the first N matching rows before applying --limit.")
+    print("--no-header omits the first row in CSV or TSV output.")
+    print("Exit: 0 valid/help, 2 usage error, 3 input/read error. No stdout on error.")
 
 fun usage_error(message)
     eprint("tablecheck: {message}; run tablecheck --help")
     os.exit(2)
+
+fun require_export(output, option)
+    if output == "summary"
+        usage_error(option + " requires an export format in --output")
+
+fun nonnegative(value, option)
+    let count = none
+    if strings.is_digits(value)
+        try
+            count = num(value)
+        catch err
+            count = none
+    if type(count) != "int"
+        usage_error(option + " needs an integer from 0 to 9223372036854775807")
+    return count
 
 fun main()
     let words = os.args()
@@ -22,8 +45,17 @@ fun main()
     let delimiter = ","
     let key = ""
     let required = []
+    let output = "summary"
+    let selected = []
+    let predicates = []
+    let order_by = none
+    let descending = false
+    let limit = none
+    let offset = none
+    let header = true
     let have_delimiter = false
     let have_key = false
+    let have_output = false
     let positional = false
     let paths = []
     let i = 0
@@ -31,7 +63,11 @@ fun main()
         let word = words[i]
         if not positional and word == "--"
             positional = true
-        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require")
+        else if not positional and word == "--no-header"
+            header = false
+        else if not positional and word == "--descending"
+            descending = true
+        else if not positional and (word == "--delimiter" or word == "--key" or word == "--require" or word == "--output" or word == "--select" or word == "--where" or word == "--order-by" or word == "--limit" or word == "--offset")
             if i + 1 >= len(words)
                 usage_error("{word} needs a value")
             i = i + 1
@@ -49,6 +85,38 @@ fun main()
                     usage_error("--require needs a nonblank column name")
                 if value not in required
                     append(required, value)
+            else if word == "--select"
+                if strings.trim(value) == ""
+                    usage_error("--select needs a nonblank column name")
+                if value in selected
+                    usage_error("selected column '{value}' was supplied twice")
+                append(selected, value)
+            else if word == "--where"
+                if strings.trim(value) == "" or i + 1 >= len(words)
+                    usage_error("--where needs a nonblank column name and a value")
+                i = i + 1
+                append(predicates, {name: value, value: words[i]})
+            else if word == "--order-by"
+                if order_by != none
+                    usage_error("--order-by was supplied twice")
+                if strings.trim(value) == ""
+                    usage_error("--order-by needs a nonblank column name")
+                order_by = value
+            else if word == "--limit"
+                if limit != none
+                    usage_error("--limit was supplied twice")
+                limit = nonnegative(value, word)
+            else if word == "--offset"
+                if offset != none
+                    usage_error("--offset was supplied twice")
+                offset = nonnegative(value, word)
+            else if word == "--output"
+                if have_output
+                    usage_error("--output was supplied twice")
+                have_output = true
+                if value not in ["summary", "csv", "tsv", "json"]
+                    usage_error("unknown output '{value}' (choose summary, csv, tsv or json)")
+                output = value
             else
                 if have_key
                     usage_error("--key was supplied twice")
@@ -63,6 +131,20 @@ fun main()
         i = i + 1
     if len(paths) != 1
         usage_error("expected exactly one input file, got {len(paths)}")
+    if len(selected) > 0
+        require_export(output, "--select")
+    if len(predicates) > 0
+        require_export(output, "--where")
+    if order_by != none
+        require_export(output, "--order-by")
+    if descending and order_by == none
+        usage_error("--descending requires --order-by")
+    if limit != none
+        require_export(output, "--limit")
+    if offset != none
+        require_export(output, "--offset")
+    if not header and output not in ["csv", "tsv"]
+        usage_error("--no-header requires --output csv or tsv")
     let path = paths[0]
     let text = ""
     try
@@ -70,12 +152,28 @@ fun main()
     catch err
         eprint("tablecheck: cannot read '{path}'; check that it is a readable file ({err.message})")
         os.exit(3)
-    let summary = none
     try
-        summary = table.summarize(text, delimiter, key, required)
+        if output == "summary"
+            table.report(table.summarize(text, delimiter, key, required))
+        else
+            let data = table.read(text, delimiter, key, required)
+            if len(predicates) > 0
+                data = table.filter(data, predicates)
+            if order_by != none
+                data = table.order(data, order_by, descending)
+            if offset != none or limit != none
+                data.rows = table.page(data.rows, offset, limit)
+            if len(selected) > 0
+                data = table.project(data, selected)
+            if output == "json"
+                formats.write_json(data)
+            else
+                let separator = ","
+                if output == "tsv"
+                    separator = "\t"
+                formats.write_delimited(data, separator, header)
     catch err
         eprint("tablecheck: {path}: {err.message}")
         os.exit(3)
-    table.report(summary)
 
 main()
