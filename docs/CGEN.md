@@ -77,6 +77,10 @@ and declares that module in its target.
 files. List all of the program's own modules under `DEPENDS` in this mode.
 The main source, the compiler, and std modules remain dependencies.
 
+A generated entry point can be the absolute path of an `OUTPUT` declared
+by `add_custom_command` in the same directory. CMake builds it before
+running `relicc`.
+
 ## What it covers
 
 The whole language:

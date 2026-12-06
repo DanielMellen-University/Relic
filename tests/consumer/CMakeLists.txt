@@ -23,3 +23,14 @@ add_test(NAME consumer_install
     "-DCONFIG=$<CONFIG>" "-DHELLO=${CMAKE_INSTALL_BINDIR}/$<TARGET_FILE_NAME:hello>"
     "-DREPORT=tools/$<TARGET_FILE_NAME:consumer_report>"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_install.cmake")
+
+set(generated "${CMAKE_CURRENT_BINARY_DIR}/generated.relic")
+add_custom_command(OUTPUT "${generated}"
+  COMMAND "${CMAKE_COMMAND}" -E copy
+    "${CMAKE_CURRENT_SOURCE_DIR}/generated.relic.in" "${generated}"
+  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/generated.relic.in"
+  VERBATIM)
+relic_add_program(consumer_generated "${generated}" EXPLICIT_MODULES)
+add_test(NAME consumer_generated COMMAND consumer_generated)
+set_tests_properties(consumer_generated PROPERTIES
+  PASS_REGULAR_EXPRESSION "^hello from a generated entry point\n$")
