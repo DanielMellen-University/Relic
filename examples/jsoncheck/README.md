@@ -20,7 +20,7 @@ Use `--` before a filename that begins with a hyphen.
 ## Usage
 
 ```text
-jsoncheck [--output check|compact|pretty|kind|keys|length] [--at POINTER] [--] FILE
+jsoncheck [--output check|compact|pretty|kind|keys|length] [--at POINTER] [--] FILE|-
 jsoncheck --help
 ```
 
@@ -42,3 +42,5 @@ and floating-point values report `number`.
 `--output keys` writes an object's keys as a JSON array in input order.
 `--output length` counts the characters in a string, elements in an array,
 or keys in an object. String length counts Unicode code points.
+
+Pass `-` to read standard input. To open a literal file named `-`, pass `./-`.

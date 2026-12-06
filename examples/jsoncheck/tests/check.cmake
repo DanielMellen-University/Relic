@@ -5,9 +5,11 @@ file(WRITE "${TMP}/-item.json" "42\n")
 string(ASCII 255 invalid_byte)
 file(WRITE "${TMP}/invalid.json" "\"${invalid_byte}\"\n")
 
+file(WRITE "${TMP}/stdin.json" "{\n  \"pipe\": true\n}\n")
+
 function(expect label want_code want_out want_err)
   execute_process(COMMAND "${CMAKE_COMMAND}" -E env RELIC_LEAK_CHECK=1
-    "${EXE}" ${ARGN} WORKING_DIRECTORY "${TMP}"
+    "${EXE}" ${ARGN} WORKING_DIRECTORY "${TMP}" INPUT_FILE "${TMP}/stdin.json"
     OUTPUT_VARIABLE out ERROR_VARIABLE err RESULT_VARIABLE code)
   string(REPLACE "\r\n" "\n" out "${out}")
   string(REPLACE "\r\n" "\n" err "${err}")
@@ -47,3 +49,5 @@ expect(object_length 0 "3\n" "" --output length record.json)
 expect(array_length 0 "2\n" "" --at /roles --output length record.json)
 expect(string_length 0 "3\n" "" --at /name --output length record.json)
 expect(length_wrong_kind 3 "" "jsoncheck: record.json: --output length needs a string, array, or object\n" --at /active --output length record.json)
+expect(standard_input 0 "true\n" "" --at /pipe --output compact -)
+expect(stdin_missing_key 3 "" "jsoncheck: stdin: missing object key 'unknown'\n" --at /unknown -)

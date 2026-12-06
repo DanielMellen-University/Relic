@@ -5,7 +5,7 @@ use std/strings
 use pointer
 
 fun usage()
-    print("usage: jsoncheck [--output check|compact|pretty|kind|keys|length] [--at POINTER] [--] FILE")
+    print("usage: jsoncheck [--output check|compact|pretty|kind|keys|length] [--at POINTER] [--] FILE|-")
     print("Validate JSON, or write it compact or indented with --output.")
     print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
 
@@ -39,7 +39,7 @@ fun parse_args(words)
             if i >= len(words)
                 usage_error("--at needs a JSON pointer")
             path_pointer = words[i]
-        else if not position_only and strings.starts_with(word, "-")
+        else if not position_only and word != "-" and strings.starts_with(word, "-")
             usage_error("unknown option '{word}'")
         else
             append(paths, word)
@@ -70,6 +70,17 @@ fun write_value(value, output)
             fail("--output length needs a string, array, or object")
         print(len(value))
 
+fun read_input(path)
+    if path != "-"
+        return files.read(path)
+    let lines = []
+    while true
+        let line = os.read_line()
+        if line == none
+            break
+        append(lines, line)
+    return strings.join(lines, "\n")
+
 fun main()
     let words = os.args()
     if words == ["--help"]
@@ -77,11 +88,14 @@ fun main()
         return
     let options = parse_args(words)
     let path = options.path
+    let label = path
+    if path == "-"
+        label = "stdin"
     let text = none
     try
-        text = files.read(path)
+        text = read_input(path)
     catch err
-        eprint("jsoncheck: cannot read '{path}'")
+        eprint("jsoncheck: cannot read '{label}'")
         os.exit(3)
     try
         let value = decode(text)
@@ -92,7 +106,7 @@ fun main()
             value = selected.value
         write_value(value, options.output)
     catch err
-        eprint("jsoncheck: {path}: {err.message}")
+        eprint("jsoncheck: {label}: {err.message}")
         os.exit(3)
 
 main()
