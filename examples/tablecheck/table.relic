@@ -233,3 +233,14 @@ fun order(data, name, descending)
             return b[index] < a[index]
         return a[index] < b[index]
     return {names: data.names, rows: lists.sort_by(data.rows, less)}
+
+fun page(rows, offset, limit)
+    let start = 0
+    let end = len(rows)
+    if offset != none
+        if offset >= end
+            return []
+        start = offset
+    if limit != none and limit < end - start
+        end = start + limit
+    return slice(rows, start, end)

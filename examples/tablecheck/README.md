@@ -160,6 +160,8 @@ tablecheck --help
   Add `--descending` for descending order. Equal values retain their input order.
 - `--limit N` writes at most N rows after filtering and sorting. Zero
   writes only the header.
+- `--offset N` skips N matching rows before the limit. Both arguments are
+  nonnegative decimal integers.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|
