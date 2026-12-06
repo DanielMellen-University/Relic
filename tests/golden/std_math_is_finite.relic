@@ -1,3 +1,4 @@
+# std/math.is_finite: true for an int, or a float that is not nan and not an infinity.
 use std/math
 print(math.is_finite(1))
 print(math.is_finite(1.5))
