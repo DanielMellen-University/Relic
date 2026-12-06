@@ -1,3 +1,4 @@
+# std/vfs.copy: copy(fs, from, to) copies the text of one file onto another.
 use std/vfs
 let fs = vfs.new()
 vfs.write(fs, "/tmp/a.txt", "hello")
