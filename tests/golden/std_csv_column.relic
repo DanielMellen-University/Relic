@@ -1,3 +1,4 @@
+# std/csv.column: the values in one column, top to bottom.
 use std/csv
 print(csv.column([["a", "b"], ["c", "d"]], 1))
 print(csv.column([["a", "b"], ["c", "d"]], 0))
