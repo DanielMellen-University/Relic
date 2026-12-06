@@ -41,3 +41,5 @@ expect(leading_zero 3 "" "jsoncheck: record.json: invalid array index '01' in JS
 expect(kind_null 0 "null\n" "" --at /roles/1 --output kind record.json)
 expect(kind_object 0 "object\n" "" --output kind record.json)
 expect(kind_number 0 "number\n" "" --output kind -- -item.json)
+expect(object_keys 0 "[\"name\",\"active\",\"roles\"]\n" "" --output keys record.json)
+expect(keys_wrong_kind 3 "" "jsoncheck: record.json: --output keys needs an object\n" --at /roles --output keys record.json)

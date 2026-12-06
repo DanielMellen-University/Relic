@@ -20,7 +20,7 @@ Use `--` before a filename that begins with a hyphen.
 ## Usage
 
 ```text
-jsoncheck [--output check|compact|pretty|kind] [--at POINTER] [--] FILE
+jsoncheck [--output check|compact|pretty|kind|keys] [--at POINTER] [--] FILE
 jsoncheck --help
 ```
 
@@ -39,3 +39,4 @@ The pointer uses the string syntax from [RFC 6901](https://www.rfc-editor.org/rf
 
 `--output kind` writes the JSON kind of the selected value. Both integer
 and floating-point values report `number`.
+`--output keys` writes an object's keys as a JSON array in input order.
