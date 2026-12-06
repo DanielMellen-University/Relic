@@ -1,3 +1,4 @@
+# std/text.indent: indent(s, prefix) puts prefix at the start of every line.
 use std/text
 print(text.indent("a\nb\n", "  "))
 print(text.indent("", ">"))
