@@ -1,3 +1,4 @@
+# std/lists.reject: the items test(x) is not true for, in order.
 use std/lists
 fun big(x) = x > 1
 print(lists.reject([1, 2, 3, 4], big))

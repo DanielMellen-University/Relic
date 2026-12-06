@@ -1,3 +1,4 @@
+# std/lists.enumerate: [index, item] pairs from 0.
 use std/lists
 print(lists.enumerate([10, 20]))
 print(lists.enumerate([]))

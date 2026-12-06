@@ -1,3 +1,4 @@
+# std/lists.compact: compact(xs) drops none and keeps false, 0 and "".
 use std/lists
 print(lists.compact([1, none, false, 0, "", none]))
 print(lists.compact([]))
