@@ -1,0 +1,40 @@
+use std/json
+use std/strings
+
+fun _line(row, separator)
+    let cells = []
+    for value in row
+        if separator in value or "\"" in value or "\t" in value or "\n" in value or strings.trim(value) != value
+            value = "\"" + strings.replace(value, "\"", "\"\"") + "\""
+        append(cells, value)
+    if cells == [""]
+        return "\"\""
+    return strings.join(cells, separator)
+
+fun write_delimited(data, separator, header)
+    let lines = []
+    if header
+        append(lines, _line(data.names, separator))
+    for row in data.rows
+        append(lines, _line(row, separator))
+    if len(lines) > 0
+        print(strings.join(lines, "\n"))
+
+# Relic iterates an invalid UTF-8 byte as a character. Re-encoding its
+# reported code point produces different bytes in that case.
+fun _utf8(text)
+    for c in text
+        if chr(ord(c)) != c
+            fail("JSON output requires valid UTF-8")
+
+fun write_json(data)
+    for name in data.names
+        _utf8(name)
+    let records = []
+    for row in data.rows
+        let record = {}
+        for i in 0..len(data.names)
+            _utf8(row[i])
+            record[data.names[i]] = row[i]
+        append(records, record)
+    print(json.encode(records))

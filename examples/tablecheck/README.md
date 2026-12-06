@@ -103,7 +103,7 @@ host executable is needed by that copied binary at runtime. The invalid
 ## Usage and data rules
 
 ```text
-tablecheck [--delimiter csv|tsv] [--key COLUMN] [--require COLUMN]... [--] FILE
+tablecheck [OPTIONS] [--] FILE
 tablecheck --help
 ```
 
@@ -145,13 +145,32 @@ tablecheck --help
   quoted field is kept. Other ASCII controls, DEL, and a leading UTF-8 BOM
   are rejected. UTF-8 text works, but this tool does not validate UTF-8
   encoding; Relic preserves invalid bytes as text.
-- Output order follows the header, independent of map iteration order. The
-  complete file and distinct-value sets are held in memory. Use it for exports
-  that fit comfortably in memory; it is not a streaming or large-data tool.
+- Column order follows the input header by default. The complete file is held
+  in memory. Summaries also keep the set of distinct values in each column.
+- `--output csv` and `--output tsv` write the validated header and data to
+  stdout with the chosen output delimiter. They preserve parsed values and
+  write LF between records. The default, `--output summary`, prints the column
+  summary.
+- `--select COLUMN` projects a column in an export. Repeat it to choose
+  columns in the order they should appear. Names must exist and be unique.
+- `--where COLUMN VALUE` keeps rows whose value matches exactly. Repeat it to
+  require every match. The whole input is validated before filtering, and a
+  filter column can be omitted from the projection.
+- `--order-by COLUMN` sorts matching rows by exact text before projection.
+  Add `--descending` for descending order. Equal values retain their input order.
+- `--limit N` writes at most N rows after filtering and sorting. Zero
+  writes the header for CSV and TSV, or an empty array for JSON.
+- `--offset N` skips N matching rows before the limit. Both arguments are
+  nonnegative decimal integers.
+- `--output json` writes an array of objects. Field names follow the output
+  column order, and all field values are strings, including empty values.
+  JSON output requires valid UTF-8 in the exported cells and names.
+- `--no-header` omits the header from CSV and TSV exports. With no matching
+  rows, a headerless export writes nothing.
 
 | Exit | Meaning | stdout | stderr |
 |---|---|---|---|
-| 0 | Valid input or `--help` | Summary or help | Empty |
+| 0 | Valid input or `--help` | Summary, export or help | Empty |
 | 2 | Invalid command line | Empty | Usage error and help hint |
 | 3 | Cannot read input or invalid data | Empty | Path, line and column for data errors, and a repair hint |
 

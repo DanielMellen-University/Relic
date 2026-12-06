@@ -1,0 +1,123 @@
+use std/files
+use std/json
+use std/os
+use std/strings
+use pointer
+
+fun usage()
+    print("usage: jsoncheck [--output check|compact|pretty|kind|keys|length|exists|jsonl] [--at POINTER] [--] FILE|-")
+    print("Validate JSON, or write it compact or indented with --output.")
+    print("Exit: 0 valid/help, 2 usage error, 3 input/read error.")
+
+fun usage_error(message)
+    eprint("jsoncheck: {message}")
+    os.exit(2)
+
+fun parse_args(words)
+    let position_only = false
+    let paths = []
+    let output = none
+    let path_pointer = none
+    let i = 0
+    while i < len(words)
+        let word = words[i]
+        if not position_only and word == "--"
+            position_only = true
+        else if not position_only and word == "--output"
+            if output != none
+                usage_error("--output was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--output needs a value")
+            output = words[i]
+            if output not in ["check", "compact", "pretty", "kind", "keys", "length", "exists", "jsonl"]
+                usage_error("unknown output '{output}'")
+        else if not position_only and word == "--at"
+            if path_pointer != none
+                usage_error("--at was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--at needs a JSON pointer")
+            path_pointer = words[i]
+        else if not position_only and word != "-" and strings.starts_with(word, "-")
+            usage_error("unknown option '{word}'")
+        else
+            append(paths, word)
+        i = i + 1
+    if len(paths) != 1
+        usage_error("expected one input file, got {len(paths)}")
+    return {path: paths[0], output: output, pointer: path_pointer}
+
+fun decode(text)
+    for c in text
+        if chr(ord(c)) != c
+            fail("invalid UTF-8")
+    return json.decode(text)
+
+fun write_value(value, output)
+    if output == "compact"
+        print(json.encode(value))
+    else if output == "pretty"
+        print(json.pretty(value))
+    else if output == "kind"
+        print(json.kind(value))
+    else if output == "keys"
+        if type(value) != "map"
+            fail("--output keys needs an object")
+        print(json.encode(json.keys(value)))
+    else if output == "length"
+        if type(value) not in ["string", "list", "map"]
+            fail("--output length needs a string, array, or object")
+        print(len(value))
+    else if output == "jsonl"
+        if type(value) != "list"
+            fail("--output jsonl needs an array")
+        let lines = []
+        for item in value
+            append(lines, json.encode(item))
+        if len(lines) > 0
+            print(strings.join(lines, "\n"))
+
+fun read_input(path)
+    if path != "-"
+        return files.read(path)
+    let lines = []
+    while true
+        let line = os.read_line()
+        if line == none
+            break
+        append(lines, line)
+    return strings.join(lines, "\n")
+
+fun main()
+    let words = os.args()
+    if words == ["--help"]
+        usage()
+        return
+    let options = parse_args(words)
+    let path = options.path
+    let label = path
+    if path == "-"
+        label = "stdin"
+    let text = none
+    try
+        text = read_input(path)
+    catch err
+        eprint("jsoncheck: cannot read '{label}'")
+        os.exit(3)
+    try
+        let value = decode(text)
+        let selected = {found: true, value: value}
+        if options.pointer != none
+            selected = pointer.resolve(value, options.pointer)
+        if options.output == "exists"
+            print(selected.found)
+        else
+            if not selected.found
+                fail(selected.reason)
+            write_value(selected.value, options.output)
+    catch err
+        eprint("jsoncheck: {label}: {err.message}")
+        os.exit(3)
+
+main()
