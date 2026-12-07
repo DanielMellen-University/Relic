@@ -112,6 +112,8 @@ Program: [has_column.relic](../../examples/ref/csv/has_column.relic).
 
 `sort_by(rows, key)` is a new list of records sorted by the field named `key`, stably, rising with `<`. `rows` must be a list of maps, and `key` a string. Every row must hold `key`.
 
+`sort_by([{n: 2}, {n: 1}], "n")` → `[{n: 1}, {n: 2}]`
+
 Program: [sort_by.relic](../../examples/ref/csv/sort_by.relic).
 
 ### fill_column
