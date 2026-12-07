@@ -92,6 +92,8 @@ Program: [map_column.relic](../../examples/ref/csv/map_column.relic).
 
 `select_columns(rows, keys)` is a new list of records with only the fields in `keys`, in that order. `rows` must be a list of maps, and `keys` a list of strings. Every row must hold every key.
 
+`select_columns([{a: 1, b: 2}], ["b"])` → `[{b: 2}]`
+
 Program: [select_columns.relic](../../examples/ref/csv/select_columns.relic).
 
 ### has_column
