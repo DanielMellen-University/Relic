@@ -68,6 +68,8 @@ Program: [index_by.relic](../../examples/ref/csv/index_by.relic).
 
 `drop_column(rows, key)` is a new list of maps, each a copy of a row with the field named `key` removed when it is present. `rows` must be a list of maps. Rows that do not hold `key` are copied as they are.
 
+`drop_column([{a: 1, b: 2}], "b")` → `[{a: 1}]`
+
 Program: [drop_column.relic](../../examples/ref/csv/drop_column.relic).
 
 ### rename_column
