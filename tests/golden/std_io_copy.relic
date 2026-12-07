@@ -1,3 +1,4 @@
+# std/io.copy: copy(from, to) copies the text of one file onto another.
 use std/io
 use std/files
 let a = "_io_copy_a.tmp"

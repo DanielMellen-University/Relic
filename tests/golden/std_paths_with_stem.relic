@@ -1,3 +1,4 @@
+# std/paths.with_stem: with_stem(p, stem) replaces the file name and keeps the directory and the extension.
 use std/paths
 print(paths.with_stem("a/b.txt", "c"))
 print(paths.with_stem("/b.txt", "c"))

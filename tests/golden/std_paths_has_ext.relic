@@ -1,3 +1,4 @@
+# std/paths.has_ext: whether p ends with the extension e.
 use std/paths
 print(paths.has_ext("a/b.txt", ".txt"))
 print(paths.has_ext("a/b.txt", "txt"))

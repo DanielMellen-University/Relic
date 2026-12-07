@@ -1,3 +1,4 @@
+# std/text.is_blank: true when s is empty or every character is space, tab, newline or CR.
 use std/text
 print(text.is_blank(" \t"))
 print(text.is_blank(""))
