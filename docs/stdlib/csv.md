@@ -84,6 +84,8 @@ Program: [rename_column.relic](../../examples/ref/csv/rename_column.relic).
 
 `map_column(rows, key, f)` is a new list of maps, each a copy of a row with the field named `key` replaced by `f` of its current value. `rows` must be a list of maps, `key` must be a string, and `f` must be a function of one argument. Each row must hold `key`.
 
+`map_column([{n: 2}], "n", str)` → `[{n: "2"}]`
+
 Program: [map_column.relic](../../examples/ref/csv/map_column.relic).
 
 ### select_columns
