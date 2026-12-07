@@ -46,6 +46,8 @@ Look up, reshape and merge maps. `use std/maps`. Keys are strings. A value that 
 
 `filter(m, keep)` keeps entries where `keep(key, value)` is true. [filter.relic](../../examples/ref/maps/filter.relic) prints `{b: 3, c: 2}`.
 
+`map_values({a: 1, b: 2}, str)` → `{a: "1", b: "2"}`
+
 ### with
 
 `with(m, k, v)` is a new map with `k` set to `v`. An existing key stays where it is. `m` is unchanged.
