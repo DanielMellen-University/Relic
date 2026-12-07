@@ -60,6 +60,8 @@ Program: [row_count.relic](../../examples/ref/csv/row_count.relic).
 
 `index_by(rows, key)` is a map from the field named `key` in each record to that record. `rows` must be a list of maps, and `key` must be a string. Each record must hold `key`. The value is turned into a string with `str` so it can be a map key. When two rows share a key, the later row is kept.
 
+`index_by([{id: "a", n: 1}, {id: "b", n: 2}], "id")` → `{a: {id: "a", n: 1}, b: {id: "b", n: 2}}`
+
 Program: [index_by.relic](../../examples/ref/csv/index_by.relic).
 
 ### drop_column
