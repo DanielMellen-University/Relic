@@ -13,3 +13,22 @@ text.offset_to_position(): offset must be non-negative, got -1
 text.offset_to_position(): offset is past the end of the text
 text.offset_to_position(): offset must be an int, got float
 text.offset_to_position(): text must be a string, got list
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+2
+text.position_to_offset(): line is past the end of the text
+text.position_to_offset(): column is past the end of the line
+text.position_to_offset(): column is past the end of the line
+text.position_to_offset(): line must be non-negative, got -1
+text.position_to_offset(): column must be non-negative, got -1
+text.position_to_offset(): line must be an int, got string
+text.position_to_offset(): column must be an int, got float
+text.position_to_offset(): text must be a string, got none

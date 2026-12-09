@@ -16,3 +16,19 @@ try
     text.offset_to_position([], 0)
 catch err
     print(err.message)
+
+for offset in [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    let pos = text.offset_to_position(source, offset)
+    print(text.position_to_offset(source, pos[0], pos[1]))
+print(text.position_to_offset("", 0, 0))
+print(text.position_to_offset("é🙂", 0, 2))
+
+for pos in [[4, 0], [0, 3], [2, 1], [-1, 0], [1, -1], ["1", 0], [1, 0.0]]
+    try
+        text.position_to_offset(source, pos[0], pos[1])
+    catch err
+        print(err.message)
+try
+    text.position_to_offset(none, 0, 0)
+catch err
+    print(err.message)
