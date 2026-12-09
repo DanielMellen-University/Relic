@@ -328,9 +328,6 @@ if(RELIC_C_RUNTIME)
   set(RELIC_BOOT ${CMAKE_CURRENT_BINARY_DIR}/bootstrap)
   file(MAKE_DIRECTORY ${RELIC_BOOT} ${CMAKE_CURRENT_BINARY_DIR}/cgen)
   file(GLOB RELIC_CGEN_DEPS ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/*.relic ${CMAKE_CURRENT_SOURCE_DIR}/std/*.relic)
-  # The check driver is a separate executable. Its source and analysis
-  # module are tracked by its own target below.
-  list(REMOVE_ITEM RELIC_CGEN_DEPS "${CMAKE_CURRENT_SOURCE_DIR}/selfhost/check.relic")
 
   # Stage 0: the committed C. Stage 1: cgen from this checkout, compiled by
   # stage 0. relicc is the compiler a build uses: relicc FILE -o OUT.c
@@ -353,6 +350,7 @@ if(RELIC_C_RUNTIME)
   endif()
   if(RELIC_TOP_LEVEL)
     add_subdirectory(examples/tablecheck)
+    add_subdirectory(examples/jsoncheck)
     add_subdirectory(examples/sourcecheck)
     relic_add_program(example_compiled examples/compiled/main.relic)
     add_test(NAME example_compiled COMMAND example_compiled one two)
@@ -426,13 +424,13 @@ if(RELIC_C_RUNTIME AND RELIC_CGEN_TESTS)
     if(RELIC_BUILD_HOST)
       add_custom_command(OUTPUT ${c}
         COMMAND relic ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/cgen.relic ${src} -o ${c} --stub
-        DEPENDS relic ${src} ${RELIC_CGEN_DEPS} ${ARGN}
+        DEPENDS relic ${src} ${RELIC_CGEN_DEPS}
         COMMENT "cgen ${name}.relic"
         VERBATIM)
     else()
       add_custom_command(OUTPUT ${c}
         COMMAND relicc ${src} -o ${c} --stub
-        DEPENDS relicc ${src} ${RELIC_CGEN_DEPS} ${ARGN}
+        DEPENDS relicc ${src} ${RELIC_CGEN_DEPS}
         COMMENT "relicc ${name}.relic"
         VERBATIM)
     endif()
@@ -510,8 +508,7 @@ if(RELIC_C_RUNTIME AND RELIC_CGEN_TESTS)
     relic_cgen_exe(selfhost_tokens ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/tokens.relic)
     relic_cgen_exe(selfhost_ast ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/ast.relic)
     relic_cgen_exe(selfhost_cgen ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/cgen.relic)
-    relic_cgen_exe(selfhost_check ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/check.relic
-      ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/analysis/checker.relic)
+    relic_cgen_exe(selfhost_check ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/check.relic)
     relic_cgen_exe(selfhost_repl ${CMAKE_CURRENT_SOURCE_DIR}/selfhost/repl.relic)
     add_test(NAME cgen_selfhost_lexer
       COMMAND ${CMAKE_COMMAND} -DRELIC=$<TARGET_FILE:relic> -DSRC=${CMAKE_CURRENT_SOURCE_DIR}
@@ -537,7 +534,7 @@ endif()
 # (in parallel, one could remove the folder while another was using it).
 # The files goldens below each use their own .tmpdir, but a golden and its
 # cgen twin share it, so they take turns too.
-foreach(t golden_std_files golden_std_folders cgen_std_files cgen_std_folders golden_std_files_errors golden_std_files_lines_edges golden_std_files_more_errors golden_std_files_write_edges golden_std_files_type_errors golden_std_strings_more golden_std_os_run cgen_std_os_run cgen_std_files_errors cgen_std_files_lines_edges cgen_std_files_more_errors cgen_std_files_write_edges cgen_std_files_type_errors cgen_std_strings_more selfhost_interp vm_matches_tree_walker)
+foreach(t golden_std_files golden_std_folders cgen_std_files cgen_std_folders golden_std_files_errors golden_std_files_lines_edges golden_std_files_more_errors golden_std_files_write_edges golden_std_files_type_errors golden_std_strings_more golden_std_os_run cgen_std_os_run golden_std_io_is_file cgen_std_io_is_file golden_std_io_write_lines cgen_std_io_write_lines golden_std_io_copy cgen_std_io_copy cgen_std_files_errors cgen_std_files_lines_edges cgen_std_files_more_errors cgen_std_files_write_edges cgen_std_files_type_errors cgen_std_strings_more selfhost_interp vm_matches_tree_walker)
   if(TEST ${t})
     set_tests_properties(${t} PROPERTIES RESOURCE_LOCK golden_disk_files)
   endif()

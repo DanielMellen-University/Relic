@@ -1,0 +1,14 @@
+# std/paths.join_all: join_all(parts) joins every part, left to right, with the same rule as join: an absolute part replaces what came before it.
+use std/paths
+print(paths.join_all(["a", "b", "c"]))
+print(paths.join_all(["a", "/b", "c"]))
+print(paths.join_all([]))
+print(paths.join_all(["a"]))
+try
+    paths.join_all(1)
+catch e
+    print(e.message)
+try
+    paths.join_all(["a", 1])
+catch e
+    print(e.message)

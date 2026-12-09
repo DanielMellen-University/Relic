@@ -1,0 +1,7 @@
+# std/lists.without: a new list with every item == item removed, so 1 and 1.0 both go.
+use std/lists
+print(lists.without([1, 1.0, 2, 1], 1))
+print(lists.without([1, 2], 9))
+let xs = [1, 2]
+print(lists.without(xs, 1))
+print(xs)

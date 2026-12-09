@@ -1,0 +1,9 @@
+# std/text.is_blank: true when s is empty or every character is space, tab, newline or CR.
+use std/text
+print(text.is_blank(" \t"))
+print(text.is_blank(""))
+print(text.is_blank(" a"))
+try
+    text.is_blank(1)
+catch e
+    print(e.message)

@@ -1,0 +1,8 @@
+# std/text.replace_first: replace_first(s, old, new) replaces the first old with new.
+use std/text
+print(text.replace_first("aaa", "a", "b"))
+print(text.replace_first("abc", "z", "q"))
+try
+    text.replace_first("a", "", "b")
+catch e
+    print(e.message)

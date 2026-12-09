@@ -1,0 +1,5 @@
+# std/lists.take_last: the last n items, or all of them when there are fewer.
+use std/lists
+print(lists.take_last([1, 2, 3, 4], 2))
+print(lists.take_last([1, 2], 9))
+print(lists.take_last([1, 2], 0))

@@ -1,0 +1,4 @@
+# std/result.is_err: true for a result from err.
+use std/result
+print(result.is_err(result.err("no")))
+print(result.is_err(result.ok(1)))

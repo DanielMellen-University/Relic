@@ -1,0 +1,5 @@
+# std/paths.split_ext: [p without its extension, the extension].
+use std/paths
+print(paths.split_ext("a/b.tar.gz"))
+print(paths.split_ext(".bashrc"))
+print(paths.split_ext("a/b"))

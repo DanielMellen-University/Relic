@@ -37,7 +37,7 @@ Exit codes: 0 when the C was written, 1 when the file has a lex or parse error (
 
 ### In CMake
 
-`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [DEPENDS files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
+`cmake/Relic.cmake` (Daniel's pick, Oct 21 2026) gives `relic_add_program(name file [GRAPHICS] [INSTALL] [INSTALL_DESTINATION dir] [INSTALL_COMPONENT name] [EXPLICIT_MODULES] [DEPENDS extra_files...])`. It runs `relicc` on `file` to write `relic_programs/name.c` in the build folder, builds that with `relic_rt` and the runtime's strict flags, and makes the executable target `name`. It is there after `add_subdirectory` of the Relic tree, or in the tree itself:
 
 ```cmake
 add_subdirectory(relic)                       # the Relic checkout, e.g. a submodule
@@ -50,9 +50,39 @@ relic_add_program(paint apps/paint.relic GRAPHICS)   # links relic_rt_gfx (SDL2)
 
 When the C is written again: when `relicc` changes, when `file` changes, or when any `.relic` file under the folder of `file` (subfolders too) or in Relic's `std/` changes. That is a safe superset of what the program uses, since a module is usually in the program's folder or below it. A module somewhere else (`use ../shared/util`) is not seen on its own, so list it under `DEPENDS`. A new `.relic` file is picked up at the next build (the folder is globbed with `CONFIGURE_DEPENDS`), and files inside the build folder are left out.
 
-Added to another project, Relic builds `relicc` and the runtime but leaves out its own 728 compiled goldens (`RELIC_CGEN_TESTS` defaults to off there). The program reads `std/` from the Relic tree it was built from; `$RELIC_STD` overrides that at run time.
+Added to another project, Relic builds `relicc` and the runtime but leaves out its own 793 compiled goldens (`RELIC_CGEN_TESTS` defaults to off there). The compiler embeds the modules used by each executable.
 
 The generated program takes its command-line args like `relic FILE args...` does. With `RELIC_LEAK_CHECK` set in the environment it checks at exit that every container and string was freed, and exits 3 with `leak: ...` if not.
+
+Each call creates an ordinary executable target. A consumer can declare
+several entry points in one project, as the [consumer fixture](../tests/consumer/)
+shows with independently tested executables.
+
+Pass `INSTALL` to install a Relic executable into `CMAKE_INSTALL_BINDIR`
+with `cmake --install`. Consumers choose the install prefix and configuration
+as they do for any other CMake target.
+
+`INSTALL_DESTINATION path` opts in to installation and sets the executable
+location. Use a relative path to keep it under the chosen prefix.
+
+`INSTALL_COMPONENT name` assigns the executable to a named install component
+and also opts in to installation. Use `cmake --install build --component name`
+to install that component by itself.
+
+List a shared module outside the entry point's directory under `DEPENDS`.
+The consumer's report program imports its banner from a sibling directory
+and declares that module in its target.
+
+`EXPLICIT_MODULES` turns off the recursive search for nearby module
+files. List all of the program's own modules under `DEPENDS` in this mode.
+The main source, the compiler, and std modules remain dependencies.
+
+A generated entry point can be the absolute path of an `OUTPUT` declared
+by `add_custom_command` in the same directory. CMake builds it before
+running `relicc`.
+
+Use `DEPENDS` for generated modules too. CMake runs the custom command
+that produces each listed module before compiling the entry point.
 
 ## What it covers
 
@@ -136,7 +166,7 @@ Errors such as `'x' is not defined`, `'x' is not declared; use 'let x = ...'`, `
 
 Every golden program in `tests/golden/` except REPL tests (`repl_*`) and those with a `.args` file (they test CLI flags) has a ctest case `cgen_name`. At build time cgen writes `build/cgen/name.c` (with `--stub`; `relicc` in the default build, cgen on the host in a host build), CMake compiles it with the runtime's flags (`-std=c99 -Wall -Wextra -pedantic`, or `/W4` on MSVC), and `tools/golden_runner.relic --cgen` runs it in `tests/golden/` with `RELIC_LEAK_CHECK=1` and compares stdout with `name.out`, or stderr with `name.err`. A program cgen refused would show as skipped; none is today.
 
-Today: 728 cases, all pass. Cases for the compiled side only can go in `tests/cgen/`, with expected output from `relic --tree` (`cgen_only_name`); there are 224: `json_deep`, nested JSON at the recursion limit, which the Relic-written interpreter would need seconds for, `long_string`, a string constant of about 75 KB, longer than MSVC takes in one C literal, 7 `std_lists_*` cases for the newer list helpers, 63 `std_extra_*` cases for the later std helpers, and 152 `learn_*` wrappers, one per program in `examples/learn/` plus `examples/word_count.relic`, which must print the same bytes as that program's `.out`. The generated C compiles with no warnings, so CI builds it with warnings as errors. The one exception is MSVC's C4702 (unreachable code), turned off at the top of each generated file: the code after a jump to `fail:` or a `catch` label is still compiled, and that is expected. `relic_cgen_test(name file)` in the top-level `CMakeLists.txt` adds a case for any other program with a golden `.out`, and `relic_cgen_exe(name file)` just builds one.
+Today: 793 cases, all pass. Cases for the compiled side only can go in `tests/cgen/`, with expected output from `relic --tree` (`cgen_only_name`); there are 160: `json_deep`, nested JSON at the recursion limit, which the Relic-written interpreter would need seconds for, `long_string`, a string constant of about 75 KB, longer than MSVC takes in one C literal, 6 `std_extra_*` cases for the later std helpers, and 152 `learn_*` wrappers, one per program in `examples/learn/` plus `examples/word_count.relic`, which must print the same bytes as that program's `.out`. The generated C compiles with no warnings, so CI builds it with warnings as errors. The one exception is MSVC's C4702 (unreachable code), turned off at the top of each generated file: the code after a jump to `fail:` or a `catch` label is still compiled, and that is expected. `relic_cgen_test(name file)` in the top-level `CMakeLists.txt` adds a case for any other program with a golden `.out`, and `relic_cgen_exe(name file)` just builds one.
 
 The `build`, `no-cxx` and `cgen` CI jobs build and run these with relicc, and the `host` jobs with the host. The `cgen` job does it strict (warnings as errors) on gcc and clang on Linux (with ASan, UBSan and LSan, UBSan errors fatal) and MSVC on Windows. `-DRELIC_CGEN_TESTS=OFF` leaves them out of a build.
 
@@ -146,13 +176,13 @@ The Relic-written front end and cgen compile to C, and the results are checked i
 
 | Test | Checks |
 |---|---|
-| `cgen_selfhost_lexer` | `selfhost/tokens.relic` compiled to C prints exactly what `relic --tokens` prints, for every golden, helper, `std/`, `selfhost/` and `tests/check_cases/` file (793 today) |
+| `cgen_selfhost_lexer` | `selfhost/tokens.relic` compiled to C prints exactly what `relic --tokens` prints, for every golden, helper, `std/`, `selfhost/` and `tests/check_cases/` file (858 today) |
 | `cgen_selfhost_parser` | `selfhost/ast.relic` compiled to C prints exactly what `relic --ast` prints, for the same files |
 | `cgen_fixed_point` | cgen compiled by cgen on the host (stage 1) writes, for `selfhost/cgen.relic`, exactly the C that cgen on the host (stage 0) wrote. Stage 2 is built from that same C, so it is the same program: a fixed point. It runs with the leak check on |
 
 These three need the host (`-DRELIC_BUILD_HOST=ON`). The C-only build has its own fixed point check, `bootstrap_fixed_point` (below).
 
-Stage 1 writing the same C as the host for every compiled golden is a test now, `cgen_stage1_matches_host` (below; 728 today). Checked by hand when C4 was done, with 131 compiled goldens then: `selfhost/run.relic` compiled to C ran 127 goldens (all but the REPL and `.args` ones and the four `selfhost_interp` skips) and matched the host on every one.
+Stage 1 writing the same C as the host for every compiled golden is a test now, `cgen_stage1_matches_host` (below; 793 today). Checked by hand when C4 was done, with 131 compiled goldens then: `selfhost/run.relic` compiled to C ran 127 goldens (all but the REPL and `.args` ones and the four `selfhost_interp` skips) and matched the host on every one.
 
 ## Bootstrap
 

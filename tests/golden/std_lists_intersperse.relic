@@ -1,0 +1,5 @@
+# std/lists.intersperse: intersperse(xs, sep) puts sep between the items, not before the first or after the last.
+use std/lists
+print(lists.intersperse([1, 2, 3], 0))
+print(lists.intersperse([1], 0))
+print(lists.intersperse([], 0))
