@@ -435,7 +435,7 @@ be replayed. For numbers that differ each run, seed from the clock:
 
 ## std/text
 
-More text helpers on top of `std/strings`. Case that looks at words, splitting once, and indent.
+More text helpers on top of `std/strings`. Case that looks at words, splitting once, indent, and editor coordinates.
 
 | Call | Returns | Notes |
 |---|---|---|
@@ -444,6 +444,12 @@ More text helpers on top of `std/strings`. Case that looks at words, splitting o
 | `replace_first(s, old, new)` | string | `s` with the first `old` replaced by `new`; no match leaves `s` as it is; an empty `old` is an error |
 | `title(s)` | string | each word with an ASCII capital first letter and the rest lower case; spaces stay, including runs of them |
 | `indent(s, prefix)` | string | `prefix` at the start of every line; a final newline is kept and an empty text stays empty |
+| `offset_to_position(s, offset)` | list | zero-based `[line, column]` for a code-point offset |
+| `position_to_offset(s, line, column)` | int | code-point offset for a zero-based line and column |
+| `line_range(s, first, last)` | string | lines from `first` up to `last`, keeping their original endings |
+| `splice_lines(s, first, last, replacement)` | string | replaces the same range with `replacement` as given |
+
+Editor coordinates recognize LF, CRLF, and bare CR. See the [text reference](stdlib/text.md#editor-coordinates) for the bounds and newline rules.
 
 ## std/io
 

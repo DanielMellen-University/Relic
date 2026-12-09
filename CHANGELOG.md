@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `std/text` adds `offset_to_position` and `position_to_offset` for zero-based code-point coordinates, plus `line_range` and `splice_lines` for editing whole lines. They recognize LF, CRLF, and bare CR and work with the original line endings. [Editor coordinates](docs/stdlib/text.md#editor-coordinates).
+
 - `std/strings` adds `replace_first` to change only the first match and `rsplitn` to split at up to a fixed number of separators from the right.
 
 - CI runs on Linux and Windows only. The macOS jobs are gone. Workflows run on push to `main` and on pull requests, not on every branch push, and a new pull-request run cancels an earlier one on the same branch. 13 jobs per run, down from 18.
