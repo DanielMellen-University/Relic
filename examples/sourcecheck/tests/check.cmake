@@ -1,7 +1,8 @@
 file(MAKE_DIRECTORY "${TMP}")
 file(WRITE "${TMP}/clean.relic" "print(1)\n")
 file(WRITE "${TMP}/scope.relic" "print(unbound)\n")
-file(WRITE "${TMP}/syntax.relic" "if\n    print(1)\n")
+# Copy tracked LF bytes: a text-mode write can shift the newline column on Windows.
+configure_file("${CMAKE_CURRENT_LIST_DIR}/fixtures/syntax.relic" "${TMP}/syntax.relic" COPYONLY)
 file(WRITE "${TMP}/-option.relic" "print(1)\n")
 
 function(expect label expected_code expected_out expected_err)
@@ -27,7 +28,7 @@ expect(json_missing 2 "[{\"path\":\"missing.relic\",\"severity\":\"error\",\"lin
 file(MAKE_DIRECTORY "${TMP}/tree/sub")
 file(WRITE "${TMP}/tree/a.relic" "print(unbound)\n")
 file(WRITE "${TMP}/tree/a.txt" "if\n")
-file(WRITE "${TMP}/tree/sub/b.relic" "if\n")
+configure_file("${CMAKE_CURRENT_LIST_DIR}/fixtures/nested-syntax.relic" "${TMP}/tree/sub/b.relic" COPYONLY)
 expect(shallow 1 "" "tree/a.relic:1:7: warning: 'unbound' is not defined\n" tree)
 expect(nested 1 "" "tree/a.relic:1:7: warning: 'unbound' is not defined\ntree/sub/b.relic:1:3: error: expected an expression, got end of line\n" --depth 1 tree)
 expect(depth_invalid 2 "" "sourcecheck: --depth needs an integer from 0 to 32\n" --depth 33 tree)
