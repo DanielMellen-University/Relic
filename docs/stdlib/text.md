@@ -55,6 +55,52 @@ More text helpers on top of `std/strings`. Case that looks at words, splitting o
 
 Program: [normalize_newlines.relic](../../examples/ref/text/normalize_newlines.relic).
 
+### Editor coordinates
+
+Offsets, lines, and columns start at zero. Offsets count code points in the
+original string. Columns count code points from the start of a line. A tab
+or a combining mark takes one column. Offset `len(s)` is valid.
+
+LF (`\n`), CRLF (`\u{d}\n`), and bare CR (`\u{d}`) each end a line.
+CRLF counts as two code points in offsets. The offset before a newline gives
+the column just after the line's content, and the offset after it gives
+column zero of the next line. An offset between CR and LF is an error.
+Empty text has one empty line. A final newline starts an empty last line.
+
+If the text has `n` lines, the range `[first, last)` takes bounds from
+`0` through `n`, with `first <= last`. Boundary `n` is the end of the
+text. Equal bounds select an empty range. All coordinate and range arguments
+must be non-negative ints. Out-of-bounds arguments are errors.
+
+#### offset_to_position
+
+`offset_to_position(s, offset)` returns `[line, column]`.
+
+`offset_to_position("é\u{d}\n🙂", 3)` → `[1, 0]`
+
+#### position_to_offset
+
+`position_to_offset(s, line, column)` returns the original code-point
+offset. A column can reach the end of its line's content.
+
+`position_to_offset("é\u{d}\n🙂", 1, 1)` → `4`
+
+#### line_range
+
+`line_range(s, first, last)` returns the original text in the range,
+including the newline sequence of each selected line that has one.
+
+`line_range("one\ntwo", 1, 2)` → `"two"`
+
+#### splice_lines
+
+`splice_lines(s, first, last, replacement)` replaces the original text in
+the range with the replacement string. It preserves the prefix and suffix
+on either side. Supply any newlines that belong in the replacement.
+An empty replacement deletes the range, and equal bounds insert text.
+
+`splice_lines("one\ntwo", 0, 1, "")` → `"two"`
+
 ### paragraphs
 
 `paragraphs(s)` is the list of paragraphs in `s`, split on one or more blank lines. Each paragraph keeps the newlines between its own lines. Leading and trailing blank lines are dropped. An empty text is `[]`.
