@@ -90,12 +90,21 @@ fun _coordinate(name, what, value)
     if value < 0
         fail("text." + name + "(): " + what + " must be non-negative, got " + str(value))
 
-# Find the end of the line, stopping at limit if it comes first.
+# LF, CRLF and bare CR end a line. Stop at limit if it comes first.
 fun _line_end(s, start, limit)
     let i = start
-    while i < limit and s[i] != "\n"
+    while i < limit
+        let c = s[i]
+        if c == "\n" or c == "\u{d}"
+            break
         i = i + 1
     return i
+
+fun _after_newline(s, end, size)
+    let start = end + 1
+    if start < size and s[end] == "\u{d}" and s[start] == "\n"
+        start = start + 1
+    return start
 
 fun _line_start(s, size, line)
     let start = 0
@@ -103,22 +112,26 @@ fun _line_start(s, size, line)
         let end = _line_end(s, start, size)
         if end == size
             return none
-        start = end + 1
+        start = _after_newline(s, end, size)
         line = line - 1
     return start
 
-# Zero-based [line, column] at a code-point offset. LF starts a new line.
+# Zero-based [line, column] at a code-point offset. CRLF is one
+# newline, with no position between its two code points.
 fun offset_to_position(s, offset)
     _text("offset_to_position", "text", s)
     _coordinate("offset_to_position", "offset", offset)
-    if offset > len(s)
+    let size = len(s)
+    if offset > size
         fail("text.offset_to_position(): offset is past the end of the text")
     let line = 0
     let start = 0
     let end = _line_end(s, start, offset)
     while end < offset
         line = line + 1
-        start = end + 1
+        start = _after_newline(s, end, size)
+        if start > offset
+            fail("text.offset_to_position(): offset splits a CRLF newline")
         end = _line_end(s, start, offset)
     return [line, offset - start]
 

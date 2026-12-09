@@ -32,3 +32,23 @@ try
     text.position_to_offset(none, 0, 0)
 catch err
     print(err.message)
+
+# The original offsets count both code points of CRLF.
+let mixed = "é\u{d}\n🙂\u{d}Z\n"
+for offset in [0, 1, 3, 4, 5, 6, 7]
+    let pos = text.offset_to_position(mixed, offset)
+    print(pos, text.position_to_offset(mixed, pos[0], pos[1]))
+try
+    text.offset_to_position(mixed, 2)
+catch err
+    print(err.message)
+try
+    text.position_to_offset(mixed, 0, 2)
+catch err
+    print(err.message)
+
+# Bare CR next to CRLF and LF still ends its own line.
+print(text.offset_to_position("\u{d}\u{d}\n", 1))
+print(text.offset_to_position("\u{d}\u{d}\n", 3))
+print(text.position_to_offset("\n\u{d}", 2, 0))
+print(text.offset_to_position("x\u{2028}y", 3))
