@@ -1,0 +1,15 @@
+[0, 0]
+[0, 1]
+[0, 2]
+[1, 0]
+[1, 1]
+[1, 2]
+[1, 3]
+[2, 0]
+[3, 0]
+[0, 0]
+[0, 1]
+text.offset_to_position(): offset must be non-negative, got -1
+text.offset_to_position(): offset is past the end of the text
+text.offset_to_position(): offset must be an int, got float
+text.offset_to_position(): text must be a string, got list

@@ -84,6 +84,34 @@ fun normalize_newlines(s)
     let out = strings.replace(s, cr + "\n", "\n")
     return strings.replace(out, cr, "\n")
 
+fun _coordinate(name, what, value)
+    if type(value) != "int"
+        fail("text." + name + "(): " + what + " must be an int, got " + type(value))
+    if value < 0
+        fail("text." + name + "(): " + what + " must be non-negative, got " + str(value))
+
+# Find the end of the line, stopping at limit if it comes first.
+fun _line_end(s, start, limit)
+    let i = start
+    while i < limit and s[i] != "\n"
+        i = i + 1
+    return i
+
+# Zero-based [line, column] at a code-point offset. LF starts a new line.
+fun offset_to_position(s, offset)
+    _text("offset_to_position", "text", s)
+    _coordinate("offset_to_position", "offset", offset)
+    if offset > len(s)
+        fail("text.offset_to_position(): offset is past the end of the text")
+    let line = 0
+    let start = 0
+    let end = _line_end(s, start, offset)
+    while end < offset
+        line = line + 1
+        start = end + 1
+        end = _line_end(s, start, offset)
+    return [line, offset - start]
+
 # The paragraphs of s, split on one or more blank lines. Each paragraph
 # keeps the newlines between its own lines. Leading and trailing blank
 # lines are dropped. An empty text, or a text that is only blank lines,
