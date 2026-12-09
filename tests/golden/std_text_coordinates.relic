@@ -74,3 +74,27 @@ try
     text.line_range([], 0, 0)
 catch err
     print(err.message)
+
+print(text.splice_lines(mixed, 1, 2, "中\n") == "é\u{d}\n中\nZ\n")
+print(text.splice_lines(mixed, 1, 2, "") == "é\u{d}\nZ\n")
+print(text.splice_lines(mixed, 1, 1, "x") == "é\u{d}\nx🙂\u{d}Z\n")
+print(text.splice_lines(mixed, 4, 4, "x") == mixed + "x")
+print(text.splice_lines(unterminated, 3, 4, "x") == mixed + "x")
+print(text.splice_lines("", 0, 1, "🙂") == "🙂")
+print(text.splice_lines("tail", 1, 1, "x") == "tailx")
+print(text.splice_lines(mixed, 0, 4, "") == "")
+print(text.splice_lines(mixed, 0, 2, text.line_range(mixed, 0, 2)) == mixed)
+print(text.splice_lines("a\u{d}b", 1, 1, "\n") == "a\u{d}\nb")
+
+try
+    text.splice_lines(mixed, 0, 1, [])
+catch err
+    print(err.message)
+try
+    text.splice_lines(mixed, 0, 5, "x")
+catch err
+    print(err.message)
+try
+    text.splice_lines(none, 0, 0, "x")
+catch err
+    print(err.message)

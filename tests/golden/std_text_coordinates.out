@@ -61,3 +61,16 @@ text.line_range(): last line is past the line range bounds
 text.line_range(): first line must be non-negative, got -1
 text.line_range(): last line must be an int, got float
 text.line_range(): text must be a string, got list
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+text.splice_lines(): replacement must be a string, got list
+text.splice_lines(): last line is past the line range bounds
+text.splice_lines(): text must be a string, got none

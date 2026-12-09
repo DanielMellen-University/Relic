@@ -171,6 +171,14 @@ fun line_range(s, first, last)
     let offsets = _line_range_offsets("line_range", s, len(s), first, last)
     return slice(s, offsets[0], offsets[1])
 
+# Replace lines [first, last) with replacement exactly as given.
+fun splice_lines(s, first, last, replacement)
+    _text("splice_lines", "text", s)
+    _text("splice_lines", "replacement", replacement)
+    let size = len(s)
+    let offsets = _line_range_offsets("splice_lines", s, size, first, last)
+    return slice(s, 0, offsets[0]) + replacement + slice(s, offsets[1], size)
+
 # The paragraphs of s, split on one or more blank lines. Each paragraph
 # keeps the newlines between its own lines. Leading and trailing blank
 # lines are dropped. An empty text, or a text that is only blank lines,
