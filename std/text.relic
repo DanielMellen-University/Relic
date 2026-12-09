@@ -106,11 +106,13 @@ fun _after_newline(s, end, size)
         start = start + 1
     return start
 
-fun _line_start(s, size, line)
-    let start = 0
+# Advance from the given start by a number of lines, with an optional EOF boundary.
+fun _line_start(s, size, line, start = 0, allow_past_end = false)
     while line > 0
         let end = _line_end(s, start, size)
         if end == size
+            if allow_past_end and line == 1
+                return size
             return none
         start = _after_newline(s, end, size)
         line = line - 1
@@ -148,6 +150,26 @@ fun position_to_offset(s, line, column)
     if column > size - start or _line_end(s, start, start + column) < start + column
         fail("text.position_to_offset(): column is past the end of the line")
     return start + column
+
+fun _line_range_offsets(name, s, size, first, last)
+    _coordinate(name, "first line", first)
+    _coordinate(name, "last line", last)
+    if first > last
+        fail("text." + name + "(): first line must be at or before last line")
+    let start = _line_start(s, size, first, 0, first == last)
+    if start == none
+        fail("text." + name + "(): first line is past the line range bounds")
+    let end = _line_start(s, size, last - first, start, true)
+    if end == none
+        fail("text." + name + "(): last line is past the line range bounds")
+    return [start, end]
+
+# The original text of lines [first, last), with their line endings.
+# The boundary after the final line is at the end of the text.
+fun line_range(s, first, last)
+    _text("line_range", "text", s)
+    let offsets = _line_range_offsets("line_range", s, len(s), first, last)
+    return slice(s, offsets[0], offsets[1])
 
 # The paragraphs of s, split on one or more blank lines. Each paragraph
 # keeps the newlines between its own lines. Leading and trailing blank

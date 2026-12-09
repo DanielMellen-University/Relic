@@ -45,3 +45,19 @@ text.position_to_offset(): column is past the end of the line
 [2, 0]
 2
 [0, 3]
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+text.line_range(): first line must be at or before last line
+text.line_range(): first line is past the line range bounds
+text.line_range(): last line is past the line range bounds
+text.line_range(): first line must be non-negative, got -1
+text.line_range(): last line must be an int, got float
+text.line_range(): text must be a string, got list

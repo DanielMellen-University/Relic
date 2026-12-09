@@ -52,3 +52,25 @@ print(text.offset_to_position("\u{d}\u{d}\n", 1))
 print(text.offset_to_position("\u{d}\u{d}\n", 3))
 print(text.position_to_offset("\n\u{d}", 2, 0))
 print(text.offset_to_position("x\u{2028}y", 3))
+
+let unterminated = mixed + "tail"
+print(text.line_range(unterminated, 0, 1) == "é\u{d}\n")
+print(text.line_range(unterminated, 1, 3) == "🙂\u{d}Z\n")
+print(text.line_range(unterminated, 2, 4) == "Z\ntail")
+print(text.line_range(mixed, 0, 4) == mixed)
+print(text.line_range(mixed, 3, 4) == "")
+print(text.line_range(mixed, 4, 4) == "")
+print(text.line_range(mixed, 1, 1) == "")
+print(text.line_range("", 0, 1) == "")
+print(text.line_range("", 1, 1) == "")
+print(text.line_range("\n\n", 1, 2) == "\n")
+
+for bounds in [[2, 1], [5, 5], [3, 5], [-1, 1], [0, 1.5]]
+    try
+        text.line_range(mixed, bounds[0], bounds[1])
+    catch err
+        print(err.message)
+try
+    text.line_range([], 0, 0)
+catch err
+    print(err.message)
