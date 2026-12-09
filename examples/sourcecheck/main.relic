@@ -1,0 +1,180 @@
+use std/files
+use std/json
+use std/lists
+use std/os
+use std/strings
+use ../../selfhost/analysis/checker
+
+fun usage()
+    print("usage: sourcecheck [--format text|json] [--depth N] [--exclude NAME]... [--] PATH...")
+    print("Report Relic syntax errors and scope warnings without running the files.")
+    print("Exit: 0 clean/help, 1 diagnostics, 2 usage or read error.")
+
+fun usage_error(message)
+    eprint("sourcecheck: {message}")
+    os.exit(2)
+
+fun parse_depth(text)
+    let n = none
+    if strings.is_digits(text)
+        try
+            n = num(text)
+        catch err
+            n = none
+    if type(n) != "int" or n > 32
+        usage_error("--depth needs an integer from 0 to 32")
+    return n
+
+fun parse_args(words)
+    let positional = false
+    let paths = []
+    let format = none
+    let depth = none
+    let excluded = {}
+    let i = 0
+    while i < len(words)
+        let word = words[i]
+        if not positional and word == "--"
+            positional = true
+        else if not positional and word == "--format"
+            if format != none
+                usage_error("--format was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--format needs a value")
+            format = words[i]
+            if format not in ["text", "json"]
+                usage_error("unknown format '{format}'")
+        else if not positional and word == "--depth"
+            if depth != none
+                usage_error("--depth was supplied twice")
+            i = i + 1
+            if i >= len(words)
+                usage_error("--depth needs a value")
+            depth = parse_depth(words[i])
+        else if not positional and word == "--exclude"
+            i = i + 1
+            if i >= len(words) or words[i] == ""
+                usage_error("--exclude needs an entry name")
+            excluded[words[i]] = true
+        else if not positional and strings.starts_with(word, "-")
+            usage_error("unknown option '{word}'")
+        else
+            append(paths, word)
+        i = i + 1
+    if len(paths) == 0
+        usage_error("provide at least one path")
+    if depth == none
+        depth = 0
+    return {paths: paths, format: format, depth: depth, excluded: excluded}
+
+fun unreadable(path, message)
+    return {code: 2, items: [{path: path, severity: "error", line: none,
+        column: none, end_column: none, message: message, hint: none}]}
+
+fun check_file(path)
+    let src = none
+    try
+        src = files.read(path)
+    catch err
+        return unreadable(path, "cannot read file")
+    let checked = checker.analyze(src)
+    let items = []
+    if checked.error != none
+        let err = checked.error
+        let last = err.col
+        if "end" in err and err.end != none and err.end > last
+            last = err.end
+        let hint = none
+        if "hint" in err
+            hint = err.hint
+        append(items, {path: path, severity: "error", line: err.line,
+            column: err.col, end_column: last, message: err.msg, hint: hint})
+    for warning in checked.warnings
+        append(items, {path: path, severity: "warning", line: warning.line,
+            column: warning.col, end_column: warning.col, message: warning.msg, hint: none})
+    if len(items) > 0
+        return {code: 1, items: items}
+    return {code: 0, items: []}
+
+fun print_text(item)
+    let position = item.path
+    if item.line != none
+        position = "{position}:{item.line}:{item.column}"
+    eprint("{position}: {item.severity}: {item.message}")
+    if item.hint != none and item.hint != ""
+        eprint("hint: {item.hint}")
+
+fun utf8(text)
+    let out = ""
+    for c in text
+        if chr(ord(c)) != c
+            c = chr(65533)
+        out = out + c
+    return out
+
+fun json_item(item)
+    item.path = utf8(item.path)
+    item.message = utf8(item.message)
+    if item.hint != none
+        item.hint = utf8(item.hint)
+    return item
+
+fun child_path(directory, name)
+    if directory == "."
+        return name
+    if strings.ends_with(directory, "/")
+        return directory + name
+    return directory + "/" + name
+
+fun discover(path, selection, depth, excluded)
+    if not files.is_dir(path)
+        append(selection.paths, path)
+        return
+    let names = []
+    try
+        names = files.list(path)
+    catch err
+        append(selection.paths, path)
+        selection.failed[path] = unreadable(path, "cannot list directory")
+        return
+    for name in names
+        if name in excluded
+            next
+        let child = child_path(path, name)
+        if files.is_dir(child)
+            if depth > 0
+                discover(child, selection, depth - 1, excluded)
+        else if strings.ends_with(name, ".relic")
+            append(selection.paths, child)
+
+fun main()
+    let words = os.args()
+    if words == ["--help"]
+        usage()
+        return
+    let options = parse_args(words)
+    let code = 0
+    let items = []
+    let selection = {paths: [], failed: {}}
+    for path in options.paths
+        discover(path, selection, options.depth, options.excluded)
+    for path in lists.sort(lists.unique(selection.paths))
+        let report = none
+        if path in selection.failed
+            report = selection.failed[path]
+        else
+            report = check_file(path)
+        for item in report.items
+            if options.format == "json"
+                append(items, json_item(item))
+            else
+                print_text(item)
+        if report.code > code
+            code = report.code
+    if options.format == "json"
+        print(json.encode(items))
+    if code != 0
+        os.exit(code)
+
+main()

@@ -12,6 +12,8 @@ build includes it too.
 
 [`jsoncheck/`](jsoncheck/README.md) validates JSON files from a C-only build.
 
+[sourcecheck](sourcecheck/README.md) reports diagnostics from the self-hosted checker.
+
 `word_count.relic` runs in any build: it counts the words in a file, or in a short text of its own, and prints the five most common, using `std/strings`, `std/lists` and `std/maps` (`words`, `group_by`, `map_values`, `sort_by`, `take`). Try `build/relic examples/word_count.relic README.md`.
 
 The other three need a graphics build. Run the commands from the repo root unless the table says otherwise.

@@ -351,6 +351,7 @@ if(RELIC_C_RUNTIME)
   if(RELIC_TOP_LEVEL)
     add_subdirectory(examples/tablecheck)
     add_subdirectory(examples/jsoncheck)
+    add_subdirectory(examples/sourcecheck)
     relic_add_program(example_compiled examples/compiled/main.relic)
     add_test(NAME example_compiled COMMAND example_compiled one two)
     set_tests_properties(example_compiled PROPERTIES PASS_REGULAR_EXPRESSION
