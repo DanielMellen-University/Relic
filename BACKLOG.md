@@ -12,3 +12,9 @@ Relic 1.0.53 has a C-only bootstrap and an optional reference host. These items 
 8. **VFS snapshots**. Done when std/vfs can export and restore portable snapshots with empty directories, file contents, and deterministic ordering.
 9. **Seeded simulation distributions**. Done when std/random can reproduce normal and exponential draws from its seeded generator, validate distribution parameters, and run fixed-seed examples.
 10. **Embedded interpreter cancellation**. Done when a host application can cancel a running script through the existing interpreter hooks and distinguish cancellation from an input pause or runtime error.
+
+## Uplink prerequisite: UDP sockets
+
+Uplink, the rollback netcode demo in M0N0LITH-2, needs UDP sockets in Relic's standard library. This is item 1 of the Uplink plan. M0N0LITH-2 pins Relic as a submodule, so the pin moves to a Relic version with UDP before Uplink networking starts.
+
+11. **UDP sockets in std.** Send and receive UDP datagrams from Relic. Done when two Relic programs exchange a datagram on localhost. Also check early whether Relic can do non-blocking receives and fine-grained timing, which rollback needs, and note the answer in the PR.
