@@ -1,0 +1,27 @@
+# std/json.move: bad paths, a move inside itself and a bad target are errors.
+use std/json
+
+let doc = {a: {b: [1, 2]}, c: "x", list: [10, 20]}
+
+fun try_move(source, target)
+    try
+        json.move(doc, source, target)
+        print("no error")
+    catch e
+        print(e.message)
+
+try_move("a", ["z"])
+try_move(["a"], "z")
+try_move([], ["z"])
+try_move(["a"], [])
+try_move(["nope"], ["z"])
+try_move(["list", 5], ["z"])
+try_move(["a"], ["a", "b"])
+try_move(["a", "b"], ["a", "b", 0])
+try_move(["c"], ["a"])
+try_move(["c"], ["gone", "x"])
+try_move(["c"], ["list", 5])
+try_move(["list", 0], ["list", 2])
+try_move(["list", 0], ["list", 1])
+try_move(["c"], ["c"])
+try_move(["a"], ["c", "x"])

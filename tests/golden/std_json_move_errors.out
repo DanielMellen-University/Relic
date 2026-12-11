@@ -1,0 +1,15 @@
+json.move(): path must be a list, got string
+json.move(): path must be a list, got string
+json.move(): path must not be empty
+json.move(): path must not be empty
+json.move(): missing key "nope"
+json.move(): index 5 is outside a list of length 2
+json.move(): cannot move a value inside itself
+json.move(): cannot move a value inside itself
+json.move(): key "a" is already there
+json.move(): missing key "gone"
+json.move(): index 5 is outside a list of length 2, move takes 0 to 2
+json.move(): index 2 is outside a list of length 1, move takes 0 to 1
+no error
+no error
+json.move(): step 1 needs a list or a map, got string
