@@ -1,0 +1,62 @@
+use std/time
+
+# 11 December 2026 is a Friday. Counts run over calendar days from the
+# first moment up to but not including the second.
+let fri = time.from_date(2026, 12, 11, 9, 30, 0)
+print(time.count_weekdays(fri, time.add_days(fri, 1)))
+print(time.count_weekdays(time.add_days(fri, 1), time.add_days(fri, 3)))
+print(time.count_weekdays(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1)))
+print(time.count_weekend_days(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1)))
+print(time.count_weekdays(time.from_date(2027, 1, 1), time.from_date(2026, 12, 1)))
+print(time.count_weekdays(fri, fri))
+print(time.count_weekday(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), 5))
+print(time.count_weekday(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), 2))
+print(time.count_weekday(time.from_date(2027, 1, 1), time.from_date(2026, 12, 1), 2))
+
+# Moving by weekdays steps over weekends and keeps the time of day.
+print(time.iso(time.add_weekdays(fri, 1)))
+print(time.iso(time.add_weekdays(fri, -1)))
+print(time.iso(time.add_weekdays(time.from_date(2026, 12, 12), 1)))
+print(time.iso(time.add_weekdays(time.from_date(2026, 12, 13), -1)))
+print(time.iso(time.add_weekdays(fri, 0)))
+print(time.iso(time.add_weekdays(fri, 5)))
+print(time.iso(time.add_weekdays(fri, 10)))
+print(time.iso(time.add_weekdays(time.from_date(2026, 12, 14), -5)))
+print(time.iso(time.add_weekdays(time.from_date(2020, 12, 31), 1)))
+print(time.iso(time.add_weekdays(time.from_date(2020, 12, 31), 2)))
+print(time.iso(time.add_weekdays(time.from_date(2024, 2, 28), 1)))
+print(time.iso(time.add_weekdays(time.from_date(2024, 2, 28), 2)))
+print(time.iso(time.add_weekdays(time.from_date(2023, 2, 28), 1)))
+
+# Strictly after or before, and on or after or before, for one weekday.
+print(time.iso(time.next_weekday(fri, 5)))
+print(time.iso(time.next_weekday(fri, 6)))
+print(time.iso(time.next_weekday(fri, 1)))
+print(time.iso(time.prev_weekday(fri, 5)))
+print(time.iso(time.prev_weekday(fri, 4)))
+print(time.iso(time.prev_weekday(fri, 7)))
+print(time.iso(time.weekday_on_or_after(fri, 5)))
+print(time.iso(time.weekday_on_or_after(fri, 6)))
+print(time.iso(time.weekday_on_or_before(fri, 5)))
+print(time.iso(time.weekday_on_or_before(fri, 6)))
+
+try
+    time.count_weekday(fri, fri, 0)
+catch err
+    print(err.message)
+try
+    time.count_weekday(fri, fri, 8)
+catch err
+    print(err.message)
+try
+    time.add_weekdays(fri, 1.5)
+catch err
+    print(err.message)
+try
+    time.next_weekday(fri, "Mon")
+catch err
+    print(err.message)
+try
+    time.count_weekdays("x", fri)
+catch err
+    print(err.message)
