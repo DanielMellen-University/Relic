@@ -681,3 +681,20 @@ fun nth_weekday_of_month(year, month, weekday, n)
     if day < 1 or day > last
         fail("time.nth_weekday_of_month(): there is no " + str(n) + " " + weekday_name(weekday) + " in " + _pad(year, 4) + "-" + _pad(month, 2))
     return from_date(year, month, day)
+
+# Weekdays (Monday to Friday) in a calendar month, leap February included:
+# weekdays_in_month(2024, 2) is 21 and weekdays_in_month(2023, 2) is 20.
+fun weekdays_in_month(year, month)
+    _year_month("weekdays_in_month", year, month)
+    let first = _days_from_civil(year, month, 1)
+    return _count_weekdays(first, first + days_in_month(year, month))
+
+# How often the given weekday (1 is Monday, 7 is Sunday) falls in a calendar
+# month: 4 or 5, and 5 only when the month is long enough to hold it.
+fun count_weekday_in_month(year, month, weekday)
+    _year_month("count_weekday_in_month", year, month)
+    _weekday("count_weekday_in_month", weekday)
+    let first = from_date(year, month, 1)
+    let start = date(first).weekday
+    let first_hit = 1 + _mod(weekday - start, 7)
+    return 1 + _fdiv(days_in_month(year, month) - first_hit, 7)
