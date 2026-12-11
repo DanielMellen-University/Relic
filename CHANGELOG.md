@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `std/json` adds `replace`, `add`, `remove` and `move` for editing nested values. Each takes a path of string keys and int indexes, gives back a new document that shares nothing with the input, and fails with a message that names the step when the path cannot be followed. `add` puts in a new key or a new list item, `move` takes a value out and puts it in somewhere else, and a value cannot move inside itself. [Editing nested values](docs/stdlib/json.md#editing-nested-values).
+
 - `std/text` adds `offset_to_position` and `position_to_offset` for zero-based code-point coordinates, plus `line_range` and `splice_lines` for editing whole lines. They recognize LF, CRLF, and bare CR and work with the original line endings. [Editor coordinates](docs/stdlib/text.md#editor-coordinates).
 
 - `std/strings` adds `replace_first` to change only the first match and `rsplitn` to split at up to a fixed number of separators from the right.

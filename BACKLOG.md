@@ -8,7 +8,6 @@ Relic 1.0.53 has a C-only bootstrap and an optional reference host. These items 
 4. **Source diagnostics reports**. Done when a standalone tool checks a source tree and reports ordered diagnostics in human-readable and machine-readable formats for editors and CI.
 5. **Editor text coordinates**. Done when std/text can convert between code-point offsets and line/column positions and read or splice line ranges with explicit newline rules.
 6. **Calendar scheduling**. Done when std/time can count, move by, and align to weekdays and calendar intervals across month, year, and leap-day boundaries.
-7. **Nested JSON editing**. Done when std/json can add, replace, move, and remove nested values without changing the input, with consistent errors for invalid paths.
 8. **VFS snapshots**. Done when std/vfs can export and restore portable snapshots with empty directories, file contents, and deterministic ordering.
 9. **Seeded simulation distributions**. Done when std/random can reproduce normal and exponential draws from its seeded generator, validate distribution parameters, and run fixed-seed examples.
 10. **Embedded interpreter cancellation**. Done when a host application can cancel a running script through the existing interpreter hooks and distinguish cancellation from an input pause or runtime error.
