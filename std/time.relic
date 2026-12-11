@@ -698,3 +698,37 @@ fun count_weekday_in_month(year, month, weekday)
     let start = date(first).weekday
     let first_hit = 1 + _mod(weekday - start, 7)
     return 1 + _fdiv(days_in_month(year, month) - first_hit, 7)
+
+# Whole calendar months from a to b: the month of b minus the month of a.
+# The day and the time of day do not count, as days_between() has it, so
+# 31 January to 1 February is 1 and a later a gives a negative result.
+fun months_between(a, b)
+    let sa = _secs("months_between", a)
+    let sb = _secs("months_between", b)
+    let da = date(sa)
+    let db = date(sb)
+    return (db.year - da.year) * 12 + db.month - da.month
+
+# Whole calendar quarters from a to b, with the same rule as
+# months_between(): the quarter of b minus the quarter of a.
+fun quarters_between(a, b)
+    let sa = _secs("quarters_between", a)
+    let sb = _secs("quarters_between", b)
+    let da = date(sa)
+    let db = date(sb)
+    return (db.year - da.year) * 4 + quarter(sb) - quarter(sa)
+
+# Calendar years from a to b: the year of b minus the year of a, with the
+# month, day and time of day not counting, as months_between() has it.
+fun years_between(a, b)
+    let sa = _secs("years_between", a)
+    let sb = _secs("years_between", b)
+    return date(sb).year - date(sa).year
+
+# Whole Monday-start weeks from a to b: the week of b minus the week of a,
+# the same weeks start_of_week() and is_same_week() use. The day within the
+# week and the time of day do not count.
+fun weeks_between(a, b)
+    let sa = _secs("weeks_between", a)
+    let sb = _secs("weeks_between", b)
+    return _fdiv(days_between(start_of_week(sa), start_of_week(sb)), 7)
