@@ -737,3 +737,38 @@ fun _remove(who, v, path)
 # must lead to a value that is there.
 fun remove(v, path)
     return _remove("remove", v, path)
+
+# Is a the same list of steps as b, or the start of it?
+fun _starts(a, b)
+    if len(a) > len(b)
+        return false
+    for i in 0..len(a)
+        if a[i] != b[i]
+            return false
+    return true
+
+# The value at the end of path, which must be there, with errors that name
+# who is asking.
+fun _fetch(who, v, path)
+    let cur = v
+    let i = 0
+    for step in path
+        cur = _child(who, cur, step, i)
+        i = i + 1
+    return cur
+
+# A copy of v with the value at source taken out and put in at target. It is
+# taken out first, so target is read in the document without it: moving the
+# first of three list items to the end is target = [2], the index the list
+# has once it is down to two. A value cannot move inside itself, and moving
+# it to where it is changes nothing. source must lead to a value that is
+# there; target follows the rules of add.
+fun move(v, source, target)
+    _edit_path("move", source)
+    _edit_path("move", target)
+    let value = _fetch("move", v, source)
+    if len(target) > len(source) and _starts(source, target)
+        fail("json.move(): cannot move a value inside itself")
+    if source == target
+        return _clone(v)
+    return _add("move", _remove("move", v, source), target, value)

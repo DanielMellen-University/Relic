@@ -1,0 +1,21 @@
+# std/json.move: a copy of a document with a value taken out and put back in.
+use std/json
+
+let doc = {
+    draft: {title: "Hi", tags: ["a", "b"]},
+    posts: [{id: 1}, {id: 2}, {id: 3}],
+    done: [],
+}
+
+print(json.encode(json.move(doc, ["draft", "title"], ["title"])))
+print(json.encode(json.move(doc, ["draft"], ["done", 0])))
+print(json.encode(json.move(doc, ["posts", 0], ["done", 0])))
+print(json.encode(json.move(doc, ["posts", 2], ["posts", 0])))
+print(json.encode(json.move(doc, ["posts", 0], ["posts", 2])))
+print(json.encode(json.move(doc, ["draft", "tags", 0], ["draft", "first"])))
+
+# Moving a value to where it is changes nothing.
+print(json.encode(json.move(doc, ["posts", 1], ["posts", 1])))
+
+# The input is the same afterwards.
+print(json.encode(doc))
