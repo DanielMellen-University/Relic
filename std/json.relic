@@ -604,3 +604,73 @@ fun values(v)
     for k in v
         append(out, v[k])
     return out
+
+# ---- editing ----
+# add, replace, remove and move give back a new document and never change
+# the one they were given. Their path is a list of string keys and int
+# indexes, as for at(). The result shares no list or map with the input.
+
+# A copy of v in which every list and map is new.
+fun _clone(v)
+    let t = type(v)
+    if t == "list"
+        let items = []
+        for x in v
+            append(items, _clone(x))
+        return items
+    if t == "map"
+        let fields = {}
+        for k in v
+            fields[k] = _clone(v[k])
+        return fields
+    return v
+
+# Edits need somewhere to point: a list that is not empty.
+fun _edit_path(who, path)
+    if type(path) != "list"
+        fail("json." + who + "(): path must be a list, got " + type(path))
+    if len(path) == 0
+        fail("json." + who + "(): path must not be empty")
+
+# Step i of a path read against cur: cur must be a map and the step a string
+# key, or cur a list and the step an int. Nothing is said about whether the
+# key or index is there.
+fun _step_kind(who, cur, step, i)
+    let t = type(cur)
+    if t == "map"
+        if type(step) != "string"
+            fail("json." + who + "(): step " + str(i) + " must be a string key, got " + type(step))
+    else if t == "list"
+        if type(step) != "int"
+            fail("json." + who + "(): step " + str(i) + " must be an int index, got " + type(step))
+    else
+        fail("json." + who + "(): step " + str(i) + " needs a list or a map, got " + t)
+
+# The child of cur at step i, which must exist.
+fun _child(who, cur, step, i)
+    _step_kind(who, cur, step, i)
+    if type(cur) == "map"
+        if not step in cur
+            fail("json." + who + "(): missing key \"" + step + "\"")
+    else if step < 0 or step >= len(cur)
+        fail("json." + who + "(): index " + str(step) + " is outside a list of length " + str(len(cur)))
+    return cur[step]
+
+# The list or map in root that holds the last step of path.
+fun _holder(who, root, path)
+    let cur = root
+    let last = len(path) - 1
+    for i in 0..last
+        cur = _child(who, cur, path[i], i)
+    return cur
+
+# A copy of v with the value at path replaced by value. The path must lead
+# to a value that is there; use add for a new key or a new list item.
+fun replace(v, path, value)
+    _edit_path("replace", path)
+    let out = _clone(v)
+    let last = len(path) - 1
+    let holder = _holder("replace", out, path)
+    _child("replace", holder, path[last], last)
+    holder[path[last]] = _clone(value)
+    return out
