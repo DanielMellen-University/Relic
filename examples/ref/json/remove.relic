@@ -1,0 +1,6 @@
+# json.remove takes a nested value out and leaves the input alone.
+use std/json
+let config = {server: {host: "localhost", ports: [80, 443]}}
+print(json.encode(json.remove(config, ["server", "ports", 0])))
+print(json.encode(json.remove(config, ["server", "host"])))
+print(json.encode(config))

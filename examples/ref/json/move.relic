@@ -1,0 +1,5 @@
+# json.move takes a value out and puts it in somewhere else.
+use std/json
+let config = {server: {host: "localhost"}, ports: [80, 443]}
+print(json.encode(json.move(config, ["server", "host"], ["host"])))
+print(json.encode(json.move(config, ["ports", 0], ["ports", 1])))

@@ -1,0 +1,6 @@
+# json.add puts in a new key or a new list item.
+use std/json
+let config = {server: {ports: [80, 443]}}
+let more = json.add(config, ["server", "ports", 1], 8080)
+print(json.encode(more))
+print(json.encode(json.add(more, ["server", "name"], "web")))
