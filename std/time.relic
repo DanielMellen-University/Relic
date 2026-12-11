@@ -625,9 +625,7 @@ fun add_weekdays(secs, n)
 fun next_weekday(secs, weekday)
     let s = _secs("next_weekday", secs)
     _weekday("next_weekday", weekday)
-    let delta = _mod(weekday - date(s).weekday, 7) + 1
-    if delta > 7
-        delta = delta - 7
+    let delta = _mod(weekday - date(s).weekday - 1, 7) + 1
     return add_days(s, delta)
 
 # The same time of day on the previous given weekday (1 is Monday, 7 is
@@ -635,7 +633,21 @@ fun next_weekday(secs, weekday)
 fun prev_weekday(secs, weekday)
     let s = _secs("prev_weekday", secs)
     _weekday("prev_weekday", weekday)
-    let delta = _mod(date(s).weekday - weekday, 7) + 1
-    if delta > 7
-        delta = delta - 7
+    let delta = _mod(date(s).weekday - weekday - 1, 7) + 1
     return add_days(s, -delta)
+
+# The same time of day on the given weekday (1 is Monday, 7 is Sunday) on or
+# after the UTC calendar day that holds secs: secs itself when it already
+# falls on that weekday, otherwise the next one, as next_weekday() finds it.
+fun weekday_on_or_after(secs, weekday)
+    let s = _secs("weekday_on_or_after", secs)
+    _weekday("weekday_on_or_after", weekday)
+    return add_days(s, _mod(weekday - date(s).weekday, 7))
+
+# The same time of day on the given weekday (1 is Monday, 7 is Sunday) on or
+# before the UTC calendar day that holds secs: secs itself when it already
+# falls on that weekday, otherwise the previous one.
+fun weekday_on_or_before(secs, weekday)
+    let s = _secs("weekday_on_or_before", secs)
+    _weekday("weekday_on_or_before", weekday)
+    return add_days(s, -_mod(date(s).weekday - weekday, 7))
