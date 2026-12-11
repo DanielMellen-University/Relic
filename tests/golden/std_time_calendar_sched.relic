@@ -60,3 +60,40 @@ try
     time.count_weekdays("x", fri)
 catch err
     print(err.message)
+
+# The nth weekday of a month, from either end, and month counts.
+print(time.iso(time.nth_weekday_of_month(2026, 12, 5, 2)))
+print(time.iso(time.nth_weekday_of_month(2026, 12, 5, -1)))
+print(time.iso(time.nth_weekday_of_month(2024, 2, 4, 5)))
+print(time.iso(time.nth_weekday_of_month(2024, 2, 1, -1)))
+print(time.iso(time.nth_weekday_of_month(2021, 1, 5, 5)))
+print(time.iso(time.nth_weekday_of_month(2020, 2, 6, 5)))
+print(time.weekdays_in_month(2024, 2))
+print(time.weekdays_in_month(2023, 2))
+print(time.weekdays_in_month(2026, 12))
+print(time.weekdays_in_month(9999, 12))
+print(time.count_weekday_in_month(2026, 12, 2))
+print(time.count_weekday_in_month(2026, 12, 5))
+print(time.count_weekday_in_month(2024, 2, 4))
+print(time.count_weekday_in_month(2023, 2, 4))
+
+try
+    time.nth_weekday_of_month(2023, 2, 4, 5)
+catch err
+    print(err.message)
+try
+    time.nth_weekday_of_month(2026, 12, 5, 0)
+catch err
+    print(err.message)
+try
+    time.nth_weekday_of_month(2026, 13, 5, 1)
+catch err
+    print(err.message)
+try
+    time.weekdays_in_month(2026, 0)
+catch err
+    print(err.message)
+try
+    time.count_weekday_in_month(2026, 12, 9)
+catch err
+    print(err.message)

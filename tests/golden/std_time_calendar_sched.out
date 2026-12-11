@@ -35,3 +35,22 @@ time.count_weekday(): weekday must be from 1 to 7, got 8
 time.add_weekdays(): weekdays must be an int, got float
 time.next_weekday(): weekday must be an int, got string
 time.count_weekdays(): secs must be a number, got string
+2026-12-11T00:00:00Z
+2026-12-25T00:00:00Z
+2024-02-29T00:00:00Z
+2024-02-26T00:00:00Z
+2021-01-29T00:00:00Z
+2020-02-29T00:00:00Z
+21
+20
+23
+23
+5
+4
+5
+4
+time.nth_weekday_of_month(): there is no 5 Thursday in 2023-02
+time.nth_weekday_of_month(): n must be from -5 to 5, not 0, got 0
+time.nth_weekday_of_month(): month must be from 1 to 12, got 13
+time.weekdays_in_month(): month must be from 1 to 12, got 0
+time.count_weekday_in_month(): weekday must be from 1 to 7, got 9
