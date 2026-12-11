@@ -1,0 +1,9 @@
+{"tags":["a","b","c"],"limits":{"max":10,"min":1},"n":[[1,2],[3]]}
+{"name":"Ada","tags":["b","c"],"limits":{"max":10,"min":1},"n":[[1,2],[3]]}
+{"name":"Ada","tags":["a","b"],"limits":{"max":10,"min":1},"n":[[1,2],[3]]}
+{"name":"Ada","tags":["a","b","c"],"limits":{"min":1},"n":[[1,2],[3]]}
+{"name":"Ada","tags":["a","b","c"],"limits":{"max":10,"min":1},"n":[[1],[3]]}
+{"name":"Ada","tags":["a","b","c"],"limits":{"max":10,"min":1},"n":[[1,2]]}
+[]
+{}
+{"name":"Ada","tags":["a","b","c"],"limits":{"max":10,"min":1},"n":[[1,2],[3]]}

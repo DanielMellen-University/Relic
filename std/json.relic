@@ -696,3 +696,41 @@ fun add(v, path, value)
             fail("json.add(): index " + str(step) + " is outside a list of length " + str(len(holder)) + ", add takes 0 to " + str(len(holder)))
         insert(holder, step, _clone(value))
     return out
+
+# A shallow copy of the list or map c without step, which must be there.
+# (The name remove is std/json's own below, so the built-in is not used.)
+fun _without(c, step)
+    if type(c) == "map"
+        let fields = {}
+        for k in c
+            if k != step
+                fields[k] = c[k]
+        return fields
+    let items = []
+    let i = 0
+    for x in c
+        if i != step
+            append(items, x)
+        i = i + 1
+    return items
+
+fun _remove(who, v, path)
+    _edit_path(who, path)
+    let out = _clone(v)
+    let last = len(path) - 1
+    let holder = _holder(who, out, path)
+    _child(who, holder, path[last], last)
+    if last == 0
+        return _without(holder, path[0])
+    let up = []
+    for i in 0..last
+        append(up, path[i])
+    let outer = _holder(who, out, up)
+    outer[path[last - 1]] = _without(holder, path[last])
+    return out
+
+# A copy of v without the value at path. In a map the key goes and the other
+# keys keep their order; in a list the items after it move down one. The path
+# must lead to a value that is there.
+fun remove(v, path)
+    return _remove("remove", v, path)

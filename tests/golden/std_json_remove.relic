@@ -1,0 +1,16 @@
+# std/json.remove: a copy of a document without the value at a path.
+use std/json
+
+let doc = {name: "Ada", tags: ["a", "b", "c"], limits: {max: 10, min: 1}, n: [[1, 2], [3]]}
+
+print(json.encode(json.remove(doc, ["name"])))
+print(json.encode(json.remove(doc, ["tags", 0])))
+print(json.encode(json.remove(doc, ["tags", 2])))
+print(json.encode(json.remove(doc, ["limits", "max"])))
+print(json.encode(json.remove(doc, ["n", 0, 1])))
+print(json.encode(json.remove(doc, ["n", 1])))
+print(json.encode(json.remove([1], [0])))
+print(json.encode(json.remove({a: 1}, ["a"])))
+
+# The input is the same afterwards.
+print(json.encode(doc))
