@@ -1,0 +1,16 @@
+# std/json.add: a copy of a document with a new key or a new list item.
+use std/json
+
+let doc = {name: "Ada", tags: ["a", "c"], limits: {max: 10}, empty: {}}
+
+print(json.encode(json.add(doc, ["email"], "ada@example.com")))
+print(json.encode(json.add(doc, ["limits", "min"], 1)))
+print(json.encode(json.add(doc, ["empty", "x"], [1, {y: none}])))
+print(json.encode(json.add(doc, ["tags", 1], "b")))
+print(json.encode(json.add(doc, ["tags", 0], "z")))
+print(json.encode(json.add(doc, ["tags", 2], "d")))
+print(json.encode(json.add([[1], [2]], [1, 1], 3)))
+print(json.encode(json.add({a: {b: [{c: 1}]}}, ["a", "b", 0, "d"], true)))
+
+# The input is the same afterwards.
+print(json.encode(doc))
