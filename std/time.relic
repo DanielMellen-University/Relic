@@ -768,3 +768,43 @@ fun add_interval(secs, unit, n)
     if unit == "quarter"
         return add_quarters(s, n)
     return add_years(s, n)
+
+fun _align_unit(name, unit)
+    _unit(name, unit)
+    if unit == "weekday"
+        fail("time." + name + "(): unit must be minute, hour, day, week, month, quarter or year, got \"weekday\"")
+    return unit
+
+# The start of the calendar interval that holds secs, aligned down: unit is
+# "minute", "hour", "day", "week", "month", "quarter" or "year", and the
+# result is the matching start_of_minute, start_of_hour, start_of_day,
+# start_of_week (Monday), start_of_month, start_of_quarter or start_of_year.
+fun align_down(secs, unit)
+    let s = _secs("align_down", secs)
+    _align_unit("align_down", unit)
+    if unit == "minute"
+        return start_of_minute(s)
+    if unit == "hour"
+        return start_of_hour(s)
+    if unit == "day"
+        return start_of_day(s)
+    if unit == "week"
+        return start_of_week(s)
+    if unit == "month"
+        return start_of_month(s)
+    if unit == "quarter"
+        return start_of_quarter(s)
+    return start_of_year(s)
+
+# The start of the calendar interval at or after secs, aligned up: secs
+# itself when it is already on a boundary, otherwise the start of the next
+# interval, one add_interval() step past align_down(). The unit rules are
+# align_down()'s, and a next boundary outside the years 1 to 9999 is an
+# error.
+fun align_up(secs, unit)
+    let s = _secs("align_up", secs)
+    _align_unit("align_up", unit)
+    let down = align_down(s, unit)
+    if down == s
+        return s
+    return add_interval(down, unit, 1)
