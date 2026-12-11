@@ -54,3 +54,50 @@ time.nth_weekday_of_month(): n must be from -5 to 5, not 0, got 0
 time.nth_weekday_of_month(): month must be from 1 to 12, got 13
 time.weekdays_in_month(): month must be from 1 to 12, got 0
 time.count_weekday_in_month(): weekday must be from 1 to 7, got 9
+1
+-1
+12
+1
+1
+-1
+1
+-1
+0
+1
+-1
+1
+2020-02-29T00:00:00Z
+2021-02-28T00:00:00Z
+2026-12-14T09:30:00Z
+2026-12-04T09:30:00Z
+2020-04-15T00:00:00Z
+1970-01-02T00:00:00Z
+1970-01-02T01:00:00Z
+1970-01-01T01:30:00Z
+2026-12-01T00:00:00Z
+2026-12-07T00:00:00Z
+2026-10-01T00:00:00Z
+2026-01-01T00:00:00Z
+2026-12-11T00:00:00Z
+2026-12-11T09:00:00Z
+2026-12-11T09:30:00Z
+2027-01-01T00:00:00Z
+2026-12-01T00:00:00Z
+2026-12-14T00:00:00Z
+2026-12-12T00:00:00Z
+2024-03-01T00:00:00Z
+2021-01-01T00:00:00Z
+1
+23
+31
+4
+4
+1
+2
+60
+-1
+time.add_interval(): unit must be minute, hour, day, weekday, week, month, quarter or year, got "fortnight"
+time.add_interval(): unit must be a string, got int
+time.align_down(): unit must be minute, hour, day, week, month, quarter or year, got "weekday"
+time.align_up(): unit must be minute, hour, day, week, month, quarter or year, got "eon"
+time.intervals_between(): unit must be minute, hour, day, weekday, week, month, quarter or year, got "eon"

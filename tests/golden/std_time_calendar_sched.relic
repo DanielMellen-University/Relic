@@ -97,3 +97,74 @@ try
     time.count_weekday_in_month(2026, 12, 9)
 catch err
     print(err.message)
+
+# Intervals between two moments, by calendar unit.
+print(time.months_between(time.from_date(2020, 1, 31), time.from_date(2020, 2, 1)))
+print(time.months_between(time.from_date(2020, 2, 1), time.from_date(2020, 1, 31)))
+print(time.months_between(time.from_date(2020, 2, 29), time.from_date(2021, 2, 28)))
+print(time.quarters_between(time.from_date(2020, 1, 1), time.from_date(2020, 4, 1)))
+print(time.quarters_between(time.from_date(2020, 12, 31), time.from_date(2021, 1, 1)))
+print(time.quarters_between(time.from_date(2021, 1, 1), time.from_date(2020, 12, 31)))
+print(time.years_between(time.from_date(2020, 12, 31), time.from_date(2021, 1, 1)))
+print(time.years_between(time.from_date(2021, 1, 1), time.from_date(2020, 12, 31)))
+print(time.weeks_between(time.from_date(2026, 12, 7), time.from_date(2026, 12, 13)))
+print(time.weeks_between(time.from_date(2026, 12, 7), time.from_date(2026, 12, 14)))
+print(time.weeks_between(time.from_date(2026, 12, 14), time.from_date(2026, 12, 7)))
+print(time.weeks_between(fri, time.from_date(2026, 12, 14)))
+
+# Moving by a named interval, with the month and leap-day clamps.
+print(time.iso(time.add_interval(time.from_date(2020, 1, 31), "month", 1)))
+print(time.iso(time.add_interval(time.from_date(2020, 2, 29), "year", 1)))
+print(time.iso(time.add_interval(fri, "weekday", 1)))
+print(time.iso(time.add_interval(fri, "week", -1)))
+print(time.iso(time.add_interval(time.from_date(2020, 1, 15), "quarter", 1)))
+print(time.iso(time.add_interval(0, "day", 1)))
+print(time.iso(time.add_interval(0, "hour", 25)))
+print(time.iso(time.add_interval(0, "minute", 90)))
+
+# Aligning down to the containing interval and up to the next boundary.
+print(time.iso(time.align_down(fri, "month")))
+print(time.iso(time.align_down(fri, "week")))
+print(time.iso(time.align_down(fri, "quarter")))
+print(time.iso(time.align_down(fri, "year")))
+print(time.iso(time.align_down(fri, "day")))
+print(time.iso(time.align_down(fri, "hour")))
+print(time.iso(time.align_down(time.from_date(2026, 12, 11, 9, 30, 45), "minute")))
+print(time.iso(time.align_up(fri, "month")))
+print(time.iso(time.align_up(time.from_date(2026, 12, 1), "month")))
+print(time.iso(time.align_up(fri, "week")))
+print(time.iso(time.align_up(fri, "day")))
+print(time.iso(time.align_up(time.from_date(2024, 2, 29), "month")))
+print(time.iso(time.align_up(time.from_date(2020, 12, 31), "year")))
+
+# Counting a named interval between two moments.
+print(time.intervals_between(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), "month"))
+print(time.intervals_between(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), "weekday"))
+print(time.intervals_between(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), "day"))
+print(time.intervals_between(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), "week"))
+print(time.intervals_between(time.from_date(2020, 1, 1), time.from_date(2021, 1, 1), "quarter"))
+print(time.intervals_between(time.from_date(2020, 1, 1), time.from_date(2021, 1, 1), "year"))
+print(time.intervals_between(0, 7200, "hour"))
+print(time.intervals_between(0, 3600, "minute"))
+print(time.intervals_between(time.from_date(2027, 1, 1), time.from_date(2026, 12, 1), "month"))
+
+try
+    time.add_interval(fri, "fortnight", 1)
+catch err
+    print(err.message)
+try
+    time.add_interval(fri, 7, 1)
+catch err
+    print(err.message)
+try
+    time.align_down(fri, "weekday")
+catch err
+    print(err.message)
+try
+    time.align_up(fri, "eon")
+catch err
+    print(err.message)
+try
+    time.intervals_between(fri, fri, "eon")
+catch err
+    print(err.message)
