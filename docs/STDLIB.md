@@ -266,6 +266,12 @@ Objects become maps (key order kept). Arrays become lists. `null` is `none`.
 | `decode(text)` | value | `json: {what} at {N}` where `N` is a character index; since 1.0.47 a raw control character (U+0000 to U+001F, such as a tab or a newline) inside a string is `json: control character in string at N`, as JSON wants them escaped (`\t`, `\n`, `\u0000`; before, they were read as they were); numbers follow JSON's grammar (no leading zeros, no `+`, digits after `.` and `e`, no `NaN`, `Infinity` or hex); where no value can start (after a trailing comma, at a `+`, `NaN` or `Infinity`) it is `expected a value` (since 1.0.52; was `bad number`); since 1.0.36 a number too small for a normal float (one `encode` wrote for a subnormal, or `1e-400`) reads as that float or `0.0`, and one too large is still `bad number`; a value that is not a string is `json.decode(): text must be a string, got int` (since 1.0.37) |
 | `at(v, path)` | any | the value at the end of `path`, a list of string keys and int indexes; a missing key or a bad index is an error; an empty path gives `v` |
 | `kind(v)` | string | `"null"`, `"bool"`, `"number"`, `"string"`, `"array"` or `"object"`; a function or a module is an error |
+| `replace(v, path, value)` | any | a copy of `v` with the value at `path` swapped for `value`; the path must lead to a value that is there |
+| `add(v, path, value)` | any | a copy of `v` with a new key (the key must not be there) or a new list item at an index from 0 to the length |
+| `remove(v, path)` | any | a copy of `v` without the value at `path`; later list items move down one |
+| `move(v, source, target)` | any | a copy of `v` with the value at `source` taken out and put in at `target`, read in the document without it; a value cannot move inside itself |
+
+The four editing calls never change `v` and share no list or map with it or with `value`. A bad path is `json.add(): missing key "x"`, `index 5 is outside a list of length 2`, `step 1 must be an int index, got string`, `step 2 needs a list or a map, got int`, `path must be a list, got string` or `path must not be empty`, with the name of the call in front. See the [json reference](stdlib/json.md#editing-nested-values).
 
 `catch err` after a bad `decode` gives `{message, line, col}`. The useful
 part is `err.message` (includes the `at N` index). `line` / `col` point at
