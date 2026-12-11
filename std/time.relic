@@ -587,3 +587,34 @@ fun count_weekday(a, b, weekday)
         if _mod(start - 1 + i, 7) + 1 == weekday
             count = count + 1
     return count
+
+# secs moved by a whole number of weekdays (Monday to Friday), keeping the
+# time of day. Weekend days are stepped over and do not count, so Friday
+# plus one weekday is Monday and Monday minus one weekday is Friday. From a
+# weekend day the count starts with the first weekday stepped onto: Saturday
+# plus one weekday is Monday, and Sunday minus one weekday is Friday. Zero
+# leaves secs as it is, weekend or not. A result outside the years 1 to 9999
+# is an error.
+fun add_weekdays(secs, n)
+    let s = _secs("add_weekdays", secs)
+    _whole("add_weekdays", "weekdays", n)
+    if n > 3000000 or n < -3000000
+        fail("time.add_weekdays(): the result is outside the years 1 to 9999")
+    if n == 0
+        return s
+    let step = 1
+    let left = n
+    if n < 0
+        step = -1
+        left = -n
+    let out = s
+    while left > 0
+        if date(out).weekday <= 5 and left >= 5
+            let weeks = _fdiv(left, 5)
+            out = add_days(out, step * weeks * 7)
+            left = left - weeks * 5
+        else
+            out = add_days(out, step)
+            if date(out).weekday <= 5
+                left = left - 1
+    return out
