@@ -522,3 +522,68 @@ fun add_quarters(secs, n)
     let s = _secs("add_quarters", secs)
     _whole("add_quarters", "quarters", n)
     return add_months(s, n * 3)
+
+# Calendar scheduling: counting, moving by, and aligning to weekdays and
+# calendar intervals. Weekday numbers are 1 for Monday to 7 for Sunday, the
+# same numbering date() and weekday_name() use, and a weekday is Monday to
+# Friday (1 to 5), as is_weekday() has it.
+
+# n modulo m in 0 to m - 1, also for a negative n.
+fun _mod(n, m)
+    return n - _fdiv(n, m) * m
+
+fun _weekday(name, day)
+    _whole(name, "weekday", day)
+    if day < 1 or day > 7
+        fail("time." + name + "(): weekday must be from 1 to 7, got " + str(day))
+    return day
+
+# Weekdays (Monday to Friday) in the day numbers [first, last).
+fun _count_weekdays(first, last)
+    let days = last - first
+    let count = _fdiv(days, 7) * 5
+    let start = _mod(first + 3, 7) + 1
+    for i in 0.._mod(days, 7)
+        if _mod(start - 1 + i, 7) + 1 <= 5
+            count = count + 1
+    return count
+
+# Weekdays (Monday to Friday) in the UTC calendar days from a up to but not
+# including b. The time of day does not count, as days_between() has it, so
+# count_weekdays on one day and the next is 1 when the first is a weekday and
+# 0 when it is not. A b before a gives the negative of the count from b to a.
+fun count_weekdays(a, b)
+    let sa = _secs("count_weekdays", a)
+    let sb = _secs("count_weekdays", b)
+    let first = _fdiv(sa, 86400)
+    let last = _fdiv(sb, 86400)
+    if last < first
+        return -_count_weekdays(last, first)
+    return _count_weekdays(first, last)
+
+# Weekend days (Saturday and Sunday) in the UTC calendar days from a up to
+# but not including b, with the same day and sign rules as count_weekdays().
+# count_weekdays(a, b) + count_weekend_days(a, b) is days_between(a, b).
+fun count_weekend_days(a, b)
+    let sa = _secs("count_weekend_days", a)
+    let sb = _secs("count_weekend_days", b)
+    return days_between(sa, sb) - count_weekdays(sa, sb)
+
+# How often the given weekday (1 is Monday, 7 is Sunday) falls in the UTC
+# calendar days from a up to but not including b, with the same day and sign
+# rules as count_weekdays().
+fun count_weekday(a, b, weekday)
+    let sa = _secs("count_weekday", a)
+    let sb = _secs("count_weekday", b)
+    _weekday("count_weekday", weekday)
+    let first = _fdiv(sa, 86400)
+    let last = _fdiv(sb, 86400)
+    if last < first
+        return -count_weekday(sb, sa, weekday)
+    let days = last - first
+    let count = _fdiv(days, 7)
+    let start = _mod(first + 3, 7) + 1
+    for i in 0.._mod(days, 7)
+        if _mod(start - 1 + i, 7) + 1 == weekday
+            count = count + 1
+    return count
