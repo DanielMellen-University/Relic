@@ -1,0 +1,23 @@
+# std/json.replace: bad paths fail with a message that says which step.
+use std/json
+
+let doc = {name: "Ada", tags: ["a", "b"], limits: {max: 10}}
+
+fun try_replace(path)
+    try
+        json.replace(doc, path, 0)
+        print("no error")
+    catch e
+        print(e.message)
+
+try_replace("name")
+try_replace([])
+try_replace(["missing"])
+try_replace(["limits", "min"])
+try_replace(["tags", 2])
+try_replace(["tags", -1])
+try_replace(["tags", "0"])
+try_replace([0])
+try_replace(["name", 0])
+try_replace(["limits", "max", "deep"])
+try_replace(["tags", 5, "x"])
