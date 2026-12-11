@@ -651,3 +651,33 @@ fun weekday_on_or_before(secs, weekday)
     let s = _secs("weekday_on_or_before", secs)
     _weekday("weekday_on_or_before", weekday)
     return add_days(s, -_mod(date(s).weekday - weekday, 7))
+
+fun _year_month(name, year, month)
+    _whole(name, "year", year)
+    _whole(name, "month", month)
+    if year < 1 or year > 9999
+        fail("time." + name + "(): year must be from 1 to 9999, got " + str(year))
+    if month < 1 or month > 12
+        fail("time." + name + "(): month must be from 1 to 12, got " + str(month))
+
+# Midnight UTC on the nth given weekday (1 is Monday, 7 is Sunday) of a
+# month: n from 1 to 5 counts from the first of the month, and n from -1 to
+# -5 counts back from the last day, so -1 is the last such weekday. A month
+# with no fifth such weekday is an error, as is n of 0.
+fun nth_weekday_of_month(year, month, weekday, n)
+    _year_month("nth_weekday_of_month", year, month)
+    _weekday("nth_weekday_of_month", weekday)
+    _whole("nth_weekday_of_month", "n", n)
+    if n == 0 or n > 5 or n < -5
+        fail("time.nth_weekday_of_month(): n must be from -5 to 5, not 0, got " + str(n))
+    let last = days_in_month(year, month)
+    let day = 0
+    if n > 0
+        let first = date(from_date(year, month, 1)).weekday
+        day = 1 + _mod(weekday - first, 7) + (n - 1) * 7
+    else
+        let final = date(from_date(year, month, last)).weekday
+        day = last - _mod(final - weekday, 7) + (n + 1) * 7
+    if day < 1 or day > last
+        fail("time.nth_weekday_of_month(): there is no " + str(n) + " " + weekday_name(weekday) + " in " + _pad(year, 4) + "-" + _pad(month, 2))
+    return from_date(year, month, day)
