@@ -1,0 +1,23 @@
+# std/json.remove: a path that leads nowhere is an error, never a no-op.
+use std/json
+
+let doc = {name: "Ada", tags: ["a", "b"], limits: {max: 10}}
+
+fun try_remove(path)
+    try
+        json.remove(doc, path)
+        print("no error")
+    catch e
+        print(e.message)
+
+try_remove("name")
+try_remove([])
+try_remove(["email"])
+try_remove(["limits", "min"])
+try_remove(["tags", 2])
+try_remove(["tags", -1])
+try_remove(["tags", "0"])
+try_remove([0])
+try_remove(["name", 0])
+try_remove(["tags", 7, "x"])
+try_remove(["limits", "max"])

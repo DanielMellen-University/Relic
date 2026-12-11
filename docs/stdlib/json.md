@@ -125,3 +125,51 @@ Program: [write_pretty.relic](../../examples/ref/json/write_pretty.relic).
 `values({})` → `[]`
 
 Program: [values.relic](../../examples/ref/json/values.relic).
+
+### Editing nested values
+
+`replace`, `add`, `remove` and `move` change a document without changing the one you pass in. Each gives back a new document that shares no list or map with the input, or with the value you put in, so changing one later never reaches the other. A path is a list of string keys and int indexes, as for `at`. Every step but the last must already be there. An empty path is an error.
+
+A path that cannot be followed fails with a message that starts `json.replace():` (or `add`, `remove`, `move`) and says what is wrong: `missing key "name"`, `index 5 is outside a list of length 2`, `step 1 must be an int index, got string`, `step 2 needs a list or a map, got int`, `path must be a list, got string`, `path must not be empty`. Nothing is changed when an edit fails.
+
+### replace
+
+`replace(v, path, value)` swaps the value at `path` for `value`. The path must lead to a value that is there. Use `add` for a new key or a new list item.
+
+`replace({a: {b: 1}}, ["a", "b"], 2)` → `{a: {b: 2}}`
+
+`replace([1, 2, 3], [0], "x")` → `["x", 2, 3]`
+
+Program: [replace.relic](../../examples/ref/json/replace.relic).
+
+### add
+
+`add(v, path, value)` puts `value` in one step past what is there. In a map the last step is a new key, and a key that is already there is an error (`key "b" is already there`), as `replace` is for that. In a list the last step is the index the new item will have, from 0 to the length: the items from there on move up one, and the length adds on at the end.
+
+`add({a: 1}, ["b"], 2)` → `{a: 1, b: 2}`
+
+`add([1, 3], [1], 2)` → `[1, 2, 3]`
+
+`add([1, 2], [2], 3)` → `[1, 2, 3]`
+
+Program: [add.relic](../../examples/ref/json/add.relic).
+
+### remove
+
+`remove(v, path)` takes out the value at `path`. In a map the other keys keep their order. In a list the items after it move down one. The path must lead to a value that is there. Inside the module the name `remove` is std/json's own, so it does not touch the built-in `remove(list, i)`.
+
+`remove({a: 1, b: 2}, ["a"])` → `{b: 2}`
+
+`remove([1, 2, 3], [0])` → `[2, 3]`
+
+Program: [remove.relic](../../examples/ref/json/remove.relic).
+
+### move
+
+`move(v, source, target)` takes the value at `source` out and puts it in at `target`. It is taken out first, so `target` is read in the document without it: moving the first of three list items to the end is `target = [2]`, the index the list has once it is down to two. `source` must lead to a value that is there, and `target` follows the rules of `add`. A value cannot move inside itself (`cannot move a value inside itself`), and moving it to where it already is changes nothing.
+
+`move({a: {b: 1}, c: 2}, ["a", "b"], ["d"])` → `{a: {}, c: 2, d: 1}`
+
+`move([1, 2, 3], [0], [2])` → `[2, 3, 1]`
+
+Program: [move.relic](../../examples/ref/json/move.relic).

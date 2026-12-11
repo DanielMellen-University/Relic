@@ -1,0 +1,35 @@
+# std/json edits give back a document that shares no list or map with the
+# input or with the value put in, so changing one later never reaches another.
+use std/json
+
+let doc = {users: [{name: "Ada", roles: ["admin"]}], count: 1}
+let extra = {name: "Bob", roles: []}
+
+let a = json.add(doc, ["users", 1], extra)
+append(extra.roles, "late")
+print(json.encode(a))
+
+append(a.users[0].roles, "dev")
+print(json.encode(doc))
+
+let r = json.replace(doc, ["count"], 2)
+append(r.users, {name: "Cy", roles: []})
+print(json.encode(doc))
+print(len(r.users))
+
+let m = json.move(doc, ["users", 0, "roles"], ["admins"])
+append(m.admins, "x")
+print(json.encode(doc))
+print(json.encode(m))
+
+let d = json.remove(doc, ["count"])
+d.users[0].name = "Zed"
+print(json.encode(doc))
+print(json.encode(d))
+
+# An edit that fails leaves the input alone too.
+try
+    json.add(doc, ["users", 0, "name"], "Eve")
+catch e
+    print(e.message)
+print(json.encode(doc))

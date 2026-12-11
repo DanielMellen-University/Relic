@@ -1,0 +1,11 @@
+json.remove(): path must be a list, got string
+json.remove(): path must not be empty
+json.remove(): missing key "email"
+json.remove(): missing key "min"
+json.remove(): index 2 is outside a list of length 2
+json.remove(): index -1 is outside a list of length 2
+json.remove(): step 1 must be an int index, got string
+json.remove(): step 0 must be a string key, got int
+json.remove(): step 1 needs a list or a map, got string
+json.remove(): index 7 is outside a list of length 2
+no error

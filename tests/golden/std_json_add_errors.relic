@@ -1,0 +1,25 @@
+# std/json.add: a key that is there, a bad index and bad paths are errors.
+use std/json
+
+let doc = {name: "Ada", tags: ["a", "b"], limits: {max: 10}}
+
+fun try_add(path)
+    try
+        json.add(doc, path, 0)
+        print("no error")
+    catch e
+        print(e.message)
+
+try_add(5)
+try_add([])
+try_add(["name"])
+try_add(["limits", "max"])
+try_add(["tags", 3])
+try_add(["tags", -1])
+try_add(["tags", "x"])
+try_add(["tags", 2])
+try_add([1])
+try_add(["gone", "x"])
+try_add(["name", "x"])
+try_add(["tags", 0, "x"])
+try_add(["tags", 9, "x"])

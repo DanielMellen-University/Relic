@@ -1,0 +1,10 @@
+{"users":[{"name":"Ada","roles":["admin"]},{"name":"Bob","roles":[]}],"count":1}
+{"users":[{"name":"Ada","roles":["admin"]}],"count":1}
+{"users":[{"name":"Ada","roles":["admin"]}],"count":1}
+2
+{"users":[{"name":"Ada","roles":["admin"]}],"count":1}
+{"users":[{"name":"Ada"}],"count":1,"admins":["admin","x"]}
+{"users":[{"name":"Ada","roles":["admin"]}],"count":1}
+{"users":[{"name":"Zed","roles":["admin"]}]}
+json.add(): key "name" is already there
+{"users":[{"name":"Ada","roles":["admin"]}],"count":1}

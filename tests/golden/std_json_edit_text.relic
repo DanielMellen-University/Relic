@@ -1,0 +1,33 @@
+# std/json editing on decoded text, chained, then written back out.
+use std/json
+
+let text = "{{\"server\": {{\"host\": \"localhost\", \"ports\": [80, 443]}}, \"debug\": true, \"name\": null}}"
+let doc = json.decode(text)
+
+let step1 = json.replace(doc, ["server", "host"], "example.com")
+let step2 = json.add(step1, ["server", "ports", 2], 8080)
+let step3 = json.move(step2, ["debug"], ["server", "debug"])
+let step4 = json.remove(step3, ["name"])
+let step5 = json.add(step4, ["tags"], ["a", "b"])
+let step6 = json.add(step5, ["tags", 0], {deep: [[], {}]})
+
+print(json.pretty(step6))
+print(json.decode(json.encode(step6)) == step6)
+print(json.at(step6, ["server", "ports", 2]))
+print(json.has(step6, ["debug"]))
+print(json.kind(json.at(step6, ["tags", 0, "deep"])))
+
+# A document nested 150 levels deep: set a leaf, move it, take it out.
+let deep = 7
+for i in 0..150
+    deep = {k: deep}
+let path = []
+for i in 0..150
+    append(path, "k")
+let changed = json.replace(deep, path, "leaf")
+print(json.at(changed, path))
+let moved = json.move(changed, path, ["top"])
+print(json.at(moved, ["top"]))
+let taken = json.remove(changed, path)
+print(json.has(taken, path))
+print(len(json.encode(taken)))

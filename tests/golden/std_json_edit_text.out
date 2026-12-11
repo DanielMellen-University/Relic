@@ -1,0 +1,29 @@
+{
+  "server": {
+    "host": "example.com",
+    "ports": [
+      80,
+      443,
+      8080
+    ],
+    "debug": true
+  },
+  "tags": [
+    {
+      "deep": [
+        [],
+        {}
+      ]
+    },
+    "a",
+    "b"
+  ]
+}
+true
+8080
+false
+array
+leaf
+leaf
+false
+896

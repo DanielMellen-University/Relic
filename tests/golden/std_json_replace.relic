@@ -1,0 +1,13 @@
+# std/json.replace: a copy of a document with the value at a path swapped.
+use std/json
+
+let doc = {name: "Ada", tags: ["a", "b", "c"], limits: {max: 10, min: 1}}
+
+print(json.encode(json.replace(doc, ["name"], "Grace")))
+print(json.encode(json.replace(doc, ["tags", 1], "B")))
+print(json.encode(json.replace(doc, ["limits", "max"], [1, 2])))
+print(json.encode(json.replace(doc, ["limits"], none)))
+print(json.encode(json.replace([1, [2, 3]], [1, 0], {x: 1})))
+
+# The input is the same afterwards.
+print(json.encode(doc))

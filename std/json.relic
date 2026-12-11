@@ -604,3 +604,171 @@ fun values(v)
     for k in v
         append(out, v[k])
     return out
+
+# ---- editing ----
+# add, replace, remove and move give back a new document and never change
+# the one they were given. Their path is a list of string keys and int
+# indexes, as for at(). The result shares no list or map with the input.
+
+# A copy of v in which every list and map is new.
+fun _clone(v)
+    let t = type(v)
+    if t == "list"
+        let items = []
+        for x in v
+            append(items, _clone(x))
+        return items
+    if t == "map"
+        let fields = {}
+        for k in v
+            fields[k] = _clone(v[k])
+        return fields
+    return v
+
+# Edits need somewhere to point: a list that is not empty.
+fun _edit_path(who, path)
+    if type(path) != "list"
+        fail("json." + who + "(): path must be a list, got " + type(path))
+    if len(path) == 0
+        fail("json." + who + "(): path must not be empty")
+
+# Step i of a path read against cur: cur must be a map and the step a string
+# key, or cur a list and the step an int. Nothing is said about whether the
+# key or index is there.
+fun _step_kind(who, cur, step, i)
+    let t = type(cur)
+    if t == "map"
+        if type(step) != "string"
+            fail("json." + who + "(): step " + str(i) + " must be a string key, got " + type(step))
+    else if t == "list"
+        if type(step) != "int"
+            fail("json." + who + "(): step " + str(i) + " must be an int index, got " + type(step))
+    else
+        fail("json." + who + "(): step " + str(i) + " needs a list or a map, got " + t)
+
+# The child of cur at step i, which must exist.
+fun _child(who, cur, step, i)
+    _step_kind(who, cur, step, i)
+    if type(cur) == "map"
+        if not step in cur
+            fail("json." + who + "(): missing key \"" + step + "\"")
+    else if step < 0 or step >= len(cur)
+        fail("json." + who + "(): index " + str(step) + " is outside a list of length " + str(len(cur)))
+    return cur[step]
+
+# The list or map in root that holds the last step of path.
+fun _holder(who, root, path)
+    let cur = root
+    let last = len(path) - 1
+    for i in 0..last
+        cur = _child(who, cur, path[i], i)
+    return cur
+
+# A copy of v with the value at path replaced by value. The path must lead
+# to a value that is there; use add for a new key or a new list item.
+fun replace(v, path, value)
+    _edit_path("replace", path)
+    let out = _clone(v)
+    let last = len(path) - 1
+    let holder = _holder("replace", out, path)
+    _child("replace", holder, path[last], last)
+    holder[path[last]] = _clone(value)
+    return out
+
+fun _add(who, v, path, value)
+    _edit_path(who, path)
+    let out = _clone(v)
+    let last = len(path) - 1
+    let holder = _holder(who, out, path)
+    let step = path[last]
+    _step_kind(who, holder, step, last)
+    if type(holder) == "map"
+        if step in holder
+            fail("json." + who + "(): key \"" + step + "\" is already there")
+        holder[step] = _clone(value)
+    else
+        if step < 0 or step > len(holder)
+            fail("json." + who + "(): index " + str(step) + " is outside a list of length " + str(len(holder)) + ", " + who + " takes 0 to " + str(len(holder)))
+        insert(holder, step, _clone(value))
+    return out
+
+# A copy of v with value put in at path, one step past what is already
+# there. In a map the last step is a new key; a key that is there is an
+# error, as replace is for that. In a list the last step is the index the
+# new item will have, from 0 to the length: the items from there on move up
+# one, and the length adds on at the end.
+fun add(v, path, value)
+    return _add("add", v, path, value)
+
+# A shallow copy of the list or map c without step, which must be there.
+# (The name remove is std/json's own below, so the built-in is not used.)
+fun _without(c, step)
+    if type(c) == "map"
+        let fields = {}
+        for k in c
+            if k != step
+                fields[k] = c[k]
+        return fields
+    let items = []
+    let i = 0
+    for x in c
+        if i != step
+            append(items, x)
+        i = i + 1
+    return items
+
+fun _remove(who, v, path)
+    _edit_path(who, path)
+    let out = _clone(v)
+    let last = len(path) - 1
+    let holder = _holder(who, out, path)
+    _child(who, holder, path[last], last)
+    if last == 0
+        return _without(holder, path[0])
+    let up = []
+    for i in 0..last
+        append(up, path[i])
+    let outer = _holder(who, out, up)
+    outer[path[last - 1]] = _without(holder, path[last])
+    return out
+
+# A copy of v without the value at path. In a map the key goes and the other
+# keys keep their order; in a list the items after it move down one. The path
+# must lead to a value that is there.
+fun remove(v, path)
+    return _remove("remove", v, path)
+
+# Is a the same list of steps as b, or the start of it?
+fun _starts(a, b)
+    if len(a) > len(b)
+        return false
+    for i in 0..len(a)
+        if a[i] != b[i]
+            return false
+    return true
+
+# The value at the end of path, which must be there, with errors that name
+# who is asking.
+fun _fetch(who, v, path)
+    let cur = v
+    let i = 0
+    for step in path
+        cur = _child(who, cur, step, i)
+        i = i + 1
+    return cur
+
+# A copy of v with the value at source taken out and put in at target. It is
+# taken out first, so target is read in the document without it: moving the
+# first of three list items to the end is target = [2], the index the list
+# has once it is down to two. A value cannot move inside itself, and moving
+# it to where it is changes nothing. source must lead to a value that is
+# there; target follows the rules of add.
+fun move(v, source, target)
+    _edit_path("move", source)
+    _edit_path("move", target)
+    let value = _fetch("move", v, source)
+    if len(target) > len(source) and _starts(source, target)
+        fail("json.move(): cannot move a value inside itself")
+    if source == target
+        return _clone(v)
+    return _add("move", _remove("move", v, source), target, value)

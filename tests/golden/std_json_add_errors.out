@@ -1,0 +1,13 @@
+json.add(): path must be a list, got int
+json.add(): path must not be empty
+json.add(): key "name" is already there
+json.add(): key "max" is already there
+json.add(): index 3 is outside a list of length 2, add takes 0 to 2
+json.add(): index -1 is outside a list of length 2, add takes 0 to 2
+json.add(): step 1 must be an int index, got string
+no error
+json.add(): step 0 must be a string key, got int
+json.add(): missing key "gone"
+json.add(): step 1 needs a list or a map, got string
+json.add(): step 2 needs a list or a map, got string
+json.add(): index 9 is outside a list of length 2

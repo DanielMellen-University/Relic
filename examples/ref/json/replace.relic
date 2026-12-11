@@ -1,0 +1,6 @@
+# json.replace swaps one nested value and leaves the input alone.
+use std/json
+let config = {server: {host: "localhost", ports: [80, 443]}}
+let changed = json.replace(config, ["server", "host"], "example.com")
+print(json.at(changed, ["server", "host"]))
+print(json.at(config, ["server", "host"]))
