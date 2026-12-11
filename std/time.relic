@@ -808,3 +808,28 @@ fun align_up(secs, unit)
     if down == s
         return s
     return add_interval(down, unit, 1)
+
+# Whole calendar intervals from a to b, under one name: unit is "minute",
+# "hour", "day", "weekday", "week", "month", "quarter" or "year". It is the
+# interval of b minus the interval of a, with the day and time of day not
+# counting beyond the unit, as days_between() and months_between() have it;
+# "weekday" counts weekdays with count_weekdays(). A later a is negative.
+fun intervals_between(a, b, unit)
+    let sa = _secs("intervals_between", a)
+    let sb = _secs("intervals_between", b)
+    _unit("intervals_between", unit)
+    if unit == "minute"
+        return _fdiv(start_of_minute(sb) - start_of_minute(sa), 60)
+    if unit == "hour"
+        return _fdiv(start_of_hour(sb) - start_of_hour(sa), 3600)
+    if unit == "day"
+        return days_between(sa, sb)
+    if unit == "weekday"
+        return count_weekdays(sa, sb)
+    if unit == "week"
+        return weeks_between(sa, sb)
+    if unit == "month"
+        return months_between(sa, sb)
+    if unit == "quarter"
+        return quarters_between(sa, sb)
+    return years_between(sa, sb)
