@@ -675,27 +675,30 @@ fun replace(v, path, value)
     holder[path[last]] = _clone(value)
     return out
 
+fun _add(who, v, path, value)
+    _edit_path(who, path)
+    let out = _clone(v)
+    let last = len(path) - 1
+    let holder = _holder(who, out, path)
+    let step = path[last]
+    _step_kind(who, holder, step, last)
+    if type(holder) == "map"
+        if step in holder
+            fail("json." + who + "(): key \"" + step + "\" is already there")
+        holder[step] = _clone(value)
+    else
+        if step < 0 or step > len(holder)
+            fail("json." + who + "(): index " + str(step) + " is outside a list of length " + str(len(holder)) + ", " + who + " takes 0 to " + str(len(holder)))
+        insert(holder, step, _clone(value))
+    return out
+
 # A copy of v with value put in at path, one step past what is already
 # there. In a map the last step is a new key; a key that is there is an
 # error, as replace is for that. In a list the last step is the index the
 # new item will have, from 0 to the length: the items from there on move up
 # one, and the length adds on at the end.
 fun add(v, path, value)
-    _edit_path("add", path)
-    let out = _clone(v)
-    let last = len(path) - 1
-    let holder = _holder("add", out, path)
-    let step = path[last]
-    _step_kind("add", holder, step, last)
-    if type(holder) == "map"
-        if step in holder
-            fail("json.add(): key \"" + step + "\" is already there")
-        holder[step] = _clone(value)
-    else
-        if step < 0 or step > len(holder)
-            fail("json.add(): index " + str(step) + " is outside a list of length " + str(len(holder)) + ", add takes 0 to " + str(len(holder)))
-        insert(holder, step, _clone(value))
-    return out
+    return _add("add", v, path, value)
 
 # A shallow copy of the list or map c without step, which must be there.
 # (The name remove is std/json's own below, so the built-in is not used.)
