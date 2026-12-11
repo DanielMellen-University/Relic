@@ -732,3 +732,39 @@ fun weeks_between(a, b)
     let sa = _secs("weeks_between", a)
     let sb = _secs("weeks_between", b)
     return _fdiv(days_between(start_of_week(sa), start_of_week(sb)), 7)
+
+fun _unit(name, unit)
+    if type(unit) != "string"
+        fail("time." + name + "(): unit must be a string, got " + type(unit))
+    let known = ["minute", "hour", "day", "weekday", "week", "month", "quarter", "year"]
+    for u in known
+        if unit == u
+            return unit
+    fail("time." + name + "(): unit must be minute, hour, day, weekday, week, month, quarter or year, got \"" + unit + "\"")
+
+# secs moved by a whole number of calendar intervals: unit is "minute",
+# "hour", "day", "weekday", "week", "month", "quarter" or "year", and n may
+# be negative. It is the add_minutes, add_hours, add_days, add_weekdays,
+# add_weeks, add_months, add_quarters or add_years move under one name, with
+# their rules: a month move clamps to the last day of a short month, a year
+# move takes 29 February to 28 February, and a weekday move steps over
+# weekends.
+fun add_interval(secs, unit, n)
+    let s = _secs("add_interval", secs)
+    _unit("add_interval", unit)
+    _whole("add_interval", "n", n)
+    if unit == "minute"
+        return add_minutes(s, n)
+    if unit == "hour"
+        return add_hours(s, n)
+    if unit == "day"
+        return add_days(s, n)
+    if unit == "weekday"
+        return add_weekdays(s, n)
+    if unit == "week"
+        return add_weeks(s, n)
+    if unit == "month"
+        return add_months(s, n)
+    if unit == "quarter"
+        return add_quarters(s, n)
+    return add_years(s, n)
