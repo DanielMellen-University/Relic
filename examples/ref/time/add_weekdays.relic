@@ -1,0 +1,4 @@
+# time.add_weekdays moves by weekdays, stepping over the weekend:
+# Friday 11 December 2026 plus one weekday is Monday.
+use std/time
+print(time.iso(time.add_weekdays(time.from_date(2026, 12, 11), 1)))
