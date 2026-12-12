@@ -182,7 +182,7 @@ The Relic-written front end and cgen compile to C, and the results are checked i
 
 These three need the host (`-DRELIC_BUILD_HOST=ON`). The C-only build has its own fixed point check, `bootstrap_fixed_point` (below).
 
-Stage 1 writing the same C as the host for every compiled golden is a test now, `cgen_stage1_matches_host` (below; 804 today). Checked by hand when C4 was done, with 131 compiled goldens then: `selfhost/run.relic` compiled to C ran 127 goldens (all but the REPL and `.args` ones and the four `selfhost_interp` skips) and matched the host on every one.
+Stage 1 writing the same C as the host for every compiled golden is a test now, `cgen_stage1_matches_host` (below; 805 today). Checked by hand when C4 was done, with 131 compiled goldens then: `selfhost/run.relic` compiled to C ran 127 goldens (all but the REPL and `.args` ones and the four `selfhost_interp` skips) and matched the host on every one.
 
 ## Bootstrap
 
