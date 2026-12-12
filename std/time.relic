@@ -522,3 +522,317 @@ fun add_quarters(secs, n)
     let s = _secs("add_quarters", secs)
     _whole("add_quarters", "quarters", n)
     return add_months(s, n * 3)
+
+# Calendar scheduling: counting, moving by, and aligning to weekdays and
+# calendar intervals. Weekday numbers are 1 for Monday to 7 for Sunday, the
+# same numbering date() and weekday_name() use, and a weekday is Monday to
+# Friday (1 to 5), as is_weekday() has it.
+
+# n modulo m in 0 to m - 1, also for a negative n.
+fun _mod(n, m)
+    return n - _fdiv(n, m) * m
+
+fun _weekday(name, day)
+    _whole(name, "weekday", day)
+    if day < 1 or day > 7
+        fail("time." + name + "(): weekday must be from 1 to 7, got " + str(day))
+    return day
+
+# Weekdays (Monday to Friday) in the day numbers [first, last).
+fun _count_weekdays(first, last)
+    let days = last - first
+    let count = _fdiv(days, 7) * 5
+    let start = _mod(first + 3, 7) + 1
+    for i in 0.._mod(days, 7)
+        if _mod(start - 1 + i, 7) + 1 <= 5
+            count = count + 1
+    return count
+
+# Weekdays (Monday to Friday) in the UTC calendar days from a up to but not
+# including b. The time of day does not count, as days_between() has it, so
+# count_weekdays on one day and the next is 1 when the first is a weekday and
+# 0 when it is not. A b before a gives the negative of the count from b to a.
+fun count_weekdays(a, b)
+    let sa = _secs("count_weekdays", a)
+    let sb = _secs("count_weekdays", b)
+    let first = _fdiv(sa, 86400)
+    let last = _fdiv(sb, 86400)
+    if last < first
+        return -_count_weekdays(last, first)
+    return _count_weekdays(first, last)
+
+# Weekend days (Saturday and Sunday) in the UTC calendar days from a up to
+# but not including b, with the same day and sign rules as count_weekdays().
+# count_weekdays(a, b) + count_weekend_days(a, b) is days_between(a, b).
+fun count_weekend_days(a, b)
+    let sa = _secs("count_weekend_days", a)
+    let sb = _secs("count_weekend_days", b)
+    return days_between(sa, sb) - count_weekdays(sa, sb)
+
+# How often the given weekday (1 is Monday, 7 is Sunday) falls in the UTC
+# calendar days from a up to but not including b, with the same day and sign
+# rules as count_weekdays().
+fun count_weekday(a, b, weekday)
+    let sa = _secs("count_weekday", a)
+    let sb = _secs("count_weekday", b)
+    _weekday("count_weekday", weekday)
+    let first = _fdiv(sa, 86400)
+    let last = _fdiv(sb, 86400)
+    if last < first
+        return -count_weekday(sb, sa, weekday)
+    let days = last - first
+    let count = _fdiv(days, 7)
+    let start = _mod(first + 3, 7) + 1
+    for i in 0.._mod(days, 7)
+        if _mod(start - 1 + i, 7) + 1 == weekday
+            count = count + 1
+    return count
+
+# secs moved by a whole number of weekdays (Monday to Friday), keeping the
+# time of day. Weekend days are stepped over and do not count, so Friday
+# plus one weekday is Monday and Monday minus one weekday is Friday. From a
+# weekend day the count starts with the first weekday stepped onto: Saturday
+# plus one weekday is Monday, and Sunday minus one weekday is Friday. Zero
+# leaves secs as it is, weekend or not. A result outside the years 1 to 9999
+# is an error.
+fun add_weekdays(secs, n)
+    let s = _secs("add_weekdays", secs)
+    _whole("add_weekdays", "weekdays", n)
+    if n > 3000000 or n < -3000000
+        fail("time.add_weekdays(): the result is outside the years 1 to 9999")
+    if n == 0
+        return s
+    let step = 1
+    let left = n
+    if n < 0
+        step = -1
+        left = -n
+    let out = s
+    while left > 0
+        if date(out).weekday <= 5 and left >= 5
+            let weeks = _fdiv(left, 5)
+            out = add_days(out, step * weeks * 7)
+            left = left - weeks * 5
+        else
+            out = add_days(out, step)
+            if date(out).weekday <= 5
+                left = left - 1
+    return out
+
+# The same time of day on the next given weekday (1 is Monday, 7 is Sunday)
+# strictly after the UTC calendar day that holds secs: next_weekday on a
+# Monday asking for Monday is the Monday a week later, never secs itself.
+fun next_weekday(secs, weekday)
+    let s = _secs("next_weekday", secs)
+    _weekday("next_weekday", weekday)
+    let delta = _mod(weekday - date(s).weekday - 1, 7) + 1
+    return add_days(s, delta)
+
+# The same time of day on the previous given weekday (1 is Monday, 7 is
+# Sunday) strictly before the UTC calendar day that holds secs.
+fun prev_weekday(secs, weekday)
+    let s = _secs("prev_weekday", secs)
+    _weekday("prev_weekday", weekday)
+    let delta = _mod(date(s).weekday - weekday - 1, 7) + 1
+    return add_days(s, -delta)
+
+# The same time of day on the given weekday (1 is Monday, 7 is Sunday) on or
+# after the UTC calendar day that holds secs: secs itself when it already
+# falls on that weekday, otherwise the next one, as next_weekday() finds it.
+fun weekday_on_or_after(secs, weekday)
+    let s = _secs("weekday_on_or_after", secs)
+    _weekday("weekday_on_or_after", weekday)
+    return add_days(s, _mod(weekday - date(s).weekday, 7))
+
+# The same time of day on the given weekday (1 is Monday, 7 is Sunday) on or
+# before the UTC calendar day that holds secs: secs itself when it already
+# falls on that weekday, otherwise the previous one.
+fun weekday_on_or_before(secs, weekday)
+    let s = _secs("weekday_on_or_before", secs)
+    _weekday("weekday_on_or_before", weekday)
+    return add_days(s, -_mod(date(s).weekday - weekday, 7))
+
+fun _year_month(name, year, month)
+    _whole(name, "year", year)
+    _whole(name, "month", month)
+    if year < 1 or year > 9999
+        fail("time." + name + "(): year must be from 1 to 9999, got " + str(year))
+    if month < 1 or month > 12
+        fail("time." + name + "(): month must be from 1 to 12, got " + str(month))
+
+# Midnight UTC on the nth given weekday (1 is Monday, 7 is Sunday) of a
+# month: n from 1 to 5 counts from the first of the month, and n from -1 to
+# -5 counts back from the last day, so -1 is the last such weekday. A month
+# with no fifth such weekday is an error, as is n of 0.
+fun nth_weekday_of_month(year, month, weekday, n)
+    _year_month("nth_weekday_of_month", year, month)
+    _weekday("nth_weekday_of_month", weekday)
+    _whole("nth_weekday_of_month", "n", n)
+    if n == 0 or n > 5 or n < -5
+        fail("time.nth_weekday_of_month(): n must be from -5 to 5, not 0, got " + str(n))
+    let last = days_in_month(year, month)
+    let day = 0
+    if n > 0
+        let first = date(from_date(year, month, 1)).weekday
+        day = 1 + _mod(weekday - first, 7) + (n - 1) * 7
+    else
+        let final = date(from_date(year, month, last)).weekday
+        day = last - _mod(final - weekday, 7) + (n + 1) * 7
+    if day < 1 or day > last
+        fail("time.nth_weekday_of_month(): there is no " + str(n) + " " + weekday_name(weekday) + " in " + _pad(year, 4) + "-" + _pad(month, 2))
+    return from_date(year, month, day)
+
+# Weekdays (Monday to Friday) in a calendar month, leap February included:
+# weekdays_in_month(2024, 2) is 21 and weekdays_in_month(2023, 2) is 20.
+fun weekdays_in_month(year, month)
+    _year_month("weekdays_in_month", year, month)
+    let first = _days_from_civil(year, month, 1)
+    return _count_weekdays(first, first + days_in_month(year, month))
+
+# How often the given weekday (1 is Monday, 7 is Sunday) falls in a calendar
+# month: 4 or 5, and 5 only when the month is long enough to hold it.
+fun count_weekday_in_month(year, month, weekday)
+    _year_month("count_weekday_in_month", year, month)
+    _weekday("count_weekday_in_month", weekday)
+    let first = from_date(year, month, 1)
+    let start = date(first).weekday
+    let first_hit = 1 + _mod(weekday - start, 7)
+    return 1 + _fdiv(days_in_month(year, month) - first_hit, 7)
+
+# Whole calendar months from a to b: the month of b minus the month of a.
+# The day and the time of day do not count, as days_between() has it, so
+# 31 January to 1 February is 1 and a later a gives a negative result.
+fun months_between(a, b)
+    let sa = _secs("months_between", a)
+    let sb = _secs("months_between", b)
+    let da = date(sa)
+    let db = date(sb)
+    return (db.year - da.year) * 12 + db.month - da.month
+
+# Whole calendar quarters from a to b, with the same rule as
+# months_between(): the quarter of b minus the quarter of a.
+fun quarters_between(a, b)
+    let sa = _secs("quarters_between", a)
+    let sb = _secs("quarters_between", b)
+    let da = date(sa)
+    let db = date(sb)
+    return (db.year - da.year) * 4 + quarter(sb) - quarter(sa)
+
+# Calendar years from a to b: the year of b minus the year of a, with the
+# month, day and time of day not counting, as months_between() has it.
+fun years_between(a, b)
+    let sa = _secs("years_between", a)
+    let sb = _secs("years_between", b)
+    return date(sb).year - date(sa).year
+
+# Whole Monday-start weeks from a to b: the week of b minus the week of a,
+# the same weeks start_of_week() and is_same_week() use. The day within the
+# week and the time of day do not count.
+fun weeks_between(a, b)
+    let sa = _secs("weeks_between", a)
+    let sb = _secs("weeks_between", b)
+    return _fdiv(days_between(start_of_week(sa), start_of_week(sb)), 7)
+
+fun _unit(name, unit)
+    if type(unit) != "string"
+        fail("time." + name + "(): unit must be a string, got " + type(unit))
+    let known = ["minute", "hour", "day", "weekday", "week", "month", "quarter", "year"]
+    for u in known
+        if unit == u
+            return unit
+    fail("time." + name + "(): unit must be minute, hour, day, weekday, week, month, quarter or year, got \"" + unit + "\"")
+
+# secs moved by a whole number of calendar intervals: unit is "minute",
+# "hour", "day", "weekday", "week", "month", "quarter" or "year", and n may
+# be negative. It is the add_minutes, add_hours, add_days, add_weekdays,
+# add_weeks, add_months, add_quarters or add_years move under one name, with
+# their rules: a month move clamps to the last day of a short month, a year
+# move takes 29 February to 28 February, and a weekday move steps over
+# weekends.
+fun add_interval(secs, unit, n)
+    let s = _secs("add_interval", secs)
+    _unit("add_interval", unit)
+    _whole("add_interval", "n", n)
+    if unit == "minute"
+        return add_minutes(s, n)
+    if unit == "hour"
+        return add_hours(s, n)
+    if unit == "day"
+        return add_days(s, n)
+    if unit == "weekday"
+        return add_weekdays(s, n)
+    if unit == "week"
+        return add_weeks(s, n)
+    if unit == "month"
+        return add_months(s, n)
+    if unit == "quarter"
+        return add_quarters(s, n)
+    return add_years(s, n)
+
+fun _align_unit(name, unit)
+    if type(unit) != "string"
+        fail("time." + name + "(): unit must be a string, got " + type(unit))
+    let known = ["minute", "hour", "day", "week", "month", "quarter", "year"]
+    for u in known
+        if unit == u
+            return unit
+    fail("time." + name + "(): unit must be minute, hour, day, week, month, quarter or year, got \"" + unit + "\"")
+
+# The start of the calendar interval that holds secs, aligned down: unit is
+# "minute", "hour", "day", "week", "month", "quarter" or "year", and the
+# result is the matching start_of_minute, start_of_hour, start_of_day,
+# start_of_week (Monday), start_of_month, start_of_quarter or start_of_year.
+fun align_down(secs, unit)
+    let s = _secs("align_down", secs)
+    _align_unit("align_down", unit)
+    if unit == "minute"
+        return start_of_minute(s)
+    if unit == "hour"
+        return start_of_hour(s)
+    if unit == "day"
+        return start_of_day(s)
+    if unit == "week"
+        return start_of_week(s)
+    if unit == "month"
+        return start_of_month(s)
+    if unit == "quarter"
+        return start_of_quarter(s)
+    return start_of_year(s)
+
+# The start of the calendar interval at or after secs, aligned up: secs
+# itself when it is already on a boundary, otherwise the start of the next
+# interval, one add_interval() step past align_down(). The unit rules are
+# align_down()'s, and a next boundary outside the years 1 to 9999 is an
+# error.
+fun align_up(secs, unit)
+    let s = _secs("align_up", secs)
+    _align_unit("align_up", unit)
+    let down = align_down(s, unit)
+    if down == s
+        return s
+    return add_interval(down, unit, 1)
+
+# Whole calendar intervals from a to b, under one name: unit is "minute",
+# "hour", "day", "weekday", "week", "month", "quarter" or "year". It is the
+# interval of b minus the interval of a, with the day and time of day not
+# counting beyond the unit, as days_between() and months_between() have it;
+# "weekday" counts weekdays with count_weekdays(). A later a is negative.
+fun intervals_between(a, b, unit)
+    let sa = _secs("intervals_between", a)
+    let sb = _secs("intervals_between", b)
+    _unit("intervals_between", unit)
+    if unit == "minute"
+        return _fdiv(start_of_minute(sb) - start_of_minute(sa), 60)
+    if unit == "hour"
+        return _fdiv(start_of_hour(sb) - start_of_hour(sa), 3600)
+    if unit == "day"
+        return days_between(sa, sb)
+    if unit == "weekday"
+        return count_weekdays(sa, sb)
+    if unit == "week"
+        return weeks_between(sa, sb)
+    if unit == "month"
+        return months_between(sa, sb)
+    if unit == "quarter"
+        return quarters_between(sa, sb)
+    return years_between(sa, sb)

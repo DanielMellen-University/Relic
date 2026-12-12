@@ -1,0 +1,4 @@
+# time.nth_weekday_of_month finds the nth weekday of a month:
+# the last Friday of December 2026.
+use std/time
+print(time.iso(time.nth_weekday_of_month(2026, 12, 5, -1)))
