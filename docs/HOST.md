@@ -37,6 +37,11 @@ Used by the self-hosted interpreter:
 | Built-in | Does |
 |---|---|
 | `host_std_root()` | the folder `use std/...` loads from |
+| `host_udp_bind(address, port)` | bind a nonblocking IPv4 socket; port 0 selects an ephemeral port |
+| `host_udp_port(socket)` | bound local port |
+| `host_udp_close(socket)` | close and invalidate the handle |
+| `host_udp_send(socket, address, port, data)` | send a datagram; false if the socket would block |
+| `host_udp_receive(socket)` | one datagram as `{data, address, port}`, or none if the socket would block |
 | `host_names()` | `[name, arity]` for every `host_*` built-in, sorted |
 | `host_call(name, args)` | calls a `host_*` built-in with a list of arguments |
 | `host_byte_len(text)` | original byte length of a string, used for diagnostic windows even with malformed UTF-8 |
