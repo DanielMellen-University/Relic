@@ -33,15 +33,16 @@ int main(void) {
     relic_udp *right = relic_udp_bind("127.0.0.1", 0);
     relic_udp *invalid = relic_udp_bind("not an IPv4 address", 0);
     char buffer[RELIC_UDP_MAX_PAYLOAD], peer[16];
-    const char payload[] = {'r', 0, (char)0xff};
+    const unsigned char payload[] = {'r', 0, 0xffu};
+    const char *const bytes = (const char *)payload;
     size_t size;
     uint16_t sender;
     int result = 1;
     if (!left || !right || invalid || !relic_udp_port(left) || !relic_udp_port(right) ||
         relic_udp_port(left) == relic_udp_port(right)) goto done;
     if (relic_udp_receive(left, buffer, &size, peer, &sender) != 0) goto done;
-    if (relic_udp_send(right, "127.0.0.1", 0, payload, sizeof(payload)) != -1) goto done;
-    if (relic_udp_send(right, "127.0.0.1", relic_udp_port(left), payload, sizeof(payload)) != 1) goto done;
+    if (relic_udp_send(right, "127.0.0.1", 0, bytes, sizeof(payload)) != -1) goto done;
+    if (relic_udp_send(right, "127.0.0.1", relic_udp_port(left), bytes, sizeof(payload)) != 1) goto done;
     if (wait_for_datagram(left, buffer, &size, peer, &sender) != 1 ||
         size != sizeof(payload) || memcmp(payload, buffer, size) ||
         strcmp(peer, "127.0.0.1") || sender != relic_udp_port(right)) goto done;
