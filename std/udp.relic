@@ -1,0 +1,13 @@
+# Numeric IPv4 UDP datagrams. Sockets are nonblocking and local to a program.
+
+# Binding to port 0 lets the OS choose; call port(socket) to get the result.
+fun bind(address, port) = host_udp_bind(address, port)
+fun port(socket) = host_udp_port(socket)
+fun close(socket) = host_udp_close(socket)
+
+# Bytes are preserved, including NULs. True means queued, not delivered.
+# False means the socket would block; other send errors raise an error.
+fun send(socket, address, port, data) = host_udp_send(socket, address, port, data)
+
+# none when no datagram is ready, else {data, address, port} for one packet.
+fun receive(socket) = host_udp_receive(socket)

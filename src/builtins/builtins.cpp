@@ -2,6 +2,7 @@
 #include "interp/interp.hpp"
 #include "builtins/graphics.hpp"
 #include "builtins/process.hpp"
+#include "../../runtime/net/udp.h"
 
 namespace relic { std::string std_root(); }
 
@@ -107,6 +108,65 @@ void Interpreter::install_builtins() {
     auto add = [&](const std::string& name, int arity, std::function<Value(std::vector<Value>&)> fn) {
         builtins_->vars[name] = Value(std::make_shared<Builtin>(Builtin{name, arity, std::move(fn)}));
     };
+
+    // Socket handles are scoped to this interpreter and outlive individual calls.
+    const auto udp = std::make_shared<std::unique_ptr<relic_udp_bank, decltype(&relic_udp_bank_free)>>(
+        nullptr, &relic_udp_bank_free);
+    auto address_arg = [](const Value& v) {
+        return v.is<std::string>() && v.as<std::string>().find('\0') == std::string::npos;
+    };
+    auto port_arg = [](const Value& v, long long min) {
+        return v.is<long long>() && v.as<long long>() >= min && v.as<long long>() <= 65535;
+    };
+    auto udp_lookup = [udp](const Value& v, const char* operation) {
+        auto socket = v.is<long long>() ? relic_udp_bank_find(udp->get(), v.as<long long>()) : nullptr;
+        if (!socket) throw std::string(operation) + ": invalid or closed socket";
+        return socket;
+    };
+    add("host_udp_bind", 2, [udp, address_arg, port_arg](std::vector<Value>& a) {
+        if (!address_arg(a[0]) || !port_arg(a[1], 0))
+            throw std::string("host_udp_bind(): expected IPv4 address and port (0..65535)");
+        if (!*udp) udp->reset(relic_udp_bank_new());
+        const auto id = relic_udp_bank_bind(udp->get(), a[0].as<std::string>().c_str(),
+                                            static_cast<uint16_t>(a[1].as<long long>()));
+        if (!id) throw std::string("host_udp_bind(): could not bind socket");
+        return Value(id);
+    });
+    add("host_udp_port", 1, [udp_lookup](std::vector<Value>& a) {
+        return Value(static_cast<long long>(relic_udp_port(udp_lookup(a[0], "host_udp_port()"))));
+    });
+    add("host_udp_close", 1, [udp](std::vector<Value>& a) {
+        if (!a[0].is<long long>() || !relic_udp_bank_close(udp->get(), a[0].as<long long>()))
+            throw std::string("host_udp_close(): invalid or closed socket");
+        return Value();
+    });
+    add("host_udp_send", 4, [udp_lookup, address_arg, port_arg](std::vector<Value>& a) {
+        auto socket = udp_lookup(a[0], "host_udp_send()");
+        if (!address_arg(a[1]) || !port_arg(a[2], 1) || !a[3].is<std::string>())
+            throw std::string("host_udp_send(): expected IPv4 address, port (1..65535) and string data");
+        const auto& data = a[3].as<std::string>();
+        if (data.size() > RELIC_UDP_MAX_PAYLOAD)
+            throw std::string("host_udp_send(): data exceeds 65507 bytes");
+        const auto result = relic_udp_send(socket, a[1].as<std::string>().c_str(),
+                                           static_cast<uint16_t>(a[2].as<long long>()),
+                                           data.data(), data.size());
+        if (result < 0) throw std::string("host_udp_send(): could not send datagram");
+        return Value(result != 0);
+    });
+    add("host_udp_receive", 1, [udp_lookup](std::vector<Value>& a) {
+        auto socket = udp_lookup(a[0], "host_udp_receive()");
+        char data[RELIC_UDP_MAX_PAYLOAD], address[16];
+        size_t bytes;
+        uint16_t port;
+        const auto result = relic_udp_receive(socket, data, &bytes, address, &port);
+        if (result < 0) throw std::string("host_udp_receive(): could not receive datagram");
+        if (!result) return Value();
+        auto packet = std::make_shared<Map>();
+        packet->set("data", Value(std::string(data, bytes)));
+        packet->set("address", Value(std::string(address)));
+        packet->set("port", Value(static_cast<long long>(port)));
+        return Value(packet);
+    });
 
     // print(a, b, ...) writes the values separated by spaces, then a newline.
     add("print", -1, [this](std::vector<Value>& a) {

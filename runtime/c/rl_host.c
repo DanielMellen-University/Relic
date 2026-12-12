@@ -653,6 +653,11 @@ static const rl_builtin_def g_host[] = {
     {"host_list_dir", 1, h_list_dir}, {"host_is_dir", 1, h_is_dir}, {"host_make_dir", 1, h_make_dir},
     {"host_remove", 1, h_remove}, {"host_rename", 2, h_rename}, {"host_file_size", 1, h_file_size},
     {"host_cwd", 0, h_cwd}, {"host_env", 1, h_env}, {"host_read_line", 1, h_read_line}, {"host_exit", 1, h_exit},
+    {"host_udp_bind", 2, rl_bi_udp_bind},
+    {"host_udp_port", 1, rl_bi_udp_port},
+    {"host_udp_close", 1, rl_bi_udp_close},
+    {"host_udp_send", 4, rl_bi_udp_send},
+    {"host_udp_receive", 1, rl_bi_udp_receive},
     {"host_program", 0, rl_bi_program}, {"host_run", 4, rl_bi_run}, {"host_sleep", 1, h_sleep},
     {"host_byte_len", 1, h_byte_len}, {"host_same", 2, h_same}, {"host_find", 2, h_find}, {"host_sort", 1, h_sort}, {"host_std_root", 0, h_std_root}, {"host_names", 0, h_names}, {"host_call", 2, h_call},
     {NULL, 0, NULL}};

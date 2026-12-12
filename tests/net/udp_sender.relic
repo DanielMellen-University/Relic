@@ -1,0 +1,9 @@
+use std/os
+use std/udp
+
+let target = int(os.args()[0])
+let socket = udp.bind("127.0.0.1", 0)
+if not udp.send(socket, "127.0.0.1", target, "udp" + chr(0) + "é")
+    fail("UDP sender would block")
+print(udp.port(socket))
+udp.close(socket)

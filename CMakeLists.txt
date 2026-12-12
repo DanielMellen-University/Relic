@@ -67,6 +67,8 @@ if(RELIC_BUILD_HOST)
 
   add_library(relic_core STATIC
     src/core.cpp
+    runtime/net/udp.c
+    runtime/net/udp_bank.c
     src/diag/diag.cpp
     src/lexer/lexer.cpp
     src/ast/ast.cpp
@@ -81,6 +83,9 @@ if(RELIC_BUILD_HOST)
     src/vm/vm.cpp
     src/builtins/graphics.cpp
   )
+  if(WIN32)
+    target_link_libraries(relic_core PUBLIC ws2_32)
+  endif()
   target_include_directories(relic_core PUBLIC src ${CMAKE_CURRENT_BINARY_DIR}/generated)
   # Graphics (M11): SDL2 is optional. Off by default so CI builds without it.
   if(RELIC_SDL)
@@ -539,3 +544,20 @@ foreach(t golden_std_files golden_std_folders cgen_std_files cgen_std_folders go
     set_tests_properties(${t} PROPERTIES RESOURCE_LOCK golden_disk_files)
   endif()
 endforeach()
+
+# Two separate Relic programs share no state; the receiver binds an ephemeral
+# localhost port before starting the sender and waits with a bounded deadline.
+set(RELIC_UDP_TESTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/net)
+if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
+  relic_add_program(udp_test_sender ${RELIC_UDP_TESTS}/udp_sender.relic)
+  relic_add_program(udp_test_receiver ${RELIC_UDP_TESTS}/udp_receiver.relic)
+  add_test(NAME udp_compiled_exchange COMMAND udp_test_receiver $<TARGET_FILE:udp_test_sender>)
+  set_tests_properties(udp_compiled_exchange PROPERTIES TIMEOUT 15)
+endif()
+if(RELIC_BUILD_HOST AND RELIC_TOP_LEVEL)
+  foreach(mode tree vm)
+    add_test(NAME udp_${mode}_exchange COMMAND relic --${mode} ${RELIC_UDP_TESTS}/udp_receiver.relic
+      $<TARGET_FILE:relic> --${mode} ${RELIC_UDP_TESTS}/udp_sender.relic)
+    set_tests_properties(udp_${mode}_exchange PROPERTIES TIMEOUT 15)
+  endforeach()
+endif()
