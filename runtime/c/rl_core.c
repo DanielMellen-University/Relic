@@ -2,6 +2,7 @@
  * lists, maps, scopes, functions, modules, show/repr, equality, errors
  * and calls. See relic.h for the rules. */
 #include "relic.h"
+#include "../net/udp.h"
 #include "rl_internal.h"
 
 #include <math.h>
@@ -1042,9 +1043,12 @@ void rl_ctx_init(rl_ctx *cx, int argc, char **argv) {
     cx->depth = 0;
     cx->argc = argc;
     cx->argv = argv;
+    cx->udp_bank = NULL;
 }
 
 void rl_ctx_free(rl_ctx *cx) {
+    relic_udp_bank_free(cx->udp_bank);
+    cx->udp_bank = NULL;
     if (cx->err_msg) release_obj(&cx->err_msg->h);
     cx->err_msg = NULL;
     cx->has_err = 0;

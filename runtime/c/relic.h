@@ -132,6 +132,7 @@ struct rl_ctx {
     int depth;
     int argc;
     char **argv;
+    struct relic_udp_bank *udp_bank;
 };
 
 /* ---- values ---- */

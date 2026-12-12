@@ -20,4 +20,9 @@ int rl_arg_str(rl_ctx *cx, rl_value v, const char *what);
 /* rl_process.c: host_program and host_run. Same messages as src/builtins/process.cpp. */
 int rl_bi_program(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
 int rl_bi_run(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
+int rl_bi_udp_bind(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
+int rl_bi_udp_port(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
+int rl_bi_udp_close(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
+int rl_bi_udp_send(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
+int rl_bi_udp_receive(rl_ctx *cx, rl_fun *self, int argc, const rl_value *a, rl_value *out);
 #endif
