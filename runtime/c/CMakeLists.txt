@@ -141,7 +141,7 @@ add_test(NAME c_demo
     -DEXPECTED=${RELIC_ROOT}/tests/golden/c_demo.out
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_output.cmake)
 
-add_executable(relic_udp_native_tests ../net/udp.c ../net/test_udp.c)
+add_executable(relic_udp_native_tests ../net/udp.c ../net/udp_bank.c ../net/test_udp.c)
 relic_c_target(relic_udp_native_tests)
 if(WIN32)
   target_link_libraries(relic_udp_native_tests PRIVATE ws2_32)

@@ -48,6 +48,16 @@ int main(void) {
     if (relic_udp_send(left, peer, sender, "", 0) != 1) goto done;
     if (wait_for_datagram(right, buffer, &size, peer, &sender) != 1 ||
         size || sender != relic_udp_port(left)) goto done;
+    {
+        relic_udp_bank *bank = relic_udp_bank_new();
+        long long first = relic_udp_bank_bind(bank, "127.0.0.1", 0);
+        int closed = relic_udp_bank_find(bank, first) && relic_udp_bank_close(bank, first);
+        long long second = relic_udp_bank_bind(bank, "127.0.0.1", 0);
+        int safe = closed && second > first && !relic_udp_bank_find(bank, first) &&
+                   !relic_udp_bank_close(bank, first) && relic_udp_bank_find(bank, second);
+        relic_udp_bank_free(bank);
+        if (!safe) goto done;
+    }
     result = 0;
 done:
     relic_udp_close(left);

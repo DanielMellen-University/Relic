@@ -24,6 +24,14 @@ int relic_udp_send(relic_udp *socket, const char *address, uint16_t port,
 int relic_udp_receive(relic_udp *socket, char *data, size_t *size,
                       char address[16], uint16_t *port);
 
+/* Language runtimes own a bank per program and never expose OS descriptors. */
+typedef struct relic_udp_bank relic_udp_bank;
+relic_udp_bank *relic_udp_bank_new(void);
+void relic_udp_bank_free(relic_udp_bank *bank);
+long long relic_udp_bank_bind(relic_udp_bank *bank, const char *address, uint16_t port);
+relic_udp *relic_udp_bank_find(relic_udp_bank *bank, long long id);
+int relic_udp_bank_close(relic_udp_bank *bank, long long id);
+
 #ifdef __cplusplus
 }
 #endif
