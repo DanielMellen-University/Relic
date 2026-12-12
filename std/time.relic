@@ -770,10 +770,13 @@ fun add_interval(secs, unit, n)
     return add_years(s, n)
 
 fun _align_unit(name, unit)
-    _unit(name, unit)
-    if unit == "weekday"
-        fail("time." + name + "(): unit must be minute, hour, day, week, month, quarter or year, got \"weekday\"")
-    return unit
+    if type(unit) != "string"
+        fail("time." + name + "(): unit must be a string, got " + type(unit))
+    let known = ["minute", "hour", "day", "week", "month", "quarter", "year"]
+    for u in known
+        if unit == u
+            return unit
+    fail("time." + name + "(): unit must be minute, hour, day, week, month, quarter or year, got \"" + unit + "\"")
 
 # The start of the calendar interval that holds secs, aligned down: unit is
 # "minute", "hour", "day", "week", "month", "quarter" or "year", and the

@@ -32,7 +32,7 @@
 2026-12-05T09:30:00Z
 time.count_weekday(): weekday must be from 1 to 7, got 0
 time.count_weekday(): weekday must be from 1 to 7, got 8
-time.add_weekdays(): weekdays must be an int, got float
+time.add_weekdays(): weekdays must be an int, got 1.5
 time.next_weekday(): weekday must be an int, got string
 time.count_weekdays(): secs must be a number, got string
 2026-12-11T00:00:00Z
