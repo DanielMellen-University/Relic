@@ -67,6 +67,8 @@ if(RELIC_BUILD_HOST)
 
   add_library(relic_core STATIC
     src/core.cpp
+    runtime/net/udp.c
+    runtime/net/udp_bank.c
     src/diag/diag.cpp
     src/lexer/lexer.cpp
     src/ast/ast.cpp
@@ -81,6 +83,9 @@ if(RELIC_BUILD_HOST)
     src/vm/vm.cpp
     src/builtins/graphics.cpp
   )
+  if(WIN32)
+    target_link_libraries(relic_core PUBLIC ws2_32)
+  endif()
   target_include_directories(relic_core PUBLIC src ${CMAKE_CURRENT_BINARY_DIR}/generated)
   # Graphics (M11): SDL2 is optional. Off by default so CI builds without it.
   if(RELIC_SDL)
