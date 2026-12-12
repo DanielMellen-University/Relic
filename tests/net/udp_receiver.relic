@@ -1,0 +1,26 @@
+use std/os
+use std/strings
+use std/time
+use std/udp
+
+let socket = udp.bind("127.0.0.1", 0)
+if udp.receive(socket) != none
+    fail("empty socket should return none")
+let argv = os.args()
+append(argv, str(udp.port(socket)))
+let sent = os.run(argv, "", "", {})
+if sent.code != 0
+    fail("sending program failed: " + sent.err)
+let start = time.clock()
+let packet = udp.receive(socket)
+while packet == none and time.since(start) < 2
+    time.sleep(1)
+    packet = udp.receive(socket)
+if packet == none
+    fail("did not receive a datagram")
+if packet.address != "127.0.0.1" or packet.data != "udp" + chr(0) + "é"
+    fail("wrong UDP message or source address")
+if strings.trim(sent.out) != str(packet.port)
+    fail("source port did not match the sender")
+udp.close(socket)
+print("UDP exchange OK")
