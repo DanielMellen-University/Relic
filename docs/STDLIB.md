@@ -404,6 +404,25 @@ dropped, rounding down.
 | `start_of_day(secs)` | int | midnight UTC at the start of the day that holds `secs` |
 | `weekday_name(day)` | string | English name of a weekday from `date`; 1 is Monday and 7 is Sunday |
 | `month_name(month)` | string | English name of a month number from 1 to 12 |
+| `count_weekdays(a, b)` | int | weekdays (Monday to Friday) in the UTC days from `a` up to but not including `b`; a later `a` is negative |
+| `count_weekend_days(a, b)` | int | weekend days between two moments, with the same day and sign rules |
+| `count_weekday(a, b, weekday)` | int | how often one weekday (1 is Monday, 7 is Sunday) falls between two moments |
+| `add_weekdays(secs, n)` | int | `secs` moved by whole weekdays, stepping over weekends and keeping the time of day |
+| `next_weekday(secs, weekday)` | int | same time of day on that weekday strictly after the day that holds `secs` |
+| `prev_weekday(secs, weekday)` | int | same time of day on that weekday strictly before the day that holds `secs` |
+| `weekday_on_or_after(secs, weekday)` | int | that weekday on or after the day that holds `secs` |
+| `weekday_on_or_before(secs, weekday)` | int | that weekday on or before the day that holds `secs` |
+| `nth_weekday_of_month(year, month, weekday, n)` | int | midnight UTC on the nth given weekday of a month; negative `n` counts back from the last day |
+| `weekdays_in_month(year, month)` | int | weekdays in a calendar month |
+| `count_weekday_in_month(year, month, weekday)` | int | how often one weekday falls in a calendar month |
+| `months_between(a, b)` | int | month of `b` minus month of `a`; the day and time of day do not count |
+| `quarters_between(a, b)` | int | quarter of `b` minus quarter of `a` |
+| `years_between(a, b)` | int | year of `b` minus year of `a` |
+| `weeks_between(a, b)` | int | Monday-start week of `b` minus week of `a` |
+| `add_interval(secs, unit, n)` | int | move by a named interval: `"minute"`, `"hour"`, `"day"`, `"weekday"`, `"week"`, `"month"`, `"quarter"` or `"year"` |
+| `align_down(secs, unit)` | int | start of the calendar interval that holds `secs`; `"weekday"` is not an alignment unit |
+| `align_up(secs, unit)` | int | `secs` on a boundary, otherwise the start of the next interval |
+| `intervals_between(a, b, unit)` | int | named intervals from `a` to `b`; `"weekday"` counts weekdays |
 
 Outside the years 1 to 9999 is `time.date(): secs must be in the years 1 to 9999, got 253402300800`. Every number then stays below 2^53, so the arithmetic is exact on every engine. Local time zones are not covered.
 
