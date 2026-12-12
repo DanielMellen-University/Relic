@@ -407,3 +407,71 @@ Program: [end_of_quarter.relic](../../examples/ref/time/end_of_quarter.relic).
 `add_quarters(time.from_date(2020, 1, 15), 1)` → `time.from_date(2020, 4, 15)`
 
 Program: [add_quarters.relic](../../examples/ref/time/add_quarters.relic).
+
+### Calendar scheduling
+
+Weekday numbers are 1 for Monday to 7 for Sunday, and a weekday is Monday to
+Friday. Counts run over the UTC calendar days from the first moment up to but
+not including the second, so the time of day does not count and a later first
+moment gives a negative count.
+
+`count_weekdays(a, b)`, `count_weekend_days(a, b)` and
+`count_weekday(a, b, weekday)` count those days between two moments.
+
+`count_weekdays(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1))` → `23`
+
+`add_weekdays(secs, n)` moves by whole weekdays, stepping over weekends and
+keeping the time of day. `n` may be negative, and zero leaves `secs` as it is.
+
+`add_weekdays(time.from_date(2026, 12, 11), 1)` → `time.from_date(2026, 12, 14)`
+
+Program: [add_weekdays.relic](../../examples/ref/time/add_weekdays.relic).
+
+`next_weekday(secs, weekday)` and `prev_weekday(secs, weekday)` give the same
+time of day on that weekday strictly after or before the day that holds
+`secs`. `weekday_on_or_after` and `weekday_on_or_before` give `secs` itself
+when it already falls on that weekday.
+
+`next_weekday(time.from_date(2026, 12, 11), 1)` → `time.from_date(2026, 12, 14)`
+
+`nth_weekday_of_month(year, month, weekday, n)` is midnight UTC on the nth
+given weekday of a month. `n` from 1 to 5 counts from the first of the month
+and `n` from -1 to -5 counts back from the last day, so -1 is the last such
+weekday. A month with no fifth such weekday is an error.
+
+`nth_weekday_of_month(2026, 12, 5, -1)` → `time.from_date(2026, 12, 25)`
+
+Program: [nth_weekday_of_month.relic](../../examples/ref/time/nth_weekday_of_month.relic).
+
+`weekdays_in_month(year, month)` counts the weekdays in a month, and
+`count_weekday_in_month(year, month, weekday)` counts one weekday in it.
+
+`weekdays_in_month(2024, 2)` → `21`
+
+`months_between(a, b)`, `quarters_between(a, b)`, `years_between(a, b)` and
+`weeks_between(a, b)` are the calendar interval of `b` minus the interval of
+`a`. The day and time of day do not count beyond the unit, and weeks start on
+Monday.
+
+`months_between(time.from_date(2020, 1, 31), time.from_date(2020, 2, 1))` → `1`
+
+`add_interval(secs, unit, n)` moves by a named interval: `"minute"`, `"hour"`,
+`"day"`, `"weekday"`, `"week"`, `"month"`, `"quarter"` or `"year"`. It is the
+matching add call under one name, with the same month and leap-day clamps.
+
+`add_interval(time.from_date(2020, 1, 31), "month", 1)` → `time.from_date(2020, 2, 29)`
+
+`align_down(secs, unit)` is the start of the calendar interval that holds
+`secs`, and `align_up(secs, unit)` is `secs` itself on a boundary, otherwise
+the start of the next interval. The unit is `"minute"`, `"hour"`, `"day"`,
+`"week"`, `"month"`, `"quarter"` or `"year"`; `"weekday"` is not an alignment
+unit.
+
+`align_down(time.from_date(2026, 12, 11), "month")` → `time.from_date(2026, 12, 1)`
+
+`align_up(time.from_date(2026, 12, 11), "month")` → `time.from_date(2027, 1, 1)`
+
+`intervals_between(a, b, unit)` counts a named interval between two moments
+under one name, with `"weekday"` counting weekdays as `count_weekdays` does.
+
+`intervals_between(time.from_date(2026, 12, 1), time.from_date(2027, 1, 1), "weekday")` → `23`
