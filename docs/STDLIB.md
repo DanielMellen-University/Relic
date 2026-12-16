@@ -446,6 +446,8 @@ be replayed. For numbers that differ each run, seed from the clock:
 | `sample(r, xs, k)` | list | `k` items from different places in `xs`, in the order drawn; `k` from 0 to `len(xs)` |
 | `boolean(r)` | bool | `true` or `false`, each half the time; fairer than `chance(r, 0.5)`, which goes through a float |
 | `weighted(r, items, weights)` | any | one item, with probability proportional to the matching weight; every weight is an int above 0, and the two lists are the same length |
+| `normal(r, mean, stddev)` | float | a normal draw with that mean and standard deviation; `stddev` must be above 0 (`random.normal(): stddev must be above 0, got 0`) |
+| `exponential(r, rate)` | float | an exponential draw above 0 with mean `1 / rate`; `rate` must be above 0 (`random.exponential(): rate must be above 0, got 0`) |
 
 - The generator is L'Ecuyer's MRG32k3a, with a period of about 2^191. Its
   products stay below 2^53, so it is plain int arithmetic and needs no `host_*`
