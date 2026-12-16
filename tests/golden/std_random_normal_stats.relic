@@ -1,0 +1,22 @@
+# std/random normal: 4,000 draws land near the mean and stddev asked for.
+use std/math
+use std/random
+
+let r = random.new(123)
+let total = 0.0
+let squares = 0.0
+let lo = 0.0
+let hi = 0.0
+for i in 0..4000
+    let x = random.normal(r, 5, 3)
+    total = total + x
+    squares = squares + (x - 5) * (x - 5)
+    if i == 0 or x < lo
+        lo = x
+    if i == 0 or x > hi
+        hi = x
+let mean = total / 4000
+let sd = math.sqrt(squares / 4000)
+print(mean > 4.8 and mean < 5.2)
+print(sd > 2.8 and sd < 3.2)
+print(lo < 0, hi > 10)
