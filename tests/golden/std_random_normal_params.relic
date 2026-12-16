@@ -1,0 +1,10 @@
+# std/random normal: int parameters work, and the mean shifts every draw.
+use std/math
+use std/random
+
+let r = random.new(7)
+for i in 0..5
+    print(math.fixed(random.normal(r, 0, 1), 6))
+let plain = random.normal(random.new(99), 0, 1)
+let shifted = random.normal(random.new(99), 100, 1)
+print(math.fixed(shifted - plain, 6))
