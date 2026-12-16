@@ -1,0 +1,15 @@
+# std/random exponential: a fixed seed reproduces the same draws.
+use std/math
+use std/random
+
+let r = random.new(42)
+for i in 0..5
+    print(math.fixed(random.exponential(r, 0.5), 6))
+let a = random.new(42)
+let b = random.new(42)
+let same = true
+for i in 0..100
+    if random.exponential(a, 2) != random.exponential(b, 2)
+        same = false
+print(same)
+print(type(random.exponential(random.new(1), 1)))
