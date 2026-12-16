@@ -354,10 +354,10 @@ fun restore(text)
         if head[0] == "end"
             break
         let fields = strings.split(head[0], " ")
-        let is_dir = false
+        let dir_entry = false
         let text_len = 0
         if len(fields) == 2 and fields[0] == "D"
-            is_dir = true
+            dir_entry = true
         else if len(fields) == 3 and fields[0] == "F"
             text_len = _snap_int(fields[2])
         else
@@ -366,7 +366,7 @@ fun restore(text)
         let path = taken[0]
         pos = _snap_newline(text, taken[1])
         let content = ""
-        if not is_dir
+        if not dir_entry
             taken = _snap_take(text, pos, text_len)
             content = taken[0]
             pos = _snap_newline(text, taken[1])
@@ -376,7 +376,7 @@ fun restore(text)
             _snap_fail("duplicate path in snapshot: " + path)
         if not is_dir(fs, paths.dir(path))
             _snap_fail("missing folder in snapshot for: " + path)
-        if is_dir
+        if dir_entry
             make_dir(fs, path)
         else
             write(fs, path, content)
