@@ -25,6 +25,21 @@ fun _list(name, xs)
     if type(xs) != "list"
         fail("random." + name + "(): xs must be a list, got " + type(xs))
 
+# A distribution parameter: an int or a float, and finite, so nan and the
+# infinities are errors with the call named, not draws that come out nan.
+fun _number(name, what, x)
+    if type(x) != "int" and type(x) != "float"
+        fail("random." + name + "(): " + what + " must be a number, got " + type(x))
+    if not (x >= -1.7976931348623157e308 and x <= 1.7976931348623157e308)
+        fail("random." + name + "(): " + what + " must be finite, got " + str(x))
+
+# A distribution parameter that must also be above 0, like a standard
+# deviation or a rate.
+fun _positive(name, what, x)
+    _number(name, what, x)
+    if x <= 0
+        fail("random." + name + "(): " + what + " must be above 0, got " + str(x))
+
 # The next number from 1 to _m1, from one step of each recurrence.
 fun _next(r)
     let s1 = r.s1
