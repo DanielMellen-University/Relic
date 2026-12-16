@@ -263,3 +263,10 @@ fun normal(r, mean, stddev)
         v = 2 * float(r) - 1
         s = u * u + v * v
     return mean + stddev * u * _sqrt(-2 * _log(s) / s)
+
+# An exponential draw with the given rate: the mean wait is 1 / rate, and
+# every draw is above 0. float(r) is never 0 or 1, so the log is safe.
+fun exponential(r, rate)
+    _gen("exponential", r)
+    _positive("exponential", "rate", rate)
+    return -_log(float(r)) / rate
