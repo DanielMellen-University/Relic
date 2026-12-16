@@ -1,0 +1,18 @@
+# std/random exponential: 4,000 draws average near 1 / rate, all above 0.
+use std/random
+
+let r = random.new(123)
+let total = 0.0
+let below = 0
+let positive = true
+for i in 0..4000
+    let x = random.exponential(r, 2)
+    total = total + x
+    if x < 0.5
+        below = below + 1
+    if x <= 0
+        positive = false
+let mean = total / 4000
+print(mean > 0.45 and mean < 0.55)
+print(positive)
+print(below > 2400 and below < 2720)
