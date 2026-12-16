@@ -242,10 +242,10 @@ fun _sqrt(x)
     let g = x
     if g < 1
         g = 1.0
-    let next = (g + x / g) / 2
-    while next < g
-        g = next
-        next = (g + x / g) / 2
+    let nxt = (g + x / g) / 2
+    while nxt < g
+        g = nxt
+        nxt = (g + x / g) / 2
     return g
 
 # A normal (Gaussian) draw with the given mean and standard deviation, by
