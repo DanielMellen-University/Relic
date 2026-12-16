@@ -343,9 +343,9 @@ fun _snap_newline(text, pos)
 fun restore(text)
     if type(text) != "string"
         fail("vfs.restore(): text must be a string, got " + type(text))
-    let first = _snap_line(text, 0)
-    if first[0] != "relic-vfs-snapshot 1"
+    if not strings.starts_with(text, "relic-vfs-snapshot 1\n")
         _snap_fail("not a vfs snapshot")
+    let first = _snap_line(text, 0)
     let fs = {root: {dir: true, kids: {}}}
     let pos = first[1]
     while true
