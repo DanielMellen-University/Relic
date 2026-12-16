@@ -1,0 +1,19 @@
+# std/vfs restore: duplicate, orphan and unnormalized paths are errors.
+use std/vfs
+
+try
+    vfs.restore("relic-vfs-snapshot 1\nD 5\n/home\nD 5\n/home\nend\n")
+catch err
+    print(err.message)
+try
+    vfs.restore("relic-vfs-snapshot 1\nF 9 1\n/no/x.txt\nx\nend\n")
+catch err
+    print(err.message)
+try
+    vfs.restore("relic-vfs-snapshot 1\nD 6\n/home/\nend\n")
+catch err
+    print(err.message)
+try
+    vfs.restore("relic-vfs-snapshot 1\nD x\n/home\nend\n")
+catch err
+    print(err.message)
