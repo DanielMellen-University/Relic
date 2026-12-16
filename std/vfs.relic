@@ -273,3 +273,29 @@ fun copy(fs, from, to)
     _path("copy", "to", to)
     let text = read(fs, from)
     write(fs, to, text)
+
+# A portable snapshot of the whole vfs as one string. The format is
+# length-prefixed, so paths and file contents keep any characters, newlines
+# included, and entries come in sorted order at every folder, so the same
+# tree always exports the same bytes:
+#   relic-vfs-snapshot 1
+#   D <path length>          then the path and a newline
+#   F <path length> <text length>   then the path, a newline, the text, a newline
+#   end
+fun _snapshot_walk(node, prefix, out)
+    for name in _names(node)
+        let path = prefix + "/" + name
+        let kid = node.kids[name]
+        if kid.dir
+            insert(out, len(out), "D " + str(len(path)) + "\n" + path + "\n")
+            _snapshot_walk(kid, path, out)
+        else
+            insert(out, len(out), "F " + str(len(path)) + " " + str(len(kid.text)) + "\n" + path + "\n" + kid.text + "\n")
+
+# The snapshot text for fs, empty folders included.
+fun snapshot(fs)
+    _fs("snapshot", fs)
+    let out = ["relic-vfs-snapshot 1\n"]
+    _snapshot_walk(fs.root, "", out)
+    insert(out, len(out), "end\n")
+    return strings.join(out, "")
