@@ -52,3 +52,7 @@ These need more than one call, so the checked programs are the examples:
 ### copy
 
 `copy(fs, from, to)` copies the text of one file onto another. `from` must be a file. `to` is created or replaced. Folders are not copied.
+
+### Snapshots
+
+`snapshot(fs)` exports the whole tree as one portable string, empty folders included. `restore(text)` builds a new vfs holding exactly that tree, with nothing seeded on top, and exporting the result gives identical bytes. [snapshot.relic](../../examples/ref/vfs/snapshot.relic) checks the round trip; [restore.relic](../../examples/ref/vfs/restore.relic) prints the restored listing.
