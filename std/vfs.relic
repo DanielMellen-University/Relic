@@ -336,3 +336,50 @@ fun _snap_newline(text, pos)
     if pos >= len(text) or slice(text, pos, pos + 1) != "\n"
         _snap_fail("truncated snapshot")
     return pos + 1
+
+# A new vfs holding exactly what a snapshot text exported: empty folders and
+# file contents included, and nothing seeded on top. Exporting the result
+# gives the same bytes back.
+fun restore(text)
+    if type(text) != "string"
+        fail("vfs.restore(): text must be a string, got " + type(text))
+    let first = _snap_line(text, 0)
+    if first[0] != "relic-vfs-snapshot 1"
+        _snap_fail("not a vfs snapshot")
+    let fs = {root: {dir: true, kids: {}}}
+    let pos = first[1]
+    while true
+        let head = _snap_line(text, pos)
+        pos = head[1]
+        if head[0] == "end"
+            break
+        let fields = strings.split(head[0], " ")
+        let is_dir = false
+        let text_len = 0
+        if len(fields) == 2 and fields[0] == "D"
+            is_dir = true
+        else if len(fields) == 3 and fields[0] == "F"
+            text_len = _snap_int(fields[2])
+        else
+            _snap_fail("bad entry in snapshot")
+        let taken = _snap_take(text, pos, _snap_int(fields[1]))
+        let path = taken[0]
+        pos = _snap_newline(text, taken[1])
+        let content = ""
+        if not is_dir
+            taken = _snap_take(text, pos, text_len)
+            content = taken[0]
+            pos = _snap_newline(text, taken[1])
+        if path == "/" or _norm(path) != path
+            _snap_fail("bad path in snapshot: " + path)
+        if exists(fs, path)
+            _snap_fail("duplicate path in snapshot: " + path)
+        if not is_dir(fs, paths.dir(path))
+            _snap_fail("missing folder in snapshot for: " + path)
+        if is_dir
+            make_dir(fs, path)
+        else
+            write(fs, path, content)
+    if pos != len(text)
+        _snap_fail("trailing text after snapshot")
+    return fs
