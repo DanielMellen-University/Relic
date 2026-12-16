@@ -299,3 +299,40 @@ fun snapshot(fs)
     _snapshot_walk(fs.root, "", out)
     insert(out, len(out), "end\n")
     return strings.join(out, "")
+
+# Snapshot reading helpers. Every failure names vfs.restore and the problem,
+# so a damaged snapshot is an error, never a half-restored tree.
+fun _snap_fail(what)
+    fail("vfs.restore(): " + what)
+
+# The line starting at pos, and where the next line starts.
+fun _snap_line(text, pos)
+    let i = pos
+    while i < len(text) and slice(text, i, i + 1) != "\n"
+        i = i + 1
+    if i >= len(text)
+        _snap_fail("truncated snapshot")
+    return [slice(text, pos, i), i + 1]
+
+# A length from a snapshot header: digits only, never negative.
+fun _snap_int(text)
+    if len(text) == 0
+        _snap_fail("bad length in snapshot")
+    let n = 0
+    for c in text
+        if c < "0" or c > "9"
+            _snap_fail("bad length in snapshot")
+        n = n * 10 + ord(c) - 48
+    return n
+
+# count characters starting at pos, and where they end.
+fun _snap_take(text, pos, count)
+    if pos + count > len(text)
+        _snap_fail("truncated snapshot")
+    return [slice(text, pos, pos + count), pos + count]
+
+# The newline after a length-prefixed path or text.
+fun _snap_newline(text, pos)
+    if pos >= len(text) or slice(text, pos, pos + 1) != "\n"
+        _snap_fail("truncated snapshot")
+    return pos + 1
