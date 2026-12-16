@@ -1,0 +1,14 @@
+# std/vfs snapshot: export, restore, export gives identical bytes.
+use std/vfs
+
+let fs = vfs.new()
+vfs.make_dir(fs, "/home/empty/nested")
+vfs.write(fs, "/home/notes.txt", "one\ntwo\n")
+vfs.write(fs, "/tmp/scratch.txt", "x")
+let text = vfs.snapshot(fs)
+let back = vfs.restore(text)
+print(vfs.snapshot(back) == text)
+print(vfs.list(back, "/"), vfs.list(back, "/home"))
+print(vfs.is_dir(back, "/home/empty/nested"))
+print(vfs.read(back, "/home/notes.txt") == "one\ntwo\n")
+print(vfs.read(back, "/home/welcome.txt"))
