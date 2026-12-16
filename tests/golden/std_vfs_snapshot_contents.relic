@@ -1,0 +1,12 @@
+# std/vfs snapshot: empty files, newlines, spaces and unicode survive.
+use std/vfs
+
+let fs = vfs.new()
+vfs.write(fs, "/home/empty.txt", "")
+vfs.write(fs, "/home/my notes.txt", "line one\nline two")
+vfs.write(fs, "/home/caf" + chr(233) + ".txt", "caf" + chr(233))
+let back = vfs.restore(vfs.snapshot(fs))
+print(vfs.read(back, "/home/empty.txt") == "")
+print(vfs.read(back, "/home/my notes.txt"))
+print(vfs.read(back, "/home/caf" + chr(233) + ".txt") == "caf" + chr(233))
+print(vfs.snapshot(back) == vfs.snapshot(fs))
