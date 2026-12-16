@@ -254,6 +254,8 @@ A first argument that is not a vfs is `vfs.read(): fs must be a vfs from vfs.new
 | `size(fs, path)` | int | length of the file text; `cannot get the size of {path}` |
 | `is_file(fs, path)` | bool | true when `path` is a file; a missing path and a folder are false |
 | `copy(fs, from, to)` | none | copy the text of one file onto another; `from` must be a file and folders are not copied |
+| `snapshot(fs)` | string | the whole tree as one portable length-prefixed string, empty folders included, entries in sorted order |
+| `restore(text)` | vfs | a new vfs holding exactly what `snapshot` exported; re-exporting gives identical bytes |
 
 ## std/json
 
