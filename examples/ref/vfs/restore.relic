@@ -1,0 +1,7 @@
+# vfs.restore rebuilds the tree a snapshot exported, empty folders too.
+use std/vfs
+let fs = vfs.new()
+vfs.make_dir(fs, "/home/empty")
+vfs.write(fs, "/home/notes.txt", "hi")
+let back = vfs.restore(vfs.snapshot(fs))
+print(vfs.list(back, "/home"), vfs.is_dir(back, "/home/empty"))
