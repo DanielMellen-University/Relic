@@ -1,0 +1,10 @@
+# std/vfs snapshot: the restored tree shares nothing with the original.
+use std/vfs
+
+let fs = vfs.new()
+vfs.write(fs, "/home/a.txt", "before")
+let back = vfs.restore(vfs.snapshot(fs))
+vfs.write(back, "/home/a.txt", "after")
+vfs.write(back, "/home/b.txt", "new")
+print(vfs.read(fs, "/home/a.txt"), vfs.exists(fs, "/home/b.txt"))
+print(vfs.read(back, "/home/a.txt"), vfs.exists(back, "/home/b.txt"))
