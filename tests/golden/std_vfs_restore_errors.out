@@ -1,0 +1,6 @@
+vfs.restore(): not a vfs snapshot
+vfs.restore(): text must be a string, got int
+vfs.restore(): truncated snapshot
+vfs.restore(): bad entry in snapshot
+vfs.restore(): trailing text after snapshot
+vfs.snapshot(): fs must be a vfs from vfs.new(), got int
