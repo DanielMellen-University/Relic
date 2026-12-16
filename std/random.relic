@@ -247,3 +247,19 @@ fun _sqrt(x)
         g = next
         next = (g + x / g) / 2
     return g
+
+# A normal (Gaussian) draw with the given mean and standard deviation, by
+# the Marsaglia polar method. The second value of each pair is dropped, so
+# the generator holds no spare draw and a seed replays exactly.
+fun normal(r, mean, stddev)
+    _gen("normal", r)
+    _number("normal", "mean", mean)
+    _positive("normal", "stddev", stddev)
+    let u = 2 * float(r) - 1
+    let v = 2 * float(r) - 1
+    let s = u * u + v * v
+    while s >= 1 or s == 0
+        u = 2 * float(r) - 1
+        v = 2 * float(r) - 1
+        s = u * u + v * v
+    return mean + stddev * u * _sqrt(-2 * _log(s) / s)
