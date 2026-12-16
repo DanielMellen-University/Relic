@@ -28,7 +28,7 @@ Make a generator with `new(seed)` and pass it first to every other call. The sam
 
 `exponential(r, rate)` is an exponential draw: a wait time above `0` whose mean is `1 / rate`. [exponential.relic](../../examples/ref/random/exponential.relic) draws five from seed `42` at rate `0.5`, so the mean wait is `2`.
 
-Both take int or float parameters and reproduce from the seed like every other call here.
+Both take int or float parameters and reproduce from the seed like every other call here. A stddev or rate that is not above `0` is an error: `random.normal(): stddev must be above 0, got 0` and `random.exponential(): rate must be above 0, got 0`. A parameter that is not a number, or is nan or an infinity, names the call the same way.
 
 ### Lists
 
