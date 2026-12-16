@@ -1,0 +1,8 @@
+# std/random exponential: doubling the rate halves the same seed's draw.
+use std/math
+use std/random
+
+let slow = random.exponential(random.new(99), 1)
+let fast = random.exponential(random.new(99), 2)
+print(math.fixed(slow, 6), math.fixed(fast, 6))
+print(slow == 2 * fast)
