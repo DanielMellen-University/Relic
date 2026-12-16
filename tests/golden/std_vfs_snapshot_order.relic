@@ -1,0 +1,13 @@
+# std/vfs snapshot: insertion order does not change the exported bytes.
+use std/vfs
+
+let a = vfs.new()
+vfs.write(a, "/home/z.txt", "z")
+vfs.write(a, "/home/a.txt", "a")
+vfs.make_dir(a, "/home/m")
+let b = vfs.new()
+vfs.make_dir(b, "/home/m")
+vfs.write(b, "/home/a.txt", "a")
+vfs.write(b, "/home/z.txt", "z")
+print(vfs.snapshot(a) == vfs.snapshot(b))
+print(vfs.list(vfs.restore(vfs.snapshot(a)), "/home"))
