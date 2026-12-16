@@ -1,0 +1,11 @@
+# std/vfs snapshot: an empty root exports and restores as empty.
+use std/vfs
+
+let fs = vfs.new()
+vfs.remove_tree(fs, "/home")
+vfs.remove_tree(fs, "/tmp")
+let text = vfs.snapshot(fs)
+print("[" + text + "]")
+let back = vfs.restore(text)
+print(vfs.list(back, "/"))
+print(vfs.snapshot(back) == text)
