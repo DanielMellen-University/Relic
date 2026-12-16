@@ -56,3 +56,20 @@ These need more than one call, so the checked programs are the examples:
 ### Snapshots
 
 `snapshot(fs)` exports the whole tree as one portable string, empty folders included. `restore(text)` builds a new vfs holding exactly that tree, with nothing seeded on top, and exporting the result gives identical bytes. [snapshot.relic](../../examples/ref/vfs/snapshot.relic) checks the round trip; [restore.relic](../../examples/ref/vfs/restore.relic) prints the restored listing.
+
+The snapshot format is length-prefixed, so paths and file contents keep any characters, newlines included. Entries come in sorted order at every folder, so the same tree always exports the same bytes, whatever order its files were created in:
+
+```text
+relic-vfs-snapshot 1
+D 5
+/home
+F 17 18
+/home/welcome.txt
+Welcome to Relic.
+
+D 4
+/tmp
+end
+```
+
+`D` is a folder and `F` is a file; the numbers are the path length and, for a file, the text length, each followed by the path or text and a newline.
