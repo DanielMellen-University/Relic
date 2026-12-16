@@ -73,3 +73,5 @@ end
 ```
 
 `D` is a folder and `F` is a file; the numbers are the path length and, for a file, the text length, each followed by the path or text and a newline.
+
+A damaged snapshot is an error, never a half-restored tree: `vfs.restore(): not a vfs snapshot`, `vfs.restore(): truncated snapshot`, `vfs.restore(): duplicate path in snapshot: /home`, and `vfs.restore(): missing folder in snapshot for: /no/x.txt` name the problem.
