@@ -453,6 +453,9 @@ be replayed. For numbers that differ each run, seed from the clock:
   products stay below 2^53, so it is plain int arithmetic and needs no `host_*`
   call. Ints are drawn again when they fall in the last partial block, so
   `below`, `range`, `pick`, `shuffle` and `sample` favour no result.
+  `normal` (Marsaglia polar) and `exponential` (inverse transform) need a log
+  and a square root; both are plain float arithmetic in `std/random`, so a
+  seed gives the same draws on every engine.
 - Not for secrets: someone who sees enough numbers can work out the next ones.
 - `r` must come from `new` (`random.float(): r must be a generator from random.new(), got none`).
   `xs` must be a list (`random.pick(): xs must be a list, got string`).
