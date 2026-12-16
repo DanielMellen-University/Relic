@@ -234,3 +234,16 @@ fun _log(x)
         total = total + term / n
         n = n + 2
     return 2 * total - k * 0.6931471805599453
+
+# The square root of x, for x above 0, by Newton steps in plain float
+# arithmetic: the same value on every engine, where a host sqrt could
+# differ in the last bit.
+fun _sqrt(x)
+    let g = x
+    if g < 1
+        g = 1.0
+    let next = (g + x / g) / 2
+    while next < g
+        g = next
+        next = (g + x / g) / 2
+    return g
