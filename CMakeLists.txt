@@ -587,6 +587,13 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
     INSTALL_DESTINATION ${RELIC_INSTALL_CMAKEDIR})
   install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfig.cmake
     DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+  # Same minor or newer within 1.x is compatible; find_package(Relic 1.0)
+  # works and a request for another major version is refused.
+  write_basic_package_version_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfigVersion.cmake
+    COMPATIBILITY SameMajorVersion)
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfigVersion.cmake
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
   install(EXPORT RelicTargets
     FILE RelicTargets.cmake
     NAMESPACE Relic::
