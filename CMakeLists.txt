@@ -569,10 +569,18 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
   include(GNUInstallDirs)
   set(RELIC_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/Relic)
   install(TARGETS relicc
+    EXPORT RelicTargets
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
   install(TARGETS relic_rt
+    EXPORT RelicTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
   # relicc reads std/ while it compiles, so the standard library goes with it.
   install(DIRECTORY std/ DESTINATION ${CMAKE_INSTALL_DATADIR}/relic/std
     FILES_MATCHING PATTERN "*.relic")
+  # Relic::relicc and Relic::relic_rt, so an installed package does not
+  # take the plain names relicc and relic_rt from the consuming project.
+  install(EXPORT RelicTargets
+    FILE RelicTargets.cmake
+    NAMESPACE Relic::
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
 endif()
