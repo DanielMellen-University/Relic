@@ -10,7 +10,12 @@ find_package(Relic 1.0 CONFIG REQUIRED)
 
 relic_add_program(fixture_hello hello.relic INSTALL)
 
+relic_add_program(fixture_stats stats.relic INSTALL)
+
 enable_testing()
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
   PASS_REGULAR_EXPRESSION "^hello from an installed Relic\nHELLO\n$")
+add_test(NAME fixture_stats COMMAND fixture_stats)
+set_tests_properties(fixture_stats PROPERTIES
+  PASS_REGULAR_EXPRESSION "^count 6\ntotal 108\nmax 42\n$")
