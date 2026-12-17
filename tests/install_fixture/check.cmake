@@ -65,3 +65,36 @@ if(NOT CONFIG STREQUAL "")
 endif()
 run("${CMAKE_CTEST_COMMAND}" ${ctest_args})
 message(STATUS "built and ran the fixture programs")
+
+# 4. Install the fixture programs and run them from the install folder.
+# The runtime finds std/ at compile time only, so point RELIC_STD somewhere
+# that does not exist to prove the installed programs need no std/ folder.
+set(app_prefix "${WORK}/fixture install")
+set(app_install --install "${fixture_build}" --prefix "${app_prefix}")
+if(NOT CONFIG STREQUAL "")
+  list(APPEND app_install --config "${CONFIG}")
+endif()
+run("${CMAKE_COMMAND}" ${app_install})
+
+# run_app(<expected> <exe> [args...]): runs an installed program and compares stdout.
+function(run_app expected exe)
+  if(NOT EXISTS "${exe}")
+    message(FATAL_ERROR "installed fixture program missing: ${exe}")
+  endif()
+  execute_process(COMMAND "${CMAKE_COMMAND}" -E env "RELIC_STD=${WORK}/no std"
+    "${exe}" ${ARGN}
+    RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err)
+  string(REPLACE "\r\n" "\n" out "${out}")
+  if(NOT code EQUAL 0 OR NOT out STREQUAL expected)
+    message(FATAL_ERROR "${exe} printed unexpected output (exit ${code})\n${out}${err}")
+  endif()
+endfunction()
+
+set(exe "${CMAKE_EXECUTABLE_SUFFIX}")
+run_app("hello from an installed Relic\nHELLO\n" "${app_prefix}/bin/fixture_hello${exe}")
+run_app("count 6\ntotal 108\nmax 42\n" "${app_prefix}/bin/fixture_stats${exe}")
+run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
+  "${app_prefix}/bin/fixture_greet${exe}")
+run_app("count 2\nhello Ada from the shared module | hello Bob Ray from the shared module\n"
+  "${app_prefix}/tools/fixture_report${exe}" Ada "Bob Ray")
+message(STATUS "installed the fixture programs and ran them")
