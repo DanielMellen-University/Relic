@@ -54,7 +54,11 @@ target_compile_definitions(relic_rt_base PRIVATE RL_STD_DIR="${RELIC_ROOT}/std/"
 relic_c_target(relic_rt_base)
 
 add_library(relic_rt STATIC $<TARGET_OBJECTS:relic_rt_base> rl_gfx_stub.c)
-target_include_directories(relic_rt PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+include(GNUInstallDirs)
+# The build tree uses runtime/c; an installed package uses include/relic.
+target_include_directories(relic_rt PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/relic>)
 relic_c_target(relic_rt)
 if(MSVC)
   # A compiled program calls itself once per Relic call (800 deep at most), and its frames
