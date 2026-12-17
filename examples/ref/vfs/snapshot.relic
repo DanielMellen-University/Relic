@@ -1,0 +1,5 @@
+# vfs.snapshot exports the whole tree as one portable string.
+use std/vfs
+let fs = vfs.new()
+vfs.make_dir(fs, "/home/empty")
+print(vfs.snapshot(fs) == vfs.snapshot(vfs.restore(vfs.snapshot(fs))))

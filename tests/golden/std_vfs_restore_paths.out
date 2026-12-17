@@ -1,0 +1,4 @@
+vfs.restore(): duplicate path in snapshot: /home
+vfs.restore(): missing folder in snapshot for: /no/x.txt
+vfs.restore(): bad path in snapshot: /home/
+vfs.restore(): bad length in snapshot

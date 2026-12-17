@@ -1,0 +1,11 @@
+[relic-vfs-snapshot 1
+D 5
+/home
+F 17 18
+/home/welcome.txt
+Welcome to Relic.
+
+D 4
+/tmp
+end
+]

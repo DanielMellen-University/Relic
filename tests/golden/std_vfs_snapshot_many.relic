@@ -1,0 +1,11 @@
+# std/vfs snapshot: a folder of many files round trips.
+use std/vfs
+
+let fs = vfs.new()
+for i in 0..50
+    vfs.write(fs, "/tmp/file" + str(i) + ".txt", "contents " + str(i))
+let text = vfs.snapshot(fs)
+let back = vfs.restore(text)
+print(len(vfs.list(back, "/tmp")))
+print(vfs.read(back, "/tmp/file49.txt"))
+print(vfs.snapshot(back) == text)

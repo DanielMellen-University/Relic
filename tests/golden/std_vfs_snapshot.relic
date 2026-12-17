@@ -1,0 +1,4 @@
+# std/vfs snapshot: the exact portable text for a fresh vfs.
+use std/vfs
+
+print("[" + vfs.snapshot(vfs.new()) + "]")

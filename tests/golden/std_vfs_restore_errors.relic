@@ -1,0 +1,27 @@
+# std/vfs restore: damaged snapshots name the problem.
+use std/vfs
+
+try
+    vfs.restore("hello")
+catch err
+    print(err.message)
+try
+    vfs.restore(42)
+catch err
+    print(err.message)
+try
+    vfs.restore("relic-vfs-snapshot 1\nD 5\n/hom")
+catch err
+    print(err.message)
+try
+    vfs.restore("relic-vfs-snapshot 1\nX 5\n/home\nend\n")
+catch err
+    print(err.message)
+try
+    vfs.restore("relic-vfs-snapshot 1\nend\nextra")
+catch err
+    print(err.message)
+try
+    vfs.snapshot(42)
+catch err
+    print(err.message)
