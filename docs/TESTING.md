@@ -230,6 +230,20 @@ cmake --build build-consumer
 ctest --test-dir build-consumer --output-on-failure
 ```
 
+`cmake_install_fixture` checks an installed Relic. It runs
+`tests/install_fixture/check.cmake`, which installs the build into
+`build/install_fixture/prefix`, copies `tests/install_fixture/` to a scratch
+folder outside the tree, and configures that copy with
+`find_package(Relic CONFIG REQUIRED)`. It builds and runs four programs,
+installs them and runs the installed copies, edits the module shared by
+`fixture_greet` and `fixture_report` and checks that both get new C and new
+output, then moves the Relic install and builds a fresh copy of the fixture
+against the moved prefix. To run it alone:
+
+```
+ctest --test-dir build -R '^cmake_install_fixture$' --output-on-failure
+```
+
 ## CI
 
 `.github/workflows/ci.yml` runs on push to `main` and on pull requests, 13 jobs. A new pull-request run cancels an earlier one on the same branch.
