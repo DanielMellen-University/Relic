@@ -1,0 +1,4 @@
+use std/strings
+
+print("hello from an installed Relic")
+print(strings.upper("hello"))

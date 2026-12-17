@@ -1,0 +1,16 @@
+# A project outside the Relic tree that uses an installed Relic package:
+#   cmake --install build --prefix <prefix>
+#   cmake -S <copy of this folder> -B <build> -DCMAKE_PREFIX_PATH=<prefix>
+# Relic's cmake_install_fixture test copies this folder to a scratch
+# directory, installs Relic, and builds, installs and rebuilds these programs.
+cmake_minimum_required(VERSION 3.16)
+project(relic_install_fixture LANGUAGES C)
+
+find_package(Relic 1.0 CONFIG REQUIRED)
+
+relic_add_program(fixture_hello hello.relic INSTALL)
+
+enable_testing()
+add_test(NAME fixture_hello COMMAND fixture_hello)
+set_tests_properties(fixture_hello PROPERTIES
+  PASS_REGULAR_EXPRESSION "^hello from an installed Relic\nHELLO\n$")
