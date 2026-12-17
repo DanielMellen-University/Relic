@@ -52,3 +52,16 @@ set(fixture_build "${WORK}/fixture build")
 run("${CMAKE_COMMAND}" -S "${src}" -B "${fixture_build}"
   "-DCMAKE_PREFIX_PATH=${prefix}" "-DCMAKE_BUILD_TYPE=Release")
 message(STATUS "configured the fixture against the installed Relic")
+
+# 3. Build the four programs and run the fixture's own tests.
+set(build_config "")
+if(NOT CONFIG STREQUAL "")
+  set(build_config --config "${CONFIG}")
+endif()
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+set(ctest_args --test-dir "${fixture_build}" --output-on-failure)
+if(NOT CONFIG STREQUAL "")
+  list(APPEND ctest_args -C "${CONFIG}")
+endif()
+run("${CMAKE_CTEST_COMMAND}" ${ctest_args})
+message(STATUS "built and ran the fixture programs")
