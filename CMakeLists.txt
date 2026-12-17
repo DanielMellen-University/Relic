@@ -581,6 +581,14 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
     FILES_MATCHING PATTERN "*.relic")
   # Relic::relicc and Relic::relic_rt, so an installed package does not
   # take the plain names relicc and relic_rt from the consuming project.
+  include(CMakePackageConfigHelpers)
+  set(RELIC_STD_INSTALL_DIR ${CMAKE_INSTALL_DATADIR}/relic/std)
+  configure_package_config_file(cmake/RelicConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfig.cmake
+    INSTALL_DESTINATION ${RELIC_INSTALL_CMAKEDIR}
+    PATH_VARS RELIC_STD_INSTALL_DIR)
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfig.cmake
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
   install(EXPORT RelicTargets
     FILE RelicTargets.cmake
     NAMESPACE Relic::
