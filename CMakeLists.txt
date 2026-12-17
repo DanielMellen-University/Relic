@@ -561,3 +561,15 @@ if(RELIC_BUILD_HOST AND RELIC_TOP_LEVEL)
     set_tests_properties(udp_${mode}_exchange PROPERTIES TIMEOUT 15)
   endforeach()
 endif()
+
+# ---- install: relicc and the C runtime, for projects that use an installed Relic ----
+# Only the top-level build installs Relic itself. A project that adds Relic
+# with add_subdirectory keeps installing just what it asks for.
+if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
+  include(GNUInstallDirs)
+  set(RELIC_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/Relic)
+  install(TARGETS relicc
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(TARGETS relic_rt
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+endif()
