@@ -27,6 +27,12 @@
 get_filename_component(RELIC_ROOT ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
 set(RELIC_ROOT ${RELIC_ROOT} CACHE INTERNAL "Relic source tree")
 
+# An installed package (RelicConfig.cmake) defines Relic::relicc and
+# Relic::relic_rt and sets Relic_STD_DIR. The source tree and a project that
+# adds Relic with add_subdirectory use relicc, relic_rt and <root>/std.
+# These are picked inside the function: a consumer calls it from its own
+# directory, which does not see variables set in Relic's directory.
+
 function(relic_add_program name file)
   cmake_parse_arguments(ARG "GRAPHICS;INSTALL;EXPLICIT_MODULES" "INSTALL_DESTINATION;INSTALL_COMPONENT" "DEPENDS" ${ARGN})
   if(ARG_UNPARSED_ARGUMENTS)
@@ -35,8 +41,19 @@ function(relic_add_program name file)
   if(ARG_KEYWORDS_MISSING_VALUES)
     message(FATAL_ERROR "relic_add_program(${name}): missing values for ${ARG_KEYWORDS_MISSING_VALUES}")
   endif()
-  if(NOT TARGET relicc)
-    message(FATAL_ERROR "relic_add_program: no relicc target; add Relic with add_subdirectory first")
+  if(TARGET Relic::relicc)
+    set(compiler Relic::relicc)
+    set(runtime Relic::relic_rt)
+    set(runtime_gfx Relic::relic_rt_gfx)
+    set(std_source "${Relic_STD_DIR}")
+  else()
+    set(compiler relicc)
+    set(runtime relic_rt)
+    set(runtime_gfx relic_rt_gfx)
+    set(std_source "${RELIC_ROOT}/std")
+  endif()
+  if(NOT TARGET ${compiler})
+    message(FATAL_ERROR "relic_add_program: no relicc target; add Relic with add_subdirectory or find_package(Relic CONFIG) first")
   endif()
   get_filename_component(src "${file}" ABSOLUTE)
   get_source_file_property(generated "${src}" GENERATED)
@@ -50,22 +67,22 @@ function(relic_add_program name file)
     file(TO_CMAKE_PATH "${CMAKE_BINARY_DIR}" bin)
     list(FILTER near EXCLUDE REGEX "^${bin}/")
   endif()
-  file(GLOB std CONFIGURE_DEPENDS ${RELIC_ROOT}/std/*.relic)
+  file(GLOB std CONFIGURE_DEPENDS ${std_source}/*.relic)
   file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/relic_programs)
   set(c ${CMAKE_CURRENT_BINARY_DIR}/relic_programs/${name}.c)
   add_custom_command(OUTPUT ${c}
-    COMMAND relicc ${src} -o ${c}
-    DEPENDS relicc ${src} ${near} ${std} ${ARG_DEPENDS}
+    COMMAND ${compiler} ${src} -o ${c}
+    DEPENDS ${compiler} ${src} ${near} ${std} ${ARG_DEPENDS}
     COMMENT "relicc ${file}"
     VERBATIM)
   add_executable(${name} ${c})
-  if(ARG_GRAPHICS AND TARGET relic_rt_gfx)
-    target_link_libraries(${name} PRIVATE relic_rt_gfx)
+  if(ARG_GRAPHICS AND TARGET ${runtime_gfx})
+    target_link_libraries(${name} PRIVATE ${runtime_gfx})
   else()
     if(ARG_GRAPHICS)
       message(STATUS "relic_add_program(${name}): no SDL2 graphics (configure with -DRELIC_C_SDL=ON); using the stub")
     endif()
-    target_link_libraries(${name} PRIVATE relic_rt)
+    target_link_libraries(${name} PRIVATE ${runtime})
   endif()
   relic_c_target(${name})
   if(ARG_INSTALL OR DEFINED ARG_INSTALL_DESTINATION OR DEFINED ARG_INSTALL_COMPONENT)
