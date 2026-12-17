@@ -574,6 +574,8 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
   install(TARGETS relic_rt
     EXPORT RelicTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+  # relic.h, the header the C that relicc writes includes.
+  install(FILES runtime/c/relic.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/relic)
   # relicc reads std/ while it compiles, so the standard library goes with it.
   install(DIRECTORY std/ DESTINATION ${CMAKE_INSTALL_DATADIR}/relic/std
     FILES_MATCHING PATTERN "*.relic")
