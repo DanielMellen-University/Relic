@@ -9,6 +9,6 @@
 
 include("${CMAKE_CURRENT_LIST_DIR}/RelicTargets.cmake")
 
-set_and_check(Relic_STD_DIR "@PACKAGE_RELIC_STD_DIR@")
+set_and_check(Relic_STD_DIR "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_DATADIR@/relic/std")
 
 check_required_components(Relic)
