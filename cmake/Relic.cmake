@@ -46,11 +46,19 @@ function(relic_add_program name file)
     set(runtime Relic::relic_rt)
     set(runtime_gfx Relic::relic_rt_gfx)
     set(std_source "${Relic_STD_DIR}")
+    # The installed relicc has the std/ path of the machine that built it
+    # compiled in, so point it at the installed std/ explicitly.
+    set(compiler_env ${CMAKE_COMMAND} -E env "RELIC_STD=${Relic_STD_DIR}/")
+    # A target name is only turned into a path when it is the command
+    # itself, not an argument of cmake -E env, so name the file here.
+    set(compiler_command "$<TARGET_FILE:Relic::relicc>")
   else()
     set(compiler relicc)
     set(runtime relic_rt)
     set(runtime_gfx relic_rt_gfx)
     set(std_source "${RELIC_ROOT}/std")
+    set(compiler_env "")
+    set(compiler_command relicc)
   endif()
   if(NOT TARGET ${compiler})
     message(FATAL_ERROR "relic_add_program: no relicc target; add Relic with add_subdirectory or find_package(Relic CONFIG) first")
@@ -71,7 +79,7 @@ function(relic_add_program name file)
   file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/relic_programs)
   set(c ${CMAKE_CURRENT_BINARY_DIR}/relic_programs/${name}.c)
   add_custom_command(OUTPUT ${c}
-    COMMAND ${compiler} ${src} -o ${c}
+    COMMAND ${compiler_env} ${compiler_command} ${src} -o ${c}
     DEPENDS ${compiler} ${src} ${near} ${std} ${ARG_DEPENDS}
     COMMENT "relicc ${file}"
     VERBATIM)
