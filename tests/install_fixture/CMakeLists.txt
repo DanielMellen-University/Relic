@@ -14,6 +14,8 @@ relic_add_program(fixture_stats stats.relic INSTALL)
 
 relic_add_program(fixture_greet greet.relic INSTALL)
 
+relic_add_program(fixture_report report.relic INSTALL INSTALL_DESTINATION tools)
+
 enable_testing()
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
@@ -24,3 +26,6 @@ set_tests_properties(fixture_stats PROPERTIES
 add_test(NAME fixture_greet COMMAND fixture_greet)
 set_tests_properties(fixture_greet PROPERTIES
   PASS_REGULAR_EXPRESSION "^hello Ada from the shared module\nhello Linus from the shared module\n$")
+add_test(NAME fixture_report COMMAND fixture_report Ada "Bob Ray")
+set_tests_properties(fixture_report PROPERTIES
+  PASS_REGULAR_EXPRESSION "^count 2\nhello Ada from the shared module [|] hello Bob Ray from the shared module\n$")
