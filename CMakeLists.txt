@@ -594,6 +594,9 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
     COMPATIBILITY SameMajorVersion)
   install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfigVersion.cmake
     DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+  # relic_add_program and the strict C flags it gives compiled programs.
+  install(FILES cmake/Relic.cmake cmake/RelicCTarget.cmake
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
   install(EXPORT RelicTargets
     FILE RelicTargets.cmake
     NAMESPACE Relic::
