@@ -151,3 +151,25 @@ file(WRITE "${shared}" "${shared_text}")
 run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
 run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
   "${fb}/fixture_greet${exe}")
+
+# 6. Move the installed Relic somewhere else and build a fresh copy of the
+# fixture against the moved prefix. The package must not depend on where it
+# was installed, or on the Relic source tree.
+set(moved "${WORK}/moved prefix")
+file(RENAME "${prefix}" "${moved}")
+set(src2 "${WORK}/relocated src")
+file(COPY "${FIXTURE}/" DESTINATION "${src2}")
+set(build2 "${WORK}/relocated build")
+run("${CMAKE_COMMAND}" -S "${src2}" -B "${build2}"
+  "-DCMAKE_PREFIX_PATH=${moved}" "-DCMAKE_BUILD_TYPE=Release")
+run("${CMAKE_COMMAND}" --build "${build2}" ${build_config})
+set(ctest2_args --test-dir "${build2}" --output-on-failure)
+if(NOT CONFIG STREQUAL "")
+  list(APPEND ctest2_args -C "${CONFIG}")
+endif()
+run("${CMAKE_CTEST_COMMAND}" ${ctest2_args})
+run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
+  "${build2}/fixture_greet${exe}")
+# relicc in the moved prefix must read the moved std/.
+run_app("count 6\ntotal 108\nmax 42\n" "${build2}/fixture_stats${exe}")
+message(STATUS "built the fixture against the relocated Relic install")
