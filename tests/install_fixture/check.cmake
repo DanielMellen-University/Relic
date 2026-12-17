@@ -38,11 +38,15 @@ run("${CMAKE_COMMAND}" ${install_args})
 if(NOT EXISTS "${prefix}/bin/relicc" AND NOT EXISTS "${prefix}/bin/relicc.exe")
   message(FATAL_ERROR "installed Relic is missing bin/relicc")
 endif()
-foreach(f lib/cmake/Relic/RelicConfig.cmake share/relic/std/strings.relic)
-  if(NOT EXISTS "${prefix}/${f}")
-    message(FATAL_ERROR "installed Relic is missing ${f}")
-  endif()
-endforeach()
+# The library folder can be lib, lib64 or lib/<arch>, so look for the
+# package config instead of assuming a path.
+file(GLOB_RECURSE configs RELATIVE "${prefix}" "${prefix}/*/RelicConfig.cmake")
+if(NOT configs)
+  message(FATAL_ERROR "installed Relic is missing RelicConfig.cmake")
+endif()
+if(NOT EXISTS "${prefix}/share/relic/std/strings.relic")
+  message(FATAL_ERROR "installed Relic is missing share/relic/std/strings.relic")
+endif()
 message(STATUS "installed Relic in ${prefix}")
 
 # 2. Copy the fixture outside the Relic tree and configure it against the prefix.
