@@ -177,3 +177,15 @@ run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
 # relicc in the moved prefix must read the moved std/.
 run_app("count 6\ntotal 108\nmax 42\n" "${build2}/fixture_stats${exe}")
 message(STATUS "built the fixture against the relocated Relic install")
+
+# 7. Without the package on the search path, configuring the fixture must
+# fail with a find_package error, not pick up something else.
+set(build3 "${WORK}/no package build")
+execute_process(COMMAND "${CMAKE_COMMAND}" -S "${src2}" -B "${build3}"
+  "-DCMAKE_PREFIX_PATH=${WORK}/empty prefix" "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF"
+  "-DCMAKE_BUILD_TYPE=Release"
+  RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err)
+if(code EQUAL 0 OR NOT err MATCHES "Relic")
+  message(FATAL_ERROR "expected find_package(Relic) to fail without the installed package (exit ${code})\n${out}${err}")
+endif()
+message(STATUS "configuring without the installed package fails as expected")
