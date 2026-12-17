@@ -1,0 +1,191 @@
+# Drives the installed-package fixture. Run by the cmake_install_fixture test:
+#
+#   cmake -DBUILD=<Relic build> -DCONFIG=<config> -DWORK=<scratch folder>
+#     -P tests/install_fixture/check.cmake
+#
+# Installs Relic into a prefix, copies this folder outside the Relic tree,
+# and configures the copy with find_package(Relic CONFIG). Later commits add
+# the build, install, rebuild and relocation checks.
+cmake_minimum_required(VERSION 3.16)
+
+foreach(v BUILD WORK)
+  if(NOT DEFINED ${v} OR "${${v}}" STREQUAL "")
+    message(FATAL_ERROR "check.cmake: -D${v}=... is required")
+  endif()
+endforeach()
+get_filename_component(FIXTURE "${CMAKE_CURRENT_LIST_DIR}" ABSOLUTE)
+
+# Start from an empty scratch folder every run.
+file(REMOVE_RECURSE "${WORK}")
+file(MAKE_DIRECTORY "${WORK}")
+
+function(run)
+  execute_process(COMMAND ${ARGN} RESULT_VARIABLE code
+    OUTPUT_VARIABLE out ERROR_VARIABLE err)
+  if(NOT code EQUAL 0)
+    string(REPLACE ";" " " shown "${ARGN}")
+    message(FATAL_ERROR "command failed (exit ${code}): ${shown}\n${out}${err}")
+  endif()
+endfunction()
+
+# 1. Install Relic.
+set(prefix "${WORK}/prefix")
+set(install_args --install "${BUILD}" --prefix "${prefix}")
+if(NOT CONFIG STREQUAL "")
+  list(APPEND install_args --config "${CONFIG}")
+endif()
+run("${CMAKE_COMMAND}" ${install_args})
+if(NOT EXISTS "${prefix}/bin/relicc" AND NOT EXISTS "${prefix}/bin/relicc.exe")
+  message(FATAL_ERROR "installed Relic is missing bin/relicc")
+endif()
+# The library folder can be lib, lib64 or lib/<arch>, so look for the
+# package config instead of assuming a path.
+file(GLOB_RECURSE configs RELATIVE "${prefix}" "${prefix}/*/RelicConfig.cmake")
+if(NOT configs)
+  message(FATAL_ERROR "installed Relic is missing RelicConfig.cmake")
+endif()
+if(NOT EXISTS "${prefix}/share/relic/std/strings.relic")
+  message(FATAL_ERROR "installed Relic is missing share/relic/std/strings.relic")
+endif()
+message(STATUS "installed Relic in ${prefix}")
+
+# 2. Copy the fixture outside the Relic tree and configure it against the prefix.
+set(src "${WORK}/fixture src")
+file(COPY "${FIXTURE}/" DESTINATION "${src}")
+set(fixture_build "${WORK}/fixture build")
+run("${CMAKE_COMMAND}" -S "${src}" -B "${fixture_build}"
+  "-DCMAKE_PREFIX_PATH=${prefix}" "-DCMAKE_BUILD_TYPE=Release")
+message(STATUS "configured the fixture against the installed Relic")
+
+# 3. Build the four programs and run the fixture's own tests.
+set(build_config "")
+if(NOT CONFIG STREQUAL "")
+  set(build_config --config "${CONFIG}")
+endif()
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+set(ctest_args --test-dir "${fixture_build}" --output-on-failure)
+if(NOT CONFIG STREQUAL "")
+  list(APPEND ctest_args -C "${CONFIG}")
+endif()
+run("${CMAKE_CTEST_COMMAND}" ${ctest_args})
+message(STATUS "built and ran the fixture programs")
+
+# 4. Install the fixture programs and run them from the install folder.
+# The runtime finds std/ at compile time only, so point RELIC_STD somewhere
+# that does not exist to prove the installed programs need no std/ folder.
+set(app_prefix "${WORK}/fixture install")
+set(app_install --install "${fixture_build}" --prefix "${app_prefix}")
+if(NOT CONFIG STREQUAL "")
+  list(APPEND app_install --config "${CONFIG}")
+endif()
+run("${CMAKE_COMMAND}" ${app_install})
+
+# run_app(<expected> <exe> [args...]): runs an installed program and compares stdout.
+function(run_app expected exe)
+  if(NOT EXISTS "${exe}")
+    message(FATAL_ERROR "installed fixture program missing: ${exe}")
+  endif()
+  execute_process(COMMAND "${CMAKE_COMMAND}" -E env "RELIC_STD=${WORK}/no std"
+    "${exe}" ${ARGN}
+    RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err)
+  string(REPLACE "\r\n" "\n" out "${out}")
+  if(NOT code EQUAL 0 OR NOT out STREQUAL expected)
+    message(FATAL_ERROR "${exe} printed unexpected output (exit ${code})\n${out}${err}")
+  endif()
+endfunction()
+
+set(exe "${CMAKE_EXECUTABLE_SUFFIX}")
+run_app("hello from an installed Relic\nHELLO\n" "${app_prefix}/bin/fixture_hello${exe}")
+run_app("count 6\ntotal 108\nmax 42\n" "${app_prefix}/bin/fixture_stats${exe}")
+run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
+  "${app_prefix}/bin/fixture_greet${exe}")
+run_app("count 2\nhello Ada from the shared module | hello Bob Ray from the shared module\n"
+  "${app_prefix}/tools/fixture_report${exe}" Ada "Bob Ray")
+message(STATUS "installed the fixture programs and ran them")
+
+# 5. Edit the shared module: the two programs that use it must get new C and
+# new output. The other two sit in the same folder, so relicc runs for them
+# again too (it depends on every .relic file under the program's folder),
+# but their C must not change.
+function(stamp out path)
+  if(NOT EXISTS "${path}")
+    message(FATAL_ERROR "expected ${path}")
+  endif()
+  file(SHA256 "${path}" h)
+  set(${out} "${h}" PARENT_SCOPE)
+endfunction()
+
+set(fb "${fixture_build}")
+foreach(n hello stats greet report)
+  stamp(before_c_${n} "${fb}/relic_programs/fixture_${n}.c")
+endforeach()
+
+set(shared "${src}/lib/greeting.relic")
+file(READ "${shared}" shared_text)
+string(REPLACE "from the shared module" "from the edited module" edited_text "${shared_text}")
+if(edited_text STREQUAL shared_text)
+  message(FATAL_ERROR "could not edit ${shared}")
+endif()
+# Make sure the edit gets a newer timestamp than the files built before it.
+execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 1)
+file(WRITE "${shared}" "${edited_text}")
+
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+
+foreach(n greet report)
+  stamp(after_c_${n} "${fb}/relic_programs/fixture_${n}.c")
+  if(after_c_${n} STREQUAL before_c_${n})
+    message(FATAL_ERROR "fixture_${n} uses lib/greeting but was not rebuilt after the edit")
+  endif()
+endforeach()
+foreach(n hello stats)
+  stamp(after_c_${n} "${fb}/relic_programs/fixture_${n}.c")
+  if(NOT after_c_${n} STREQUAL before_c_${n})
+    message(FATAL_ERROR "fixture_${n} does not use lib/greeting but was rebuilt after the edit")
+  endif()
+endforeach()
+run_app("hello Ada from the edited module\nhello Linus from the edited module\n"
+  "${fb}/fixture_greet${exe}")
+run_app("count 2\nhello Ada from the edited module | hello Bob Ray from the edited module\n"
+  "${fb}/fixture_report${exe}" Ada "Bob Ray")
+message(STATUS "a shared module edit rebuilt the programs that use it")
+
+# Put the original module back and rebuild, so a second run starts clean.
+file(WRITE "${shared}" "${shared_text}")
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
+  "${fb}/fixture_greet${exe}")
+
+# 6. Move the installed Relic somewhere else and build a fresh copy of the
+# fixture against the moved prefix. The package must not depend on where it
+# was installed, or on the Relic source tree.
+set(moved "${WORK}/moved prefix")
+file(RENAME "${prefix}" "${moved}")
+set(src2 "${WORK}/relocated src")
+file(COPY "${FIXTURE}/" DESTINATION "${src2}")
+set(build2 "${WORK}/relocated build")
+run("${CMAKE_COMMAND}" -S "${src2}" -B "${build2}"
+  "-DCMAKE_PREFIX_PATH=${moved}" "-DCMAKE_BUILD_TYPE=Release")
+run("${CMAKE_COMMAND}" --build "${build2}" ${build_config})
+set(ctest2_args --test-dir "${build2}" --output-on-failure)
+if(NOT CONFIG STREQUAL "")
+  list(APPEND ctest2_args -C "${CONFIG}")
+endif()
+run("${CMAKE_CTEST_COMMAND}" ${ctest2_args})
+run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
+  "${build2}/fixture_greet${exe}")
+# relicc in the moved prefix must read the moved std/.
+run_app("count 6\ntotal 108\nmax 42\n" "${build2}/fixture_stats${exe}")
+message(STATUS "built the fixture against the relocated Relic install")
+
+# 7. Without the package on the search path, configuring the fixture must
+# fail with a find_package error, not pick up something else.
+set(build3 "${WORK}/no package build")
+execute_process(COMMAND "${CMAKE_COMMAND}" -S "${src2}" -B "${build3}"
+  "-DCMAKE_PREFIX_PATH=${WORK}/empty prefix" "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF"
+  "-DCMAKE_BUILD_TYPE=Release"
+  RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err)
+if(code EQUAL 0 OR NOT err MATCHES "Relic")
+  message(FATAL_ERROR "expected find_package(Relic) to fail without the installed package (exit ${code})\n${out}${err}")
+endif()
+message(STATUS "configuring without the installed package fails as expected")
