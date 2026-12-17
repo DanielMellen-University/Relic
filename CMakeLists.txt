@@ -572,4 +572,7 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
   install(TARGETS relic_rt
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+  # relicc reads std/ while it compiles, so the standard library goes with it.
+  install(DIRECTORY std/ DESTINATION ${CMAKE_INSTALL_DATADIR}/relic/std
+    FILES_MATCHING PATTERN "*.relic")
 endif()
