@@ -25,6 +25,21 @@ fun _list(name, xs)
     if type(xs) != "list"
         fail("random." + name + "(): xs must be a list, got " + type(xs))
 
+# A distribution parameter: an int or a float, and finite, so nan and the
+# infinities are errors with the call named, not draws that come out nan.
+fun _number(name, what, x)
+    if type(x) != "int" and type(x) != "float"
+        fail("random." + name + "(): " + what + " must be a number, got " + type(x))
+    if not (x >= -1.7976931348623157e308 and x <= 1.7976931348623157e308)
+        fail("random." + name + "(): " + what + " must be finite, got " + str(x))
+
+# A distribution parameter that must also be above 0, like a standard
+# deviation or a rate.
+fun _positive(name, what, x)
+    _number(name, what, x)
+    if x <= 0
+        fail("random." + name + "(): " + what + " must be above 0, got " + str(x))
+
 # The next number from 1 to _m1, from one step of each recurrence.
 fun _next(r)
     let s1 = r.s1
@@ -198,3 +213,60 @@ fun pick_or(r, xs, fallback)
     if len(xs) > _m1
         fail("random.pick_or(): the list has more than 4294967087 items")
     return xs[_below(r, len(xs))]
+
+# The natural log of x, for 0 < x < 1, in plain float arithmetic: the same
+# value on every engine, where a host log could differ in the last bit.
+# x is doubled into [0.75, 1.5), and log(m) is 2 * atanh((m - 1) / (m + 1))
+# as a series; the ratio is at most 0.2 in size, so 12 terms are plenty.
+fun _log(x)
+    let m = x
+    let k = 0
+    while m < 0.75
+        m = m * 2
+        k = k + 1
+    let t = (m - 1) / (m + 1)
+    let t2 = t * t
+    let term = t
+    let total = t
+    let n = 3
+    while n <= 25
+        term = term * t2
+        total = total + term / n
+        n = n + 2
+    return 2 * total - k * 0.6931471805599453
+
+# The square root of x, for x above 0, by Newton steps in plain float
+# arithmetic: the same value on every engine, where a host sqrt could
+# differ in the last bit.
+fun _sqrt(x)
+    let g = x
+    if g < 1
+        g = 1.0
+    let nxt = (g + x / g) / 2
+    while nxt < g
+        g = nxt
+        nxt = (g + x / g) / 2
+    return g
+
+# A normal (Gaussian) draw with the given mean and standard deviation, by
+# the Marsaglia polar method. The second value of each pair is dropped, so
+# the generator holds no spare draw and a seed replays exactly.
+fun normal(r, mean, stddev)
+    _gen("normal", r)
+    _number("normal", "mean", mean)
+    _positive("normal", "stddev", stddev)
+    let u = 2 * float(r) - 1
+    let v = 2 * float(r) - 1
+    let s = u * u + v * v
+    while s >= 1 or s == 0
+        u = 2 * float(r) - 1
+        v = 2 * float(r) - 1
+        s = u * u + v * v
+    return mean + stddev * u * _sqrt(-2 * _log(s) / s)
+
+# An exponential draw with the given rate: the mean wait is 1 / rate, and
+# every draw is above 0. float(r) is never 0 or 1, so the log is safe.
+fun exponential(r, rate)
+    _gen("exponential", r)
+    _positive("exponential", "rate", rate)
+    return -_log(float(r)) / rate

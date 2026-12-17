@@ -1,0 +1,10 @@
+random.normal(): stddev must be above 0, got 0
+random.normal(): stddev must be above 0, got -1
+random.normal(): stddev must be a number, got string
+random.normal(): mean must be a number, got string
+random.normal(): mean must be finite, got nan
+random.normal(): r must be a generator from random.new(), got none
+random.exponential(): rate must be above 0, got 0
+random.exponential(): rate must be above 0, got -2
+random.exponential(): rate must be a number, got string
+random.exponential(): rate must be finite, got inf

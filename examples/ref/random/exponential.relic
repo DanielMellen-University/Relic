@@ -1,0 +1,6 @@
+# random.exponential draws wait times; seed 42 replays exactly.
+use std/math
+use std/random
+let r = random.new(42)
+for i in 0..5
+    print(math.fixed(random.exponential(r, 0.5), 6))

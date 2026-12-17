@@ -22,6 +22,14 @@ Make a generator with `new(seed)` and pass it first to every other call. The sam
 
 `chance(r, p)` returns `true` with probability `p`, a number from 0 to 1. `0` is never and `1` is always. [chance.relic](../../examples/ref/random/chance.relic) flips 1,000 coins.
 
+### Distributions
+
+`normal(r, mean, stddev)` is a normal (Gaussian) draw with that mean and standard deviation. [normal.relic](../../examples/ref/random/normal.relic) draws five from seed `42` with mean `10` and stddev `2`.
+
+`exponential(r, rate)` is an exponential draw: a wait time above `0` whose mean is `1 / rate`. [exponential.relic](../../examples/ref/random/exponential.relic) draws five from seed `42` at rate `0.5`, so the mean wait is `2`.
+
+Both take int or float parameters and reproduce from the seed like every other call here. A stddev or rate that is not above `0` is an error: `random.normal(): stddev must be above 0, got 0` and `random.exponential(): rate must be above 0, got 0`. A parameter that is not a number, or is nan or an infinity, names the call the same way.
+
 ### Lists
 
 `pick(r, xs)` is one item of a list. An empty list is `random.pick(): the list is empty`. [pick.relic](../../examples/ref/random/pick.relic) shows both.

@@ -1,0 +1,44 @@
+# std/random distributions: bad parameters name the call and what it got.
+use std/random
+
+let r = random.new(1)
+try
+    random.normal(r, 0, 0)
+catch err
+    print(err.message)
+try
+    random.normal(r, 0, -1)
+catch err
+    print(err.message)
+try
+    random.normal(r, 0, "wide")
+catch err
+    print(err.message)
+try
+    random.normal(r, "here", 1)
+catch err
+    print(err.message)
+try
+    random.normal(r, float("nan"), 1)
+catch err
+    print(err.message)
+try
+    random.normal(none, 0, 1)
+catch err
+    print(err.message)
+try
+    random.exponential(r, 0)
+catch err
+    print(err.message)
+try
+    random.exponential(r, -2)
+catch err
+    print(err.message)
+try
+    random.exponential(r, "fast")
+catch err
+    print(err.message)
+try
+    random.exponential(r, float("inf"))
+catch err
+    print(err.message)

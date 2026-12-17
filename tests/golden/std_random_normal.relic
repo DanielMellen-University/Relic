@@ -1,0 +1,15 @@
+# std/random normal: a fixed seed reproduces the same draws.
+use std/math
+use std/random
+
+let r = random.new(42)
+for i in 0..5
+    print(math.fixed(random.normal(r, 10, 2), 6))
+let a = random.new(42)
+let b = random.new(42)
+let same = true
+for i in 0..100
+    if random.normal(a, 0, 1) != random.normal(b, 0, 1)
+        same = false
+print(same)
+print(type(random.normal(random.new(1), 0, 1)))
