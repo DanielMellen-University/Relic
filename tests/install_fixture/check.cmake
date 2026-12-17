@@ -98,3 +98,56 @@ run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
 run_app("count 2\nhello Ada from the shared module | hello Bob Ray from the shared module\n"
   "${app_prefix}/tools/fixture_report${exe}" Ada "Bob Ray")
 message(STATUS "installed the fixture programs and ran them")
+
+# 5. Edit the shared module: the two programs that use it must get new C and
+# new output. The other two sit in the same folder, so relicc runs for them
+# again too (it depends on every .relic file under the program's folder),
+# but their C must not change.
+function(stamp out path)
+  if(NOT EXISTS "${path}")
+    message(FATAL_ERROR "expected ${path}")
+  endif()
+  file(SHA256 "${path}" h)
+  set(${out} "${h}" PARENT_SCOPE)
+endfunction()
+
+set(fb "${fixture_build}")
+foreach(n hello stats greet report)
+  stamp(before_c_${n} "${fb}/relic_programs/fixture_${n}.c")
+endforeach()
+
+set(shared "${src}/lib/greeting.relic")
+file(READ "${shared}" shared_text)
+string(REPLACE "from the shared module" "from the edited module" edited_text "${shared_text}")
+if(edited_text STREQUAL shared_text)
+  message(FATAL_ERROR "could not edit ${shared}")
+endif()
+# Make sure the edit gets a newer timestamp than the files built before it.
+execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 1)
+file(WRITE "${shared}" "${edited_text}")
+
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+
+foreach(n greet report)
+  stamp(after_c_${n} "${fb}/relic_programs/fixture_${n}.c")
+  if(after_c_${n} STREQUAL before_c_${n})
+    message(FATAL_ERROR "fixture_${n} uses lib/greeting but was not rebuilt after the edit")
+  endif()
+endforeach()
+foreach(n hello stats)
+  stamp(after_c_${n} "${fb}/relic_programs/fixture_${n}.c")
+  if(NOT after_c_${n} STREQUAL before_c_${n})
+    message(FATAL_ERROR "fixture_${n} does not use lib/greeting but was rebuilt after the edit")
+  endif()
+endforeach()
+run_app("hello Ada from the edited module\nhello Linus from the edited module\n"
+  "${fb}/fixture_greet${exe}")
+run_app("count 2\nhello Ada from the edited module | hello Bob Ray from the edited module\n"
+  "${fb}/fixture_report${exe}" Ada "Bob Ray")
+message(STATUS "a shared module edit rebuilt the programs that use it")
+
+# Put the original module back and rebuild, so a second run starts clean.
+file(WRITE "${shared}" "${shared_text}")
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
+  "${fb}/fixture_greet${exe}")
