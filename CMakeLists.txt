@@ -602,3 +602,16 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
     NAMESPACE Relic::
     DESTINATION ${RELIC_INSTALL_CMAKEDIR})
 endif()
+
+# Installed-package fixture: install Relic, then build, install and rebuild
+# four programs in a project outside the tree that finds it with
+# find_package(Relic CONFIG).
+if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
+  add_test(NAME cmake_install_fixture
+    COMMAND ${CMAKE_COMMAND}
+      "-DBUILD=${CMAKE_CURRENT_BINARY_DIR}"
+      "-DCONFIG=$<CONFIG>"
+      "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/install_fixture"
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/install_fixture/check.cmake)
+  set_tests_properties(cmake_install_fixture PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)
+endif()
