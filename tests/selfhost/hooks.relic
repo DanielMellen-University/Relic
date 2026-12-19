@@ -177,5 +177,8 @@ interp.set_main(rb3, "/p/prog.relic")
 interp.run(rb3, parser.parse(lexer.lex("print(1)\n").tokens).tree)
 check("cancel before steps", [interp.outcome(rb3), rb3.stopped, rb3.out], ["cancelled", false, []])
 
+# the request flag clears once the cancel fires
+check("request cleared", [rb2.cancel_requested, rd.cancel_requested, rc.cancel_requested], [false, false, false])
+
 if bad[0] == 0
     print("hooks ok")
