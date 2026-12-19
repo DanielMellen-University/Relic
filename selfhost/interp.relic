@@ -741,6 +741,41 @@ fun resume(rt, line)
     append(rt.input, line)
     machine(rt, p.st, p.vals)
 
+# Cancels a run. A run paused for input is discarded at once, so a later
+# resume does nothing. Otherwise the cancel takes effect at the next
+# machine step, which covers asking before run and asking from a host
+# hook such as rt.load while the program is running. Gives true when the
+# cancel was accepted, false when the run is already cancelled or has
+# already ended in an error or the step limit.
+fun cancel(rt)
+    if rt.cancelled
+        return false
+    if rt.paused != none
+        rt.paused = none
+        rt.waiting = none
+        rt.cancel_requested = false
+        rt.cancelled = true
+        rt.err = {line: 0, col: 0, msg: "cancelled: the host cancelled the run", file: rt.file}
+        return true
+    if rt.err != none
+        return false
+    rt.cancel_requested = true
+    return true
+
+# Which state a run is in after run or resume returns: "cancelled",
+# "waiting" for an input pause, "stopped" for the step limit, "error"
+# for a runtime error, or "done".
+fun outcome(rt)
+    if rt.cancelled
+        return "cancelled"
+    if rt.waiting != none
+        return "waiting"
+    if rt.stopped
+        return "stopped"
+    if rt.err != none
+        return "error"
+    return "done"
+
 # The error for a return, break or next that reached the edge of a function
 # body or of a file (file_edge true: a return is an error there too).
 fun outside(rt, f, file_edge)
