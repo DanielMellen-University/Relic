@@ -733,6 +733,8 @@ fun run(rt, program)
 # Goes on with a run paused at host_read_line (rt.waiting is not none), with
 # line as what was read.
 fun resume(rt, line)
+    if rt.cancelled
+        return none
     let p = rt.paused
     if p == none
         return none
