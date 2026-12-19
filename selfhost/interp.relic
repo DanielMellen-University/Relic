@@ -461,7 +461,7 @@ fun find(env, name)
 # run pauses at that call instead: run returns with rt.waiting the prompt, and
 # resume(rt, line) goes on from there. Steps keep counting across a pause.
 fun new_runtime()
-    let rt = {err: none, ret: none, flow_node: none, depth: 0, next_id: 0, globals: none, builtins: none, file: "", modules: {}, args: [], out: none, steps: -1, stopped: false, denied: {}, load: none, input: none, waiting: none, paused: none}
+    let rt = {err: none, ret: none, flow_node: none, depth: 0, next_id: 0, globals: none, builtins: none, file: "", modules: {}, args: [], out: none, steps: -1, stopped: false, cancelled: false, cancel_requested: false, denied: {}, load: none, input: none, waiting: none, paused: none}
     let builtins = new_env(none)
     for b in [["print", -1], ["len", 1], ["append", 2], ["str", 1], ["keys", 1], ["type", 1], ["fail", 1], ["int", 1], ["float", 1], ["slice", 3], ["ord", 1], ["chr", 1], ["num", 1], ["pop", 1], ["insert", 3], ["remove", 2], ["args", 0], ["eprint", -1], ["gc", 0]]
         builtins.vars[b[0]] = tagged({name: b[0], arity: b[1]}, "builtin")
