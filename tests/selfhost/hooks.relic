@@ -113,5 +113,17 @@ interp.set_main(rb2, "/p/prog.relic")
 interp.run(rb2, parser.parse(lexer.lex("print(\"never\")\n").tokens).tree)
 check("cancelled before run", [interp.outcome(rb2), rb2.out], ["cancelled", []])
 
+# cancel from a host hook during a run: no try catches it, and the
+# module being loaded never runs
+let rd = interp.new_runtime()
+rd.out = []
+fun load_cancel(path)
+    interp.cancel(rd)
+    return "print(\"module ran\")\n"
+rd.load = load_cancel
+interp.set_main(rd, "/p/prog.relic")
+interp.run(rd, parser.parse(lexer.lex("try\n    use util\n    print(\"after use\")\ncatch e\n    print(\"caught\")\n").tokens).tree)
+check("cancelled during run", [interp.outcome(rd), rd.out, rd.stopped], ["cancelled", [], false])
+
 if bad[0] == 0
     print("hooks ok")
