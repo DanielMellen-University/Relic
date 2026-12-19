@@ -91,5 +91,19 @@ while rt4.waiting != none and rounds < 1000
     rounds = rounds + 1
 check("steps across pauses", [rt4.stopped, rounds > 0, rounds < 300], [true, true, true])
 
+# cancel: a paused run is discarded, and resume after it does nothing
+let rc = interp.new_runtime()
+rc.out = []
+rc.input = []
+interp.set_main(rc, "/p/prog.relic")
+interp.run(rc, parser.parse(lexer.lex("use std/os\nprint(os.prompt(\"name? \"))\nprint(\"after\")\n").tokens).tree)
+check("cancel waiting outcome", [interp.outcome(rc), rc.waiting], ["waiting", "name? "])
+check("cancel paused accepted", interp.cancel(rc), true)
+check("cancelled paused", [interp.outcome(rc), rc.cancelled, rc.waiting, rc.paused, rc.stopped], ["cancelled", true, none, none, false])
+check("cancelled error", [rc.err.line, rc.err.msg], [0, "cancelled: the host cancelled the run"])
+check("resume after cancel", interp.resume(rc, "Ann"), none)
+check("cancel keeps output", rc.out, [])
+check("cancel twice", interp.cancel(rc), false)
+
 if bad[0] == 0
     print("hooks ok")
