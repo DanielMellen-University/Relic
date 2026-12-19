@@ -10,7 +10,7 @@ Relic 1.0.53 has a C-only bootstrap and an optional reference host. These items 
 6. **Calendar scheduling (done, #75)**. Done when std/time can count, move by, and align to weekdays and calendar intervals across month, year, and leap-day boundaries.
 8. **VFS snapshots (done, #78)**. Done when std/vfs can export and restore portable snapshots with empty directories, file contents, and deterministic ordering.
 9. **Seeded simulation distributions (done, #77)**. Done when std/random can reproduce normal and exponential draws from its seeded generator, validate distribution parameters, and run fixed-seed examples.
-10. **Embedded interpreter cancellation (done)**. Done when a host application can cancel a running script through the existing interpreter hooks and distinguish cancellation from an input pause or runtime error.
+10. **Embedded interpreter cancellation (done, #80)**. Done when a host application can cancel a running script through the existing interpreter hooks and distinguish cancellation from an input pause or runtime error.
 
 ## Uplink prerequisite: UDP sockets
 
