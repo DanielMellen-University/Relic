@@ -94,7 +94,23 @@ function(run_app expected exe)
   endif()
 endfunction()
 
-set(exe "${CMAKE_EXECUTABLE_SUFFIX}")
+# Script mode has no project, so CMAKE_EXECUTABLE_SUFFIX is empty even on
+# Windows, where the installed programs are fixture_hello.exe and friends.
+if(CMAKE_HOST_WIN32)
+  set(exe ".exe")
+else()
+  set(exe "")
+endif()
+
+# built_exe(<out> <build-dir> <name>): a multi-config generator (Visual
+# Studio) puts the program in a per-config subfolder of the build dir.
+function(built_exe out dir name)
+  if(NOT CONFIG STREQUAL "" AND EXISTS "${dir}/${CONFIG}/${name}${exe}")
+    set(${out} "${dir}/${CONFIG}/${name}${exe}" PARENT_SCOPE)
+  else()
+    set(${out} "${dir}/${name}${exe}" PARENT_SCOPE)
+  endif()
+endfunction()
 run_app("hello from an installed Relic\nHELLO\n" "${app_prefix}/bin/fixture_hello${exe}")
 run_app("count 6\ntotal 108\nmax 42\n" "${app_prefix}/bin/fixture_stats${exe}")
 run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
@@ -144,17 +160,20 @@ foreach(n hello stats)
     message(FATAL_ERROR "fixture_${n} does not use lib/greeting but was rebuilt after the edit")
   endif()
 endforeach()
+built_exe(greet_exe "${fb}" fixture_greet)
+built_exe(report_exe "${fb}" fixture_report)
 run_app("hello Ada from the edited module\nhello Linus from the edited module\n"
-  "${fb}/fixture_greet${exe}")
+  "${greet_exe}")
 run_app("count 2\nhello Ada from the edited module | hello Bob Ray from the edited module\n"
-  "${fb}/fixture_report${exe}" Ada "Bob Ray")
+  "${report_exe}" Ada "Bob Ray")
 message(STATUS "a shared module edit rebuilt the programs that use it")
 
 # Put the original module back and rebuild, so a second run starts clean.
 file(WRITE "${shared}" "${shared_text}")
 run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+built_exe(greet_exe "${fb}" fixture_greet)
 run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
-  "${fb}/fixture_greet${exe}")
+  "${greet_exe}")
 
 # 6. Move the installed Relic somewhere else and build a fresh copy of the
 # fixture against the moved prefix. The package must not depend on where it
@@ -172,10 +191,12 @@ if(NOT CONFIG STREQUAL "")
   list(APPEND ctest2_args -C "${CONFIG}")
 endif()
 run("${CMAKE_CTEST_COMMAND}" ${ctest2_args})
+built_exe(greet2_exe "${build2}" fixture_greet)
+built_exe(stats2_exe "${build2}" fixture_stats)
 run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
-  "${build2}/fixture_greet${exe}")
+  "${greet2_exe}")
 # relicc in the moved prefix must read the moved std/.
-run_app("count 6\ntotal 108\nmax 42\n" "${build2}/fixture_stats${exe}")
+run_app("count 6\ntotal 108\nmax 42\n" "${stats2_exe}")
 message(STATUS "built the fixture against the relocated Relic install")
 
 # 7. Without the package on the search path, configuring the fixture must
