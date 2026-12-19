@@ -1805,7 +1805,7 @@ fun flow_out(rt, st, vals, flow, v)
 # k_call and k_module on the way is left like the host leaves a call or a
 # module. Gives false when no try catches it.
 fun unwind_error(rt, st, vals)
-    if rt.stopped
+    if rt.stopped or rt.cancelled
         return false
     while len(st) > 0
         let fr = pop(st)
