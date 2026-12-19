@@ -125,5 +125,14 @@ interp.set_main(rd, "/p/prog.relic")
 interp.run(rd, parser.parse(lexer.lex("try\n    use util\n    print(\"after use\")\ncatch e\n    print(\"caught\")\n").tokens).tree)
 check("cancelled during run", [interp.outcome(rd), rd.out, rd.stopped], ["cancelled", [], false])
 
+# outcome: a runtime error and the step limit are not cancellation,
+# and neither can be cancelled after the fact
+let re = start("print(nope)\n", -1)
+check("error outcome", [interp.outcome(re), re.cancelled, interp.cancel(re), interp.outcome(re)], ["error", false, false, "error"])
+let rs = start("while true\n    let y = 1\n", 100)
+check("stopped outcome", [interp.outcome(rs), rs.cancelled, interp.cancel(rs), interp.outcome(rs)], ["stopped", false, false, "stopped"])
+let rok = start("print(1)\n", -1)
+check("done outcome", [interp.outcome(rok), rok.cancelled], ["done", false])
+
 if bad[0] == 0
     print("hooks ok")
