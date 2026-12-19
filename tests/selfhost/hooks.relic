@@ -105,5 +105,13 @@ check("resume after cancel", interp.resume(rc, "Ann"), none)
 check("cancel keeps output", rc.out, [])
 check("cancel twice", interp.cancel(rc), false)
 
+# cancel asked for before run stops it before any output
+let rb2 = interp.new_runtime()
+rb2.out = []
+check("cancel before run accepted", interp.cancel(rb2), true)
+interp.set_main(rb2, "/p/prog.relic")
+interp.run(rb2, parser.parse(lexer.lex("print(\"never\")\n").tokens).tree)
+check("cancelled before run", [interp.outcome(rb2), rb2.out], ["cancelled", []])
+
 if bad[0] == 0
     print("hooks ok")
