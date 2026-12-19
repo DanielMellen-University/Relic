@@ -168,5 +168,14 @@ interp.run(rc, parser.parse(lexer.lex("print(\"again\")\n").tokens).tree)
 check("run after cancel", [interp.outcome(rc), rc.out], ["cancelled", []])
 check("fresh runtime after cancel", run("print(2)\n", -1), [["2"], "ok", false])
 
+# cancel is checked before the step limit, so it wins when both are due
+let rb3 = interp.new_runtime()
+rb3.out = []
+rb3.steps = 0
+interp.cancel(rb3)
+interp.set_main(rb3, "/p/prog.relic")
+interp.run(rb3, parser.parse(lexer.lex("print(1)\n").tokens).tree)
+check("cancel before steps", [interp.outcome(rb3), rb3.stopped, rb3.out], ["cancelled", false, []])
+
 if bad[0] == 0
     print("hooks ok")
