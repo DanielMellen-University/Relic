@@ -134,5 +134,14 @@ check("stopped outcome", [interp.outcome(rs), rs.cancelled, interp.cancel(rs), i
 let rok = start("print(1)\n", -1)
 check("done outcome", [interp.outcome(rok), rok.cancelled], ["done", false])
 
+# output printed before a cancel stays in rt.out
+let ro = interp.new_runtime()
+ro.out = []
+ro.input = []
+interp.set_main(ro, "/p/prog.relic")
+interp.run(ro, parser.parse(lexer.lex("print(\"first\")\nuse std/os\nprint(os.prompt(\"next? \"))\n").tokens).tree)
+interp.cancel(ro)
+check("cancel keeps earlier output", [interp.outcome(ro), ro.out], ["cancelled", ["first"]])
+
 if bad[0] == 0
     print("hooks ok")
