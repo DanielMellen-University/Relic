@@ -1,7 +1,8 @@
 # selfhost/interp's hooks for running a program inside another (an IDE):
 # rt.out collects print and eprint, rt.steps stops a long run even inside
 # try, rt.denied names host built-ins the program may not call, rt.load reads
-# modules, and rt.input with resume() lets a run wait for a line.
+# modules, rt.input with resume() lets a run wait for a line, and
+# cancel() with outcome() lets the host stop a run and tell why it ended.
 use ../../selfhost/lexer
 use ../../selfhost/parser
 use ../../selfhost/interp
