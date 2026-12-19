@@ -35,6 +35,14 @@ target_include_directories(relic_rt PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
   $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/relic>)
 relic_c_target(relic_rt)
+if(RELIC_C_SANITIZE AND NOT MSVC)
+  # The archive itself is instrumented, so a program that links it needs
+  # the sanitizer runtimes too. Carry that on the interface, or an
+  # installed package fails to link in a project that did not opt in.
+  target_compile_options(relic_rt INTERFACE
+    -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer)
+  target_link_options(relic_rt INTERFACE -fsanitize=address,undefined)
+endif()
 if(MSVC)
   # A compiled program calls itself once per Relic call (800 deep at most), and its frames
   # run larger than GCC's; the 1 MB Windows default is tight for a deep std/json encode.
