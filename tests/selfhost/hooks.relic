@@ -153,5 +153,15 @@ check("waiting before resume", interp.outcome(rp), "waiting")
 interp.resume(rp, "yes")
 check("done after resume", [interp.outcome(rp), rp.out], ["done", ["go? yes", "yes"]])
 
+# a pause inside try, cancelled: the catch part never runs
+let rt5 = interp.new_runtime()
+rt5.out = []
+rt5.input = []
+interp.set_main(rt5, "/p/prog.relic")
+interp.run(rt5, parser.parse(lexer.lex("try\n    print(host_read_line(\"> \"))\ncatch e\n    print(\"caught\")\n").tokens).tree)
+check("paused in try before cancel", interp.outcome(rt5), "waiting")
+interp.cancel(rt5)
+check("cancelled in try", [interp.outcome(rt5), rt5.out], ["cancelled", []])
+
 if bad[0] == 0
     print("hooks ok")
