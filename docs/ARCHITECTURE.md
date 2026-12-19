@@ -216,6 +216,13 @@ interp.resume(rt, "Ada")
 print(rt.out, rt.err, rt.waiting)
 ```
 
+`interp.outcome(rt)` names the state a returned run is in, so the host can
+tell the five apart without reading the fields: `"done"`, `"waiting"` at an
+input pause, `"cancelled"`, `"stopped"` at the step limit, or `"error"` for a
+runtime error in `rt.err`. `interp.cancel(rt)` gives `true` when the cancel
+was accepted and `false` when the run is already cancelled or has already
+ended in an error or the step limit.
+
 `selfhost_hooks` (`tests/selfhost/hooks.relic`) tests each field.
 
 ## Where this is going
