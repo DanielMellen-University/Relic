@@ -460,6 +460,12 @@ fun find(env, name)
 # (adding prompt + line to rt.out when that is set); with the list empty, the
 # run pauses at that call instead: run returns with rt.waiting the prompt, and
 # resume(rt, line) goes on from there. Steps keep counting across a pause.
+# cancel(rt) cancels the run: a run paused for input is discarded, and a
+# cancel asked for before or during a run (for example from rt.load) stops
+# it at the next machine step. Cancellation is not an error the program can
+# catch, and rt.cancelled tells it apart from an input pause (rt.waiting),
+# the step limit (rt.stopped) and a runtime error (rt.err). outcome(rt)
+# names which of those a returned run is in.
 fun new_runtime()
     let rt = {err: none, ret: none, flow_node: none, depth: 0, next_id: 0, globals: none, builtins: none, file: "", modules: {}, args: [], out: none, steps: -1, stopped: false, cancelled: false, cancel_requested: false, denied: {}, load: none, input: none, waiting: none, paused: none}
     let builtins = new_env(none)
