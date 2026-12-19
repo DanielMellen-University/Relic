@@ -163,5 +163,10 @@ check("paused in try before cancel", interp.outcome(rt5), "waiting")
 interp.cancel(rt5)
 check("cancelled in try", [interp.outcome(rt5), rt5.out], ["cancelled", []])
 
+# run on a cancelled runtime does nothing, and a fresh runtime is unaffected
+interp.run(rc, parser.parse(lexer.lex("print(\"again\")\n").tokens).tree)
+check("run after cancel", [interp.outcome(rc), rc.out], ["cancelled", []])
+check("fresh runtime after cancel", run("print(2)\n", -1), [["2"], "ok", false])
+
 if bad[0] == 0
     print("hooks ok")
