@@ -143,5 +143,15 @@ interp.run(ro, parser.parse(lexer.lex("print(\"first\")\nuse std/os\nprint(os.pr
 interp.cancel(ro)
 check("cancel keeps earlier output", [interp.outcome(ro), ro.out], ["cancelled", ["first"]])
 
+# pause and resume still work on a runtime nobody cancelled
+let rp = interp.new_runtime()
+rp.out = []
+rp.input = []
+interp.set_main(rp, "/p/prog.relic")
+interp.run(rp, parser.parse(lexer.lex("use std/os\nprint(os.prompt(\"go? \"))\n").tokens).tree)
+check("waiting before resume", interp.outcome(rp), "waiting")
+interp.resume(rp, "yes")
+check("done after resume", [interp.outcome(rp), rp.out], ["done", ["go? yes", "yes"]])
+
 if bad[0] == 0
     print("hooks ok")
