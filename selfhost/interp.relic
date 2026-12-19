@@ -1336,6 +1336,11 @@ fun machine(rt, st, vals)
             if not unwind_error(rt, st, vals)
                 return none
             next
+        if rt.cancel_requested and not rt.cancelled
+            rt.cancel_requested = false
+            rt.cancelled = true
+            rt.err = {line: 0, col: 0, msg: "cancelled: the host cancelled the run", file: rt.file}
+            return none
         if rt.steps >= 0
             if rt.steps == 0
                 rt.stopped = true
