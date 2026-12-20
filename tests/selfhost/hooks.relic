@@ -1,7 +1,8 @@
 # selfhost/interp's hooks for running a program inside another (an IDE):
 # rt.out collects print and eprint, rt.steps stops a long run even inside
 # try, rt.denied names host built-ins the program may not call, rt.load reads
-# modules, and rt.input with resume() lets a run wait for a line.
+# modules, rt.input with resume() lets a run wait for a line, and
+# cancel() with outcome() lets the host stop a run and tell why it ended.
 use ../../selfhost/lexer
 use ../../selfhost/parser
 use ../../selfhost/interp
@@ -90,6 +91,95 @@ while rt4.waiting != none and rounds < 1000
     interp.resume(rt4, "")
     rounds = rounds + 1
 check("steps across pauses", [rt4.stopped, rounds > 0, rounds < 300], [true, true, true])
+
+# cancel: a paused run is discarded, and resume after it does nothing
+let rc = interp.new_runtime()
+rc.out = []
+rc.input = []
+interp.set_main(rc, "/p/prog.relic")
+interp.run(rc, parser.parse(lexer.lex("use std/os\nprint(os.prompt(\"name? \"))\nprint(\"after\")\n").tokens).tree)
+check("cancel waiting outcome", [interp.outcome(rc), rc.waiting], ["waiting", "name? "])
+check("cancel paused accepted", interp.cancel(rc), true)
+check("cancelled paused", [interp.outcome(rc), rc.cancelled, rc.waiting, rc.paused, rc.stopped], ["cancelled", true, none, none, false])
+check("cancelled error", [rc.err.line, rc.err.msg], [0, "cancelled: the host cancelled the run"])
+check("resume after cancel", interp.resume(rc, "Ann"), none)
+check("cancel keeps output", rc.out, [])
+check("cancel twice", interp.cancel(rc), false)
+
+# cancel asked for before run stops it before any output
+let rb2 = interp.new_runtime()
+rb2.out = []
+check("cancel before run accepted", interp.cancel(rb2), true)
+interp.set_main(rb2, "/p/prog.relic")
+interp.run(rb2, parser.parse(lexer.lex("print(\"never\")\n").tokens).tree)
+check("cancelled before run", [interp.outcome(rb2), rb2.out], ["cancelled", []])
+
+# cancel from a host hook during a run: no try catches it, and the
+# module being loaded never runs
+let rd = interp.new_runtime()
+rd.out = []
+fun load_cancel(path)
+    interp.cancel(rd)
+    return "print(\"module ran\")\n"
+rd.load = load_cancel
+interp.set_main(rd, "/p/prog.relic")
+interp.run(rd, parser.parse(lexer.lex("try\n    use util\n    print(\"after use\")\ncatch e\n    print(\"caught\")\n").tokens).tree)
+check("cancelled during run", [interp.outcome(rd), rd.out, rd.stopped], ["cancelled", [], false])
+
+# outcome: a runtime error and the step limit are not cancellation,
+# and neither can be cancelled after the fact
+let re = start("print(nope)\n", -1)
+check("error outcome", [interp.outcome(re), re.cancelled, interp.cancel(re), interp.outcome(re)], ["error", false, false, "error"])
+let rs = start("while true\n    let y = 1\n", 100)
+check("stopped outcome", [interp.outcome(rs), rs.cancelled, interp.cancel(rs), interp.outcome(rs)], ["stopped", false, false, "stopped"])
+let rok = start("print(1)\n", -1)
+check("done outcome", [interp.outcome(rok), rok.cancelled], ["done", false])
+
+# output printed before a cancel stays in rt.out
+let ro = interp.new_runtime()
+ro.out = []
+ro.input = []
+interp.set_main(ro, "/p/prog.relic")
+interp.run(ro, parser.parse(lexer.lex("print(\"first\")\nuse std/os\nprint(os.prompt(\"next? \"))\n").tokens).tree)
+interp.cancel(ro)
+check("cancel keeps earlier output", [interp.outcome(ro), ro.out], ["cancelled", ["first"]])
+
+# pause and resume still work on a runtime nobody cancelled
+let rp = interp.new_runtime()
+rp.out = []
+rp.input = []
+interp.set_main(rp, "/p/prog.relic")
+interp.run(rp, parser.parse(lexer.lex("use std/os\nprint(os.prompt(\"go? \"))\n").tokens).tree)
+check("waiting before resume", interp.outcome(rp), "waiting")
+interp.resume(rp, "yes")
+check("done after resume", [interp.outcome(rp), rp.out], ["done", ["go? yes", "yes"]])
+
+# a pause inside try, cancelled: the catch part never runs
+let rt5 = interp.new_runtime()
+rt5.out = []
+rt5.input = []
+interp.set_main(rt5, "/p/prog.relic")
+interp.run(rt5, parser.parse(lexer.lex("try\n    print(host_read_line(\"> \"))\ncatch e\n    print(\"caught\")\n").tokens).tree)
+check("paused in try before cancel", interp.outcome(rt5), "waiting")
+interp.cancel(rt5)
+check("cancelled in try", [interp.outcome(rt5), rt5.out], ["cancelled", []])
+
+# run on a cancelled runtime does nothing, and a fresh runtime is unaffected
+interp.run(rc, parser.parse(lexer.lex("print(\"again\")\n").tokens).tree)
+check("run after cancel", [interp.outcome(rc), rc.out], ["cancelled", []])
+check("fresh runtime after cancel", run("print(2)\n", -1), [["2"], "ok", false])
+
+# cancel is checked before the step limit, so it wins when both are due
+let rb3 = interp.new_runtime()
+rb3.out = []
+rb3.steps = 0
+interp.cancel(rb3)
+interp.set_main(rb3, "/p/prog.relic")
+interp.run(rb3, parser.parse(lexer.lex("print(1)\n").tokens).tree)
+check("cancel before steps", [interp.outcome(rb3), rb3.stopped, rb3.out], ["cancelled", false, []])
+
+# the request flag clears once the cancel fires
+check("request cleared", [rb2.cancel_requested, rd.cancel_requested, rc.cancel_requested], [false, false, false])
 
 if bad[0] == 0
     print("hooks ok")

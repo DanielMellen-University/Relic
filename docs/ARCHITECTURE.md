@@ -186,6 +186,7 @@ M0N0LITH-2's IDE runs the program being edited in `selfhost/interp.relic`, insid
 | `rt.steps` | `-1` (no limit) | a number of machine steps; at 0 the run stops with `stopped: the program ran too long`, which no `try` catches, and `rt.stopped` is `true` (1.0.44) |
 | `rt.denied` | `{}` | a map of `host_*` names; calling one fails with `NAME(): not available here` (1.0.44). The `std/` wrappers report it under their own name, as `os.exit(): not available here` |
 | `rt.load` | `none` | a function from a file path to its text, or `none` for no such file; every `use` other than `std/` reads its module through it, not from disk (1.0.45) |
+| `rt.cancelled` | `false` | read it after a run: `true` when the host cancelled the run with `interp.cancel(rt)`. A run paused for input is discarded at once; a cancel asked for before or during a run, for example from `rt.load`, stops it at the next machine step. No `try` catches it, and a later `resume` does nothing |
 | `rt.input` | `none` | a list of lines: `host_read_line` (so `os.read_line` and `os.prompt`) takes the first, and adds prompt and line to `rt.out` when that is set. When the list is empty, `interp.run` returns with the call still to do and `rt.waiting` set to its prompt; `interp.resume(rt, line)` goes on from there. Steps keep counting across a pause (1.0.45) |
 
 Run from the repo root, this prints `name? ` and then `["name? Ada", "hi Ada"] none none`:
@@ -214,6 +215,13 @@ print(rt.waiting)              # the prompt it waits at
 interp.resume(rt, "Ada")
 print(rt.out, rt.err, rt.waiting)
 ```
+
+`interp.outcome(rt)` names the state a returned run is in, so the host can
+tell the five apart without reading the fields: `"done"`, `"waiting"` at an
+input pause, `"cancelled"`, `"stopped"` at the step limit, or `"error"` for a
+runtime error in `rt.err`. `interp.cancel(rt)` gives `true` when the cancel
+was accepted and `false` when the run is already cancelled or has already
+ended in an error or the step limit.
 
 `selfhost_hooks` (`tests/selfhost/hooks.relic`) tests each field.
 
