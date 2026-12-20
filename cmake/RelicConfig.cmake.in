@@ -1,0 +1,20 @@
+# Relic package config, for a project that uses an installed Relic:
+#
+#   find_package(Relic CONFIG REQUIRED)
+#
+# Defines the imported targets Relic::relicc (the compiler) and
+# Relic::relic_rt (the C runtime that compiled programs link), and
+# Relic_STD_DIR, the installed std/ folder, and relic_add_program.
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/RelicTargets.cmake")
+
+set_and_check(Relic_STD_DIR "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_DATADIR@/relic/std")
+
+# relic_add_program(name file ...) for compiled Relic programs.
+if(NOT COMMAND relic_c_target)
+  include("${CMAKE_CURRENT_LIST_DIR}/RelicCTarget.cmake")
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/Relic.cmake")
+
+check_required_components(Relic)

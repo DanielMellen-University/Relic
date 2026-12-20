@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CMake can install Relic as a package: `relicc`, `relic_rt`, `relic.h`, `std/` and `lib/cmake/Relic/`. A project outside the Relic tree uses it with `find_package(Relic CONFIG REQUIRED)` and `relic_add_program`. The new `cmake_install_fixture` test installs Relic, builds, installs and rebuilds four programs in an outside project, and builds again after moving the install. Only top-level builds install Relic.
+
 - Embedded interpreter cancellation: `interp.cancel(rt)` cancels a run in `selfhost/interp.relic` through the existing hooks. A run paused for input is discarded, a cancel asked for before or during a run stops it at the next machine step, and no `try` catches it. `rt.cancelled` and `interp.outcome(rt)` (`"done"`, `"waiting"`, `"cancelled"`, `"stopped"`, `"error"`) tell cancellation apart from an input pause, the step limit, and a runtime error. Cases in `tests/selfhost/hooks.relic`.
 
 - `std/vfs` adds snapshots: `snapshot(fs)` exports the whole tree as one portable length-prefixed string in deterministic sorted order, empty folders included, and `restore(text)` builds a new vfs holding exactly that tree, so export, restore, export gives identical bytes. Paths and contents keep any characters, newlines included. A damaged snapshot fails with `vfs.restore` naming the problem. Goldens `std_vfs_snapshot` and its round-trip, ordering, contents, empty, independence, many-file and error cases, and examples in `examples/ref/vfs/`.

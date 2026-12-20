@@ -1,0 +1,31 @@
+# A project outside the Relic tree that uses an installed Relic package:
+#   cmake --install build --prefix <prefix>
+#   cmake -S <copy of this folder> -B <build> -DCMAKE_PREFIX_PATH=<prefix>
+# Relic's cmake_install_fixture test copies this folder to a scratch
+# directory, installs Relic, and builds, installs and rebuilds these programs.
+cmake_minimum_required(VERSION 3.16)
+project(relic_install_fixture LANGUAGES C)
+
+find_package(Relic 1.0 CONFIG REQUIRED)
+
+relic_add_program(fixture_hello hello.relic INSTALL)
+
+relic_add_program(fixture_stats stats.relic INSTALL)
+
+relic_add_program(fixture_greet greet.relic INSTALL)
+
+relic_add_program(fixture_report report.relic INSTALL INSTALL_DESTINATION tools)
+
+enable_testing()
+add_test(NAME fixture_hello COMMAND fixture_hello)
+set_tests_properties(fixture_hello PROPERTIES
+  PASS_REGULAR_EXPRESSION "^hello from an installed Relic\nHELLO\n$")
+add_test(NAME fixture_stats COMMAND fixture_stats)
+set_tests_properties(fixture_stats PROPERTIES
+  PASS_REGULAR_EXPRESSION "^count 6\ntotal 108\nmax 42\n$")
+add_test(NAME fixture_greet COMMAND fixture_greet)
+set_tests_properties(fixture_greet PROPERTIES
+  PASS_REGULAR_EXPRESSION "^hello Ada from the shared module\nhello Linus from the shared module\n$")
+add_test(NAME fixture_report COMMAND fixture_report Ada "Bob Ray")
+set_tests_properties(fixture_report PROPERTIES
+  PASS_REGULAR_EXPRESSION "^count 2\nhello Ada from the shared module [|] hello Bob Ray from the shared module\n$")

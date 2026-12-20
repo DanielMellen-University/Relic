@@ -561,3 +561,57 @@ if(RELIC_BUILD_HOST AND RELIC_TOP_LEVEL)
     set_tests_properties(udp_${mode}_exchange PROPERTIES TIMEOUT 15)
   endforeach()
 endif()
+
+# ---- install: relicc and the C runtime, for projects that use an installed Relic ----
+# Only the top-level build installs Relic itself. A project that adds Relic
+# with add_subdirectory keeps installing just what it asks for.
+if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
+  include(GNUInstallDirs)
+  set(RELIC_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/Relic)
+  install(TARGETS relicc
+    EXPORT RelicTargets
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(TARGETS relic_rt
+    EXPORT RelicTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+  # relic.h, the header the C that relicc writes includes.
+  install(FILES runtime/c/relic.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/relic)
+  # relicc reads std/ while it compiles, so the standard library goes with it.
+  install(DIRECTORY std/ DESTINATION ${CMAKE_INSTALL_DATADIR}/relic/std
+    FILES_MATCHING PATTERN "*.relic")
+  # Relic::relicc and Relic::relic_rt, so an installed package does not
+  # take the plain names relicc and relic_rt from the consuming project.
+  include(CMakePackageConfigHelpers)
+  configure_package_config_file(cmake/RelicConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfig.cmake
+    INSTALL_DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfig.cmake
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+  # Same minor or newer within 1.x is compatible; find_package(Relic 1.0)
+  # works and a request for another major version is refused.
+  write_basic_package_version_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfigVersion.cmake
+    COMPATIBILITY SameMajorVersion)
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cmake/RelicConfigVersion.cmake
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+  # relic_add_program and the strict C flags it gives compiled programs.
+  install(FILES cmake/Relic.cmake cmake/RelicCTarget.cmake
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+  install(EXPORT RelicTargets
+    FILE RelicTargets.cmake
+    NAMESPACE Relic::
+    DESTINATION ${RELIC_INSTALL_CMAKEDIR})
+endif()
+
+# Installed-package fixture: install Relic, then build, install and rebuild
+# four programs in a project outside the tree that finds it with
+# find_package(Relic CONFIG).
+if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
+  add_test(NAME cmake_install_fixture
+    COMMAND ${CMAKE_COMMAND}
+      "-DBUILD=${CMAKE_CURRENT_BINARY_DIR}"
+      "-DCONFIG=$<CONFIG>"
+      "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/install_fixture"
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/install_fixture/check.cmake)
+  set_tests_properties(cmake_install_fixture PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)
+endif()

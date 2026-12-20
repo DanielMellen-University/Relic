@@ -69,6 +69,41 @@ location. Use a relative path to keep it under the chosen prefix.
 and also opts in to installation. Use `cmake --install build --component name`
 to install that component by itself.
 
+### Installed package
+
+A top-level C-only build can install Relic, so a project that does not have
+the Relic source tree can still use `relic_add_program`:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+cmake --install build --prefix /opt/relic
+```
+
+The install puts `relicc` in `bin/`, `relic_rt` in `lib/`, `relic.h` in
+`include/relic/`, `std/` in `share/relic/std/`, and the CMake package files in
+`lib/cmake/Relic/`. A project finds them with `find_package`:
+
+```cmake
+find_package(Relic 1.0 CONFIG REQUIRED)
+relic_add_program(hello src/hello.relic INSTALL)
+```
+
+If the prefix is not on CMake's search path, pass
+`-DCMAKE_PREFIX_PATH=/opt/relic`. The package defines `Relic::relicc` and
+`Relic::relic_rt`, and `relic_add_program` uses them. It runs the installed
+`relicc` with `RELIC_STD` set to the installed `std/`, so the compiler reads
+the standard library that was installed with it, even after the prefix is
+moved. `Relic_STD_DIR` holds that folder. The version file accepts
+`find_package(Relic 1.x)` requests within the same major version.
+
+The `cmake_install_fixture` test installs Relic, copies
+[tests/install_fixture](../tests/install_fixture/) to a scratch folder, and
+builds four programs there. It runs them, installs them and runs the
+installed copies, edits a module shared by two of the programs and checks
+that those two get new C and new output, then moves the Relic install and
+builds a fresh copy of the fixture against the moved prefix.
+
 List a shared module outside the entry point's directory under `DEPENDS`.
 The consumer's report program imports its banner from a sibling directory
 and declares that module in its target.

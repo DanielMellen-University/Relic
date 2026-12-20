@@ -12,6 +12,10 @@ Relic 1.0.53 has a C-only bootstrap and an optional reference host. These items 
 9. **Seeded simulation distributions (done, #77)**. Done when std/random can reproduce normal and exponential draws from its seeded generator, validate distribution parameters, and run fixed-seed examples.
 10. **Embedded interpreter cancellation (done, #80)**. Done when a host application can cancel a running script through the existing interpreter hooks and distinguish cancellation from an input pause or runtime error.
 
+## Next phase
+
+12. **External CMake build and install fixture**. Done when a clean outside project, separate from the Relic source tree, finds an installed Relic with `find_package(Relic CONFIG)`, then builds, installs and rebuilds several Relic executables on Linux and Windows in CI. The M0N0LITH-2 Relic pin stays untouched.
+
 ## Uplink prerequisite: UDP sockets
 
 Uplink, the rollback netcode demo in M0N0LITH-2, needs UDP sockets in Relic's standard library. This is item 1 of the Uplink plan. M0N0LITH-2 pins Relic as a submodule, so the pin moves to a Relic version with UDP before Uplink networking starts.
