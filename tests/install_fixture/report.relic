@@ -1,0 +1,12 @@
+use lib/greeting
+use std/strings
+use std/os
+
+let words = args()
+let names = []
+for w in words
+    append(names, greeting.greeting(w))
+print("count " + str(len(words)))
+print(strings.join(names, " | "))
+if len(words) == 0
+    os.exit(1)

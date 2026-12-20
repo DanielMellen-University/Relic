@@ -1,0 +1,4 @@
+use lib/greeting
+
+print(greeting.greeting("Ada"))
+print(greeting.greeting("Linus"))

@@ -1,0 +1,10 @@
+use std/lists
+use std/strings
+
+let xs = [4, 8, 15, 16, 23, 42]
+let total = 0
+for x in xs
+    total = total + x
+print("count " + str(len(xs)))
+print("total " + str(total))
+print("max " + str(lists.max(xs)))
