@@ -272,6 +272,27 @@ built_exe(greet_exe "${fb}" fixture_greet)
 run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
   "${greet_exe}")
 
+# A build with nothing changed leaves every generated C file alone, and
+# deleting a generated C file brings it back on the next build.
+foreach(n hello stats greet report json nested generated tool graphics)
+  stamp(noop_before_${n} "${fb}/relic_programs/fixture_${n}.c")
+endforeach()
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
+foreach(n hello stats greet report json nested generated tool graphics)
+  stamp(noop_after_${n} "${fb}/relic_programs/fixture_${n}.c")
+  if(NOT noop_after_${n} STREQUAL noop_before_${n})
+    message(FATAL_ERROR "a no-op build rewrote fixture_${n}.c")
+  endif()
+endforeach()
+file(REMOVE "${fb}/relic_programs/fixture_stats.c")
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config}
+  --target fixture_stats)
+stamp(stats_regenerated "${fb}/relic_programs/fixture_stats.c")
+if(NOT stats_regenerated STREQUAL noop_before_stats)
+  message(FATAL_ERROR "regenerated fixture_stats.c differs from the original")
+endif()
+message(STATUS "a no-op build is quiet and a deleted C file regenerates")
+
 # 6. Move the installed Relic somewhere else and build a fresh copy of the
 # fixture against the moved prefix. The package must not depend on where it
 # was installed, or on the Relic source tree.
