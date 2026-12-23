@@ -317,6 +317,11 @@ run_app("hello Ada from the shared module\nhello Linus from the shared module\n"
 run_app("count 6\ntotal 108\nmax 42\n" "${stats2_exe}")
 message(STATUS "built the fixture against the relocated Relic install")
 
+# A clean rebuild of the relocated fixture still builds and passes.
+run("${CMAKE_COMMAND}" --build "${build2}" ${build_config} --clean-first)
+run("${CMAKE_CTEST_COMMAND}" ${ctest2_args})
+message(STATUS "a clean rebuild against the relocated install passes")
+
 # 7. Without the package on the search path, configuring the fixture must
 # fail with a find_package error, not pick up something else.
 set(build3 "${WORK}/no package build")
