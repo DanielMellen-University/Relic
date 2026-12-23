@@ -71,6 +71,22 @@ if(installed_std_count LESS 10)
 endif()
 message(STATUS "installed Relic in ${prefix} (${installed_std_count} std modules)")
 
+# The package files must not name the Relic source tree or the build
+# folder: the install has to work after it is moved (checked again below)
+# and on a machine with no Relic checkout at all.
+get_filename_component(relic_source "${FIXTURE}/../.." ABSOLUTE)
+foreach(f RelicConfig.cmake RelicConfigVersion.cmake RelicTargets.cmake
+          Relic.cmake RelicCTarget.cmake)
+  file(READ "${config_dir}/${f}" package_text)
+  foreach(root "${relic_source}" "${BUILD}")
+    string(REPLACE "\\" "/" root_slash "${root}")
+    if(package_text MATCHES "${root_slash}")
+      message(FATAL_ERROR "${f} names ${root_slash}; the package is not relocatable")
+    endif()
+  endforeach()
+endforeach()
+message(STATUS "the installed package files name no source or build folder")
+
 # 2. Copy the fixture outside the Relic tree and configure it against the prefix.
 set(src "${WORK}/fixture src")
 file(COPY "${FIXTURE}/" DESTINATION "${src}")
