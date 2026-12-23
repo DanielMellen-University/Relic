@@ -56,6 +56,8 @@ relic_add_program(fixture_generated "${fixture_generated_src}" INSTALL EXPLICIT_
 relic_add_program(fixture_tool tool.relic
   INSTALL_DESTINATION tools INSTALL_COMPONENT fixture-tools)
 
+relic_add_program(fixture_graphics graphics.relic INSTALL GRAPHICS)
+
 enable_testing()
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
@@ -81,3 +83,6 @@ set_tests_properties(fixture_generated PROPERTIES
 add_test(NAME fixture_tool COMMAND fixture_tool one two)
 set_tests_properties(fixture_tool PROPERTIES
   PASS_REGULAR_EXPRESSION "^fixture tool 2\n$")
+add_test(NAME fixture_graphics COMMAND fixture_graphics)
+set_tests_properties(fixture_graphics PROPERTIES
+  PASS_REGULAR_EXPRESSION "^false\nbool\n$")
