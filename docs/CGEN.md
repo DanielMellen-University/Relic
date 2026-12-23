@@ -97,12 +97,28 @@ the standard library that was installed with it, even after the prefix is
 moved. `Relic_STD_DIR` holds that folder. The version file accepts
 `find_package(Relic 1.x)` requests within the same major version.
 
+`Relic_INCLUDE_DIR` holds the folder with `relic.h`, and `Relic_VERSION`
+the package version. Pointing `Relic_DIR` at the `lib/cmake/Relic/` folder
+works instead of `CMAKE_PREFIX_PATH`. A request for another major version,
+such as `find_package(Relic 2 CONFIG)`, is refused. The package files name
+no source or build folder, so the prefix can be moved or copied to a
+machine with no Relic checkout. `GRAPHICS` programs built this way link
+the stub runtime, since the package carries no SDL2 runtime:
+`std/graphics` loads and `available()` is false.
+
 The `cmake_install_fixture` test installs Relic, copies
 [tests/install_fixture](../tests/install_fixture/) to a scratch folder, and
-builds four programs there. It runs them, installs them and runs the
-installed copies, edits a module shared by two of the programs and checks
-that those two get new C and new output, then moves the Relic install and
-builds a fresh copy of the fixture against the moved prefix.
+builds ten programs there: plain, shared-module, argument, json and csv,
+nested, generated, component, graphics-stub and subdirectory entry points.
+It runs them, installs them (whole, one component, and staged with
+`DESTDIR`) and runs the installed copies, edits a shared module and an
+entry point and checks the rebuilds, checks that a no-op build rewrites
+nothing and a deleted generated C file comes back, then moves the Relic
+install and builds, clean-rebuilds and runs a fresh copy of the fixture
+against the moved prefix, by prefix path and by `Relic_DIR`. It also
+checks that configuring without the package, or asking for version 2,
+fails. This is BACKLOG item 12, and it runs in CI on Linux and Windows as
+part of `ctest`.
 
 List a shared module outside the entry point's directory under `DEPENDS`.
 The consumer's report program imports its banner from a sibling directory
