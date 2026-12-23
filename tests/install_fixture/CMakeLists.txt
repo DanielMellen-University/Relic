@@ -8,6 +8,28 @@ project(relic_install_fixture LANGUAGES C)
 
 find_package(Relic 1.0 CONFIG REQUIRED)
 
+# The package must bring everything relic_add_program needs, with no help
+# from the Relic source tree: both imported targets, the std/ folder the
+# installed compiler reads, the runtime header, and a real version.
+foreach(target Relic::relicc Relic::relic_rt)
+  if(NOT TARGET ${target})
+    message(FATAL_ERROR "installed Relic package is missing target ${target}")
+  endif()
+endforeach()
+if(NOT COMMAND relic_add_program)
+  message(FATAL_ERROR "installed Relic package does not define relic_add_program")
+endif()
+if(NOT EXISTS "${Relic_STD_DIR}/strings.relic")
+  message(FATAL_ERROR "Relic_STD_DIR does not hold the installed std/: ${Relic_STD_DIR}")
+endif()
+if(NOT EXISTS "${Relic_INCLUDE_DIR}/relic.h")
+  message(FATAL_ERROR "Relic_INCLUDE_DIR does not hold relic.h: ${Relic_INCLUDE_DIR}")
+endif()
+if(NOT Relic_VERSION MATCHES "^1\.")
+  message(FATAL_ERROR "unexpected Relic_VERSION from the package: ${Relic_VERSION}")
+endif()
+message(STATUS "fixture found Relic ${Relic_VERSION} with std/ at ${Relic_STD_DIR}")
+
 relic_add_program(fixture_hello hello.relic INSTALL)
 
 relic_add_program(fixture_stats stats.relic INSTALL)
