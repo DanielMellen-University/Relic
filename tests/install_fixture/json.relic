@@ -1,7 +1,8 @@
 use std/csv
 use std/json
 
-let doc = json.decode("{\"name\": \"fixture\", \"tags\": [\"cmake\", \"install\"]}")
+let text = json.encode({name: "fixture", tags: ["cmake", "install"]})
+let doc = json.decode(text)
 print(doc.name)
 print(json.encode(doc.tags))
 let rows = csv.parse("name,count\nAda,2\nLinus,3\n")
