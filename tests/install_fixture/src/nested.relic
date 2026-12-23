@@ -1,0 +1,4 @@
+use ../lib/greeting
+use std/strings
+
+print(strings.upper(greeting.greeting("nested")))

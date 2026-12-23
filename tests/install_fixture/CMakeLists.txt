@@ -40,6 +40,10 @@ relic_add_program(fixture_report report.relic INSTALL INSTALL_DESTINATION tools)
 
 relic_add_program(fixture_json json.relic INSTALL)
 
+# An entry point in a subfolder, importing a module from its parent folder.
+relic_add_program(fixture_nested src/nested.relic INSTALL
+  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/lib/greeting.relic")
+
 enable_testing()
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
@@ -56,3 +60,6 @@ set_tests_properties(fixture_report PROPERTIES
 add_test(NAME fixture_json COMMAND fixture_json)
 set_tests_properties(fixture_json PROPERTIES
   PASS_REGULAR_EXPRESSION "^fixture\n\[\"cmake\",\"install\"\]\nAda 3\n$")
+add_test(NAME fixture_nested COMMAND fixture_nested)
+set_tests_properties(fixture_nested PROPERTIES
+  PASS_REGULAR_EXPRESSION "^HELLO NESTED FROM THE SHARED MODULE\n$")

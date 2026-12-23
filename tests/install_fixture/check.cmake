@@ -119,6 +119,8 @@ run_app("count 2\nhello Ada from the shared module | hello Bob Ray from the shar
   "${app_prefix}/tools/fixture_report${exe}" Ada "Bob Ray")
 run_app("fixture\n[\"cmake\",\"install\"]\nAda 3\n"
   "${app_prefix}/bin/fixture_json${exe}")
+run_app("HELLO NESTED FROM THE SHARED MODULE\n"
+  "${app_prefix}/bin/fixture_nested${exe}")
 message(STATUS "installed the fixture programs and ran them")
 
 # 5. Edit the shared module: the two programs that use it must get new C and
