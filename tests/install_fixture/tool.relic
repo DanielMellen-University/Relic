@@ -1,0 +1,3 @@
+use std/os
+
+print("fixture tool " + str(len(os.args())))

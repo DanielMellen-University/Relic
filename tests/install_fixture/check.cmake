@@ -123,7 +123,22 @@ run_app("HELLO NESTED FROM THE SHARED MODULE\n"
   "${app_prefix}/bin/fixture_nested${exe}")
 run_app("generated entry point\n"
   "${app_prefix}/bin/fixture_generated${exe}")
+run_app("fixture tool 1\n" "${app_prefix}/tools/fixture_tool${exe}" one)
 message(STATUS "installed the fixture programs and ran them")
+
+# The fixture-tools component installs on its own, without the others.
+set(component_prefix "${WORK}/component install")
+set(component_install --install "${fixture_build}" --prefix "${component_prefix}"
+  --component fixture-tools)
+if(NOT CONFIG STREQUAL "")
+  list(APPEND component_install --config "${CONFIG}")
+endif()
+run("${CMAKE_COMMAND}" ${component_install})
+run_app("fixture tool 0\n" "${component_prefix}/tools/fixture_tool${exe}")
+if(EXISTS "${component_prefix}/bin/fixture_hello${exe}")
+  message(FATAL_ERROR "component install also installed fixture_hello")
+endif()
+message(STATUS "the fixture-tools component installs on its own")
 
 # 5. Edit the shared module: the two programs that use it must get new C and
 # new output. The other two sit in the same folder, so relicc runs for them

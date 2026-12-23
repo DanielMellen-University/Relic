@@ -53,6 +53,9 @@ add_custom_command(OUTPUT "${fixture_generated_src}"
   VERBATIM)
 relic_add_program(fixture_generated "${fixture_generated_src}" INSTALL EXPLICIT_MODULES)
 
+relic_add_program(fixture_tool tool.relic
+  INSTALL_DESTINATION tools INSTALL_COMPONENT fixture-tools)
+
 enable_testing()
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
@@ -75,3 +78,6 @@ set_tests_properties(fixture_nested PROPERTIES
 add_test(NAME fixture_generated COMMAND fixture_generated)
 set_tests_properties(fixture_generated PROPERTIES
   PASS_REGULAR_EXPRESSION "^generated entry point\n$")
+add_test(NAME fixture_tool COMMAND fixture_tool one two)
+set_tests_properties(fixture_tool PROPERTIES
+  PASS_REGULAR_EXPRESSION "^fixture tool 2\n$")
