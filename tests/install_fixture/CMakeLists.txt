@@ -74,7 +74,7 @@ set_tests_properties(fixture_report PROPERTIES
   PASS_REGULAR_EXPRESSION "^count 2\nhello Ada from the shared module [|] hello Bob Ray from the shared module\n$")
 add_test(NAME fixture_json COMMAND fixture_json)
 set_tests_properties(fixture_json PROPERTIES
-  PASS_REGULAR_EXPRESSION "^fixture\n\[\"cmake\",\"install\"\]\nAda 3\n$")
+  PASS_REGULAR_EXPRESSION "^fixture\n[[]\"cmake\",\"install\"[]]\nAda 3\n$")
 add_test(NAME fixture_nested COMMAND fixture_nested)
 set_tests_properties(fixture_nested PROPERTIES
   PASS_REGULAR_EXPRESSION "^HELLO NESTED FROM THE SHARED MODULE\n$")
