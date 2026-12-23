@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- CMake can install Relic as a package: `relicc`, `relic_rt`, `relic.h`, `std/` and `lib/cmake/Relic/`. A project outside the Relic tree uses it with `find_package(Relic CONFIG REQUIRED)` and `relic_add_program`. The new `cmake_install_fixture` test installs Relic, builds, installs and rebuilds four programs in an outside project, and builds again after moving the install. Only top-level builds install Relic.
+- CMake can install Relic as a package: `relicc`, `relic_rt`, `relic.h`, `std/` and `lib/cmake/Relic/`. A project outside the Relic tree uses it with `find_package(Relic CONFIG REQUIRED)` and `relic_add_program`. The package also sets `Relic_INCLUDE_DIR` and `Relic_VERSION`, works through `Relic_DIR`, refuses another major version, and names no source or build folder, so the prefix can be moved. The `cmake_install_fixture` test (BACKLOG item 12) installs Relic, builds, installs and rebuilds ten programs in an outside project, checks component and `DESTDIR` installs, rebuilds after shared-module and entry-point edits, and builds and clean-rebuilds again after moving the install, in CI on Linux and Windows. Only top-level builds install Relic.
 
 - Embedded interpreter cancellation: `interp.cancel(rt)` cancels a run in `selfhost/interp.relic` through the existing hooks. A run paused for input is discarded, a cancel asked for before or during a run stops it at the next machine step, and no `try` catches it. `rt.cancelled` and `interp.outcome(rt)` (`"done"`, `"waiting"`, `"cancelled"`, `"stopped"`, `"error"`) tell cancellation apart from an input pause, the step limit, and a runtime error. Cases in `tests/selfhost/hooks.relic`.
 

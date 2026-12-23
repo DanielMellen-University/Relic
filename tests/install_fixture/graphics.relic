@@ -1,0 +1,6 @@
+use std/graphics
+
+# The installed package carries no SDL2 runtime, so GRAPHICS links the
+# stub runtime: std/graphics loads and available() is false.
+print(graphics.available())
+print(type(graphics.available()))

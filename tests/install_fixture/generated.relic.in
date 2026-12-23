@@ -1,0 +1,3 @@
+use std/strings
+
+print(strings.lower("GENERATED ENTRY POINT"))

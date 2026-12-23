@@ -4,10 +4,14 @@
 # compiles it, with every module it uses, to one C file in the build folder,
 # which is built with the C runtime (runtime/c) and its strict flags.
 #
-# Works inside the Relic tree and in any CMake project that adds Relic with
-# add_subdirectory (for example a relic/ submodule):
+# Works inside the Relic tree, in any CMake project that adds Relic with
+# add_subdirectory (for example a relic/ submodule), and in a project that
+# uses an installed Relic package:
 #
 #   add_subdirectory(relic)
+#   relic_add_program(hello src/hello.relic)
+#
+#   find_package(Relic CONFIG REQUIRED)
 #   relic_add_program(hello src/hello.relic)
 #
 # Rebuilds: the C is written again when relicc changes, when `file` changes,
@@ -24,8 +28,17 @@
 #
 # The program finds std/ at the path of the Relic tree it was built from
 # ($RELIC_STD overrides that at run time).
-get_filename_component(RELIC_ROOT ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
-set(RELIC_ROOT ${RELIC_ROOT} CACHE INTERNAL "Relic source tree")
+# In the source tree this file sits in cmake/, one level below the root.
+# In an installed package it sits in lib/cmake/Relic/, where the folder
+# above it is not a source tree, so only record RELIC_ROOT when the std/
+# folder that marks the source tree is really there. Recording the install
+# folder instead would also clobber the root of a source tree added with
+# add_subdirectory by the same project.
+get_filename_component(_relic_root_candidate ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
+if(EXISTS "${_relic_root_candidate}/std/strings.relic")
+  set(RELIC_ROOT ${_relic_root_candidate} CACHE INTERNAL "Relic source tree")
+endif()
+unset(_relic_root_candidate)
 
 # An installed package (RelicConfig.cmake) defines Relic::relicc and
 # Relic::relic_rt and sets Relic_STD_DIR. The source tree and a project that

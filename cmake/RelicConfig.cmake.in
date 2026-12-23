@@ -3,13 +3,16 @@
 #   find_package(Relic CONFIG REQUIRED)
 #
 # Defines the imported targets Relic::relicc (the compiler) and
-# Relic::relic_rt (the C runtime that compiled programs link), and
-# Relic_STD_DIR, the installed std/ folder, and relic_add_program.
+# Relic::relic_rt (the C runtime that compiled programs link),
+# Relic_STD_DIR, the installed std/ folder, Relic_INCLUDE_DIR, the folder
+# holding relic.h, and relic_add_program. Relic_VERSION holds the package
+# version, as find_package sets it from RelicConfigVersion.cmake.
 @PACKAGE_INIT@
 
 include("${CMAKE_CURRENT_LIST_DIR}/RelicTargets.cmake")
 
 set_and_check(Relic_STD_DIR "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_DATADIR@/relic/std")
+set_and_check(Relic_INCLUDE_DIR "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_INCLUDEDIR@/relic")
 
 # relic_add_program(name file ...) for compiled Relic programs.
 if(NOT COMMAND relic_c_target)

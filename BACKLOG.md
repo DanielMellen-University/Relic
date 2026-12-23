@@ -14,7 +14,7 @@ Relic 1.0.53 has a C-only bootstrap and an optional reference host. These items 
 
 ## Next phase
 
-12. **External CMake build and install fixture**. Done when a clean outside project, separate from the Relic source tree, finds an installed Relic with `find_package(Relic CONFIG)`, then builds, installs and rebuilds several Relic executables on Linux and Windows in CI. The M0N0LITH-2 Relic pin stays untouched.
+12. **External CMake build and install fixture (done, #79)**. Done when a clean outside project, separate from the Relic source tree, finds an installed Relic with `find_package(Relic CONFIG)`, then builds, installs and rebuilds several Relic executables on Linux and Windows in CI. The M0N0LITH-2 Relic pin stays untouched.
 
 ## Uplink prerequisite: UDP sockets
 

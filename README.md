@@ -53,6 +53,19 @@ relic_add_program(hello src/hello.relic)   # makes the executable target hello
 
 It works the same inside this repo (`examples/compiled/` is built that way) and needs only a C compiler. Details are in [CGEN.md](docs/CGEN.md#in-cmake).
 
+A top-level build can also install Relic as a CMake package, for a project that does not carry the Relic source tree:
+
+```
+cmake --install build --prefix /opt/relic
+```
+
+```cmake
+find_package(Relic 1.0 CONFIG REQUIRED)   # -DCMAKE_PREFIX_PATH=/opt/relic if needed
+relic_add_program(hello src/hello.relic INSTALL)
+```
+
+The install holds `relicc`, the C runtime, `relic.h`, `std/` and the package files under `lib/cmake/Relic/`, and it keeps working after the prefix is moved. The `cmake_install_fixture` test proves it from a clean outside project on Linux and Windows.
+
 For a practical standalone CLI, see [tablecheck](examples/tablecheck/README.md):
 validate a CSV or TSV export, including quoted fields, check a unique key, and
 summarize missing and distinct values. Its README has a one-command build and

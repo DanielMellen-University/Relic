@@ -613,5 +613,6 @@ if(RELIC_C_RUNTIME AND RELIC_TOP_LEVEL)
       "-DCONFIG=$<CONFIG>"
       "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/install_fixture"
       -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/install_fixture/check.cmake)
-  set_tests_properties(cmake_install_fixture PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)
+  set_tests_properties(cmake_install_fixture PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE
+    LABELS "external;cmake;install")
 endif()
