@@ -125,6 +125,7 @@ run_app("generated entry point\n"
   "${app_prefix}/bin/fixture_generated${exe}")
 run_app("fixture tool 1\n" "${app_prefix}/tools/fixture_tool${exe}" one)
 run_app("false\nbool\n" "${app_prefix}/bin/fixture_graphics${exe}")
+run_app("hello from a subdirectory\n" "${app_prefix}/bin/fixture_sub${exe}")
 message(STATUS "installed the fixture programs and ran them")
 
 # The fixture-tools component installs on its own, without the others.

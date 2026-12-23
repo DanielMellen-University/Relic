@@ -59,6 +59,7 @@ relic_add_program(fixture_tool tool.relic
 relic_add_program(fixture_graphics graphics.relic INSTALL GRAPHICS)
 
 enable_testing()
+add_subdirectory(sub)
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
   PASS_REGULAR_EXPRESSION "^hello from an installed Relic\nHELLO\n$")
