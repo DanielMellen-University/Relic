@@ -230,18 +230,24 @@ cmake --build build-consumer
 ctest --test-dir build-consumer --output-on-failure
 ```
 
-`cmake_install_fixture` checks an installed Relic. It runs
+`cmake_install_fixture` checks an installed Relic (BACKLOG item 12). It runs
 `tests/install_fixture/check.cmake`, which installs the build into
-`build/install_fixture/prefix`, copies `tests/install_fixture/` to a scratch
-folder outside the tree, and configures that copy with
-`find_package(Relic CONFIG REQUIRED)`. It builds and runs four programs,
-installs them and runs the installed copies, edits the module shared by
-`fixture_greet` and `fixture_report` and checks that both get new C and new
-output, then moves the Relic install and builds a fresh copy of the fixture
-against the moved prefix. To run it alone:
+`build/install_fixture/prefix`, checks the installed tree is complete and
+that its package files name no source or build folder, copies
+`tests/install_fixture/` to a scratch folder outside the tree, and
+configures that copy with `find_package(Relic CONFIG REQUIRED)`. It builds
+and runs ten programs, installs them and runs the installed copies (also
+one component on its own, and a `DESTDIR` staged install off Windows),
+edits the module shared by `fixture_greet` and `fixture_report` and an
+entry point and checks the rebuilds, checks a no-op build and a deleted
+generated C file, then moves the Relic install and builds, clean-rebuilds
+and runs a fresh copy of the fixture against the moved prefix, by prefix
+path and by `Relic_DIR`. Configuring without the package, and asking for
+version 2, must fail. To run it alone:
 
 ```
 ctest --test-dir build -R '^cmake_install_fixture$' --output-on-failure
+ctest --test-dir build -L external --output-on-failure
 ```
 
 ## CI
