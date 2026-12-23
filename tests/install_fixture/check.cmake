@@ -245,6 +245,26 @@ run_app("count 2\nhello Ada from the edited module | hello Bob Ray from the edit
   "${report_exe}" Ada "Bob Ray")
 message(STATUS "a shared module edit rebuilt the programs that use it")
 
+# Editing an entry point itself rebuilds that program with new output.
+set(hello_src "${src}/hello.relic")
+file(READ "${hello_src}" hello_text)
+string(REPLACE "hello from an installed Relic" "hello after an edit"
+  hello_edited "${hello_text}")
+if(hello_edited STREQUAL hello_text)
+  message(FATAL_ERROR "could not edit ${hello_src}")
+endif()
+execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 1)
+file(WRITE "${hello_src}" "${hello_edited}")
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config}
+  --target fixture_hello)
+built_exe(hello_exe "${fb}" fixture_hello)
+run_app("hello after an edit\nHELLO\n" "${hello_exe}")
+file(WRITE "${hello_src}" "${hello_text}")
+run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config}
+  --target fixture_hello)
+run_app("hello from an installed Relic\nHELLO\n" "${hello_exe}")
+message(STATUS "an entry point edit rebuilt its program")
+
 # Put the original module back and rebuild, so a second run starts clean.
 file(WRITE "${shared}" "${shared_text}")
 run("${CMAKE_COMMAND}" --build "${fixture_build}" ${build_config})
