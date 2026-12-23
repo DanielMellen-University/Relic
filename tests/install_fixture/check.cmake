@@ -180,6 +180,22 @@ if(EXISTS "${component_prefix}/bin/fixture_hello${exe}")
 endif()
 message(STATUS "the fixture-tools component installs on its own")
 
+# A DESTDIR staged install lands under the staging folder, prefix and
+# all, the way a packager would stage the fixture programs. (CMake does
+# not stage with DESTDIR the same way on Windows, so skip it there.)
+if(NOT CMAKE_HOST_WIN32)
+  set(destdir "${WORK}/destdir")
+  set(destdir_install --install "${fixture_build}" --prefix "/opt/fixture")
+  if(NOT CONFIG STREQUAL "")
+    list(APPEND destdir_install --config "${CONFIG}")
+  endif()
+  run("${CMAKE_COMMAND}" -E env "DESTDIR=${destdir}"
+    "${CMAKE_COMMAND}" ${destdir_install})
+  run_app("hello from an installed Relic\nHELLO\n"
+    "${destdir}/opt/fixture/bin/fixture_hello${exe}")
+  message(STATUS "a DESTDIR staged install runs from the staging folder")
+endif()
+
 # 5. Edit the shared module: the two programs that use it must get new C and
 # new output. The other two sit in the same folder, so relicc runs for them
 # again too (it depends on every .relic file under the program's folder),
