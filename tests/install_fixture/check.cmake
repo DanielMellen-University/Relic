@@ -271,3 +271,36 @@ if(code EQUAL 0 OR NOT err MATCHES "Relic")
   message(FATAL_ERROR "expected find_package(Relic) to fail without the installed package (exit ${code})\n${out}${err}")
 endif()
 message(STATUS "configuring without the installed package fails as expected")
+
+# 8. Pointing Relic_DIR straight at the package folder works too, for
+# projects that keep the prefix off CMAKE_PREFIX_PATH.
+file(GLOB_RECURSE moved_configs "${moved}/*/RelicConfig.cmake")
+list(GET moved_configs 0 moved_config)
+get_filename_component(relic_dir "${moved_config}" DIRECTORY)
+set(build4 "${WORK}/relic dir build")
+run("${CMAKE_COMMAND}" -S "${src2}" -B "${build4}"
+  "-DRelic_DIR=${relic_dir}" "-DCMAKE_BUILD_TYPE=Release")
+run("${CMAKE_COMMAND}" --build "${build4}" ${build_config} --target fixture_hello)
+built_exe(hello4_exe "${build4}" fixture_hello)
+run_app("hello from an installed Relic\nHELLO\n" "${hello4_exe}")
+message(STATUS "configuring with Relic_DIR works")
+
+# 9. Version requests: 1.0 is accepted and reports the package version,
+# another major version is refused by RelicConfigVersion.cmake.
+set(probe_src "${WORK}/version probe")
+file(MAKE_DIRECTORY "${probe_src}")
+file(WRITE "${probe_src}/CMakeLists.txt"
+  "cmake_minimum_required(VERSION 3.16)\n"
+  "project(relic_version_probe LANGUAGES C)\n"
+  "find_package(Relic \${RELIC_WANT} CONFIG REQUIRED)\n"
+  "message(STATUS \"probe found Relic \${Relic_VERSION}\")\n")
+run("${CMAKE_COMMAND}" -S "${probe_src}" -B "${WORK}/version probe build"
+  "-DCMAKE_PREFIX_PATH=${moved}" "-DRELIC_WANT=1.0")
+execute_process(COMMAND "${CMAKE_COMMAND}" -S "${probe_src}"
+  -B "${WORK}/version probe build 2"
+  "-DCMAKE_PREFIX_PATH=${moved}" "-DRELIC_WANT=2"
+  RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err)
+if(code EQUAL 0 OR NOT err MATCHES "Relic")
+  message(FATAL_ERROR "expected find_package(Relic 2) to be refused (exit ${code})\n${out}${err}")
+endif()
+message(STATUS "version requests accept 1.0 and refuse 2")
