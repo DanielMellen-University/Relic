@@ -44,6 +44,15 @@ relic_add_program(fixture_json json.relic INSTALL)
 relic_add_program(fixture_nested src/nested.relic INSTALL
   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/lib/greeting.relic")
 
+# A generated entry point in the build folder, copied by a custom command.
+set(fixture_generated_src "${CMAKE_CURRENT_BINARY_DIR}/generated.relic")
+add_custom_command(OUTPUT "${fixture_generated_src}"
+  COMMAND "${CMAKE_COMMAND}" -E copy
+    "${CMAKE_CURRENT_SOURCE_DIR}/generated.relic.in" "${fixture_generated_src}"
+  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/generated.relic.in"
+  VERBATIM)
+relic_add_program(fixture_generated "${fixture_generated_src}" INSTALL EXPLICIT_MODULES)
+
 enable_testing()
 add_test(NAME fixture_hello COMMAND fixture_hello)
 set_tests_properties(fixture_hello PROPERTIES
@@ -63,3 +72,6 @@ set_tests_properties(fixture_json PROPERTIES
 add_test(NAME fixture_nested COMMAND fixture_nested)
 set_tests_properties(fixture_nested PROPERTIES
   PASS_REGULAR_EXPRESSION "^HELLO NESTED FROM THE SHARED MODULE\n$")
+add_test(NAME fixture_generated COMMAND fixture_generated)
+set_tests_properties(fixture_generated PROPERTIES
+  PASS_REGULAR_EXPRESSION "^generated entry point\n$")
