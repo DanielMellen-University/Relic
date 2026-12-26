@@ -309,6 +309,25 @@ CI runs on Linux and Windows, plus an Alpine job with no C++ compiler
 at all, so the claim that the default build needs only C is checked on
 every push. [TESTING.md](docs/TESTING.md) explains each kind of test.
 
+## Limits and non-goals
+
+Honest edges, so nobody has to guess:
+
+- Relic is built for one job: writing MONOLITH 2 and programs like it.
+  It is not trying to replace a general-purpose language.
+- There is no package manager and no third-party library ecosystem.
+  Modules are files you keep next to your program, plus `std/`.
+- Typing is dynamic. Optional `as` hints are checked at run time, not
+  by a static checker.
+- Graphics need SDL2 and an opt-in build flag. The default build has
+  no window support, on purpose.
+- Supported platforms are Linux and Windows. macOS is exercised by the
+  SDL CI job, but it is not a promised target.
+- Some things are deliberately out until Daniel picks them: time
+  zones, Unicode-aware `upper` and `lower`, more than one graphics
+  window, and a formal grammar. See the open questions in
+  [DESIGN.md](docs/DESIGN.md#open-questions).
+
 ## Docs
 
 Start at the [docs index](docs/README.md). The short list:
