@@ -91,6 +91,20 @@ clean checkout. The C++ host is optional; it runs programs directly, has
 the REPL, and is the reference the compiled side is checked against.
 [ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full picture.
 
+## Repo layout
+
+| Path | What is in it |
+|---|---|
+| `selfhost/` | The compiler to C, lexer, parser, checker, REPL and interpreter, written in Relic |
+| `bootstrap/` | The compiler as committed C, so a clean checkout needs only a C compiler |
+| `runtime/c/` | The C99 runtime compiled programs link against |
+| `std/` | The standard library, written in Relic |
+| `src/` | The optional C++17 host: lexer, parser, bytecode VM, tree-walker, built-ins |
+| `examples/` | Small programs to read and run, plus standalone CLIs such as `tablecheck` |
+| `tests/` | Golden programs, error cases, unit tests and consumer-project fixtures |
+| `docs/` | The guide, language reference, standard library and internals |
+| `cmake/` | `relic_add_program`, for building Relic programs from CMake |
+
 ## Build
 
 Needs a C99 compiler (gcc, clang or MSVC) and CMake 3.16 or newer. No C++ compiler and nothing else. Supported on Linux and Windows.
