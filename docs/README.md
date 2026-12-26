@@ -11,6 +11,13 @@
 5. [CLI.md](CLI.md): the `relic` command, `relic check`, the REPL
 6. [Examples](../examples/README.md): small programs, including graphics, and [EXAMPLES.md](EXAMPLES.md) for the learn and reference programs
 
+**Judging the project quickly:**
+
+1. [Project README](../README.md): what it is, the demo, highlights, limits
+2. [ARCHITECTURE.md](ARCHITECTURE.md): how the compiler, host and runtime fit together
+3. [TESTING.md](TESTING.md): what the test suite actually checks
+4. [DESIGN.md](DESIGN.md): the choices and the open questions
+
 **Working on Relic itself:**
 
 1. [CONTRIBUTING.md](../CONTRIBUTING.md): rules for a change, commits, versions
@@ -27,11 +34,14 @@
 | File | For | What it covers |
 |---|---|---|
 | [GUIDE.md](GUIDE.md) | users | a walk through the language |
+| [DEMO.md](DEMO.md) | both | how the README terminal recording was made and how to redo it |
 | [LANGUAGE.md](LANGUAGE.md) | users | syntax, types, scope, operators, modules, errors, built-ins, limits |
 | [STDLIB.md](STDLIB.md) | users | each std module, with return values and errors; graphics events and headless testing |
 | [stdlib/](stdlib/README.md) | users | the same modules, one page each, with examples the test suite runs |
 | [EXAMPLES.md](EXAMPLES.md) | users | the learn programs and the one-call reference examples |
 | [CLI.md](CLI.md) | users | commands, exit codes, `relic check`, REPL, environment variables |
+| [FMT.md](FMT.md) | users | `relic fmt`: canonical form, `--write`, `--check`, what is left alone |
+| [UDP.md](UDP.md) | users | `std/udp` datagrams: bind, send, receive, limits |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | contributors | folders, build targets, pipeline, VM, memory, self-host and its limits, running a program inside another, the compiler to C |
 | [TESTING.md](TESTING.md) | contributors | how each kind of test works, how to run it, and the acceptance record |
 | [HOST.md](HOST.md) | contributors | the C++ built-ins under `std/`, and running Relic from C++ |

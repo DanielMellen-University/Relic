@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="536" viewBox="0 0 980 536" role="img" aria-label="Terminal recording: compiling and running a Relic program">
+<rect width="980" height="536" rx="10" fill="#0d1117"/>
+<rect width="980" height="36" rx="10" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#f85149"/>
+<circle cx="44" cy="18" r="6" fill="#d29922"/>
+<circle cx="66" cy="18" r="6" fill="#3fb950"/>
+<text x="490" y="23" fill="#8b949e" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" text-anchor="middle">Relic: compile to C, build, run</text>
+<text x="22" y="52" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ cat hello.relic</text>
+<text x="22" y="73" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">fun greet(who)</text>
+<text x="22" y="94" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">    print(&quot;hello {who}&quot;)</text>
+<text x="22" y="115" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve"></text>
+<text x="22" y="136" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">for name in [&quot;Ada&quot;, &quot;Linus&quot;, &quot;Grace&quot;]</text>
+<text x="22" y="157" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">    greet(name)</text>
+<text x="22" y="178" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ ./build/relicc hello.relic -o hello.c</text>
+<text x="22" y="199" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ cc -std=c99 -O2 -I runtime/c hello.c build/runtime/c/librelic_rt.a -lm -o hello</text>
+<text x="22" y="220" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ ./hello</text>
+<text x="22" y="241" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">hello Ada</text>
+<text x="22" y="262" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">hello Linus</text>
+<text x="22" y="283" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">hello Grace</text>
+<text x="22" y="304" fill="#8b949e" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve"># the same path for a standard-library program:</text>
+<text x="22" y="325" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ ./build/relicc examples/word_count.relic -o word_count.c</text>
+<text x="22" y="346" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ cc -std=c99 -O2 -I runtime/c word_count.c build/runtime/c/librelic_rt.a -lm -o word_count</text>
+<text x="22" y="367" fill="#7ee787" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">$ ./word_count examples/word_count.relic</text>
+<text x="22" y="388" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">163 words, 104 different</text>
+<text x="22" y="409" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">  12  =</text>
+<text x="22" y="430" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">   7  the</text>
+<text x="22" y="451" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">   6  in</text>
+<text x="22" y="472" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">   6  let</text>
+<text x="22" y="493" fill="#e6edf3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" xml:space="preserve">   5  #</text>
+</svg>

@@ -32,3 +32,5 @@ cmake --build build-sdl
 - Add `SDL_VIDEODRIVER=dummy` in front to run with no visible window.
 - In a build without SDL, each one prints a short message saying it needs a graphics build.
 - For programs without graphics, see the [guide](../docs/GUIDE.md) and the golden tests in `tests/golden/`.
+- [`learn/`](learn/README.md) holds 151 short programs meant to be read and run, each with its expected output next to it. `ref/` shows one standard-library call at a time. [docs/EXAMPLES.md](../docs/EXAMPLES.md) explains how both sets are tested.
+- [`sourcecheck/`](sourcecheck/README.md) reports diagnostics from the self-hosted checker, and is built by the normal build.
