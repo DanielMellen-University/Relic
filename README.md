@@ -240,6 +240,26 @@ print(box.title, box["version"])
 
 More: the [guide](docs/GUIDE.md) walks through all of it, and the [reference](docs/LANGUAGE.md) has every rule.
 
+## Standard library at a glance
+
+Every module is written in Relic, in `std/`. Load one with `use`, then
+call it by name: `use std/strings`, then `strings.split("a,b", ",")`.
+[STDLIB.md](docs/STDLIB.md) documents each function, and
+[docs/stdlib/](docs/stdlib/README.md) has one page per module with
+examples the test suite runs.
+
+| Module | For |
+|---|---|
+| `std/strings`, `std/text` | Splitting, joining, padding, case, searching, text layout |
+| `std/lists`, `std/maps` | Map, filter, sort, group, take, keys, values, items |
+| `std/math`, `std/random` | Math helpers and seeded random numbers |
+| `std/files`, `std/paths`, `std/vfs` | Files on disk, path handling, an in-memory filesystem |
+| `std/json`, `std/csv` | Parsing and writing JSON and CSV |
+| `std/os`, `std/time`, `std/io` | Arguments, environment, clock and dates, input and output |
+| `std/result` | Returning a value or an error without raising |
+| `std/graphics` | SDL2 windows and drawing, in graphics builds |
+| `std/udp` | Small datagrams between programs, see [UDP.md](docs/UDP.md) |
+
 ## Design choices
 
 A few choices shape the language. [DESIGN.md](docs/DESIGN.md) has the
