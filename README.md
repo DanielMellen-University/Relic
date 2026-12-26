@@ -240,6 +240,22 @@ print(box.title, box["version"])
 
 More: the [guide](docs/GUIDE.md) walks through all of it, and the [reference](docs/LANGUAGE.md) has every rule.
 
+## Design choices
+
+A few choices shape the language. [DESIGN.md](docs/DESIGN.md) has the
+full list and the reasons.
+
+| Choice | Why |
+|---|---|
+| Indented blocks, no braces, semicolons or colons | Short lines that read top to bottom |
+| Conditions must be real bools | `if 1` is almost always a mistake, so it is an error |
+| `+` never mixes types | `"a" + 1` hides bugs; use `str(x)` or `{x}` |
+| `/` always gives a float | No silent integer division |
+| `let` declares, plain `=` changes | A typo in a name is an error, not a new variable |
+| Maps keep insertion order | `keys`, `for` and printing are predictable |
+| One file is one module, `_` names are private | No export lists to keep in sync |
+| Reference counting plus a cycle collector | Freeing is immediate in the common case; cycles still get cleaned |
+
 ## Docs
 
 Start at the [docs index](docs/README.md). The short list:
