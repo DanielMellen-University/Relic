@@ -2,6 +2,16 @@
 
 Two kinds of example live under `examples/`.
 
+## Start here
+
+| Want | Go to |
+|---|---|
+| A first program to read | `examples/word_count.relic`, then `examples/learn/` |
+| A real command-line tool | `examples/tablecheck/` and `examples/jsoncheck/`, each with its own README |
+| One standard-library call at a time | `examples/ref/<module>/`, with [stdlib/](stdlib/README.md) for the module |
+| Graphics | `examples/hello_window.relic` and `examples/mini_desktop/` in an SDL2 build |
+| A program built by CMake | `examples/compiled/`, built by the normal build as `build/example_compiled` |
+
 ## Programs
 
 [examples/learn](../examples/learn/README.md) holds programs meant to be read and run: a word-ish counter lives one level up as `examples/word_count.relic`, and the folder itself has a JSON pretty printer, a todo list, matrix helpers, a text adventure, and short algorithms.
