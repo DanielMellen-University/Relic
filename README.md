@@ -28,7 +28,20 @@ This repo is the language only: the compiler to C and its C runtime, the C++ hos
 - [Contributing](#contributing)
 - [License](#license)
 
-> Status: **1.0.53**. Relic 1.0 was tagged `v1.0.0` (MIT). What it has now:
+
+## Contents
+
+- [A taste](#a-taste)
+- [Build](#build)
+- [Format](#format)
+- [Relic in five minutes](#relic-in-five-minutes)
+- [Docs](#docs)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Status
+
+Version **1.0.53**. Relic 1.0 was tagged `v1.0.0` (MIT). What it has now:
 >
 > - The language with modules, a standard library (strings, lists, maps, math, files, paths, json, csv, os, time, seeded random numbers `std/random`, an in-memory filesystem `std/vfs`, graphics, text, io and result) and UTF-8 strings.
 > - A compiler written in Relic (`selfhost/cgen.relic`, [CGEN.md](docs/CGEN.md)) that turns Relic into C for the runtime in `runtime/c/` ([C-RUNTIME.md](docs/C-RUNTIME.md)). It compiles itself, and its own C is committed in `bootstrap/`, so the default build needs only a C compiler.
