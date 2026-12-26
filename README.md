@@ -20,11 +20,22 @@ This repo is the language only: the compiler to C and its C runtime, the C++ hos
 
 ## Contents
 
+- [Status](#status)
+- [Highlights](#highlights)
 - [A taste](#a-taste)
+- [How it fits together](#how-it-fits-together)
+- [Repo layout](#repo-layout)
 - [Build](#build)
+- [How the bootstrap works](#how-the-bootstrap-works)
+- [Examples to try](#examples-to-try)
 - [Format](#format)
 - [Relic in five minutes](#relic-in-five-minutes)
+- [Standard library at a glance](#standard-library-at-a-glance)
+- [Design choices](#design-choices)
+- [Testing](#testing)
+- [Limits and non-goals](#limits-and-non-goals)
 - [Docs](#docs)
+- [Questions](#questions)
 - [Contributing](#contributing)
 - [License](#license)
 
