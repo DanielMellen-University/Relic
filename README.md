@@ -375,9 +375,12 @@ Honest edges, so nobody has to guess:
 Start at the [docs index](docs/README.md). The short list:
 
 - [Guide](docs/GUIDE.md) and [language reference](docs/LANGUAGE.md)
-- [Standard library](docs/STDLIB.md)
+- [Standard library](docs/STDLIB.md), one module at a time in [docs/stdlib/](docs/stdlib/README.md)
 - [Command line and REPL](docs/CLI.md)
 - [Formatter](docs/FMT.md)
+- [Examples](docs/EXAMPLES.md) and the programs in [examples/](examples/README.md)
+- [Architecture](docs/ARCHITECTURE.md), [compiler to C](docs/CGEN.md) and [C runtime](docs/C-RUNTIME.md)
+- [Design choices](docs/DESIGN.md) and [testing](docs/TESTING.md)
 - [Roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md)
 
 [M0N0LITH-2](https://github.com/DanielMellen-University/M0N0LITH-2) is written in Relic.
