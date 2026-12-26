@@ -293,6 +293,22 @@ full list and the reasons.
 | One file is one module, `_` names are private | No export lists to keep in sync |
 | Reference counting plus a cycle collector | Freeing is immediate in the common case; cycles still get cleaned |
 
+## Testing
+
+```
+ctest --test-dir build --output-on-failure
+```
+
+The default C-only build registers 1,000 tests. Most of them compile a
+golden program from `tests/golden/` to C with `relicc`, build it with
+the C compiler, run it and compare its output (or its error) with the
+file next to it. The same programs also run on the C++ host in a host
+build, and the two engines are compared against each other.
+
+CI runs on Linux and Windows, plus an Alpine job with no C++ compiler
+at all, so the claim that the default build needs only C is checked on
+every push. [TESTING.md](docs/TESTING.md) explains each kind of test.
+
 ## Docs
 
 Start at the [docs index](docs/README.md). The short list:
