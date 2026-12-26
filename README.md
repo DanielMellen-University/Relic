@@ -164,6 +164,24 @@ cmake --build build
 
 Run `./build/relic` alone for the REPL. For graphics add `-DRELIC_SDL=ON` (needs SDL2; it turns the host on); see [examples/](examples/README.md). Compiled programs get the same `std/graphics` with `-DRELIC_C_SDL=ON` and `relic_add_program(name file GRAPHICS)`, which needs SDL2 but not the host ([C-RUNTIME.md](docs/C-RUNTIME.md#graphics)). The host build runs the host's own tests too and checks that the host and the compiled compiler write the same C.
 
+## How the bootstrap works
+
+The compiler is written in Relic, so building it from nothing needs a
+starting point. That starting point is committed in `bootstrap/`:
+
+1. `bootstrap/cgen.c` is the compiler, already turned into C by itself.
+   A plain C compiler builds it as `relicc_stage0`.
+2. `relicc_stage0` compiles `selfhost/cgen.relic` from this checkout,
+   which produces the real `relicc`.
+3. CI checks two things: that the committed bootstrap C is not stale,
+   and that `relicc` compiling itself writes the same C again. That
+   fixed point is what makes the self-hosting claim checkable instead
+   of decorative.
+
+If you change a file the bootstrap is made from, regenerate it with
+`cmake -DBUILD=build -P tools/regen_bootstrap.cmake` and commit the
+result; [CONTRIBUTING.md](CONTRIBUTING.md) lists which files count.
+
 ## Examples to try
 
 After the build above, these run with no extra setup. The first three
