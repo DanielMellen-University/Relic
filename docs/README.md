@@ -34,6 +34,7 @@
 | File | For | What it covers |
 |---|---|---|
 | [GUIDE.md](GUIDE.md) | users | a walk through the language |
+| [DEMO.md](DEMO.md) | both | how the README terminal recording was made and how to redo it |
 | [LANGUAGE.md](LANGUAGE.md) | users | syntax, types, scope, operators, modules, errors, built-ins, limits |
 | [STDLIB.md](STDLIB.md) | users | each std module, with return values and errors; graphics events and headless testing |
 | [stdlib/](stdlib/README.md) | users | the same modules, one page each, with examples the test suite runs |
