@@ -71,6 +71,26 @@ for name in ["Ada", "Linus", "Grace"]
     greet(name)
 ```
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    src["your program<br/>.relic"] --> relicc["relicc<br/>compiler, written in Relic"]
+    relicc --> c["generated C99"]
+    c --> cc["C compiler"]
+    rt["runtime/c<br/>C99 runtime"] --> cc
+    cc --> exe["native executable"]
+    boot["bootstrap/cgen.c<br/>committed C"] --> relicc
+    host["optional C++ host<br/>VM, tree-walker, REPL"] -.-> src
+    std["std/<br/>standard library in Relic"] --> relicc
+```
+
+The default path is the top row: Relic source in, native executable out.
+The committed C in `bootstrap/` is how the compiler builds itself from a
+clean checkout. The C++ host is optional; it runs programs directly, has
+the REPL, and is the reference the compiled side is checked against.
+[ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full picture.
+
 ## Build
 
 Needs a C99 compiler (gcc, clang or MSVC) and CMake 3.16 or newer. No C++ compiler and nothing else. Supported on Linux and Windows.
