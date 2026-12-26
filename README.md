@@ -164,6 +164,23 @@ cmake --build build
 
 Run `./build/relic` alone for the REPL. For graphics add `-DRELIC_SDL=ON` (needs SDL2; it turns the host on); see [examples/](examples/README.md). Compiled programs get the same `std/graphics` with `-DRELIC_C_SDL=ON` and `relic_add_program(name file GRAPHICS)`, which needs SDL2 but not the host ([C-RUNTIME.md](docs/C-RUNTIME.md#graphics)). The host build runs the host's own tests too and checks that the host and the compiled compiler write the same C.
 
+## Examples to try
+
+After the build above, these run with no extra setup. The first three
+are compiled programs; the word counter also runs on the C++ host.
+
+| Example | Shows | Run |
+|---|---|---|
+| `examples/compiled/` | A Relic program built by CMake with `relic_add_program` | `./build/example_compiled one two` |
+| `examples/tablecheck/` | A standalone CLI that validates CSV and TSV exports | See its [README](examples/tablecheck/README.md) |
+| `examples/jsoncheck/` | A JSON validator from the C-only build | See its [README](examples/jsoncheck/README.md) |
+| `examples/word_count.relic` | Counting words with `std/strings`, `std/lists` and `std/maps` | `./build/relic examples/word_count.relic README.md` (host build) |
+| `examples/learn/` | 151 short programs meant to be read: algorithms, a text adventure, a todo list | See [EXAMPLES.md](docs/EXAMPLES.md) |
+
+Graphics examples (`hello_window.relic`, `input_demo.relic`,
+`mini_desktop/`) need an SDL2 build; [examples/README.md](examples/README.md)
+has the commands.
+
 ## Format
 
 `relic fmt` prints a file in canonical form. It needs the C++ host (`-DRELIC_BUILD_HOST=ON`). One file:
