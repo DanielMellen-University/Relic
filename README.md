@@ -340,6 +340,32 @@ Start at the [docs index](docs/README.md). The short list:
 
 [M0N0LITH-2](https://github.com/DanielMellen-University/M0N0LITH-2) is written in Relic.
 
+## Questions
+
+**Do I need a C++ compiler?** No. The default build is C99 plus CMake.
+The C++ host (`-DRELIC_BUILD_HOST=ON`) adds the REPL and a reference
+interpreter, and is optional.
+
+**Is the output a real program?** Yes. `relicc` writes C, your C
+compiler builds it, and the result runs on its own. It links the small
+runtime in `runtime/c/`, statically in the normal build.
+
+**Why compile to C instead of machine code?** C compilers are
+everywhere, including on Windows, and the generated C can be read when
+something looks wrong. Native code generation is a stretch item on the
+[roadmap](docs/ROADMAP.md), not a promise.
+
+**Where do I start reading?** The [guide](docs/GUIDE.md) walks through
+the language with runnable examples. The
+[language reference](docs/LANGUAGE.md) has every rule, and
+[ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the compiler and
+host are put together.
+
+**Can I use Relic in my own CMake project?** Yes, two ways: add this
+repo with `add_subdirectory` and call `relic_add_program`, or install
+Relic and use `find_package(Relic)`. Both are shown under
+[Build](#build) and detailed in [CGEN.md](docs/CGEN.md#in-cmake).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short: run `ctest` before pushing, every bug fix adds a test, and new features need Daniel's approval first.
