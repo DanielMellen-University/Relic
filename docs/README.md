@@ -32,6 +32,8 @@
 | [stdlib/](stdlib/README.md) | users | the same modules, one page each, with examples the test suite runs |
 | [EXAMPLES.md](EXAMPLES.md) | users | the learn programs and the one-call reference examples |
 | [CLI.md](CLI.md) | users | commands, exit codes, `relic check`, REPL, environment variables |
+| [FMT.md](FMT.md) | users | `relic fmt`: canonical form, `--write`, `--check`, what is left alone |
+| [UDP.md](UDP.md) | users | `std/udp` datagrams: bind, send, receive, limits |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | contributors | folders, build targets, pipeline, VM, memory, self-host and its limits, running a program inside another, the compiler to C |
 | [TESTING.md](TESTING.md) | contributors | how each kind of test works, how to run it, and the acceptance record |
 | [HOST.md](HOST.md) | contributors | the C++ built-ins under `std/`, and running Relic from C++ |
