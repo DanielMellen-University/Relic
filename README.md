@@ -18,6 +18,16 @@ and the examples in this repo are the evidence for every claim below.
 
 This repo is the language only: the compiler to C and its C runtime, the C++ host, the standard library, the self-hosted lexer, parser and interpreter, tests, tools, examples and docs. The MONOLITH 2 desktop and its apps are written in Relic in their own repo, [M0N0LITH-2](https://github.com/DanielMellen-University/M0N0LITH-2).
 
+## Contents
+
+- [A taste](#a-taste)
+- [Build](#build)
+- [Format](#format)
+- [Relic in five minutes](#relic-in-five-minutes)
+- [Docs](#docs)
+- [Contributing](#contributing)
+- [License](#license)
+
 > Status: **1.0.53**. Relic 1.0 was tagged `v1.0.0` (MIT). What it has now:
 >
 > - The language with modules, a standard library (strings, lists, maps, math, files, paths, json, csv, os, time, seeded random numbers `std/random`, an in-memory filesystem `std/vfs`, graphics, text, io and result) and UTF-8 strings.
