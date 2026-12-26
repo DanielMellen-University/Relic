@@ -29,6 +29,17 @@ For graphics work, also build with `-DRELIC_SDL=ON` into `build-sdl` and run its
 - Changing the README sample means changing `tests/golden/readme_sample.relic` to match.
 - Docs change in the same commit as the behaviour they describe: [LANGUAGE.md](docs/LANGUAGE.md) for rules, [STDLIB.md](docs/STDLIB.md) for std, [CLI.md](docs/CLI.md) for the command line.
 
+## Docs-only changes
+
+- Run every command and example you add, on a clean checkout, and paste
+  the real output. Do not write output from memory.
+- Check every relative link you add or move, including anchors.
+- Keep claims tied to the code: if the README says a module, test count
+  or platform is supported, the repo should prove it.
+- A screenshot or terminal recording must come from the real program.
+  Say how it was recorded so it can be redone after a change.
+- No hype words. Say what the thing does and what it does not do.
+
 ## Commits and versions
 
 - Commit straight to `main` with normal commits. No force-push.
