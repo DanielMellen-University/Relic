@@ -22,6 +22,7 @@ This repo is the language only: the compiler to C and its C runtime, the C++ hos
 
 - [Status](#status)
 - [Highlights](#highlights)
+- [Demo](#demo)
 - [A taste](#a-taste)
 - [How it fits together](#how-it-fits-together)
 - [Repo layout](#repo-layout)
@@ -50,6 +51,7 @@ Version **1.0.53**. Relic 1.0 was tagged `v1.0.0` (MIT). What it has now:
 - Searching, building a string with `x = x + t` and taking items off the front of a list take time in line with their size, and sorting n log n, not the square of it (1.0.42 and 1.0.43).
 
 The [changelog](CHANGELOG.md) has every version and the [roadmap](docs/ROADMAP.md) what is next.
+
 ## Highlights
 
 - **Compiles to C.** `relicc` turns a Relic program into C99 that links
@@ -72,6 +74,17 @@ The [changelog](CHANGELOG.md) has every version and the [roadmap](docs/ROADMAP.m
 - **Checked by tests.** The default build registers 1,000 CTest tests,
   including 832 golden programs in `tests/golden/` that are compiled
   to C, built and run against their expected output or expected error.
+
+## Demo
+
+![Terminal recording: a Relic program compiled to C, built and run, then the word-count example compiled and run the same way](docs/demo.svg)
+
+That is a real recording from a clean checkout: `relicc` turns
+`hello.relic` into C, a C compiler builds it against the runtime, and
+the result runs on its own. The second half does the same for
+`examples/word_count.relic`, which uses the standard library.
+[DEMO.md](docs/DEMO.md) says how the recording was made and how to
+redo it.
 
 ## A taste
 
