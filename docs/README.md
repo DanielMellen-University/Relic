@@ -11,6 +11,13 @@
 5. [CLI.md](CLI.md): the `relic` command, `relic check`, the REPL
 6. [Examples](../examples/README.md): small programs, including graphics, and [EXAMPLES.md](EXAMPLES.md) for the learn and reference programs
 
+**Judging the project quickly:**
+
+1. [Project README](../README.md): what it is, the demo, highlights, limits
+2. [ARCHITECTURE.md](ARCHITECTURE.md): how the compiler, host and runtime fit together
+3. [TESTING.md](TESTING.md): what the test suite actually checks
+4. [DESIGN.md](DESIGN.md): the choices and the open questions
+
 **Working on Relic itself:**
 
 1. [CONTRIBUTING.md](../CONTRIBUTING.md): rules for a change, commits, versions
