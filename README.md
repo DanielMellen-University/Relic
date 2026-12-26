@@ -1,6 +1,20 @@
 # Relic
 
-Relic is the programming language for MONOLITH 2.
+[![CI](https://github.com/DanielMellen-University/Relic/actions/workflows/ci.yml/badge.svg)](https://github.com/DanielMellen-University/Relic/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Relic is a small programming language built from scratch. You write a
+program in Relic, and Relic turns it into C, so the result is a normal
+native program that needs no interpreter at run time.
+
+The compiler itself is written in Relic. A fresh checkout builds it with
+only a C compiler and CMake: no C++ compiler, no downloaded dependencies.
+An optional C++ host is kept as a reference and provides the REPL.
+
+Relic exists to write [MONOLITH 2](https://github.com/DanielMellen-University/M0N0LITH-2),
+a desktop environment whose shell and apps are Relic programs. It is a
+real, tested language first and a portfolio piece second: the test suite
+and the examples in this repo are the evidence for every claim below.
 
 This repo is the language only: the compiler to C and its C runtime, the C++ host, the standard library, the self-hosted lexer, parser and interpreter, tests, tools, examples and docs. The MONOLITH 2 desktop and its apps are written in Relic in their own repo, [M0N0LITH-2](https://github.com/DanielMellen-University/M0N0LITH-2).
 
