@@ -38,6 +38,29 @@ This repo is the language only: the compiler to C and its C runtime, the C++ hos
 >
 > The [changelog](CHANGELOG.md) has every version and the [roadmap](docs/ROADMAP.md) what is next.
 
+## Highlights
+
+- **Compiles to C.** `relicc` turns a Relic program into C99 that links
+  against a small runtime in `runtime/c/`. The output is a standalone
+  executable, not a script that needs Relic installed.
+- **Self-hosting.** The compiler (`selfhost/cgen.relic`), lexer, parser,
+  checker, REPL and interpreter are written in Relic. The compiler
+  compiles itself, and CI checks that the committed bootstrap C is the
+  same C the current compiler writes.
+- **C only by default.** The default build needs a C99 compiler and
+  CMake 3.16 or newer. CI proves it on Alpine with no C++ compiler
+  installed, and on Linux and Windows.
+- **A standard library in Relic.** Strings, lists, maps, math, files,
+  paths, JSON, CSV, OS, time, seeded random, an in-memory filesystem,
+  graphics, text, IO, result and UDP, all in `std/` (see
+  [STDLIB.md](docs/STDLIB.md)).
+- **Readable on purpose.** Indented blocks, no braces or semicolons,
+  `and` / `or` / `not` as words, string interpolation with `{name}`,
+  and errors that name the file, line and column.
+- **Checked by tests.** The default build registers 1,000 CTest tests,
+  including 832 golden programs in `tests/golden/` that are compiled
+  to C, built and run against their expected output or expected error.
+
 ## A taste
 
 ```
