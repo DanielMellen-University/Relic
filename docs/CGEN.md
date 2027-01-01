@@ -117,8 +117,7 @@ nothing and a deleted generated C file comes back, then moves the Relic
 install and builds, clean-rebuilds and runs a fresh copy of the fixture
 against the moved prefix, by prefix path and by `Relic_DIR`. It also
 checks that configuring without the package, or asking for version 2,
-fails. This is BACKLOG item 12, and it runs in CI on Linux and Windows as
-part of `ctest`.
+fails. The fixture runs in CI on Linux and Windows as part of `ctest`.
 
 List a shared module outside the entry point's directory under `DEPENDS`.
 The consumer's report program imports its banner from a sibling directory
