@@ -11,6 +11,7 @@ Two kinds of example live under `examples/`.
 | One standard-library call at a time | `examples/ref/<module>/`, with [stdlib/](stdlib/README.md) for the module |
 | Graphics | `examples/hello_window.relic` and `examples/mini_desktop/` in an SDL2 build |
 | A program built by CMake | `examples/compiled/`, built by the normal build as `build/example_compiled` |
+| Numbered ticks over UDP, with drops and duplicates | `examples/udp_tick_demo.relic`, then [UDP.md](UDP.md) |
 
 ## Programs
 
