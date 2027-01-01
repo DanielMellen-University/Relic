@@ -1,0 +1,117 @@
+# udp.receive_until on localhost ephemeral ports: zero polls once, a
+# queued empty datagram is a packet and not a timeout, a real timeout
+# gives none, and bad timeouts fail naming the function.
+use std/time
+use std/udp
+
+fun expect_error(what, timeout_ms, needle)
+    let socket = udp.bind("127.0.0.1", 0)
+    let message = ""
+    try
+        udp.receive_until(socket, timeout_ms)
+    catch e
+        message = e.message
+    udp.close(socket)
+    if message == ""
+        fail(what + ": expected an error, got a packet or none")
+    if needle not in message
+        fail(what + ": error should say " + needle + ", got: " + message)
+
+let receiver = udp.bind("127.0.0.1", 0)
+let sender = udp.bind("127.0.0.1", 0)
+let target = udp.port(receiver)
+
+# Zero timeout on an empty socket polls once and gives none.
+if udp.receive_until(receiver, 0) != none
+    fail("zero timeout on an empty socket should give none")
+
+# Zero timeout still returns a queued empty datagram: a zero-byte packet
+# is a packet, not a timeout.
+if not udp.send(sender, "127.0.0.1", target, "")
+    fail("empty datagram send would block")
+time.sleep(50)
+let empty = udp.receive_until(receiver, 0)
+if empty == none
+    fail("zero timeout missed a queued empty datagram")
+if empty.data != "" or empty.address != "127.0.0.1" or empty.port != udp.port(sender)
+    fail("empty datagram lost its sender address or port")
+
+# A packet that is already queued comes back at once, NUL bytes included,
+# even with a generous timeout.
+if not udp.send(sender, "127.0.0.1", target, "tick" + chr(0) + "7")
+    fail("numbered packet send would block")
+let packet = udp.receive_until(receiver, 5000)
+if packet == none or packet.data != "tick" + chr(0) + "7"
+    fail("queued packet was not returned by receive_until")
+if packet.address != "127.0.0.1" or packet.port != udp.port(sender)
+    fail("queued packet lost its sender address or port")
+
+# Nothing queued: none after about the timeout, with loose bounds so a
+# busy CI machine cannot flake this.
+let start = time.clock()
+if udp.receive_until(receiver, 120) != none
+    fail("timeout on an empty socket should give none")
+let elapsed = time.since(start)
+if elapsed < 0.1 or elapsed > 5
+    fail("120 ms timeout took " + str(elapsed) + " seconds")
+
+# A packet that arrives after a timeout expires is retained for the
+# next call, not consumed by the expired one. The expiry is checked
+# before every receive after the first poll, so a sleep that overshoots
+# the deadline cannot swallow a late packet either; the exact overshoot
+# instant is not reachable deterministically from one thread, so this
+# pins the retained-for-next-call behaviour with loose timing.
+if udp.receive_until(receiver, 60) != none
+    fail("short timeout on an empty socket should give none")
+if not udp.send(sender, "127.0.0.1", target, "late")
+    fail("late packet send would block")
+time.sleep(50)
+let late = udp.receive_until(receiver, 0)
+if late == none or late.data != "late"
+    fail("late packet should be retained for the next receive")
+if late.address != "127.0.0.1" or late.port != udp.port(sender)
+    fail("late packet lost its sender address or port")
+
+# A fractional timeout is a number too and simply runs out.
+if udp.receive_until(receiver, 1.5) != none
+    fail("fractional timeout on an empty socket should give none")
+
+# A fractional timeout still returns a queued packet, and a very large
+# timeout returns as soon as a packet is there instead of waiting it out.
+if not udp.send(sender, "127.0.0.1", target, "fractional")
+    fail("fractional packet send would block")
+let fractional = udp.receive_until(receiver, 250.5)
+if fractional == none or fractional.data != "fractional"
+    fail("fractional timeout missed a queued packet")
+if not udp.send(sender, "127.0.0.1", target, "immediate")
+    fail("immediate packet send would block")
+let start_large = time.clock()
+let immediate = udp.receive_until(receiver, 3600000)
+if immediate == none or immediate.data != "immediate"
+    fail("large timeout missed a queued packet")
+if time.since(start_large) > 5
+    fail("large timeout waited instead of returning the packet")
+
+udp.close(sender)
+udp.close(receiver)
+
+# A stale socket is an error from the receive itself, not a timeout.
+let stale = ""
+try
+    udp.receive_until(receiver, 10)
+catch e
+    stale = e.message
+if stale == ""
+    fail("receive_until on a closed socket should fail")
+
+# Bad timeouts name the function and are refused before any waiting.
+expect_error("negative", -1, "udp.receive_until(): timeout_ms must not be negative")
+expect_error("negative float", -0.5, "udp.receive_until(): timeout_ms must not be negative")
+expect_error("string", "100", "udp.receive_until(): timeout_ms must be a number, got string")
+expect_error("none", none, "udp.receive_until(): timeout_ms must be a number, got none")
+expect_error("bool", true, "udp.receive_until(): timeout_ms must be a number, got bool")
+let inf = 1e308 * 10
+expect_error("infinity", inf, "udp.receive_until(): timeout_ms must be finite")
+expect_error("nan", inf - inf, "udp.receive_until(): timeout_ms must be finite")
+
+print("UDP deadline OK")

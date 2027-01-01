@@ -1,0 +1,132 @@
+# udp.with_socket on localhost ephemeral ports: the callback result comes
+# back, a callback error keeps its message, and the socket is closed on
+# both paths, including when the callback closed it itself.
+use std/udp
+
+let seen = []
+let failed = []
+
+fun check_closed(what, socket)
+    let message = ""
+    try
+        udp.receive(socket)
+    catch e
+        message = e.message
+    if message == ""
+        fail(what + ": socket should be closed after with_socket")
+
+fun remember_port(socket)
+    append(seen, socket)
+    return udp.port(socket)
+
+fun explode(socket)
+    append(failed, socket)
+    fail("tick receiver exploded")
+
+fun close_itself(socket)
+    udp.close(socket)
+    return "done"
+
+fun give_none(socket)
+    return none
+
+fun inner_port(inner)
+    return udp.port(inner)
+
+fun outer_port(outer)
+    let inner = udp.with_socket("127.0.0.1", 0, inner_port)
+    return udp.port(outer) != inner
+
+fun just_port(socket)
+    return udp.port(socket)
+
+fun fail_again(socket)
+    fail("again")
+
+# Normal return: the result is the callback's, and the socket is closed.
+let result = udp.with_socket("127.0.0.1", 0, remember_port)
+if type(result) != "int" or result <= 0
+    fail("with_socket should return the callback result")
+check_closed("normal return", seen[0])
+
+# The freed port can be bound again straight away.
+let rebound = udp.bind("127.0.0.1", result)
+udp.close(rebound)
+
+# Caught error: the message survives and the socket is still closed.
+let message = ""
+try
+    udp.with_socket("127.0.0.1", 0, explode)
+catch e
+    message = e.message
+if message != "tick receiver exploded"
+    fail("callback error message changed: " + message)
+check_closed("caught error", failed[0])
+
+# A callback that closes its own socket still gets its result back.
+if udp.with_socket("127.0.0.1", 0, close_itself) != "done"
+    fail("self-closing callback should return its result")
+
+# A callback that returns none is a result, not a failure.
+if udp.with_socket("127.0.0.1", 0, give_none) != none
+    fail("with_socket should return none when the callback does")
+
+# Nested sockets are independent.
+if udp.with_socket("127.0.0.1", 0, outer_port) != true
+    fail("nested with_socket ports should differ")
+
+# No slot leak: far more than the 64 sockets a program may keep open,
+# one after another, on both the return and the error path.
+for i in 0..100
+    udp.with_socket("127.0.0.1", 0, just_port)
+for i in 0..100
+    try
+        udp.with_socket("127.0.0.1", 0, fail_again)
+    catch e
+        if e.message != "again"
+            fail("leak loop error message changed: " + e.message)
+
+# A non-function callback fails naming the function.
+let bad = ""
+try
+    udp.with_socket("127.0.0.1", 0, "not a function")
+catch e
+    bad = e.message
+if bad != "udp.with_socket(): callback must be a function, got string"
+    fail("non-function callback error wrong: " + bad)
+
+# The socket inside the callback is a working socket: it can send a
+# datagram to itself and receive it back before the close.
+fun echo_self(socket)
+    if not udp.send(socket, "127.0.0.1", udp.port(socket), "echo")
+        fail("with_socket echo send would block")
+    let packet = udp.receive_until(socket, 2000)
+    if packet == none
+        fail("with_socket echo packet never arrived")
+    return packet.data
+
+if udp.with_socket("127.0.0.1", 0, echo_self) != "echo"
+    fail("with_socket callback socket should send and receive")
+
+# Binding a port that is already taken fails before the callback runs,
+# and the socket that holds the port is untouched.
+let holder = udp.bind("127.0.0.1", 0)
+let ran = []
+fun should_not_run(socket)
+    append(ran, socket)
+    return none
+
+let bind_message = ""
+try
+    udp.with_socket("127.0.0.1", udp.port(holder), should_not_run)
+catch e
+    bind_message = e.message
+if bind_message == ""
+    fail("with_socket on a taken port should fail")
+if len(ran) != 0
+    fail("with_socket ran the callback after a failed bind")
+if udp.receive_until(holder, 0) != none
+    fail("holder socket should still work after a failed with_socket")
+udp.close(holder)
+
+print("UDP with_socket OK")

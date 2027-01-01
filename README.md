@@ -318,7 +318,7 @@ examples the test suite runs.
 | `std/os`, `std/time`, `std/io` | Arguments, environment, clock and dates, input and output |
 | `std/result` | Returning a value or an error without raising |
 | `std/graphics` | SDL2 windows and drawing, in graphics builds |
-| `std/udp` | Small datagrams between programs, see [UDP.md](docs/UDP.md) |
+| `std/udp` | Small datagrams between programs, with deadline and drain helpers, see [UDP.md](docs/UDP.md) |
 
 ## Design choices
 

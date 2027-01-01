@@ -1,9 +1,15 @@
+# Sends numbered input packets to the receiver port given as the first
+# argument: an empty datagram and a NUL payload ride along with the
+# numbered ones. Prints its own ephemeral port so the receiver can check
+# the sender address and port on every packet.
 use std/os
 use std/udp
 
 let target = int(os.args()[0])
 let socket = udp.bind("127.0.0.1", 0)
-if not udp.send(socket, "127.0.0.1", target, "udp" + chr(0) + "é")
-    fail("UDP sender would block")
+let packets = ["input 0", "", "input 2" + chr(0) + "nul", "input 3", "input 4 é", "input 5"]
+for packet in packets
+    if not udp.send(socket, "127.0.0.1", target, packet)
+        fail("UDP sender would block")
 print(udp.port(socket))
 udp.close(socket)

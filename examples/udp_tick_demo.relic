@@ -1,0 +1,40 @@
+# A sample tick receiver fed by a simulated transport, no sockets: tick 3
+# is dropped, tick 5 arrives twice, and tick 7 arrives before tick 6.
+# The receiver applies each tick only once, in tick order, holds
+# out-of-order ticks until the gap before them fills, and reports the
+# tick that never arrived. Over a real socket the same receiver is fed
+# the tick number parsed from each datagram udp.drain gives a tick loop,
+# or udp.receive_until gives a waiting loop. See docs/UDP.md.
+#
+# Run it with a host build: build/relic examples/udp_tick_demo.relic
+
+# The fixed fault schedule, as a delivery order for ticks 0 to 9.
+let delivered = [0, 1, 2, 4, 5, 5, 7, 6, 8, 9]
+
+let expected = 0
+let applied = []
+let buffered = []
+let duplicates = 0
+
+for tick in delivered
+    if tick < expected or tick in buffered
+        duplicates = duplicates + 1
+    else
+        append(buffered, tick)
+        while expected in buffered
+            append(applied, expected)
+            expected = expected + 1
+
+# The stream ends at tick 9: report the gap, then apply what was held.
+let missing = []
+for tick in expected..10
+    if tick not in buffered
+        append(missing, tick)
+for tick in expected..10
+    if tick in buffered
+        append(applied, tick)
+
+print("delivered:", delivered)
+print("applied:", applied)
+print("missing ticks:", missing)
+print("duplicates ignored:", duplicates)

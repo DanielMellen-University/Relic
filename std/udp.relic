@@ -1,4 +1,7 @@
-# Numeric IPv4 UDP datagrams. Sockets are nonblocking and local to a program.
+# Numeric IPv4 UDP datagrams. Sockets are nonblocking and local to a
+# program. receive_until waits with a deadline, drain takes everything
+# queued, and with_socket closes its socket on return or error; see
+# docs/UDP.md.
 
 # Binding to port 0 lets the OS choose; call port(socket) to get the result.
 fun bind(address, port) = host_udp_bind(address, port)
@@ -11,3 +14,86 @@ fun send(socket, address, port, data) = host_udp_send(socket, address, port, dat
 
 # none when no datagram is ready, else {data, address, port} for one packet.
 fun receive(socket) = host_udp_receive(socket)
+
+# The first datagram that arrives within timeout_ms milliseconds, as the
+# same {data, address, port} map receive() gives, or none when the timeout
+# runs out first. The deadline is read from the steady clock (host_clock,
+# the clock std/time calls clock()), so wall-clock changes cannot stretch
+# or shrink the wait. A timeout of 0 polls exactly once, like receive().
+# A negative, nonfinite or nonnumeric timeout fails naming this function
+# before the socket is touched. While waiting it sleeps about a
+# millisecond between polls, so a packet is picked up within roughly a
+# millisecond of arriving; timer accuracy is the OS's, as with time.sleep.
+fun receive_until(socket, timeout_ms)
+    if type(timeout_ms) != "int" and type(timeout_ms) != "float"
+        fail("udp.receive_until(): timeout_ms must be a number, got " + type(timeout_ms))
+    if timeout_ms != timeout_ms or timeout_ms - timeout_ms != 0
+        fail("udp.receive_until(): timeout_ms must be finite")
+    if timeout_ms < 0
+        fail("udp.receive_until(): timeout_ms must not be negative, got " + str(timeout_ms))
+    let deadline = host_clock() + timeout_ms / 1000
+    # The first poll is unconditional, so a zero timeout still returns a
+    # queued datagram and a stale handle still fails. After that, expiry
+    # is checked before every further receive: a sleep can overshoot the
+    # deadline, and a packet queued after expiry stays queued for the
+    # next call instead of being consumed by this one.
+    let packet = host_udp_receive(socket)
+    if packet != none
+        return packet
+    while true
+        let left_ms = (deadline - host_clock()) * 1000
+        if left_ms <= 0
+            return none
+        if left_ms < 1
+            host_sleep(left_ms)
+        else
+            host_sleep(1)
+        if host_clock() >= deadline
+            return none
+        packet = host_udp_receive(socket)
+        if packet != none
+            return packet
+
+# Bind a socket, run callback(socket), and close the socket when the
+# callback returns or fails, then give back the callback's result. A
+# callback error is raised again with its message unchanged, after the
+# socket is closed. If the callback closes the socket itself, that is
+# fine: closing an already closed socket here is not an error, because
+# the socket is closed either way. The callback must be a function;
+# anything else fails naming this function before anything is bound.
+fun with_socket(address, port, callback)
+    if type(callback) != "function"
+        fail("udp.with_socket(): callback must be a function, got " + type(callback))
+    let socket = host_udp_bind(address, port)
+    let result = none
+    let failure = none
+    try
+        result = callback(socket)
+    catch e
+        failure = e
+    try
+        host_udp_close(socket)
+    catch e
+        let already_closed = e
+    if failure != none
+        fail(failure.message)
+    return result
+
+# Every datagram already queued on the socket, oldest first, up to
+# max_count of them, without waiting for more. A tick loop drains once
+# per tick so a burst cannot build up between ticks. An empty list means
+# nothing was queued. max_count must be an int from 1; anything else
+# fails naming this function.
+fun drain(socket, max_count = 64)
+    if type(max_count) != "int" or max_count < 1
+        let got = type(max_count)
+        if got == "int" or got == "float"
+            got = str(max_count)
+        fail("udp.drain(): max_count must be an int from 1, got " + got)
+    let packets = []
+    while len(packets) < max_count
+        let packet = host_udp_receive(socket)
+        if packet == none
+            return packets
+        append(packets, packet)
+    return packets

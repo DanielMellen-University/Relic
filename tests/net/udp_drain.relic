@@ -1,0 +1,57 @@
+# udp.drain on localhost ephemeral ports: queued packets come back
+# oldest first, max_count caps the batch and leaves the rest queued,
+# and a bad max_count fails naming the function.
+use std/time
+use std/udp
+
+let receiver = udp.bind("127.0.0.1", 0)
+let sender = udp.bind("127.0.0.1", 0)
+let target = udp.port(receiver)
+
+# Nothing queued is an empty list, not none and not an error.
+if udp.drain(receiver) != []
+    fail("drain on an empty socket should give an empty list")
+
+for i in 0..5
+    if not udp.send(sender, "127.0.0.1", target, "packet " + str(i))
+        fail("drain test send would block")
+time.sleep(50)
+
+# The cap takes the oldest two and leaves the rest queued.
+let first = udp.drain(receiver, 2)
+if len(first) != 2 or first[0].data != "packet 0" or first[1].data != "packet 1"
+    fail("drain with a cap should give the oldest packets first")
+if first[0].address != "127.0.0.1" or first[0].port != udp.port(sender)
+    fail("drained packet lost its sender address or port")
+
+let rest = udp.drain(receiver)
+if len(rest) != 3 or rest[0].data != "packet 2" or rest[2].data != "packet 4"
+    fail("drain should give every remaining queued packet")
+if udp.drain(receiver) != []
+    fail("drain after draining should give an empty list")
+
+# Empty and NUL datagrams keep their place in the batch.
+if not udp.send(sender, "127.0.0.1", target, "")
+    fail("empty drain send would block")
+if not udp.send(sender, "127.0.0.1", target, "a" + chr(0) + "b")
+    fail("NUL drain send would block")
+time.sleep(50)
+let mixed = udp.drain(receiver, 10)
+if len(mixed) != 2 or mixed[0].data != "" or mixed[1].data != "a" + chr(0) + "b"
+    fail("drain should keep empty and NUL datagrams in order")
+
+udp.close(sender)
+udp.close(receiver)
+
+for bad in [0, -3, 1.5, "2", none]
+    let socket = udp.bind("127.0.0.1", 0)
+    let message = ""
+    try
+        udp.drain(socket, bad)
+    catch e
+        message = e.message
+    udp.close(socket)
+    if "udp.drain(): max_count must be an int from 1" not in message
+        fail("drain max_count error wrong for " + str(bad) + ": " + message)
+
+print("UDP drain OK")
