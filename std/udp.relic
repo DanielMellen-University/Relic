@@ -1,4 +1,7 @@
-# Numeric IPv4 UDP datagrams. Sockets are nonblocking and local to a program.
+# Numeric IPv4 UDP datagrams. Sockets are nonblocking and local to a
+# program. receive_until waits with a deadline, drain takes everything
+# queued, and with_socket closes its socket on return or error; see
+# docs/UDP.md.
 
 # Binding to port 0 lets the OS choose; call port(socket) to get the result.
 fun bind(address, port) = host_udp_bind(address, port)
