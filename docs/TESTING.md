@@ -230,7 +230,7 @@ cmake --build build-consumer
 ctest --test-dir build-consumer --output-on-failure
 ```
 
-`cmake_install_fixture` checks an installed Relic (BACKLOG item 12). It runs
+`cmake_install_fixture` checks an installed Relic. It runs
 `tests/install_fixture/check.cmake`, which installs the build into
 `build/install_fixture/prefix`, checks the installed tree is complete and
 that its package files name no source or build folder, copies
