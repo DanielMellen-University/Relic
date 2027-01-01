@@ -40,3 +40,28 @@ fun receive_until(socket, timeout_ms)
             host_sleep(left_ms)
         else
             host_sleep(1)
+
+# Bind a socket, run callback(socket), and close the socket when the
+# callback returns or fails, then give back the callback's result. A
+# callback error is raised again with its message unchanged, after the
+# socket is closed. If the callback closes the socket itself, that is
+# fine: closing an already closed socket here is not an error, because
+# the socket is closed either way. The callback must be a function;
+# anything else fails naming this function before anything is bound.
+fun with_socket(address, port, callback)
+    if type(callback) != "function"
+        fail("udp.with_socket(): callback must be a function, got " + type(callback))
+    let socket = host_udp_bind(address, port)
+    let result = none
+    let failure = none
+    try
+        result = callback(socket)
+    catch e
+        failure = e
+    try
+        host_udp_close(socket)
+    catch e
+        let already_closed = e
+    if failure != none
+        fail(failure.message)
+    return result
