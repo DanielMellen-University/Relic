@@ -65,3 +65,22 @@ fun with_socket(address, port, callback)
     if failure != none
         fail(failure.message)
     return result
+
+# Every datagram already queued on the socket, oldest first, up to
+# max_count of them, without waiting for more. A tick loop drains once
+# per tick so a burst cannot build up between ticks. An empty list means
+# nothing was queued. max_count must be an int from 1; anything else
+# fails naming this function.
+fun drain(socket, max_count = 64)
+    if type(max_count) != "int" or max_count < 1
+        let got = type(max_count)
+        if got == "int" or got == "float"
+            got = str(max_count)
+        fail("udp.drain(): max_count must be an int from 1, got " + got)
+    let packets = []
+    while len(packets) < max_count
+        let packet = host_udp_receive(socket)
+        if packet == none
+            return packets
+        append(packets, packet)
+    return packets
