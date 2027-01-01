@@ -1,0 +1,113 @@
+# A deterministic simulated transport and a sample tick receiver, with no
+# sockets at all: the transport drops, duplicates and reorders numbered
+# input packets on a fixed schedule, and the receiver applies each tick
+# only once, holds out-of-order ticks until the gap before them fills,
+# and reports the ticks that never arrived.
+#
+# The same receiver shape works over a real socket: feed it the tick
+# number parsed from each datagram udp.drain or udp.receive_until gives.
+
+# Deliver packets (tick numbers) under a fixed fault schedule: ticks in
+# drop never arrive, ticks in duplicate arrive twice in a row, and each
+# [a, b] pair in swaps arrives as b then a. Everything else keeps order.
+fun simulate(packets, drop, duplicate, swaps)
+    let delivered = []
+    let held = []
+    for tick in packets
+        if tick not in drop
+            let swapped = false
+            for pair in swaps
+                if tick == pair[0]
+                    append(held, tick)
+                    swapped = true
+                if tick == pair[1]
+                    append(delivered, tick)
+                    if tick in duplicate
+                        append(delivered, tick)
+                    for waiting in held
+                        append(delivered, waiting)
+                    held = []
+                    swapped = true
+            if not swapped
+                append(delivered, tick)
+                if tick in duplicate
+                    append(delivered, tick)
+    for waiting in held
+        append(delivered, waiting)
+    return delivered
+
+# Sample receiver. next is the lowest tick not yet applied; buffered
+# holds ticks that arrived ahead of a gap.
+fun new_receiver(first_tick)
+    return {next: first_tick, applied: [], buffered: [], duplicates: 0}
+
+fun apply_ready(receiver)
+    while receiver.next in receiver.buffered
+        append(receiver.applied, receiver.next)
+        receiver.next = receiver.next + 1
+
+fun receive_tick(receiver, tick)
+    if tick < receiver.next or tick in receiver.buffered
+        receiver.duplicates = receiver.duplicates + 1
+        return
+    append(receiver.buffered, tick)
+    apply_ready(receiver)
+
+# End of the stream: report every tick up to last_tick that never
+# arrived, then apply the held ticks in tick order so play can go on
+# with the gap known instead of waiting forever.
+fun finish(receiver, last_tick)
+    let missing = []
+    for tick in receiver.next..last_tick + 1
+        if tick not in receiver.buffered
+            append(missing, tick)
+    for tick in receiver.next..last_tick + 1
+        if tick in receiver.buffered
+            append(receiver.applied, tick)
+    receiver.next = last_tick + 1
+    return missing
+
+fun check(name, got, wanted)
+    if got != wanted
+        fail(name + ": got " + str(got) + ", wanted " + str(wanted))
+
+let packets = []
+for tick in 0..10
+    append(packets, tick)
+
+# Drop tick 3, duplicate tick 5, deliver 7 before 6.
+let delivered = simulate(packets, [3], [5], [[6, 7]])
+check("delivered schedule", delivered, [0, 1, 2, 4, 5, 5, 7, 6, 8, 9])
+
+let receiver = new_receiver(0)
+for tick in delivered
+    receive_tick(receiver, tick)
+let missing = finish(receiver, 9)
+check("applied once, in order", receiver.applied, [0, 1, 2, 4, 5, 6, 7, 8, 9])
+check("missing ticks", missing, [3])
+check("duplicates ignored", receiver.duplicates, 1)
+
+# Reorder alone loses nothing: the held tick applies when its gap fills.
+let reordered = new_receiver(0)
+for tick in simulate(packets, [], [], [[2, 3], [7, 8]])
+    receive_tick(reordered, tick)
+check("reorder missing", finish(reordered, 9), [])
+check("reorder applied", reordered.applied, packets)
+check("reorder duplicates", reordered.duplicates, 0)
+
+# Everything dropped: nothing applies and every tick is missing.
+let starved = new_receiver(0)
+for tick in simulate(packets, packets, [], [])
+    receive_tick(starved, tick)
+check("all dropped missing", finish(starved, 9), packets)
+check("all dropped applied", starved.applied, [])
+
+# A late duplicate of an applied tick is ignored, not applied twice.
+let late = new_receiver(0)
+for tick in [0, 1, 2, 1, 3]
+    receive_tick(late, tick)
+check("late duplicate missing", finish(late, 3), [])
+check("late duplicate applied", late.applied, [0, 1, 2, 3])
+check("late duplicate count", late.duplicates, 1)
+
+print("UDP tick simulation OK")
