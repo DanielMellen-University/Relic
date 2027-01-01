@@ -55,6 +55,23 @@ let elapsed = time.since(start)
 if elapsed < 0.1 or elapsed > 5
     fail("120 ms timeout took " + str(elapsed) + " seconds")
 
+# A packet that arrives after a timeout expires is retained for the
+# next call, not consumed by the expired one. The expiry is checked
+# before every receive after the first poll, so a sleep that overshoots
+# the deadline cannot swallow a late packet either; the exact overshoot
+# instant is not reachable deterministically from one thread, so this
+# pins the retained-for-next-call behaviour with loose timing.
+if udp.receive_until(receiver, 60) != none
+    fail("short timeout on an empty socket should give none")
+if not udp.send(sender, "127.0.0.1", target, "late")
+    fail("late packet send would block")
+time.sleep(50)
+let late = udp.receive_until(receiver, 0)
+if late == none or late.data != "late"
+    fail("late packet should be retained for the next receive")
+if late.address != "127.0.0.1" or late.port != udp.port(sender)
+    fail("late packet lost its sender address or port")
+
 # A fractional timeout is a number too and simply runs out.
 if udp.receive_until(receiver, 1.5) != none
     fail("fractional timeout on an empty socket should give none")

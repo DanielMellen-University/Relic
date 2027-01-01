@@ -18,7 +18,9 @@ strings such as `"127.0.0.1"`; DNS and IPv6 are not included.
   gives, or `none` when the timeout runs out first. The deadline is read
   from the steady clock, so wall-clock changes cannot stretch or shrink the
   wait. A timeout of 0 polls exactly once, like `udp.receive`, and still
-  returns a queued zero-byte datagram. A negative, nonfinite or nonnumeric
+  returns a queued zero-byte datagram. A packet that arrives after the
+  deadline is not consumed by the expired call; it stays queued for the
+  next receive. A negative, nonfinite or nonnumeric
   timeout fails with an error naming `udp.receive_until`, before the socket
   is touched. While waiting it sleeps about a millisecond between polls.
 - `udp.drain(socket, max_count = 64)` returns every datagram already queued
