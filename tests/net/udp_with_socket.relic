@@ -95,4 +95,38 @@ catch e
 if bad != "udp.with_socket(): callback must be a function, got string"
     fail("non-function callback error wrong: " + bad)
 
+# The socket inside the callback is a working socket: it can send a
+# datagram to itself and receive it back before the close.
+fun echo_self(socket)
+    if not udp.send(socket, "127.0.0.1", udp.port(socket), "echo")
+        fail("with_socket echo send would block")
+    let packet = udp.receive_until(socket, 2000)
+    if packet == none
+        fail("with_socket echo packet never arrived")
+    return packet.data
+
+if udp.with_socket("127.0.0.1", 0, echo_self) != "echo"
+    fail("with_socket callback socket should send and receive")
+
+# Binding a port that is already taken fails before the callback runs,
+# and the socket that holds the port is untouched.
+let holder = udp.bind("127.0.0.1", 0)
+let ran = []
+fun should_not_run(socket)
+    append(ran, socket)
+    return none
+
+let bind_message = ""
+try
+    udp.with_socket("127.0.0.1", udp.port(holder), should_not_run)
+catch e
+    bind_message = e.message
+if bind_message == ""
+    fail("with_socket on a taken port should fail")
+if len(ran) != 0
+    fail("with_socket ran the callback after a failed bind")
+if udp.receive_until(holder, 0) != none
+    fail("holder socket should still work after a failed with_socket")
+udp.close(holder)
+
 print("UDP with_socket OK")
