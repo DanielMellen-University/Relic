@@ -1,0 +1,12 @@
+udp.receive_until(): timeout_ms must not be negative, got -1
+udp.receive_until(): timeout_ms must not be negative, got -0.5
+udp.receive_until(): timeout_ms must be a number, got string
+udp.receive_until(): timeout_ms must be a number, got none
+udp.receive_until(): timeout_ms must be a number, got bool
+udp.receive_until(): timeout_ms must be finite
+udp.receive_until(): timeout_ms must be finite
+udp.drain(): max_count must be an int from 1, got 0
+udp.drain(): max_count must be an int from 1, got 1.5
+udp.drain(): max_count must be an int from 1, got string
+udp.with_socket(): callback must be a function, got string
+udp.with_socket(): callback must be a function, got none

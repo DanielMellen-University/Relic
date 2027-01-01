@@ -1,0 +1,53 @@
+# std/udp: bad helper arguments name the call and what they got. The
+# checks run before any socket is touched, so no socket is needed here.
+use std/udp
+
+try
+    udp.receive_until(0, -1)
+catch err
+    print(err.message)
+try
+    udp.receive_until(0, -0.5)
+catch err
+    print(err.message)
+try
+    udp.receive_until(0, "100")
+catch err
+    print(err.message)
+try
+    udp.receive_until(0, none)
+catch err
+    print(err.message)
+try
+    udp.receive_until(0, true)
+catch err
+    print(err.message)
+let inf = 1e308 * 10
+try
+    udp.receive_until(0, inf)
+catch err
+    print(err.message)
+try
+    udp.receive_until(0, inf - inf)
+catch err
+    print(err.message)
+try
+    udp.drain(0, 0)
+catch err
+    print(err.message)
+try
+    udp.drain(0, 1.5)
+catch err
+    print(err.message)
+try
+    udp.drain(0, "2")
+catch err
+    print(err.message)
+try
+    udp.with_socket("127.0.0.1", 0, "not a function")
+catch err
+    print(err.message)
+try
+    udp.with_socket("127.0.0.1", 0, none)
+catch err
+    print(err.message)
