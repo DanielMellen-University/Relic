@@ -11,26 +11,26 @@
 # The fixed fault schedule, as a delivery order for ticks 0 to 9.
 let delivered = [0, 1, 2, 4, 5, 5, 7, 6, 8, 9]
 
-let next = 0
+let expected = 0
 let applied = []
 let buffered = []
 let duplicates = 0
 
 for tick in delivered
-    if tick < next or tick in buffered
+    if tick < expected or tick in buffered
         duplicates = duplicates + 1
     else
         append(buffered, tick)
-        while next in buffered
-            append(applied, next)
-            next = next + 1
+        while expected in buffered
+            append(applied, expected)
+            expected = expected + 1
 
 # The stream ends at tick 9: report the gap, then apply what was held.
 let missing = []
-for tick in next..10
+for tick in expected..10
     if tick not in buffered
         append(missing, tick)
-for tick in next..10
+for tick in expected..10
     if tick in buffered
         append(applied, tick)
 

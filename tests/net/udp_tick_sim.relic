@@ -36,18 +36,18 @@ fun simulate(packets, drop, duplicate, swaps)
         append(delivered, waiting)
     return delivered
 
-# Sample receiver. next is the lowest tick not yet applied; buffered
+# Sample receiver. expected is the lowest tick not yet applied; buffered
 # holds ticks that arrived ahead of a gap.
 fun new_receiver(first_tick)
-    return {next: first_tick, applied: [], buffered: [], duplicates: 0}
+    return {expected: first_tick, applied: [], buffered: [], duplicates: 0}
 
 fun apply_ready(receiver)
-    while receiver.next in receiver.buffered
-        append(receiver.applied, receiver.next)
-        receiver.next = receiver.next + 1
+    while receiver.expected in receiver.buffered
+        append(receiver.applied, receiver.expected)
+        receiver.expected = receiver.expected + 1
 
 fun receive_tick(receiver, tick)
-    if tick < receiver.next or tick in receiver.buffered
+    if tick < receiver.expected or tick in receiver.buffered
         receiver.duplicates = receiver.duplicates + 1
         return
     append(receiver.buffered, tick)
@@ -58,13 +58,13 @@ fun receive_tick(receiver, tick)
 # with the gap known instead of waiting forever.
 fun finish(receiver, last_tick)
     let missing = []
-    for tick in receiver.next..last_tick + 1
+    for tick in receiver.expected..last_tick + 1
         if tick not in receiver.buffered
             append(missing, tick)
-    for tick in receiver.next..last_tick + 1
+    for tick in receiver.expected..last_tick + 1
         if tick in receiver.buffered
             append(receiver.applied, tick)
-    receiver.next = last_tick + 1
+    receiver.expected = last_tick + 1
     return missing
 
 fun check(name, got, wanted)
