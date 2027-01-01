@@ -110,4 +110,20 @@ check("late duplicate missing", finish(late, 3), [])
 check("late duplicate applied", late.applied, [0, 1, 2, 3])
 check("late duplicate count", late.duplicates, 1)
 
+# A gap at the very start: tick 0 never arrives, a duplicate of a held
+# tick is ignored, and finish reports tick 0 and applies the rest.
+let headless = new_receiver(0)
+for tick in [2, 2, 1, 3]
+    receive_tick(headless, tick)
+check("missing head missing", finish(headless, 3), [0])
+check("missing head applied", headless.applied, [1, 2, 3])
+check("missing head duplicates", headless.duplicates, 1)
+
+# A receiver that starts mid-stream only expects ticks from its start.
+let midstream = new_receiver(40)
+for tick in simulate([40, 41, 42, 43], [42], [], [])
+    receive_tick(midstream, tick)
+check("midstream missing", finish(midstream, 43), [42])
+check("midstream applied", midstream.applied, [40, 41, 43])
+
 print("UDP tick simulation OK")
