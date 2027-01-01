@@ -59,8 +59,33 @@ if elapsed < 0.1 or elapsed > 5
 if udp.receive_until(receiver, 1.5) != none
     fail("fractional timeout on an empty socket should give none")
 
+# A fractional timeout still returns a queued packet, and a very large
+# timeout returns as soon as a packet is there instead of waiting it out.
+if not udp.send(sender, "127.0.0.1", target, "fractional")
+    fail("fractional packet send would block")
+let fractional = udp.receive_until(receiver, 250.5)
+if fractional == none or fractional.data != "fractional"
+    fail("fractional timeout missed a queued packet")
+if not udp.send(sender, "127.0.0.1", target, "immediate")
+    fail("immediate packet send would block")
+let start_large = time.clock()
+let immediate = udp.receive_until(receiver, 3600000)
+if immediate == none or immediate.data != "immediate"
+    fail("large timeout missed a queued packet")
+if time.since(start_large) > 5
+    fail("large timeout waited instead of returning the packet")
+
 udp.close(sender)
 udp.close(receiver)
+
+# A stale socket is an error from the receive itself, not a timeout.
+let stale = ""
+try
+    udp.receive_until(receiver, 10)
+catch e
+    stale = e.message
+if stale == ""
+    fail("receive_until on a closed socket should fail")
 
 # Bad timeouts name the function and are refused before any waiting.
 expect_error("negative", -1, "udp.receive_until(): timeout_ms must not be negative")
