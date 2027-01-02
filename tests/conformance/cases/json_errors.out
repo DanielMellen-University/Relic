@@ -1,0 +1,6 @@
+json: unexpected end at 3
+json: unexpected text at 0
+json: extra text at 4
+json: unexpected end at 0
+json: cannot encode a list that holds itself
+[[1,2],[1,2]]
