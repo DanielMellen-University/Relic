@@ -1,0 +1,7 @@
+# Helper module for the modules_local conformance case.
+let calls = 0
+fun double(x) = x * 2
+fun bump()
+    calls = calls + 1
+    return calls
+fun greeting(name) = "hello " + name

@@ -1,0 +1,7 @@
+# A local module, used twice and under another name.
+use modules/helper
+use modules/helper as h
+print(helper.double(21), h.double(1))
+print(helper.bump(), helper.bump(), h.bump())
+print(helper.greeting("Ada"))
+print(type(helper))
