@@ -1,0 +1,4 @@
+# An uncaught error goes to stderr and exits with code 1.
+print("before")
+fail("boom")
+print("after")
