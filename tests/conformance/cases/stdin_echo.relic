@@ -1,0 +1,7 @@
+# Standard input comes from the case input file.
+use std/os
+let first = os.read_line()
+let second = os.read_line()
+print("got:", first)
+print("got:", second)
+print(os.read_line() == none)
