@@ -1,0 +1,14 @@
+# Nested maps and lists of maps.
+let people = [{name: "Ada", scores: [10, 9]}, {name: "Lin", scores: [7]}]
+for p in people
+    let total = 0
+    for s in p.scores
+        total = total + s
+    print(p.name, total)
+let config = {server: {host: "local", ports: [80, 443]}, debug: false}
+print(config.server.host, config.server.ports[1], config.debug)
+config.server.ports[0] = 8080
+print(config)
+print({a: {b: [1, 2]}} == {a: {b: [1, 2]}})
+let empty = {}
+print(empty, len(empty), keys(empty))
