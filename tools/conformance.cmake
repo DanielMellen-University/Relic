@@ -85,6 +85,10 @@ function(normalize text out_var)
   string(REPLACE "${back}\\" "" text "${text}")
   string(REPLACE "${CASES}/" "" text "${text}")
   string(REPLACE "${CASES}\\" "" text "${text}")
+  # A compiled case names its source as it was passed to the compiler,
+  # which may be relative to the source root instead of absolute.
+  get_filename_component(cases_base "${CASES}" NAME)
+  string(REGEX REPLACE "(^|\n)[^ \n]*/${cases_base}/" "\\1" text "${text}")
   set(${out_var} "${text}" PARENT_SCOPE)
 endfunction()
 
