@@ -1,0 +1,11 @@
+# JSON encode and decode round trip.
+use std/json
+let v = {name: "Notes", size: 3, ratio: 0.5, tags: ["a", "é"], open: true, parent: none}
+let s = json.encode(v)
+print(s)
+let back = json.decode(s)
+print(back.name, back.size, back.ratio, back.tags, back.open, back.parent)
+print(json.pretty({a: [1, {b: []}], c: {}}))
+print(json.decode(" [1, -2.5e2, \"\\u00e9\", true, null] "))
+print(type(json.decode("12")), type(json.decode("1.5")))
+print(json.encode("say \"hi\"\n"))
