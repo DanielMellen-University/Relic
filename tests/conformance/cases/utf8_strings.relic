@@ -1,0 +1,10 @@
+# std/strings on text past ASCII.
+use std/strings
+let s = "café CAFÉ"
+print(strings.upper(s))
+print(strings.lower(s))
+print(strings.find(s, "fé"), strings.contains(s, "CAF"))
+print(strings.replace(s, "café", "thé"))
+print(strings.split("a,é,b", ","))
+print(strings.reverse("abé"))
+print(strings.trim("  é  "), len(strings.trim("  é  ")))
