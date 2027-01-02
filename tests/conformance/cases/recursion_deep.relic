@@ -1,0 +1,22 @@
+# Deep but legal recursion, and the limit caught.
+fun chain(n)
+    if n == 0
+        return 0
+    return 1 + chain(n - 1)
+print(chain(500))
+fun ack(m, n)
+    if m == 0
+        return n + 1
+    if n == 0
+        return ack(m - 1, 1)
+    return ack(m - 1, ack(m, n - 1))
+print(ack(2, 3))
+let reached = 0
+fun down(n)
+    reached = n
+    return down(n + 1)
+try
+    down(1)
+catch e
+    print(e.message)
+print("deepest", reached)
