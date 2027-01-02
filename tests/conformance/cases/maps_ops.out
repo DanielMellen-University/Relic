@@ -1,0 +1,10 @@
+{b: 2, a: 1, c: 3} ["b", "a", "c"] 3
+1 2 true false
+{b: 2, a: 10, c: 3}
+2 {a: 10, c: 3}
+["a", "c", "b"]
+a 10
+c 3
+b 20
+-1
+map has no key 'missing'
