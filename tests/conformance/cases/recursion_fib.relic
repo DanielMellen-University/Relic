@@ -1,0 +1,25 @@
+# Recursion: fib, mutual recursion and a tree walk.
+fun fib(n)
+    if n < 2
+        return n
+    return fib(n - 1) + fib(n - 2)
+print(fib(15))
+fun is_even(n)
+    if n == 0
+        return true
+    return is_odd(n - 1)
+fun is_odd(n)
+    if n == 0
+        return false
+    return is_even(n - 1)
+print(is_even(10), is_odd(10), is_even(7))
+fun depth(tree)
+    if type(tree) != "list" or len(tree) == 0
+        return 0
+    let best = 0
+    for kid in tree
+        let d = depth(kid)
+        if d > best
+            best = d
+    return best + 1
+print(depth([1, [2, [3]], []]))
