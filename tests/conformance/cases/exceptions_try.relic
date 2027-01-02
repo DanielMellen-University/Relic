@@ -1,0 +1,21 @@
+# Caught errors carry a message and a place.
+try
+    let x = 1 / 0
+    print("not reached", x)
+catch err
+    print("caught:", err.message)
+fun check(age)
+    if age < 0
+        fail("age cannot be negative")
+    return age
+print(check(5))
+try
+    print(check(-1))
+catch e
+    print(e.message, e.line)
+try
+    let m = {}
+    print(m.nope)
+catch
+    print("no key")
+print("after")
