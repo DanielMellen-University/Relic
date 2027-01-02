@@ -1,0 +1,6 @@
+# Output on both streams, then a chosen exit code.
+use std/os
+print("to stdout")
+eprint("to stderr")
+os.exit(3)
+print("not reached")

@@ -1,0 +1,16 @@
+# JSON errors are catchable and say what is wrong.
+use std/json
+for bad in ["[1,", "tru", "[1] x", ""]
+    try
+        json.decode(bad)
+        print("decoded", bad)
+    catch err
+        print(err.message)
+let loop = [1]
+append(loop, loop)
+try
+    json.encode(loop)
+catch e
+    print(e.message)
+let twice = [1, 2]
+print(json.encode([twice, twice]))

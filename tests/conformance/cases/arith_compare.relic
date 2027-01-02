@@ -1,0 +1,7 @@
+# Comparisons and equality across types.
+print(1 < 2, 2 <= 2, 3 > 4, 3 >= 4)
+print(1 == 1, 1 != 1, "a" == "a", "a" != "b")
+print(true == true, true == 1, none == none, none == false)
+print([1, [2]] == [1, [2]], {a: 1} == {a: 1}, [1] == [2])
+print("apple" < "banana", "b" > "a", "" < "a")
+print(not true, not false, true and false, true or false)

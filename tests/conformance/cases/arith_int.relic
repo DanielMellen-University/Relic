@@ -1,0 +1,9 @@
+# Integer arithmetic: precedence, division and remainder signs.
+print(2 + 3 * 4, (2 + 3) * 4, 17 - 5 - 3)
+print(17 / 5, -17 / 5, 17 / -5, 20 / 4)
+print(17 % 5, -17 % 5, 17 % -5, -17 % -5)
+print(1000000 * 1000000, 7 * -6, - -9)
+let total = 0
+for n in [1, 2, 3, 4, 5]
+    total = total + n * n
+print(total)

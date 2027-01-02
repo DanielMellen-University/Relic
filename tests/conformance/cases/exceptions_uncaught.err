@@ -1,0 +1,3 @@
+exceptions_uncaught.relic:3:5: error: boom
+    fail("boom")
+        ^

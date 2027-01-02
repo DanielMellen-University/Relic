@@ -1,0 +1,18 @@
+# Map operations keep insertion order.
+use std/maps
+let m = {b: 2, a: 1}
+m.c = 3
+print(m, keys(m), len(m))
+print(m.a, m["b"], "c" in m, "z" in m)
+m.a = 10
+print(m)
+print(remove(m, "b"), m)
+m.b = 20
+print(keys(m))
+for k in keys(m)
+    print(k, m[k])
+print(maps.get(m, "missing", -1))
+try
+    print(m.missing)
+catch e
+    print(e.message)

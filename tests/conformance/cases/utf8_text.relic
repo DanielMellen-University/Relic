@@ -1,0 +1,12 @@
+# UTF-8 text: length, indexing, slicing and iteration count characters.
+let s = "héllo wörld"
+print(s, len(s))
+print(s[0], s[1], s[7])
+print(slice(s, 0, 5), slice(s, 6, 11))
+let emoji = "a\u{1f600}b"
+print(emoji, len(emoji), emoji[1], ord(emoji[1]))
+let cjk = "日本語"
+print(cjk, len(cjk), slice(cjk, 1, 3))
+for c in "éß"
+    print(c, ord(c))
+print(chr(233), chr(128512) == emoji[1])

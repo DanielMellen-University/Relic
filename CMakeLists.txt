@@ -463,6 +463,25 @@ if(RELIC_C_RUNTIME AND RELIC_CGEN_TESTS)
       -DEXE=$<TARGET_FILE:cgen_hello>
       -DTMP=${CMAKE_CURRENT_BINARY_DIR}/golden_runner_mismatch
       -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_golden_runner_mismatch.cmake)
+  # Shared conformance corpus (tests/conformance/cases): every case compiled
+  # to C here, so the conformance test below can run the compiled engine in
+  # the default C-only build and beside the host engines in a host build.
+  # The self-test fixtures are compiled the same way.
+  set(CONFORMANCE_COMPILED "")
+  file(GLOB CONFORMANCE_CASES ${CMAKE_CURRENT_SOURCE_DIR}/tests/conformance/cases/*.relic)
+  foreach(t ${CONFORMANCE_CASES})
+    get_filename_component(name ${t} NAME_WE)
+    relic_cgen_exe(conformance_${name} ${t})
+    list(APPEND CONFORMANCE_COMPILED "${name}=$<TARGET_FILE:cgen_conformance_${name}>")
+  endforeach()
+  set(CONFORMANCE_SELFTEST_COMPILED "")
+  foreach(fixture mismatch/bad_stdout stale_diff/stale_diff)
+    get_filename_component(name ${fixture} NAME)
+    relic_cgen_exe(conformance_selftest_${name}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/conformance/selftest/${fixture}.relic)
+    list(APPEND CONFORMANCE_SELFTEST_COMPILED
+      "${name}=$<TARGET_FILE:cgen_conformance_selftest_${name}>")
+  endforeach()
   # Cases for the compiled side only (expected output from relic --tree).
   file(GLOB CGEN_ONLY_TESTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/cgen/*.relic)
   foreach(t ${CGEN_ONLY_TESTS})
@@ -532,6 +551,30 @@ if(RELIC_C_RUNTIME AND RELIC_CGEN_TESTS)
         -DSTAGE0_C=${CMAKE_CURRENT_BINARY_DIR}/cgen/selfhost_cgen.c -DOUT=${CMAKE_CURRENT_BINARY_DIR}/cgen/selfhost_cgen.stage2.c
         -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/cgen_fixed_point.cmake)
   endif()
+endif()
+
+# Shared conformance corpus: the same synthetic programs on every engine
+# this build has. The default C-only build runs the compiled cases and
+# reports the VM, tree-walker and self-hosted interpreter unavailable; a
+# host build runs all four engines. The self-test proves the runner fails
+# on a deliberately mismatched fixture and on a recorded difference that
+# has disappeared.
+if(RELIC_TOP_LEVEL AND (RELIC_BUILD_HOST OR CONFORMANCE_COMPILED))
+  set(conformance_host)
+  if(RELIC_BUILD_HOST)
+    set(conformance_host -DRELIC=$<TARGET_FILE:relic>)
+  endif()
+  add_test(NAME conformance
+    COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_CURRENT_SOURCE_DIR}
+      -DCASES=${CMAKE_CURRENT_SOURCE_DIR}/tests/conformance/cases
+      ${conformance_host} "-DCOMPILED=${CONFORMANCE_COMPILED}"
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/conformance.cmake)
+  set_tests_properties(conformance PROPERTIES TIMEOUT 600)
+  add_test(NAME conformance_selftest
+    COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_CURRENT_SOURCE_DIR}
+      ${conformance_host} "-DCOMPILED=${CONFORMANCE_SELFTEST_COMPILED}"
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_conformance_selftest.cmake)
+  set_tests_properties(conformance_selftest PROPERTIES TIMEOUT 600)
 endif()
 
 # std_files and std_folders write std_files.tmp and std_folders.tmpdir in

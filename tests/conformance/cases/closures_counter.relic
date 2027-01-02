@@ -1,0 +1,20 @@
+# Closures keep separate state per call.
+fun make_counter(start)
+    let n = start
+    fun step(by)
+        n = n + by
+        return n
+    return step
+
+let a = make_counter(10)
+let b = make_counter(100)
+print(a(1), a(2), b(5), a(0))
+fun twice(f, x) = f(f(x))
+fun add3(x) = x + 3
+print(twice(add3, 10))
+let adders = []
+for i in [1, 2, 3]
+    fun add_i(x)
+        return x + i
+    append(adders, add_i)
+print(adders[0](10), adders[1](10), adders[2](10))

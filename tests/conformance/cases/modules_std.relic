@@ -1,0 +1,11 @@
+# Standard library modules together.
+use std/math
+use std/lists
+use std/maps
+print(math.gcd(48, 36), math.clamp(15, 0, 10), math.is_prime(29))
+print(math.floor(3.7), math.ceil(3.2), math.sqrt(144.0))
+print(lists.sort([3, 1, 2]), lists.reverse([1, 2, 3]))
+print(lists.sum([1, 2, 3, 4]), lists.contains([5, 6], 6))
+let counts = {a: 2, b: 1}
+print(keys(counts), maps.values(counts))
+print(maps.get(counts, "c", 0))

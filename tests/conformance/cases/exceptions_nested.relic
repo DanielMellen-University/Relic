@@ -1,0 +1,30 @@
+# Nested try, rethrow, and control flow through try.
+try
+    try
+        fail("inner")
+    catch e
+        fail("outer from " + e.message)
+catch e
+    print(e.message)
+fun first_bad(xs)
+    for x in xs
+        try
+            if x == 3
+                return x
+            if x == 1
+                next
+            if x == 2
+                fail("two")
+            print("ok", x)
+        catch e
+            print("caught", e.message)
+    return none
+print(first_bad([0, 1, 2, 3, 4]))
+let log = []
+try
+    append(log, "a")
+    append(log, 1 + "b")
+    append(log, "c")
+catch e
+    print(log)
+    print(e.message)

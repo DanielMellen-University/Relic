@@ -1,0 +1,3 @@
+# Self-test fixture: the expected stdout below is deliberately wrong,
+# so the conformance runner must fail on this case.
+print("hello")

@@ -1,0 +1,6 @@
+outer from inner
+ok 0
+caught two
+3
+["a"]
+cannot add an int and a string
