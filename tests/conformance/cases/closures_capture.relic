@@ -1,0 +1,18 @@
+# Captured variables, defaults and nested functions.
+let factor = 3
+fun scale(x, by = factor)
+    return x * by
+print(scale(4), scale(4, 5))
+factor = 10
+print(scale(4))
+fun outer(x)
+    fun middle(y)
+        fun inner(z) = x + y + z
+        return inner
+    return middle
+print(outer(1)(2)(3))
+fun add3(x) = x + 3
+fun compose(f, g)
+    fun both(x) = f(g(x))
+    return both
+print(compose(add3, add3)(1))
