@@ -1,0 +1,11 @@
+# Interpolation, escapes and string building.
+let name = "Ada"
+let n = 3
+print("hi {name}, n + 1 is {n + 1}")
+print("list {[1, 2]} map {{a: 1}}")
+print("tab\there", "quote \"x\"", "back\\slash")
+print("a" + "b" + str(12), len("hello"))
+print(slice("hello", 1, 4), "hello"[1])
+for c in "abc"
+    print(c)
+print(str(true), str(none), str(1.5), type("x"))
