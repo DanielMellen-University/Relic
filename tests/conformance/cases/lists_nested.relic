@@ -1,0 +1,22 @@
+# Nested lists, aliasing and equality.
+let grid = [[1, 2], [3, 4]]
+print(grid, grid[1][0])
+grid[0][1] = 20
+print(grid)
+let a = [1, 2]
+let b = a
+append(b, 3)
+print(a, b, a == b)
+let c = [1, 2, 3]
+print(a == c, len(a))
+fun sum_all(rows)
+    let total = 0
+    for row in rows
+        for cell in row
+            total = total + cell
+    return total
+print(sum_all(grid))
+try
+    print(a[10])
+catch e
+    print(e.message)

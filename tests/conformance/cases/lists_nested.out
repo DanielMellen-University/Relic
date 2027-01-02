@@ -1,0 +1,6 @@
+[[1, 2], [3, 4]] 3
+[[1, 20], [3, 4]]
+[1, 2, 3] [1, 2, 3] true
+true 3
+28
+list index 10 is out of range (size 3)
