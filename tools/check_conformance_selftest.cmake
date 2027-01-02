@@ -12,7 +12,9 @@ function(expect_runner_failure label cases pattern)
     list(APPEND args -DRELIC=${RELIC})
   endif()
   if(COMPILED)
-    list(APPEND args "-DCOMPILED=${COMPILED}")
+    # Keep the name=path entries in one -D argument for the runner.
+    string(REPLACE ";" "\\;" compiled_arg "${COMPILED}")
+    list(APPEND args "-DCOMPILED=${compiled_arg}")
   endif()
   execute_process(COMMAND ${CMAKE_COMMAND} ${args}
       -P ${SRC}/tools/conformance.cmake
